@@ -533,3 +533,173 @@ body.dark-theme .event-card {
         font-size: 0.75rem;
     }
 }
+
+/* Перетаскивание предметов и категорий инвентаря */
+.inventory-drag-hint {
+    margin: -0.5rem 0 0.75rem;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+}
+
+.inventory-category-block {
+    border-radius: 8px;
+    transition: background-color 0.15s ease, outline-color 0.15s ease;
+}
+
+.inventory-category-block.drop-target {
+    outline: 2px dashed var(--color-primary);
+    outline-offset: 2px;
+    background: rgba(255, 159, 64, 0.04);
+}
+
+.inventory-category-block.dragging-category {
+    opacity: 0.45;
+}
+
+.inventory-drag-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 1.5rem;
+    margin-right: 0.65rem;
+    color: var(--color-text-secondary);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+}
+
+.inventory-drag-handle:active,
+.inventory-item[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.inventory-item-drag-handle {
+    flex: 0 0 1rem;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+}
+
+.inventory-item[draggable="true"] {
+    cursor: grab;
+}
+
+.inventory-item.dragging {
+    opacity: 0.4;
+}
+
+.inventory-item.drop-before {
+    box-shadow: inset 0 2px 0 var(--color-primary);
+}
+
+.inventory-item.drop-after {
+    box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+
+.inventory-empty-dropzone {
+    min-height: 2.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px dashed var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+body.dark-theme .inventory-category-block.drop-target {
+    background: rgba(255, 159, 64, 0.08);
+}
+
+/* Перетаскивание вкладок и модулей заметок */
+.tabs .tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.tab-drag-handle,
+.notes-module-drag-handle {
+    color: var(--color-text-secondary);
+    opacity: 0.55;
+    cursor: grab;
+    user-select: none;
+}
+
+.tab-drag-handle {
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.tab.dragging,
+.notes-module.dragging {
+    opacity: 0.4;
+}
+
+.tab.drop-before {
+    box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
+.tab.drop-after {
+    box-shadow: inset -2px 0 0 var(--color-primary);
+}
+
+.notes-module {
+    margin-bottom: 0.75rem;
+}
+
+.notes-module-drag-handle {
+    display: inline-block;
+    margin-right: 0.45rem;
+}
+
+.notes-module.drop-before {
+    border-top: 2px solid var(--color-primary);
+}
+
+.notes-module.drop-after {
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.tab-drag-handle:active,
+.notes-module-drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Перетаскивание отдельных карточек боя, заметок и черт */
+.sortable-card-handle {
+    display: inline-block;
+    margin-right: 0.4rem;
+    color: var(--color-text-secondary);
+    opacity: 0.55;
+    cursor: grab;
+    user-select: none;
+}
+
+.sortable-card-handle:active {
+    cursor: grabbing;
+}
+
+.layout-sortable-card.dragging {
+    opacity: 0.4;
+}
+
+.layout-sortable-card.drop-before {
+    box-shadow: inset 0 2px 0 var(--color-primary);
+}
+
+.layout-sortable-card.drop-after {
+    box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+
+@media (max-width: 520px) {
+    .tabs .tab {
+        gap: 0.2rem;
+    }
+
+    .tab-drag-handle {
+        font-size: 0.7rem;
+    }
+}

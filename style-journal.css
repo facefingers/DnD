@@ -1,0 +1,87 @@
+/* === ДНЕВНИК ПРИКЛЮЧЕНИЙ === */
+.journal-events {
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-bg);
+}
+
+.journal-events .section-header { margin-bottom: 0.75rem; }
+.journal-events .section-title { margin: 0; font-size: 1.05rem; }
+
+.journal-entry {
+    border-left: 3px solid var(--color-primary);
+}
+
+.journal-entry .action-header {
+    cursor: pointer;
+}
+
+.journal-entry.expanded .journal-preview {
+    display: none;
+}
+
+.journal-text {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
+.journal-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.journal-actions .btn-cancel {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 0.8125rem;
+}
+
+.journal-delete:hover {
+    background: var(--color-red);
+    color: white;
+}
+
+#journal-form textarea {
+    resize: vertical;
+    min-height: 10rem;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.journal-voice-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.journal-voice-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    background: var(--color-card);
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.journal-voice-btn.listening {
+    background: var(--color-red);
+    border-color: var(--color-red);
+    color: white;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.journal-voice-hint {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

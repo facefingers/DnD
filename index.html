@@ -4,28 +4,100 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Интерактивный лист персонажа</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style-variant2.css">
     <link rel="stylesheet" href="style-updates.css">
+    <link rel="stylesheet" href="style-wizard.css">
+    <link rel="stylesheet" href="style-journal.css">
+    <link rel="stylesheet" href="style-stats.css">
+    <link rel="stylesheet" href="style-mobile.css">
+    <link rel="stylesheet" href="style-redesign.css">
 </head>
-<body>
+<body data-active-tab="stats">
+    <script src="class-data.js"></script>
+    <script src="race-data.js"></script>
+    <script src="rules-2024.js"></script>
+    <script src="spells-catalog.js"></script>
     <div class="app">
         <!-- Шапка персонажа -->
         <header class="header">
-            <button class="back-btn" onclick="openCharacterList()">👥</button>
-            <h1 class="character-name" id="character-name-display">Рикс (Крик Солнца)</h1>
+            <button class="back-btn" onclick="openCharacterList()" aria-label="Персонажи"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0-2-5.2M17 14a5 5 0 0 1 4 5v1"/></svg></button>
+            <h1 class="character-name" onclick="openCharacterList()" title="Сменить персонажа">
+                <span id="character-name-display" class="desktop-character-name">Рикс (Крик Солнца)</span>
+                <span id="mobile-character-name" class="mobile-character-name">Рикс <i>//</i> Крик Солнца</span>
+            </h1>
+            <button class="mobile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="Настройки" title="Настройки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
+            <div class="mobile-status-icons" aria-label="Состояние персонажа">
+                <button class="mobile-status-chip mobile-status-hp" type="button" onclick="openHPModal()" title="Хиты">
+                    <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.3 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span id="mobile-status-hp-value">13/13</span>
+                </button>
+                <span class="mobile-status-divider" aria-hidden="true">//</span>
+                <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния">
+                    <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span id="mobile-status-condition-count">0</span>
+                </button>
+                <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" aria-label="Истощение">
+                    <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3c0 4 3 4 3 9s-3 5-3 9m6-18c0 4-3 4-3 9s3 5 3 9"/><path d="M12 9v4m0 3h.01"/></svg><span id="mobile-status-exhaustion-level">0</span>
+                </button>
+                <span class="mobile-status-divider" aria-hidden="true">//</span>
+                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-player" type="button" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" aria-label="Вдохновение игрока"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></button>
+                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-dm" type="button" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" aria-label="Вдохновение мастера"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></button>
+            </div>
+            <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
+            <span id="character-edition-display" class="edition-tag">5e · 2014</span>
             <div class="header-controls">
-                <button class="header-icon-btn" id="online-btn" onclick="toggleOnlineMode()" title="Онлайн режим">🎲</button>
-                <button class="header-icon-btn" id="theme-btn" onclick="toggleTheme()" title="Тема">🌙</button>
+                <button class="header-icon-btn" type="button" onclick="openSettingsModal()" title="Настройки" aria-label="Настройки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
+                <button class="header-icon-btn" id="online-btn" onclick="toggleOnlineMode()" title="Онлайн режим" aria-label="Онлайн режим"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1" fill="currentColor" stroke="none"/></svg></button>
+                <button class="header-icon-btn" id="theme-btn" onclick="toggleTheme()" title="Тема" aria-label="Тема"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
             </div>
         </header>
 
+        <section class="mobile-hud" id="mobile-hud" aria-label="Обзор персонажа">
+            <button class="mobile-card mobile-hp-card" type="button" onclick="openHPModal()">
+                <span class="mobile-hp-top"><span class="mobile-label" id="mobile-hp-label">ХП</span><strong class="mobile-mono"><span id="mobile-hp-current">13</span> / <span id="mobile-hp-max">13</span></strong></span>
+                <span class="mobile-hp-track"><i id="mobile-hp-fill"></i></span>
+            </button>
+            <div class="mobile-stat-grid">
+                <div class="mobile-card"><span class="mobile-label">КБ</span><strong class="mobile-mono" id="mobile-ac">14</strong></div>
+                <div class="mobile-card"><span class="mobile-label">Иниц</span><strong class="mobile-mono" id="mobile-initiative">+3</strong></div>
+                <div class="mobile-card"><span class="mobile-label">Скор</span><strong class="mobile-mono" id="mobile-speed">30</strong></div>
+            </div>
+            <div class="mobile-ability-grid" id="mobile-ability-grid" onclick="openStatsModal()" title="Изменить характеристики">
+                <div class="mobile-card" data-mobile-ability="str"><span class="mobile-label">СЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
+                <div class="mobile-card" data-mobile-ability="dex"><span class="mobile-label">ЛВ</span><strong class="mobile-mono" data-mobile-mod>+3</strong><small data-mobile-score>16</small></div>
+                <div class="mobile-card" data-mobile-ability="con"><span class="mobile-label">ТЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
+                <div class="mobile-card" data-mobile-ability="int"><span class="mobile-label">ИН</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>12</small></div>
+                <div class="mobile-card" data-mobile-ability="wis"><span class="mobile-label">МД</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>13</small></div>
+                <div class="mobile-card" data-mobile-ability="cha"><span class="mobile-label">ХР</span><strong class="mobile-mono" data-mobile-mod>+2</strong><small data-mobile-score>15</small></div>
+            </div>
+            <div class="mobile-card mobile-saves-card">
+                <span class="mobile-label">Спасброски</span>
+                <div class="mobile-saves mobile-mono" id="mobile-saves"></div>
+            </div>
+            <div class="mobile-bonus-grid">
+                <div class="mobile-card"><span class="mobile-label">Мастерство</span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
+                <div class="mobile-card"><span class="mobile-label">Пасс. внимат.</span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
+            </div>
+            <section class="mobile-skills-section">
+                <div class="mobile-skills-heading">
+                    <h2>Навыки</h2>
+                    <div class="mobile-skills-actions">
+                        <button type="button" onclick="toggleSkillsFilter(!document.getElementById('skills-only-prof').checked)" aria-label="Показывать только навыки с бонусом">☷</button>
+                        <button type="button" onclick="openSkillBonusModal()" aria-label="Добавить источник бонуса">＋</button>
+                    </div>
+                </div>
+                <div class="mobile-card mobile-skills-card" id="mobile-skills"></div>
+                <details class="mobile-skill-guide">
+                    <summary>Как считаются бонусы и источники</summary>
+                    <p>Владение добавляет бонус мастерства ×1, экспертиза — ×2. Предметы и способности могут задавать свой множитель. Для одного броска применяется наибольший множитель.</p>
+                </details>
+            </section>
+        </section>
+
         <!-- Основные показатели -->
         <div class="main-stats">
-            <div class="main-stat clickable" onclick="levelUp()">
-                <div class="main-stat-label">Уровень</div>
-                <div class="main-stat-value" id="level-display">3</div>
-            </div>
             <div class="main-stat clickable" onclick="openHPModal()">
                 <div class="main-stat-label">Хиты</div>
                 <div class="main-stat-value">
@@ -43,7 +115,7 @@
             </div>
             <div class="main-stat">
                 <div class="main-stat-label">Скор</div>
-                <div class="main-stat-value">30</div>
+                <div class="main-stat-value" id="speed-display">30</div>
             </div>
         </div>
 
@@ -54,10 +126,10 @@
                 <div class="stat-card-label">Вдохновение</div>
                 <div class="stat-card-value">
                     <button class="inspiration-btn" id="inspiration-player" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока">
-                        <span class="inspiration-icon">✨</span>
+                        <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
                     </button>
                     <button class="inspiration-btn" id="inspiration-dm" onclick="toggleInspirationDM(event)" title="Вдохновение мастера">
-                        <span class="inspiration-icon">🎲</span>
+                        <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></span>
                     </button>
                 </div>
             </div>
@@ -78,11 +150,11 @@
         <!-- Отдых -->
         <div class="rest-bar">
             <button class="rest-bar-btn short" onclick="shortRest()">
-                <span class="rest-bar-icon">☕</span>
+                <span class="rest-bar-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 10h1a3 3 0 0 1 0 6h-2M7 4v2M12 4v2"/></svg></span>
                 <span class="rest-bar-label">Короткий отдых</span>
             </button>
             <button class="rest-bar-btn long" onclick="longRest()">
-                <span class="rest-bar-icon">🛏️</span>
+                <span class="rest-bar-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 15h18v4M5 15v-4h5a3 3 0 0 1 3 3v1M13 15v-2a2 2 0 0 1 2-2h3a3 3 0 0 1 3 3v1"/></svg></span>
                 <span class="rest-bar-label">Длительный отдых</span>
             </button>
         </div>
@@ -94,6 +166,7 @@
             <button class="tab" data-tab="spells">Магия</button>
             <button class="tab" data-tab="inventory">Инвентарь</button>
             <button class="tab" data-tab="notes">Заметки и черты</button>
+            <button class="tab" data-tab="journal">Дневник</button>
         </nav>
 
         <!-- Контент вкладок -->
@@ -147,6 +220,7 @@
                         </tr>
                     </tbody>
                 </table>
+                <p class="table-legend"><span class="legend-dot">●</span> — владение спасброском</p>
 
                 <!-- Бонусы -->
                 <div class="info-boxes">
@@ -161,6 +235,36 @@
                 </div>
 
                 <!-- Навыки -->
+                <div class="skills-toolbar">
+                    <h3 class="subsection-title">Навыки</h3>
+                    <div class="skills-toolbar-actions">
+                        <button class="skills-manage-btn" type="button" onclick="openSkillBonusModal()">＋ Источник</button>
+                        <label class="skills-filter">
+                            <input type="checkbox" id="skills-only-prof" onchange="toggleSkillsFilter(this.checked)">
+                            Только владения
+                        </label>
+                    </div>
+                </div>
+                <div class="action-card components-info skill-bonus-guide">
+                    <div class="action-header">
+                        <h4>🎯 Расшифровка бонуса навыков</h4>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component-row">
+                            <span class="component-badge">БМ ×1</span>
+                            <span class="component-text"><strong>Владение</strong> — к проверке добавляется бонус мастерства.</span>
+                        </div>
+                        <div class="component-row">
+                            <span class="component-badge">БМ ×2</span>
+                            <span class="component-text"><strong>Экспертиза</strong> — бонус мастерства удваивается.</span>
+                        </div>
+                        <div class="component-row">
+                            <span class="component-badge">Источник ×N</span>
+                            <span class="component-text"><strong>Предметы и способности</strong> — добавьте источник кнопкой «＋ Источник» и укажите навык и множитель. Для одного броска применяется только один множитель БМ.</span>
+                        </div>
+                    </div>
+                    <div id="skill-bonus-source-list" class="skill-source-list"></div>
+                </div>
                 <div class="skills-section" id="skills-list">
                     <!-- Заполняется JS -->
                 </div>
@@ -168,53 +272,26 @@
 
             <!-- Бой (объединено: атаки + памятка) -->
             <section id="combat" class="tab-content">
-                <h2 class="section-title">Атаки</h2>
-
-                <div class="action-card weapon">
-                    <div class="action-header">
-                        <h4>🗡️ Кинжал</h4>
-                        <div class="weapon-rolls">
-                            <button class="roll-btn-inline" onclick="rollAttack('Кинжал', 'dex')">⚔️</button>
-                            <button class="roll-btn-inline" onclick="rollDamage('Кинжал', 1, 4, 'dex', 'колющий')">💥</button>
-                        </div>
+                <div class="weapon-proficiency-summary" id="weapon-proficiency-summary">
+                    <span class="weapon-proficiency-icon" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="m5 19 9-9M8 5l11 11M5 8l3-3 11 11-3 3L5 8Z"/><path d="m3 21 3-3"/></svg></span>
+                    <div class="weapon-proficiency-content">
+                        <div class="weapon-proficiency-heading"><strong>Владение оружием</strong><span>ПО КЛАССУ</span></div>
+                        <div class="weapon-proficiency-list" id="weapon-proficiency-list"></div>
                     </div>
-                    <p class="action-desc" id="dagger-hit-calc"></p>
-                    <p class="action-desc" id="dagger-dmg-calc"></p>
-                    <p class="action-desc">Лёгкое, метательное, фехтовальное (20/60 фт)</p>
+                </div>
+                <div class="combat-weapons">
+                    <h2 class="section-title">Атаки</h2>
+                    <div id="weapon-attacks-container" class="sortable-card-group weapon-attacks-list" data-sortable-group="combat-weapons"></div>
                 </div>
 
-                <div class="action-card weapon">
-                    <div class="action-header">
-                        <h4>⚔️ Короткий меч</h4>
-                        <div class="weapon-rolls">
-                            <button class="roll-btn-inline" onclick="rollAttack('Короткий меч', 'dex')">⚔️</button>
-                            <button class="roll-btn-inline" onclick="rollDamage('Короткий меч', 1, 6, 'dex', 'колющий')">💥</button>
-                        </div>
-                    </div>
-                    <p class="action-desc" id="sword-hit-calc"></p>
-                    <p class="action-desc" id="sword-dmg-calc"></p>
-                    <p class="action-desc">Лёгкое, фехтовальное</p>
-                </div>
-
-                <div class="action-card weapon">
-                    <div class="action-header">
-                        <h4>🐾 Кошачьи когти</h4>
-                        <div class="weapon-rolls">
-                            <button class="roll-btn-inline" onclick="rollAttack('Когти', 'dex')">⚔️</button>
-                            <button class="roll-btn-inline" onclick="rollDamage('Когти', 1, 4, 'str', 'рубящий')">💥</button>
-                        </div>
-                    </div>
-                    <p class="action-desc" id="claws-hit-calc"></p>
-                    <p class="action-desc" id="claws-dmg-calc"></p>
-                    <p class="action-desc">Расовая способность. Лазание 20 футов + атака</p>
-                </div>
-
+                <div class="rix-only">
+                <div class="sortable-card-group" data-sortable-group="combat-actions">
                 <h2 class="section-title">Действия в бою</h2>
 
                 <div class="action-card">
                     <div class="action-header">
                         <h4>🎯 Скрытая атака <span class="level-badge" id="sneak-level">3 ур</span></h4>
-                        <button class="roll-btn-inline" onclick="rollSneakAttack()">🎲</button>
+                        <button class="roll-btn-inline" onclick="rollSneakAttack()" aria-label="Бросок скрытой атаки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg></button>
                     </div>
                     <p class="action-desc" id="sneak-calc"></p>
                     <p class="action-desc">Раз в ход при преимуществе на атаку ИЛИ если рядом с целью (в 5 фт) союзник, который не недееспособен (без помехи на атаку).</p>
@@ -234,22 +311,24 @@
                     <p class="action-desc"><strong>Использование:</strong> 1 раз между отдыхами</p>
                     <p class="action-desc">Удваивает скорость (30 → 60 фт) до конца хода. Восстанавливается после 0 футов движения в один из ваших ходов.</p>
                 </div>
+                </div>
+                </div>
 
                 <!-- Памятка боя -->
                 <h2 class="section-title">Памятка боя</h2>
 
-                <div class="combat-guide">
+                <div class="combat-guide sortable-card-group" data-sortable-group="combat-guide">
                     <div class="combat-phase">
-                        <h3 class="combat-phase-title">1️⃣ Инициатива</h3>
+                        <h3 class="combat-phase-title"><span class="combat-step-number">1</span> Инициатива</h3>
                         <p class="combat-desc">В начале боя все бросают к20 + модификатор Ловкости (<span id="init-bonus-guide">+3</span>). Ходите по очереди от большего к меньшему.</p>
                     </div>
 
                     <div class="combat-phase">
-                        <h3 class="combat-phase-title">2️⃣ Ваш ход (в раунде)</h3>
+                        <h3 class="combat-phase-title"><span class="combat-step-number">2</span> Ваш ход</h3>
                         <p class="combat-desc">В свой ход вы можете:</p>
 
                         <div class="combat-action-type">
-                            <h4 class="action-type-title">⚔️ Действие (Action)</h4>
+                        <h4 class="action-type-title">⚔️ Действие</h4>
                             <ul class="action-list">
                                 <li><strong>Атака</strong> — атаковать оружием или заклинанием</li>
                                 <li><strong>Сотворение заклинания</strong> — если время произнесения «1 действие»</li>
@@ -263,18 +342,18 @@
                         </div>
 
                         <div class="combat-action-type">
-                            <h4 class="action-type-title">⚡ Бонусное действие (Bonus Action)</h4>
-                            <p class="combat-desc"><em>Используется только если у вас есть способность/заклинание требующее бонусное действие</em></p>
+                        <h4 class="action-type-title">⚡ Бонусное действие</h4>
+                            <p class="combat-desc combat-hint">Используется только если у вас есть способность или заклинание, требующие бонусного действия.</p>
                             <ul class="action-list">
-                                <li><strong>Хитрое действие</strong> (Плут) — Рывок, Отход или Засада</li>
-                                <li><strong>Улучшенная волшебная рука</strong> — управление рукой</li>
+                                <li class="rix-only"><strong>Хитрое действие</strong> (Плут) — Рывок, Отход или Засада</li>
+                                <li class="rix-only"><strong>Улучшенная волшебная рука</strong> — управление рукой</li>
                                 <li><strong>Атака вторым оружием</strong> — если держите 2 лёгких оружия (без модификатора урона)</li>
                             </ul>
                         </div>
 
                         <div class="combat-action-type">
-                            <h4 class="action-type-title">🚶 Движение (Movement)</h4>
-                            <p class="combat-desc">До <strong>30 футов</strong> (можно разбить: 10 фт → действие → 20 фт)</p>
+                        <h4 class="action-type-title">🚶 Движение</h4>
+                            <p class="combat-desc">До <strong id="speed-guide">30 футов</strong> <span class="combat-extra-info">(можно разбить: 10 фт → действие → 20 фт)</span></p>
                         </div>
 
                         <div class="combat-action-type">
@@ -288,7 +367,7 @@
                     </div>
 
                     <div class="combat-phase">
-                        <h3 class="combat-phase-title">3️⃣ Реакция (Reaction)</h3>
+                        <h3 class="combat-phase-title"><span class="combat-step-number">3</span> Реакция</h3>
                         <p class="combat-desc">1 раз в раунд (восстанавливается в начале вашего хода):</p>
                         <ul class="action-list">
                             <li><strong>Провоцированная атака</strong> — враг выходит из зоны досягаемости без Отхода</li>
@@ -297,14 +376,14 @@
                     </div>
 
                     <div class="combat-phase special">
-                        <h3 class="combat-phase-title">🎯 Преимущество и помеха</h3>
+                        <h3 class="combat-phase-title"><svg class="flat-icon combat-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6M5 19l3-3m11 3-3-3"/></svg>Преимущество и помеха</h3>
                         <p class="combat-desc"><strong>Преимущество:</strong> бросаете 2к20, берёте больший результат</p>
                         <p class="combat-desc"><strong>Помеха:</strong> бросаете 2к20, берёте меньший результат</p>
-                        <p class="combat-desc-small"><em>Преимущество нужно для Скрытой атаки!</em></p>
+                        <p class="combat-desc-small rix-only"><em>Преимущество нужно для Скрытой атаки!</em></p>
                     </div>
 
                     <div class="combat-phase special">
-                        <h3 class="combat-phase-title">🎲 Критические попадания и провалы</h3>
+                        <h3 class="combat-phase-title"><svg class="flat-icon combat-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg>Критические попадания и провалы</h3>
                         <p class="combat-desc"><strong>Критическое попадание (20 на к20):</strong></p>
                         <ul class="action-list">
                             <li>Автоматическое попадание</li>
@@ -335,7 +414,7 @@
 
             <!-- Магия -->
             <section id="spells" class="tab-content">
-                <h2 class="section-title">Характеристики заклинателя</h2>
+                <h2 class="section-title" id="spell-stats-title">Характеристики заклинателя</h2>
 
                 <div class="spell-stats">
                     <div class="spell-stat" id="spell-dc-calc">
@@ -346,33 +425,112 @@
                     </div>
                 </div>
 
+                <!-- Компоненты заклинаний -->
+                <div class="action-card components-info">
+                    <div class="action-header">
+                        <h4>🎭 Компоненты заклинаний</h4>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component-row">
+                            <span class="component-badge">(В)</span>
+                            <span class="component-text"><strong>Вербальные</strong> — произносить магические слова. Невозможно при молчании.</span>
+                        </div>
+                        <div class="component-row">
+                            <span class="component-badge">(С)</span>
+                            <span class="component-text"><strong>Соматические</strong> — жесты рукой. Нужна свободная рука.</span>
+                        </div>
+                        <div class="component-row">
+                            <span class="component-badge">(М)</span>
+                            <span class="component-text"><strong>Материальные</strong> — ингредиенты или фокус (жезл, посох, символ).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="spells-empty" class="empty-state" style="display: none;"></div>
+
+                <div id="custom-spells" class="non-rix-only">
+                    <h3 class="subsection-title">Ячейки заклинаний</h3>
+                    <div id="custom-slots-container"></div>
+
+                    <div class="section-header custom-spells-header">
+                        <h3 class="subsection-title">Заклинания</h3>
+                        <button class="add-btn" onclick="toggleSpellForm()">+ Заклинание</button>
+                    </div>
+
+                    <div id="spell-form" class="add-item-form" style="display: none;">
+                        <input type="text" id="spell-name-input" class="form-input" placeholder="Название заклинания">
+                        <select id="spell-level-input" class="form-input">
+                            <option value="0">Заговор</option>
+                            <option value="1" selected>1 уровень</option>
+                            <option value="2">2 уровень</option>
+                            <option value="3">3 уровень</option>
+                            <option value="4">4 уровень</option>
+                            <option value="5">5 уровень</option>
+                            <option value="6">6 уровень</option>
+                            <option value="7">7 уровень</option>
+                            <option value="8">8 уровень</option>
+                            <option value="9">9 уровень</option>
+                        </select>
+                        <div class="form-row">
+                            <input type="text" id="spell-time-input" class="form-input" placeholder="Время (Действие)">
+                            <input type="text" id="spell-range-input" class="form-input" placeholder="Дистанция (30 фт)">
+                        </div>
+                        <input type="text" id="spell-duration-input" class="form-input" placeholder="Длительность (Мгновенная)">
+                        <div class="spell-components-row">
+                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-v"> В</label>
+                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-s"> С</label>
+                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-m"> М</label>
+                        </div>
+                        <input type="text" id="spell-material-input" class="form-input" placeholder="Материал (если есть М)">
+                        <input type="text" id="spell-roll-input" class="form-input" placeholder="Бросок урона или лечения, например 8к6 (необязательно)">
+                        <textarea id="spell-desc-input" class="form-input" rows="4" placeholder="Описание"></textarea>
+                        <div class="form-buttons">
+                            <button class="btn-save" onclick="saveSpell()">Сохранить</button>
+                            <button class="btn-cancel" onclick="closeSpellForm()">Отмена</button>
+                        </div>
+                    </div>
+
+                    <div id="custom-spells-container"></div>
+                </div>
+
+
+                <div class="rix-only">
                 <h3 class="subsection-title">Заговоры (неограниченно)</h3>
 
-                <div class="action-card spell-cantrip">
-                    <div class="action-header">
+                <div class="action-card spell-cantrip expandable">
+                    <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
                         <h4>🎯 Улучшенная волшебная рука</h4>
                         <span class="spell-level-badge badge-cantrip">Заговор</span>
                     </div>
-                    <p class="action-desc"><strong>Действие/Бонусное • 30 фт • 1 мин</strong></p>
-                    <p class="action-desc">Призрачная рука. Воровские инструменты, кража, Ловкость рук на расстоянии, открывание замков.</p>
+                    <div class="action-details">
+                    <p><strong>Действие/Бонусное • 30 фт • 1 мин</strong></p>
+                    <p><strong>Компоненты:</strong> В, С</p>
+                    <p>Создаёте невидимую призрачную руку на расстоянии 30 фт. <strong>Особенность плута:</strong> можно использовать воровские инструменты, красть предметы, открывать замки и обезвреживать ловушки дистанционно. Можно управлять как бонусное действие. Обычная версия создаёт только видимую руку без этих возможностей.</p>
+                    </div>
                 </div>
 
-                <div class="action-card spell-cantrip">
-                    <div class="action-header">
+                <div class="action-card spell-cantrip expandable">
+                    <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
                         <h4>✨ Малая иллюзия</h4>
                         <span class="spell-level-badge badge-cantrip">Заговор</span>
                     </div>
-                    <p class="action-desc"><strong>Действие • 30 фт • 1 мин</strong></p>
-                    <p class="action-desc">Звук или изображение 5 фт. Расследование (Проницательность) против СЛ <span id="spell-dc-inline">11</span>.</p>
+                    <div class="action-details">
+                    <p><strong>Действие • 30 фт • 1 мин</strong></p>
+                    <p><strong>Компоненты:</strong> С, М (кусочек овечьей шерсти)</p>
+                    <p>Создаёте звук или неподвижное изображение предмета в кубе 5 фт. <strong>Звук:</strong> может быть громким как крик или тихим как шёпот, продолжается всю длительность. <strong>Изображение:</strong> чисто визуальное, не может излучать свет/звук/запах. Физическое взаимодействие раскрывает иллюзию. Проверка Интеллекта (Расследование) СЛ <span id="spell-dc-inline">11</span> разоблачает иллюзию.</p>
+                    </div>
                 </div>
 
-                <div class="action-card spell-cantrip">
-                    <div class="action-header">
+                <div class="action-card spell-cantrip expandable">
+                    <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
                         <h4>🎪 Фокусы</h4>
                         <span class="spell-level-badge badge-cantrip">Заговор</span>
                     </div>
-                    <p class="action-desc"><strong>Действие • 10 фт • до 1 ч</strong></p>
-                    <p class="action-desc">Магические трюки: свечи, температура еды, цвет/метка/звук. До 3 эффектов.</p>
+                    <div class="action-details">
+                    <p><strong>Действие • 10 фт • до 1 ч</strong></p>
+                    <p><strong>Компоненты:</strong> В, С</p>
+                    <p>Создаёте безобидный магический эффект (один за раз): <strong>•</strong> сенсорный эффект (искры, ветер, музыка); <strong>•</strong> зажечь/погасить свечу/факел; <strong>•</strong> очистить/испачкать предмет (1 куб. фут); <strong>•</strong> согреть/охладить/ароматизировать еду (1 куб. фут); <strong>•</strong> создать цвет, метку или символ на поверхности (до 1 часа); <strong>•</strong> создать безвредную иллюзию размером с руку (до 1 раунда). Можно поддерживать до 3 эффектов одновременно.</p>
+                    </div>
                 </div>
 
                 <h3 class="subsection-title">Заклинания 1 уровня</h3>
@@ -388,12 +546,13 @@
                         <h4>😴 Усыпление</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="spell-level-badge badge-spell-1">1 ур</span>
-                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Усыпление', 5, 8)">🎲 5к8</button>
+                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Усыпление', 5, 8)"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg> 5к8</button>
                         </div>
                     </div>
                     <div class="action-details">
                         <p><strong>Действие • 90 фт • 1 мин</strong></p>
-                        <p>5к8 хитов существ усыпляются. Начинайте с наименьших хитов. Просыпаются при уроне.</p>
+                        <p><strong>Компоненты:</strong> В, С, М (щепотка песка, лепестки роз или сверчок)</p>
+                        <p>Бросьте 5к8. Существа в радиусе 20 фт от точки засыпают, начиная с тех, у кого меньше всего текущих хитов. Вычитайте хиты каждого существа из суммы, пока хиты не закончатся. <strong>Не действует на:</strong> существ с 0 хитами, нежить, конструктов и существ с иммунитетом к очарованию. Существо просыпается при получении урона или если его потрясут действием. <strong>На более высоких уровнях:</strong> +2к8 за каждый уровень ячейки выше 1-го.</p>
                     </div>
                 </div>
 
@@ -404,7 +563,8 @@
                     </div>
                     <div class="action-details">
                         <p><strong>Действие • на себя • 1 ч</strong></p>
-                        <p>Иллюзия внешнего вида. Расследование (Проницательность) против СЛ <span id="spell-dc-inline2">11</span>.</p>
+                        <p><strong>Компоненты:</strong> В, С</p>
+                        <p>Вы меняете свой внешний вид, включая одежду, доспехи, оружие и снаряжение. Можете казаться на 1 фут выше или ниже, худее, толще или средним. Тип тела остаётся прежним (двуногое существо с двумя руками). <strong>Иллюзия:</strong> это чисто визуальный эффект — при физическом осмотре правда раскрывается. Если существо действием совершит проверку Интеллекта (Расследование) СЛ <span id="spell-dc-inline2">11</span> и преуспеет, оно поймёт, что вы замаскированы.</p>
                     </div>
                 </div>
 
@@ -413,15 +573,18 @@
                         <h4>✨ Сверкающие брызги</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="spell-level-badge badge-spell-1">1 ур</span>
-                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Сверкающие брызги', 6, 10)">🎲 6к10</button>
+                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Сверкающие брызги', 6, 10)"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg> 6к10</button>
                         </div>
                     </div>
                     <div class="action-details">
                         <p><strong>Действие • конус 15 фт • момент</strong></p>
-                        <p>6к10. Существа с хитами ≤ результата ослепляются. +2к10 за уровень ячейки.</p>
+                        <p><strong>Компоненты:</strong> В, С, М (щепотка красного, желтого и синего песка)</p>
+                        <p>Ослепляющие цвета вспыхивают из вашей руки конусом 15 футов. Бросьте 6к10. Каждое существо в области, чьи текущие хиты ≤ результату, становится <strong>ослеплённым</strong> до конца вашего следующего хода. Игнорирует существ с 0 хитов. Вычитайте хиты ослеплённых существ из общей суммы, обрабатывая по порядку возрастания хитов. <strong>На более высоких уровнях:</strong> +2к10 за каждый уровень ячейки выше 1-го.</p>
                     </div>
                 </div>
-            </section>
+            </div>
+
+                </section>
 
             <!-- Инвентарь -->
             <section id="inventory" class="tab-content">
@@ -429,6 +592,8 @@
                     <h2 class="section-title">Инвентарь</h2>
                     <button class="add-btn" onclick="toggleAddItemForm()">+ Добавить</button>
                 </div>
+                <p class="inventory-drag-hint">Перетаскивайте значок ⠿ у категории или предмета, чтобы изменить порядок или переместить предмет.</p>
+                <p class="inventory-learnable-legend"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg> Значок на предмете означает, что его можно изучать.</p>
 
                 <!-- Форма добавления -->
                 <div id="add-item-form" class="add-item-form" style="display: none;">
@@ -456,27 +621,59 @@
                     </label>
 
                     <div id="learnable-fields" style="display: none;">
-                        <label>Цель (очков для овладения):</label>
-                        <input type="number" id="item-target-input" placeholder="50" class="form-input" min="1" value="50">
+                        <div class="learnable-section">
+                            <h4 class="learnable-section-title">Параметры изучения</h4>
 
-                        <label>Бросок кости:</label>
-                        <select id="item-dice-input" class="form-input">
-                            <option value="1d4">1к4</option>
-                            <option value="1d6">1к6</option>
-                            <option value="1d8">1к8</option>
-                            <option value="1d10">1к10</option>
-                            <option value="1d12">1к12</option>
-                        </select>
+                            <label>Цель (очков для овладения):</label>
+                            <input type="number" id="item-target-input" placeholder="50" class="form-input" min="1" value="50">
 
-                        <label>Модификатор:</label>
-                        <select id="item-ability-input" class="form-input">
-                            <option value="str">Сила (СЛ)</option>
-                            <option value="dex">Ловкость (ЛВ)</option>
-                            <option value="con">Телосложение (ТЛ)</option>
-                            <option value="int" selected>Интеллект (ИН)</option>
-                            <option value="wis">Мудрость (МД)</option>
-                            <option value="cha">Харизма (ХР)</option>
-                        </select>
+                            <label>Бросок кости:</label>
+                            <select id="item-dice-input" class="form-input">
+                                <option value="1d4">1к4</option>
+                                <option value="1d6">1к6</option>
+                                <option value="1d8">1к8</option>
+                                <option value="1d10">1к10</option>
+                                <option value="1d12">1к12</option>
+                            </select>
+
+                            <label>Модификатор:</label>
+                            <select id="item-ability-input" class="form-input">
+                                <option value="str">Сила (СЛ)</option>
+                                <option value="dex">Ловкость (ЛВ)</option>
+                                <option value="con">Телосложение (ТЛ)</option>
+                                <option value="int" selected>Интеллект (ИН)</option>
+                                <option value="wis">Мудрость (МД)</option>
+                                <option value="cha">Харизма (ХР)</option>
+                            </select>
+                        </div>
+
+                        <div class="learnable-section reward-section">
+                            <h4 class="learnable-section-title">Способность после изучения (опционально)</h4>
+                            <p class="field-hint">Укажите, что скажет мастер после полного изучения</p>
+
+                            <label>Название способности:</label>
+                            <input type="text" id="item-reward-name-input" placeholder="Например: Мастерство веревки" class="form-input">
+
+                            <label>Описание способности:</label>
+                            <textarea id="item-reward-desc-input" placeholder="Например: Раз в день можете совершить бросок с веревкой с преимуществом" class="form-input" rows="3"></textarea>
+
+                            <div class="form-row">
+                                <div style="flex: 1;">
+                                    <label>Использований в день:</label>
+                                    <input type="number" id="item-reward-uses-input" placeholder="1" class="form-input" min="0" value="1">
+                                    <small class="field-hint">0 = пассивная</small>
+                                </div>
+                                <div style="flex: 1;">
+                                    <label>Восстановление:</label>
+                                    <select id="item-reward-recharge-input" class="form-input">
+                                        <option value="short">Короткий отдых</option>
+                                        <option value="long" selected>Длинный отдых</option>
+                                        <option value="dawn">Рассвет</option>
+                                        <option value="passive">Не требуется</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-buttons">
@@ -489,22 +686,55 @@
                 <div class="money-bar">
                     <button class="money-bar-btn" onclick="openMoneyModal('subtract')">−</button>
 
-                    <div class="money-compact" onclick="editMoney('gold')">
-                        <span class="money-compact-icon">🟡</span>
-                        <span class="money-compact-label">ЗМ</span>
-                        <span class="money-compact-value" id="money-gold">0</span>
-                    </div>
+                    <div class="money-grid">
+                        <div class="money-card" onclick="editMoney('platinum')">
+                            <div class="money-card-info">
+                                <svg class="money-card-icon platinum" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                    <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M12 8v8M9 10l3-2 3 2M9 14l3 2 3-2" stroke="currentColor" stroke-width="1" fill="none"/>
+                                </svg>
+                                <div class="money-card-label">ПМ</div>
+                            </div>
+                            <div class="money-card-value" id="money-platinum">0</div>
+                        </div>
 
-                    <div class="money-compact" onclick="editMoney('silver')">
-                        <span class="money-compact-icon">⚪</span>
-                        <span class="money-compact-label">СМ</span>
-                        <span class="money-compact-value" id="money-silver">0</span>
-                    </div>
+                        <div class="money-card" onclick="editMoney('gold')">
+                            <div class="money-card-info">
+                                <svg class="money-card-icon gold" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                    <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M12 7v10M15 9H11a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9" stroke="currentColor" stroke-width="1" fill="none"/>
+                                </svg>
+                                <div class="money-card-label">ЗМ</div>
+                            </div>
+                            <div class="money-card-value" id="money-gold">0</div>
+                        </div>
 
-                    <div class="money-compact" onclick="editMoney('copper')">
-                        <span class="money-compact-icon">🟤</span>
-                        <span class="money-compact-label">ММ</span>
-                        <span class="money-compact-value" id="money-copper">0</span>
+                        <div class="money-card" onclick="editMoney('silver')">
+                            <div class="money-card-info">
+                                <svg class="money-card-icon silver" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                    <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M10 9h4a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h4" stroke="currentColor" stroke-width="1" fill="none"/>
+                                </svg>
+                                <div class="money-card-label">СМ</div>
+                            </div>
+                            <div class="money-card-value" id="money-silver">0</div>
+                        </div>
+
+                        <div class="money-card" onclick="editMoney('copper')">
+                            <div class="money-card-info">
+                                <svg class="money-card-icon copper" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                    <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M14 9h-3a2 2 0 0 0 0 4 2 2 0 0 1 0 4h-3" stroke="currentColor" stroke-width="1" fill="none"/>
+                                    <path d="M12 7v2M12 15v2" stroke="currentColor" stroke-width="1"/>
+                                </svg>
+                                <div class="money-card-label">ММ</div>
+                            </div>
+                            <div class="money-card-value" id="money-copper">0</div>
+                        </div>
                     </div>
 
                     <button class="money-bar-btn" onclick="openMoneyModal('add')">+</button>
@@ -517,28 +747,8 @@
 
             <!-- Заметки и черты -->
             <section id="notes" class="tab-content">
-                <div class="section-header">
-                    <h2 class="section-title">Трекер событий</h2>
-                    <button class="add-btn" onclick="toggleEventForm()">+ Событие</button>
-                </div>
-
-                <!-- Форма добавления события -->
-                <div id="event-form" class="add-item-form" style="display: none;">
-                    <input type="text" id="event-name" class="form-input" placeholder="Название события">
-                    <input type="text" id="event-location" class="form-input" placeholder="Место (необязательно)">
-                    <div class="form-row">
-                        <input type="number" id="event-days" class="form-input" placeholder="Через дней" min="0">
-                        <button class="btn-save" onclick="addEvent()">Добавить</button>
-                    </div>
-                </div>
-
-                <!-- Список событий -->
-                <div id="events-container">
-                    <!-- События добавляются динамически -->
-                </div>
-
-                <!-- Черты персонажа -->
-                <h2 class="section-title title-racial">Расовые черты (Табакси)</h2>
+                <div class="notes-module rix-only" data-notes-module="racial">
+                <h2 class="section-title title-racial"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="racial" title="Перетащите блок">⠿</span>Расовые черты (Табакси)</h2>
 
                 <div class="feature-card feature-racial">
                     <h4>🌙 Тёмное зрение (60 фт)</h4>
@@ -555,7 +765,10 @@
                     <p>Удвоение скорости в бою (1 раз). Восстановление после 0 фт движения.</p>
                 </div>
 
-                <h2 class="section-title title-class">Классовые черты (Разбойник)</h2>
+                </div>
+
+                <div class="notes-module rix-only" data-notes-module="class">
+                <h2 class="section-title title-class"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="class" title="Перетащите блок">⠿</span>Классовые черты (Разбойник)</h2>
 
                 <div class="feature-card feature-class">
                     <h4>⭐ Компетентность (Экспертиза)</h4>
@@ -581,8 +794,17 @@
                     <h4>🎯 Мистический плут</h4>
                     <p>Заклинания от Интеллекта. Улучшенная волшебная рука.</p>
                 </div>
+                </div>
 
-                <h2 class="section-title title-personality">Личность</h2>
+                <div class="notes-module" data-notes-module="learned">
+                <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" title="Перетащите блок">⠿</span>✨ Изученные способности</h2>
+                <div id="learned-abilities-container">
+                    <!-- Способности добавляются динамически -->
+                </div>
+                </div>
+
+                <div class="notes-module rix-only" data-notes-module="personality">
+                <h2 class="section-title title-personality"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="personality" title="Перетащите блок">⠿</span>Личность</h2>
 
                 <div class="feature-card feature-personality">
                     <h4>🎭 Черты</h4>
@@ -599,17 +821,64 @@
                     <p>Притворяюсь, что не понимаю местный язык, чтобы избежать нежелательных взаимодействий.</p>
                 </div>
 
-                <h2 class="section-title title-info">Общая информация</h2>
+                </div>
 
+                <div class="notes-module rix-only" data-notes-module="info">
+                <h2 class="section-title title-info"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="info" title="Перетащите блок">⠿</span>Общая информация</h2>
                 <div class="note-card note-info">
-                    <h4>Владение оружием</h4>
-                    <p>Простое оружие, ручные арбалеты, длинный меч, рапира, короткий меч</p>
+                    <h4>Владение оружием <span class="proficiency-state-indicator" title="Есть владение" aria-label="Есть владение"></span></h4>
+                    <p>Простое оружие, ручные арбалеты, длинный меч, рапира и короткий меч.</p>
                 </div>
 
                 <div class="note-card note-info">
                     <h4>Языки</h4>
                     <p>Общий, Эльфийский, Сильван</p>
                 </div>
+            </div>
+
+                </section>
+
+            <!-- Дневник -->
+            <section id="journal" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">Дневник приключений</h2>
+                    <button class="add-btn" onclick="toggleJournalForm()">+ Запись</button>
+                </div>
+
+                <div id="journal-form" class="add-item-form" style="display: none;">
+                    <input type="text" id="journal-title-input" class="form-input" placeholder="Заголовок (например: Сессия 5 — Таверна)">
+                    <input type="date" id="journal-date-input" class="form-input">
+
+                    <div class="journal-voice-row">
+                        <button type="button" id="journal-voice-btn" class="journal-voice-btn" onclick="toggleVoice()">🎤 Надиктовать</button>
+                        <span id="journal-voice-hint" class="journal-voice-hint"></span>
+                    </div>
+
+                    <textarea id="journal-text-input" class="form-input" placeholder="Что произошло на сессии..."></textarea>
+
+                    <div class="form-buttons">
+                        <button class="btn-save" onclick="saveJournalEntry()">Сохранить</button>
+                        <button class="btn-cancel" onclick="closeJournalForm()">Отмена</button>
+                    </div>
+                </div>
+
+                <div id="journal-container"></div>
+
+                <div class="section-header journal-events-heading">
+                    <h2 class="section-title" id="events-title">Трекер событий</h2>
+                    <button class="add-btn" onclick="toggleEventForm()">+ Событие</button>
+                </div>
+                <section class="journal-events" aria-labelledby="events-title">
+                    <div id="event-form" class="add-item-form" style="display: none;">
+                        <input type="text" id="event-name" class="form-input" placeholder="Название события">
+                        <input type="text" id="event-location" class="form-input" placeholder="Место (необязательно)">
+                        <div class="form-row">
+                            <input type="number" id="event-days" class="form-input" placeholder="Через дней" min="0">
+                            <button class="btn-save" onclick="addEvent()">Добавить</button>
+                        </div>
+                    </div>
+                    <div id="events-container"></div>
+                </section>
             </section>
         </main>
 
@@ -629,75 +898,215 @@
 
         <!-- Модальное окно создания персонажа -->
         <div id="character-creator-modal" class="modal">
-            <div class="modal-content">
+            <div class="modal-content wizard-modal">
                 <div class="modal-header">
                     <h2>Создание персонажа</h2>
                     <button class="close-btn" onclick="closeCharacterCreator()">×</button>
                 </div>
+
+                <!-- Прогресс-бар -->
+                <div class="wizard-progress">
+                    <div class="wizard-step-indicator" data-step="1">
+                        <div class="wizard-step-circle active">1</div>
+                        <div class="wizard-step-label">Основы</div>
+                    </div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step-indicator" data-step="2">
+                        <div class="wizard-step-circle">2</div>
+                        <div class="wizard-step-label">Характеристики</div>
+                    </div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step-indicator" data-step="3">
+                        <div class="wizard-step-circle">3</div>
+                        <div class="wizard-step-label">Навыки</div>
+                    </div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step-indicator" data-step="4">
+                        <div class="wizard-step-circle">4</div>
+                        <div class="wizard-step-label">Параметры</div>
+                    </div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step-indicator" data-step="5">
+                        <div class="wizard-step-circle">5</div>
+                        <div class="wizard-step-label">Снаряжение</div>
+                    </div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step-indicator" data-step="6"><div class="wizard-step-circle">6</div><div class="wizard-step-label">Заклинания</div></div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step-indicator" data-step="7"><div class="wizard-step-circle">7</div><div class="wizard-step-label">Готово</div></div>
+                </div>
+
                 <div class="modal-body">
-                    <div id="creator-step-1" class="creator-step active">
-                        <h3>Шаг 1: Основная информация</h3>
+                    <!-- Шаг 1: Имя, Класс, Раса, Происхождение -->
+                    <div id="wizard-step-1" class="wizard-step active">
+                        <h3 class="wizard-step-title">Шаг 1: Основы персонажа</h3>
+
+                        <label for="new-char-edition">Редакция правил:</label>
+                        <select id="new-char-edition" class="form-input" onchange="changeWizardEdition()">
+                            <option value="2014">D&amp;D 5e (2014)</option>
+                            <option value="2024">D&amp;D 5e (2024)</option>
+                        </select>
+                        <p class="wizard-hint" id="edition-rules-hint">Каталоги и расчёты соответствуют редакции 2014 года.</p>
+
                         <label>Имя персонажа:</label>
                         <input type="text" id="new-char-name" class="form-input" placeholder="Например: Рикс (Крик Солнца)">
 
-                        <label>Раса:</label>
-                        <select id="new-char-race" class="form-input">
-                            <option value="tabaxi">Табакси (Tabaxi)</option>
-                            <option value="human">Человек</option>
-                            <option value="elf">Эльф</option>
-                            <option value="dwarf">Дварф</option>
-                            <option value="halfling">Полурослик</option>
-                            <option value="dragonborn">Драконорождённый</option>
-                            <option value="tiefling">Тифлинг</option>
+                        <label class="class-grid-label">Выберите класс:</label>
+                        <div class="class-grid" id="class-grid">
+                            <!-- Карточки классов заполняются через JS -->
+                        </div>
+
+                        <label>Выберите расу:</label>
+                        <select id="new-char-race" class="form-input" onchange="updateSubraceOptions()">
+                            <option value="">-- Выберите расу --</option>
                         </select>
 
-                        <label>Класс:</label>
-                        <select id="new-char-class" class="form-input">
-                            <option value="rogue">Разбойник (Плут)</option>
-                            <option value="fighter">Воин</option>
-                            <option value="wizard">Волшебник</option>
-                            <option value="cleric">Жрец</option>
-                            <option value="ranger">Следопыт</option>
-                            <option value="paladin">Паладин</option>
-                            <option value="bard">Бард</option>
+                        <div id="subrace-container" style="display: none;">
+                            <label>Выберите родословную:</label>
+                            <select id="new-char-subrace" class="form-input">
+                                <option value="">-- Выберите родословную --</option>
+                            </select>
+                        </div>
+
+                        <div id="race-info" class="wizard-info-box"></div>
+
+                        <label>Выберите происхождение:</label>
+                        <select id="new-char-background" class="form-input" onchange="updateBackgroundInfo()">
+                            <option value="">-- Выберите происхождение --</option>
                         </select>
 
-                        <label>Уровень:</label>
-                        <input type="number" id="new-char-level" min="1" max="20" value="1" class="form-input">
+                        <div id="background-info" class="wizard-info-box"></div>
+                        <div id="background-ability-choice"></div>
 
-                        <button class="btn-save full-width" onclick="goToCreatorStep(2)">Далее →</button>
+                        <label>Выберите мировоззрение:</label>
+                        <select id="new-char-alignment" class="form-input">
+                            <option value="">-- Выберите мировоззрение --</option>
+                        </select>
+
+                        <div id="alignment-info" class="wizard-info-box"></div>
+
+                        <!-- Скрытые поля -->
+                        <input type="hidden" id="new-char-class">
+                        <input type="hidden" id="new-char-level" value="1">
                     </div>
 
-                    <div id="creator-step-2" class="creator-step">
-                        <h3>Шаг 2: Характеристики</h3>
+                    <!-- Шаг 2: Характеристики (Point Buy) -->
+                    <div id="wizard-step-2" class="wizard-step">
+                        <h3 class="wizard-step-title">Шаг 2: Характеристики</h3>
+
+                        <div class="equipment-choice stats-mode-switch">
+                            <label class="radio-option">
+                                <input type="radio" name="stats-mode" value="pointbuy" checked onchange="setStatsMode('pointbuy')">
+                                <span><strong>Вручную</strong> — Point Buy, 27 очков</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="stats-mode" value="optimized" onchange="setStatsMode('optimized')">
+                                <span><strong>Оптимально</strong> — готовый набор под ваш класс</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="stats-mode" value="random" onchange="setStatsMode('random')">
+                                <span><strong>Случайно</strong> — 4к6, меньший кубик отбрасывается</span>
+                            </label>
+                        </div>
+
+                        <p class="wizard-hint" id="stats-mode-hint">У вас есть 27 очков для распределения. Значения от 8 до 15.</p>
+
+                        <div class="point-buy-info" id="point-buy-info">
+                            <span>Очков осталось: <strong id="points-remaining">27</strong></span>
+                        </div>
+
+                        <div id="random-stats-panel" style="display: none;">
+                            <div class="random-rolls" id="random-rolls"></div>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="random-by-class" onchange="applyRolledStats()">
+                                Расставить лучшие значения под класс
+                            </label>
+                            <button type="button" class="btn-save full-width" onclick="rollStats()">🎲 Перебросить</button>
+                        </div>
+
                         <div class="stat-inputs">
-                            <label>Сила (СЛ): <input type="number" id="new-str" min="1" max="30" value="10"></label>
-                            <label>Ловкость (ЛВ): <input type="number" id="new-dex" min="1" max="30" value="10"></label>
-                            <label>Телосложение (ТЛ): <input type="number" id="new-con" min="1" max="30" value="10"></label>
-                            <label>Интеллект (ИН): <input type="number" id="new-int" min="1" max="30" value="10"></label>
-                            <label>Мудрость (МД): <input type="number" id="new-wis" min="1" max="30" value="10"></label>
-                            <label>Харизма (ХР): <input type="number" id="new-cha" min="1" max="30" value="10"></label>
-                        </div>
-
-                        <div class="form-buttons">
-                            <button class="btn-cancel" onclick="goToCreatorStep(1)">← Назад</button>
-                            <button class="btn-save" onclick="goToCreatorStep(3)">Далее →</button>
+                            <label>Сила (СЛ): <input type="number" id="new-str" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
+                            <label>Ловкость (ЛВ): <input type="number" id="new-dex" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
+                            <label>Телосложение (ТЛ): <input type="number" id="new-con" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
+                            <label>Интеллект (ИН): <input type="number" id="new-int" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
+                            <label>Мудрость (МД): <input type="number" id="new-wis" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
+                            <label>Харизма (ХР): <input type="number" id="new-cha" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
                         </div>
                     </div>
 
-                    <div id="creator-step-3" class="creator-step">
-                        <h3>Шаг 3: Дополнительно</h3>
+                    <!-- Шаг 3: Выбор навыков -->
+                    <div id="wizard-step-3" class="wizard-step">
+                        <h3 class="wizard-step-title">Шаг 3: Владение навыками</h3>
+                        <p class="wizard-hint" id="skill-choice-hint">Выберите навыки класса. Навыки предыстории добавятся автоматически.</p>
+                        <div id="class-skill-options" class="class-skill-options"></div>
+                    </div>
 
+                    <!-- Шаг 4: Расчётные параметры -->
+                    <div id="wizard-step-4" class="wizard-step">
+                        <h3 class="wizard-step-title">Шаг 4: Боевые параметры</h3>
+                        <p class="wizard-hint">Здоровье и класс доспеха рассчитаны по классу и характеристикам. Их можно изменить вручную.</p>
                         <label>КД (Класс Доспеха):</label>
-                        <input type="number" id="new-ac" min="1" max="30" value="10" class="form-input">
+                        <input type="number" id="new-ac" min="1" max="30" value="10" class="form-input" onchange="wizardManualCombatStats=true">
 
                         <label>Максимум хитов:</label>
-                        <input type="number" id="new-hp-max" min="1" max="500" value="10" class="form-input">
+                        <input type="number" id="new-hp-max" min="1" max="500" value="10" class="form-input" onchange="wizardManualCombatStats=true">
+                    </div>
 
-                        <div class="form-buttons">
-                            <button class="btn-cancel" onclick="goToCreatorStep(2)">← Назад</button>
-                            <button class="btn-save" onclick="createNewCharacter()">Создать персонажа</button>
+                    <!-- Шаг 5: Снаряжение -->
+                    <div id="wizard-step-5" class="wizard-step">
+                        <h3 class="wizard-step-title">Шаг 5: Стартовое снаряжение</h3>
+                        <p class="wizard-hint">Выберите начальное снаряжение</p>
+
+                        <div class="equipment-choice">
+                            <label class="radio-option">
+                                <input type="radio" name="starting-equipment" value="selected" checked onchange="toggleStartingEquipment()">
+                                <span>Добавить предметы ниже и снаряжение предыстории</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="starting-equipment" value="empty" onchange="toggleStartingEquipment()">
+                                <span>Начать с пустым инвентарём</span>
+                            </label>
                         </div>
+                        <div id="equipment-rule-choices" class="equipment-rule-choices"></div>
+                        <label for="starting-equipment-text">Стартовые предметы (по одному на строку)</label>
+                        <textarea id="starting-equipment-text" class="form-input" rows="6" placeholder="Оружие, броня, набор путешественника…" oninput="wizardEquipmentTouched=true"></textarea>
+                        <p class="wizard-hint" id="background-equipment-preview"></p>
+                    </div>
+
+                    <!-- Шаг 6: Заклинания -->
+                    <div id="wizard-step-6" class="wizard-step">
+                        <h3 class="wizard-step-title">Шаг 6: Заклинания</h3>
+                        <p class="wizard-hint">Найдите заклинание по названию. Для волшебника 1-го уровня выберите 3 заговора и 6 заклинаний в книгу.</p>
+                        <div id="spellcasting-step-note" class="wizard-info-box"></div>
+                        <label for="spell-level-filter">Уровень заклинания:</label>
+                        <select id="spell-level-filter" class="form-input" onchange="renderStartingSpellOptions()">
+                            <option value="0">Заговоры</option>
+                            <option value="1">1-й уровень</option>
+                        </select>
+                        <label for="spell-search-input">Поиск по названию:</label>
+                        <input type="search" id="spell-search-input" class="form-input" placeholder="Начните вводить название" oninput="renderStartingSpellOptions()">
+                        <label>Доступные заклинания класса:</label>
+                        <div id="spell-catalog-results" class="spell-catalog-results" role="listbox" aria-label="Результаты поиска заклинаний"></div>
+                        <p class="wizard-hint spell-choice-count" id="spell-choice-count" aria-live="polite"></p>
+                        <label for="starting-spells">Выбранные заклинания (можно редактировать):</label>
+                        <textarea id="starting-spells" class="form-input" rows="5" placeholder="Выбранные заклинания появятся здесь" oninput="renderStartingSpellOptions()"></textarea>
+                    </div>
+
+                    <!-- Шаг 7: Завершение -->
+                    <div id="wizard-step-7" class="wizard-step">
+                        <h3 class="wizard-step-title">Шаг 7: Проверка и создание</h3>
+                        <p class="wizard-hint">Проверьте данные перед созданием персонажа</p>
+
+                        <div class="character-summary" id="character-summary">
+                            <!-- Заполняется JS -->
+                        </div>
+                    </div>
+
+                    <!-- Навигация -->
+                    <div class="wizard-navigation">
+                        <button class="btn-cancel" id="wizard-btn-back" onclick="wizardPrevStep()" style="display:none;">← Назад</button>
+                        <button class="btn-save" id="wizard-btn-next" onclick="wizardNextStep()">Далее →</button>
+                        <button class="btn-save" id="wizard-btn-create" onclick="createNewCharacter()" style="display:none;">✓ Создать персонажа</button>
                     </div>
                 </div>
             </div>
@@ -781,6 +1190,52 @@
                     <input type="number" id="hp-max-input" min="1" max="500" value="13" class="form-input">
 
                     <button class="btn-save full-width" onclick="saveCharacterStats()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Настройки приложения -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content settings-modal-content">
+                <div class="modal-header">
+                    <h2>Настройки</h2>
+                    <button class="close-btn" type="button" onclick="closeSettingsModal()" aria-label="Закрыть">×</button>
+                </div>
+                <div class="modal-body settings-modal-body">
+                    <label class="settings-field" for="setting-theme">
+                        <span>Тема</span>
+                        <select id="setting-theme" class="form-input" onchange="updateAppSetting('theme', this.value)">
+                            <option value="dark">Тёмная</option>
+                            <option value="light">Светлая</option>
+                        </select>
+                    </label>
+                    <label class="settings-field" for="setting-language">
+                        <span>Язык</span>
+                        <select id="setting-language" class="form-input" onchange="updateAppSetting('language', this.value)">
+                            <option value="ru">Русский</option>
+                            <option value="en">English</option>
+                        </select>
+                    </label>
+                    <label class="settings-field" for="setting-dice-mode">
+                        <span>Режим бросков</span>
+                        <select id="setting-dice-mode" class="form-input" onchange="updateAppSetting('diceMode', this.value)">
+                            <option value="offline">Офлайн — без кнопок бросков</option>
+                            <option value="online">Онлайн — показывать кнопки бросков</option>
+                        </select>
+                    </label>
+                    <label class="settings-option" for="setting-tab-reorder">
+                        <input type="checkbox" id="setting-tab-reorder" onchange="updateAppSetting('tabReorderEnabled', this.checked)">
+                        <span>Разрешить перемещать вкладки перетаскиванием</span>
+                    </label>
+                    <fieldset class="settings-tabs-fieldset">
+                        <legend>Видимые вкладки</legend>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="stats" onchange="updateTabVisibility('stats', this.checked)"><span>Статы</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="combat" onchange="updateTabVisibility('combat', this.checked)"><span>Бой</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="spells" onchange="updateTabVisibility('spells', this.checked)"><span>Магия</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="inventory" onchange="updateTabVisibility('inventory', this.checked)"><span>Инвентарь</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span>Заметки и черты</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="journal" onchange="updateTabVisibility('journal', this.checked)"><span>Дневник</span></label>
+                    </fieldset>
                 </div>
             </div>
         </div>
@@ -938,7 +1393,15 @@
                 </div>
                 <div class="modal-body">
                     <div class="money-modal-row">
-                        <span class="money-modal-icon">🟡</span>
+                        <span class="money-modal-icon" style="color: #e5e4e2;">◈</span>
+                        <span class="money-modal-label">ПМ</span>
+                        <span class="money-modal-current" id="modal-platinum-current">0</span>
+                        <button class="money-modal-btn" id="btn-platinum" onclick="adjustMoneyModal('platinum', 1)">+</button>
+                        <input type="number" id="modal-platinum-input" class="money-modal-input" placeholder="0" min="0">
+                    </div>
+
+                    <div class="money-modal-row">
+                        <span class="money-modal-icon" style="color: #ffd700;">●</span>
                         <span class="money-modal-label">ЗМ</span>
                         <span class="money-modal-current" id="modal-gold-current">0</span>
                         <button class="money-modal-btn" id="btn-gold" onclick="adjustMoneyModal('gold', 1)">+</button>
@@ -946,7 +1409,7 @@
                     </div>
 
                     <div class="money-modal-row">
-                        <span class="money-modal-icon">⚪</span>
+                        <span class="money-modal-icon" style="color: #c0c0c0;">●</span>
                         <span class="money-modal-label">СМ</span>
                         <span class="money-modal-current" id="modal-silver-current">0</span>
                         <button class="money-modal-btn" id="btn-silver" onclick="adjustMoneyModal('silver', 1)">+</button>
@@ -954,7 +1417,7 @@
                     </div>
 
                     <div class="money-modal-row">
-                        <span class="money-modal-icon">🟤</span>
+                        <span class="money-modal-icon" style="color: #b87333;">●</span>
                         <span class="money-modal-label">ММ</span>
                         <span class="money-modal-current" id="modal-copper-current">0</span>
                         <button class="money-modal-btn" id="btn-copper" onclick="adjustMoneyModal('copper', 1)">+</button>
@@ -990,10 +1453,107 @@
             </div>
         </div>
 
+        <!-- Модальное окно конвертации в способность -->
+        <div id="convert-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>✨ Конвертация в способность</h2>
+                    <button class="close-btn" onclick="closeConvertModal()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="convert-info">
+                        <p class="modal-description">🎉 Вы освоили предмет: <strong id="convert-item-name"></strong></p>
+                        <p class="modal-hint">Создайте способность, которую даёт это изучение</p>
+                    </div>
+
+                    <label>Название способности:</label>
+                    <input type="text" id="ability-name" class="form-input" placeholder="Например: Мастерство веревки">
+
+                    <label>Описание эффекта:</label>
+                    <textarea id="ability-description" class="form-input" placeholder="Например: Раз в день можете совершить бросок с использованием веревки с преимуществом (бросаете 2к20, берёте больший результат)" rows="4"></textarea>
+
+                    <div class="ability-options">
+                        <div class="ability-option">
+                            <label>Использований в день:</label>
+                            <input type="number" id="ability-uses" class="form-input" min="0" value="1">
+                            <small class="field-hint">0 = пассивная способность без ограничений</small>
+                        </div>
+
+                        <div class="ability-option">
+                            <label>Восстанавливается после:</label>
+                            <select id="ability-recharge" class="form-input">
+                                <option value="short">Короткого отдыха</option>
+                                <option value="long" selected>Длинного отдыха</option>
+                                <option value="dawn">Рассвета</option>
+                                <option value="passive">Не требует восстановления</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="ability-preview" id="ability-preview" style="display: none;">
+                        <h4>Предпросмотр:</h4>
+                        <div class="preview-content">
+                            <div class="preview-name"></div>
+                            <div class="preview-description"></div>
+                            <div class="preview-uses"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button class="btn-save" onclick="saveAbility()">✓ Создать способность</button>
+                        <button class="btn-cancel" onclick="closeConvertModal()">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Результаты бросков -->
         <div id="roll-results" class="roll-results"></div>
+
+        <!-- Источник множителя бонуса мастерства для навыка -->
+        <div id="skill-bonus-modal" class="modal" onclick="if(event.target === this) closeSkillBonusModal()">
+            <div class="modal-content skill-bonus-modal-content">
+                <div class="modal-header">
+                    <h2>Источник бонуса навыка</h2>
+                    <button class="close-btn" type="button" onclick="closeSkillBonusModal()">×</button>
+                </div>
+                <div class="modal-body skill-bonus-form">
+                    <label for="skill-bonus-skill">Навык</label>
+                    <select id="skill-bonus-skill" class="form-input"></select>
+
+                    <label for="skill-bonus-type">Тип источника</label>
+                    <select id="skill-bonus-type" class="form-input">
+                        <option value="item">Предмет</option>
+                        <option value="ability">Изученная способность</option>
+                        <option value="other">Другой источник</option>
+                    </select>
+
+                    <label for="skill-bonus-name">Название предмета или способности</label>
+                    <input id="skill-bonus-name" class="form-input" type="text" list="skill-bonus-suggestions" placeholder="Например: Перчатки ловкости">
+                    <datalist id="skill-bonus-suggestions"></datalist>
+
+                    <label for="skill-bonus-multiplier">Множитель бонуса мастерства</label>
+                    <select id="skill-bonus-multiplier" class="form-input">
+                        <option value="0.5">×0,5</option>
+                        <option value="1">×1</option>
+                        <option value="1.5">×1,5</option>
+                        <option value="2" selected>×2</option>
+                        <option value="3">×3</option>
+                        <option value="4">×4</option>
+                    </select>
+                    <p class="field-hint">Если к одному навыку подходят несколько множителей, в расчёт берётся только наибольший.</p>
+
+                    <div class="form-buttons">
+                        <button class="btn-save" type="button" onclick="addSkillBonusSource()">Добавить источник</button>
+                        <button class="btn-cancel" type="button" onclick="closeSkillBonusModal()">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>
+    <script src="journal.js"></script>
+    <script src="custom-content.js"></script>
 </body>
 </html>

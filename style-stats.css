@@ -1,0 +1,444 @@
+/* === ВЛАДЕНИЯ: СПАСБРОСКИ И НАВЫКИ === */
+
+/* Спасброски, которыми владеет персонаж */
+.abilities-table td.save-proficient {
+    position: relative;
+    color: var(--color-primary);
+    font-weight: 700;
+    background: rgba(255, 159, 64, 0.14);
+}
+
+.abilities-table td.save-proficient::before {
+    content: '●';
+    position: absolute;
+    top: 0.25rem;
+    right: 0.35rem;
+    font-size: 0.5rem;
+}
+
+.table-legend {
+    margin: -0.5rem 0 1rem 0;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.legend-dot {
+    color: var(--color-primary);
+}
+
+/* Панель фильтра навыков */
+.skills-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0 0.5rem 0;
+    gap: 0.75rem;
+}
+
+.skills-toolbar .subsection-title {
+    margin: 0;
+}
+
+.skills-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.skills-filter input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.skills-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.skills-manage-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-card);
+    color: var(--color-primary);
+    padding: 0.35rem 0.6rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.skills-manage-btn:hover {
+    background: rgba(255, 159, 64, 0.1);
+}
+
+.skill-bonus-guide {
+    margin: 0 0 0.75rem;
+}
+
+.skill-bonus-guide .components-grid {
+    gap: 0.5rem;
+}
+
+.skill-bonus-guide .component-row {
+    align-items: center;
+}
+
+.skill-bonus-guide .component-badge {
+    min-width: 4.5rem;
+    font-size: 0.75rem;
+}
+
+.skill-source-list:empty {
+    display: none;
+}
+
+.skill-source-list {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.skill-source-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.8rem;
+}
+
+.skill-source-item.inactive {
+    opacity: 0.55;
+}
+
+.skill-source-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.skill-source-toggle input {
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+}
+
+.skill-source-multiplier {
+    color: var(--color-primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.skill-source-remove {
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.2rem 0.4rem;
+    cursor: pointer;
+}
+
+.skill-source-remove:hover {
+    color: #b42318;
+    background: rgba(180, 35, 24, 0.08);
+}
+
+.skill-tags {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.skill-source-badge {
+    display: inline-block;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.skill-bonus-modal-content {
+    max-width: 440px;
+}
+
+.skill-bonus-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.skill-bonus-form label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.skill-bonus-form .field-hint {
+    margin: 0.1rem 0 0.5rem;
+}
+
+.skill-bonus-form .form-buttons {
+    margin-top: 0.5rem;
+}
+
+body.dark-theme .skills-manage-btn {
+    background: var(--color-card);
+    border-color: var(--color-border);
+}
+
+/* Строки навыков */
+.skill-row {
+    gap: 0.5rem;
+    border-left: 3px solid transparent;
+}
+
+.skill-name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-secondary);
+}
+
+.skill-marker {
+    width: 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-border);
+}
+
+.skill-ability {
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary);
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+}
+
+.skill-badge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(255, 159, 64, 0.18);
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.skill-badge.expert {
+    background: var(--color-primary);
+    color: white;
+}
+
+.skill-row.proficient,
+.skill-row.expert {
+    border-left-color: var(--color-primary);
+}
+
+.skill-row.proficient {
+    background: rgba(255, 159, 64, 0.08);
+}
+
+.skill-row.expert {
+    background: rgba(255, 159, 64, 0.16);
+}
+
+.skill-row.proficient .skill-name,
+.skill-row.expert .skill-name {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.skill-row.proficient .skill-marker,
+.skill-row.expert .skill-marker {
+    color: var(--color-primary);
+}
+
+.skill-row.proficient .skill-value,
+.skill-row.expert .skill-value {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Тёмная тема: перебиваем фон из style.css */
+body.dark-theme .skill-row.proficient {
+    background: rgba(255, 159, 64, 0.1);
+}
+
+body.dark-theme .skill-row.expert {
+    background: rgba(255, 159, 64, 0.18);
+}
+
+@media (max-width: 520px) {
+    .skills-toolbar-actions {
+        gap: 0.4rem;
+    }
+
+    .skills-filter {
+        gap: 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .skills-manage-btn {
+        padding: 0.3rem 0.45rem;
+        font-size: 0.75rem;
+    }
+
+    .skill-row {
+        flex-wrap: wrap;
+    }
+
+    .skill-name {
+        flex: 1 1 55%;
+        min-width: 9rem;
+    }
+
+    .skill-tags {
+        flex-basis: 100%;
+        justify-content: flex-start;
+        order: 3;
+        margin-left: 1.5rem;
+    }
+}
+
+/* === МАСТЕР: РЕЖИМЫ РАСПРЕДЕЛЕНИЯ ХАРАКТЕРИСТИК === */
+.stats-mode-switch {
+    margin-bottom: 1rem;
+}
+
+#random-stats-panel {
+    margin-bottom: 1rem;
+}
+
+.random-rolls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.roll-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 56px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+}
+
+.roll-chip strong {
+    font-size: 1.25rem;
+    color: var(--color-text);
+}
+
+.roll-chip small {
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary);
+}
+
+.roll-chip s {
+    opacity: 0.5;
+}
+
+/* === КОНТЕНТ, ЗАКРЕПЛЁННЫЙ ЗА РИКСОМ === */
+.non-rix-only {
+    display: none;
+}
+
+body.not-rix .rix-only {
+    display: none !important;
+}
+
+body.not-rix .non-rix-only {
+    display: block;
+}
+
+/* === ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ === */
+.custom-spells-header {
+    margin-top: 1.5rem;
+}
+
+.spell-components-row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.spell-description {
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.spell-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.spell-actions .btn-cancel {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 0.8125rem;
+}
+
+.spell-delete:hover {
+    background: var(--color-red);
+    color: white;
+}
+
+/* Заклинания 4–9 уровней */
+.action-card.spell-level-high {
+    border-left: 3px solid #d35400;
+    background: rgba(211, 84, 0, 0.03);
+}
+
+.badge-high {
+    background: rgba(211, 84, 0, 0.1);
+    color: #d35400;
+}
+
+body.dark-theme .action-card.spell-level-high {
+    background: rgba(211, 84, 0, 0.08);
+}
+
+/* Ячейки */
+.custom-slot-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--color-bg);
+    border-radius: 8px;
+}
+
+.custom-slot-level {
+    min-width: 2.5rem;
+    font-size: 0.875rem;
+}
+
+.custom-slot-boxes {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.add-slot-btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
