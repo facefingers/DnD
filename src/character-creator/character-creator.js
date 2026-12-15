@@ -4,6 +4,7 @@ import { characters, closeCharacterList, generateCharacterId, saveCharacters, sw
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
+import { t, onLocaleChange } from '../i18n/i18n.js';
 
 // Конструктор персонажа
 // === МАСТЕР СОЗДАНИЯ ПЕРСОНАЖА ===
@@ -23,16 +24,16 @@ const ruOverlay2024 = () => catalogLocales['2024'] === 'ru';
 const name2024 = (index, fallback) => (ruOverlay2024() && RULES_2024_RU[index]) || fallback;
 function rules2024Backgrounds() {
     return Object.fromEntries(RULES_2024.backgrounds.map(bg => [bg.index, {
-        name: name2024(bg.index, bg.name), description: `${bg.name} • Черта: ${bg.feat.name}`,
+        name: name2024(bg.index, bg.name), description: t('creator.background.description2024', { name: bg.name, feat: bg.feat.name }),
         skillProficiencies: bg.proficiencies.filter(p => p.index.startsWith('skill-')).map(p => RULES_2024_SKILLS_RU[p.index.replace(/^skill-/, '')] || p.name.replace(/^(?:Skill|Навык):\s*/,'')),
         toolProficiencies: bg.proficiencies.filter(p => p.index.startsWith('tool-')).map(p => p.name.replace(/^(?:Tool|Инструмент):\s*/i,'')), languages: 0,
-        equipment: [bg.equipment_options?.[0]?.desc || 'Выберите стартовое снаряжение по правилам предыстории'], feature: { name: bg.feat.name, description: RULES_2024.feats.find(f => f.index === bg.feat.index)?.description || `Черта происхождения SRD 2024: ${bg.feat.name}` }, abilityScores: bg.ability_scores.map(a => a.index), feat: bg.feat.index
+        equipment: [bg.equipment_options?.[0]?.desc || t('creator.background.equipmentFallback')], feature: { name: bg.feat.name, description: RULES_2024.feats.find(f => f.index === bg.feat.index)?.description || t('creator.background.featFallback', { feat: bg.feat.name }) }, abilityScores: bg.ability_scores.map(a => a.index), feat: bg.feat.index
     }]));
 }
 function rules2024Species() {
     return Object.fromEntries(RULES_2024.species.map(sp => [sp.index, {
-        name: name2024(sp.index, sp.name), description: `${sp.name} • Вид SRD 2024`, abilityBonus: {}, speed: sp.speed, size: sp.size,
-        languages: ['Общий'], features: sp.traits.map(t => ({ name: t.name, description: RULES_2024.traits.find(rule => rule.index === t.index)?.description || 'Особенность вида из SRD 2024' })), subraces: null
+        name: name2024(sp.index, sp.name), description: t('creator.species.description2024', { name: sp.name }), abilityBonus: {}, speed: sp.speed, size: sp.size,
+        languages: [t('creator.species.commonLanguage')], features: sp.traits.map(trait => ({ name: trait.name, description: RULES_2024.traits.find(rule => rule.index === trait.index)?.description || t('creator.species.traitFallback') })), subraces: null
     }]));
 }
 function getWizardBackgrounds() { return wizardEdition === '2024' ? rules2024Backgrounds() : backgrounds; }
@@ -70,11 +71,11 @@ function renderStartingSpellOptions() {
     const choices = list.filter(spell => !(spellcastingStartsAtLevelTwo && level > 0) && spell.level === level && !selectedNames.has(spell.name.toLocaleLowerCase('ru')) && spell.name.toLocaleLowerCase('ru').includes(query));
     const counter = document.getElementById('spell-choice-count');
     if (counter) counter.textContent = selectedClass === 'wizard'
-        ? `Волшебник: заговоры ${chosen.filter(s => s.level === 0).length}/3 · заклинания в книге ${chosen.filter(s => s.level === 1).length}/6`
-        : `Добавлено: ${chosen.length}`;
+        ? t('creator.spells.counterWizard', { cantrips: chosen.filter(s => s.level === 0).length, spells: chosen.filter(s => s.level === 1).length })
+        : t('creator.spells.counter', { count: chosen.length });
     results.innerHTML = '';
     if (atLimit) {
-        results.textContent = `Лимит выбранных заклинаний этого уровня: ${maxCount}.`;
+        results.textContent = t('creator.spells.limit', { max: maxCount });
         return;
     }
     choices.slice(0, 10).forEach(spell => {
@@ -86,11 +87,11 @@ function renderStartingSpellOptions() {
         button.addEventListener('click', () => addStartingSpell(spell.name, spell.level));
         results.appendChild(button);
     });
-    if (!choices.length) results.textContent = query ? 'Ничего не найдено.' : 'Нет доступных заклинаний этого уровня для выбранного класса.';
+    if (!choices.length) results.textContent = query ? t('creator.spells.notFound') : t('creator.spells.noneForClass');
     else if (choices.length > 10) {
         const more = document.createElement('p');
         more.className = 'spell-results-more';
-        more.textContent = `Показаны первые 10 из ${choices.length}. Уточните поиск.`;
+        more.textContent = t('creator.spells.more', { count: choices.length });
         results.appendChild(more);
     }
 }
@@ -110,10 +111,10 @@ function addStartingSpell(name, level) {
 function describeEquipmentOption(option) {
     if (!option) return '';
     if (option.option_type === 'multiple') return (option.items || []).map(describeEquipmentOption).filter(Boolean).join(', ');
-    if (option.option_type === 'counted_reference') return `${option.count || 1} ${option.of?.name || 'Предмет'}`;
-    if (option.option_type === 'reference') return option.item?.name || 'Предмет';
-    if (option.option_type === 'money') return `${option.count} ${(option.unit || 'ЗМ').toUpperCase()}`;
-    if (option.option_type === 'choice') return `Выбор: ${option.choice?.desc || 'см. список выбора'}`;
+    if (option.option_type === 'counted_reference') return `${option.count || 1} ${option.of?.name || t('creator.equipment.item')}`;
+    if (option.option_type === 'reference') return option.item?.name || t('creator.equipment.item');
+    if (option.option_type === 'money') return `${option.count} ${(option.unit || t('creator.equipment.goldUnit')).toUpperCase()}`;
+    if (option.option_type === 'choice') return t('creator.equipment.choice', { desc: option.choice?.desc || t('creator.equipment.choiceFallback') });
     if (option.of?.name) return `${option.count || 1} ${option.of.name}`;
     return option.item?.name || '';
 }
@@ -133,8 +134,8 @@ function getWizardEquipmentGroups() {
     const cls = RULES_2024.classes.find(c => c.index === selectedClass);
     const bg = RULES_2024.backgrounds.find(x => x.index === document.getElementById('new-char-background').value);
     return [
-        ...(cls?.starting_equipment_options || []).map((group, index) => ({ label: `Снаряжение класса ${classData[selectedClass]?.name || ''} · выбор ${index + 1}`, group })),
-        ...(bg?.equipment_options || []).map((group, index) => ({ label: `Снаряжение предыстории · выбор ${index + 1}`, group }))
+        ...(cls?.starting_equipment_options || []).map((group, index) => ({ label: t('creator.equipment.classChoice', { className: classData[selectedClass]?.name || '', n: index + 1 }), group })),
+        ...(bg?.equipment_options || []).map((group, index) => ({ label: t('creator.equipment.backgroundChoice', { n: index + 1 }), group }))
     ];
 }
 function updateRuleEquipmentText() {
@@ -185,12 +186,29 @@ function getStartingWeaponDamage(itemName) {
     const rule = STARTING_WEAPON_DAMAGE.find(([pattern]) => pattern.test(itemName.toLocaleLowerCase('ru')));
     return rule ? `Урон: ${rule[1]}` : '';
 }
+function renderEditionHint() {
+    const hint = document.getElementById('edition-rules-hint');
+    if (hint) hint.textContent = wizardEdition === '2024' ? t('creator.edition.hint2024') : t('creator.edition.hint2014');
+}
+function renderEquipmentPreview() {
+    const preview = document.getElementById('background-equipment-preview');
+    if (!preview) return;
+    if (wizardEdition === '2024') { preview.textContent = t('creator.equipment.previewRules'); return; }
+    const bg = getWizardBackgrounds()[document.getElementById('new-char-background').value];
+    preview.textContent = bg ? t('creator.equipment.previewWithBackground', { name: bg.name }) : t('creator.equipment.preview');
+}
+function renderSpellcastingNote() {
+    const caster = ['bard','cleric','druid','paladin','ranger','sorcerer','warlock','wizard'].includes(selectedClass);
+    const className = classData[selectedClass]?.name || selectedClass;
+    const note = document.getElementById('spellcasting-step-note');
+    if (!note) return;
+    note.textContent = !caster ? t('creator.spells.noteNoCaster')
+        : wizardEdition === '2014' && ['paladin','ranger'].includes(selectedClass) ? t('creator.spells.noteLevelTwo', { className })
+        : t('creator.spells.noteCatalog', { edition: wizardEdition, className });
+}
 function changeWizardEdition() {
     wizardEdition = document.getElementById('new-char-edition').value;
-    const hint = document.getElementById('edition-rules-hint');
-    if (hint) hint.textContent = wizardEdition === '2024'
-        ? 'SRD 2024: классы, виды и 4 предыстории из базовых правил. Бонусы характеристик выбираются от предыстории.'
-        : 'Каталоги и расчёты соответствуют редакции 2014 года.';
+    renderEditionHint();
     document.getElementById('new-char-race').value = '';
     document.getElementById('new-char-background').value = '';
     wizardSelectedClassSkills = new Set();
@@ -248,7 +266,9 @@ function renderClassSkillOptions() {
     const backgroundSet = new Set(backgroundSkills.map(toSheetSkill));
     [...wizardSelectedClassSkills].forEach(skill => { if (!eligible.includes(SKILL_LABELS_EN[skill])) wizardSelectedClassSkills.delete(skill); });
     const hint = document.getElementById('skill-choice-hint');
-    if (hint) hint.textContent = `Выберите ${count} навыка класса. Навыки предыстории добавляются автоматически${backgroundSkills.length ? `: ${backgroundSkills.join(', ')}` : ''}.`;
+    if (hint) hint.textContent = backgroundSkills.length
+        ? t('creator.skills.hintWithBackground', { count, skills: backgroundSkills.join(', ') })
+        : t('creator.skills.hint', { count });
     container.innerHTML = skills.filter(s => eligible.includes(SKILL_LABELS_EN[s.name]) && !backgroundSet.has(s.name)).map(skill => `
         <label class="class-skill-option"><input type="checkbox" value="${skill.name}" ${wizardSelectedClassSkills.has(skill.name) ? 'checked' : ''} onchange="toggleClassSkill(this)"><span>${skill.name}</span><small>${abilityShort[skill.ability]}</small></label>
     `).join('');
@@ -306,6 +326,7 @@ function openCharacterCreator() {
     document.getElementById('new-char-name').value = '';
     document.getElementById('new-char-edition').value = '2014';
     wizardEdition = '2014';
+    renderEditionHint();
     document.getElementById('new-char-race').value = '';
     document.getElementById('new-char-class').value = '';
     document.getElementById('new-char-level').value = '1';
@@ -356,7 +377,7 @@ function renderClassCards() {
 
     // Проверяем, доступен ли classData
     if (typeof classData === 'undefined') {
-        grid.innerHTML = '<p>Ошибка: данные классов не загружены</p>';
+        grid.innerHTML = `<p>${t('creator.classes.error')}</p>`;
         return;
     }
 
@@ -383,12 +404,12 @@ function renderClassCards() {
             <div class="class-description">${classInfo.description}</div>
             <div class="class-stat">
                 <span class="class-stat-icon">⭐</span>
-                <span class="class-stat-label">Характеристика:</span>
+                <span class="class-stat-label">${t('creator.classes.primaryStat')}</span>
             </div>
             <div class="class-stat-value">${classInfo.primaryStat}</div>
             <div class="class-complexity ${complexityClass}">
                 <span class="complexity-dot"></span>
-                <span>Сложность: ${classInfo.complexity}</span>
+                <span>${t('creator.classes.complexity', { complexity: classInfo.complexity })}</span>
             </div>
         `;
 
@@ -421,7 +442,7 @@ function loadRaces() {
     const raceSelect = document.getElementById('new-char-race');
     if (!raceSelect || typeof races === 'undefined') return;
 
-    raceSelect.innerHTML = '<option value="">-- Выберите расу --</option>';
+    raceSelect.innerHTML = `<option value="">${t('creator.race.placeholder')}</option>`;
 
     const wizardRaces = getWizardRaces();
     Object.keys(wizardRaces).forEach(raceKey => {
@@ -453,7 +474,7 @@ function updateSubraceOptions() {
     // Показать родословные если есть
     if (race.subraces) {
         subraceContainer.style.display = 'block';
-        subraceSelect.innerHTML = '<option value="">-- Выберите родословную --</option>';
+        subraceSelect.innerHTML = `<option value="">${t('creator.subrace.placeholder')}</option>`;
 
         Object.keys(race.subraces).forEach(subraceKey => {
             const subrace = race.subraces[subraceKey];
@@ -474,10 +495,10 @@ function updateSubraceOptions() {
     let info = `
         <h4>${race.name}</h4>
         <p><em>${race.description}</em></p>
-        <p><strong>Скорость:</strong> ${race.speed} фт • <strong>Размер:</strong> ${race.size}</p>
-        <p><strong>Языки:</strong> ${race.languages.join(', ')}</p>
-        ${wizardEdition === '2014' ? `<p><strong>Бонус к характеристикам:</strong> ${formatAbilityBonus(race.abilityBonus)}</p>` : '<p><strong>Бонус к характеристикам:</strong> задаётся предысторией, а не видом.</p>'}
-        <p><strong>Особенности расы:</strong></p>
+        <p>${t('creator.race.speedSize', { speed: race.speed, size: race.size })}</p>
+        <p>${t('creator.race.languages', { languages: race.languages.join(', ') })}</p>
+        <p>${wizardEdition === '2014' ? t('creator.race.abilityBonus', { bonus: formatAbilityBonus(race.abilityBonus) }) : t('creator.race.abilityBonusFromBackground')}</p>
+        <p>${t('creator.race.features')}</p>
         <ul>
             ${race.features.map(f => `<li><strong>${f.name}:</strong> ${f.description}</li>`).join('')}
         </ul>
@@ -504,14 +525,14 @@ function updateSubraceInfo() {
     let info = `
         <h4>${race.name} — ${subrace.name}</h4>
         <p><em>${race.description}</em></p>
-        <p><strong>Скорость:</strong> ${race.speed} фт • <strong>Размер:</strong> ${race.size}</p>
-        <p><strong>Языки:</strong> ${race.languages.join(', ')}</p>
-        <p><strong>Бонус к характеристикам:</strong> ${formatAbilityBonus(race.abilityBonus)}${subrace.abilityBonus ? ' + ' + formatAbilityBonus(subrace.abilityBonus) : ''}</p>
-        <p><strong>Особенности расы:</strong></p>
+        <p>${t('creator.race.speedSize', { speed: race.speed, size: race.size })}</p>
+        <p>${t('creator.race.languages', { languages: race.languages.join(', ') })}</p>
+        <p>${t('creator.race.abilityBonus', { bonus: formatAbilityBonus(race.abilityBonus) + (subrace.abilityBonus ? ' + ' + formatAbilityBonus(subrace.abilityBonus) : '') })}</p>
+        <p>${t('creator.race.features')}</p>
         <ul>
             ${race.features.map(f => `<li><strong>${f.name}:</strong> ${f.description}</li>`).join('')}
         </ul>
-        <p><strong>Особенности родословной (${subrace.name}):</strong></p>
+        <p>${t('creator.race.subraceFeatures', { name: subrace.name })}</p>
         <ul>
             ${subrace.features.map(f => `<li><strong>${f.name}:</strong> ${f.description}</li>`).join('')}
         </ul>
@@ -520,18 +541,21 @@ function updateSubraceInfo() {
     raceInfo.innerHTML = info;
 }
 
-function formatAbilityBonus(bonus) {
-    const abilityNames = {
-        str: 'Сила', dex: 'Ловкость', con: 'Телосложение',
-        int: 'Интеллект', wis: 'Мудрость', cha: 'Харизма'
-    };
+function abilityName(key) {
+    return { str: t('creator.abilityName.str'), dex: t('creator.abilityName.dex'), con: t('creator.abilityName.con'), int: t('creator.abilityName.int'), wis: t('creator.abilityName.wis'), cha: t('creator.abilityName.cha') }[key];
+}
 
+function abilityShortName(key) {
+    return { str: t('creator.abilityShort.str'), dex: t('creator.abilityShort.dex'), con: t('creator.abilityShort.con'), int: t('creator.abilityShort.int'), wis: t('creator.abilityShort.wis'), cha: t('creator.abilityShort.cha') }[key];
+}
+
+function formatAbilityBonus(bonus) {
     const parts = [];
     for (let key in bonus) {
         if (key === 'any') {
-            parts.push(`+${bonus[key]} к любым ${bonus[key]} характеристикам на выбор`);
+            parts.push(t('creator.abilityBonus.any', { n: bonus[key] }));
         } else {
-            parts.push(`${abilityNames[key]} +${bonus[key]}`);
+            parts.push(`${abilityName(key)} +${bonus[key]}`);
         }
     }
     return parts.join(', ');
@@ -541,7 +565,7 @@ function loadBackgrounds() {
     const backgroundSelect = document.getElementById('new-char-background');
     if (!backgroundSelect || typeof backgrounds === 'undefined') return;
 
-    backgroundSelect.innerHTML = '<option value="">-- Выберите происхождение --</option>';
+    backgroundSelect.innerHTML = `<option value="">${t('creator.background.placeholder')}</option>`;
 
     const wizardBackgrounds = getWizardBackgrounds();
     Object.keys(wizardBackgrounds).forEach(bgKey => {
@@ -569,18 +593,18 @@ function updateBackgroundInfo() {
     const bg = wizardBackgrounds[bgKey];
     const abilityChoice = document.getElementById('background-ability-choice');
     if (wizardEdition === '2024') {
-        const choices = bg.abilityScores.map(key => `<option value="${key}">${({str:'Сила',dex:'Ловкость',con:'Телосложение',int:'Интеллект',wis:'Мудрость',cha:'Харизма'})[key]}</option>`).join('');
-        abilityChoice.innerHTML = `<p><strong>Бонусы предыстории:</strong> выберите одну характеристику для +2 и другую для +1.</p><label>+2 <select id="background-ability-2" class="form-input" onchange="updateWizardCombatStats()">${choices}</select></label><label>+1 <select id="background-ability-1" class="form-input" onchange="updateWizardCombatStats()">${choices}</select></label>`;
+        const choices = bg.abilityScores.map(key => `<option value="${key}">${abilityName(key)}</option>`).join('');
+        abilityChoice.innerHTML = `<p>${t('creator.background.abilityChoice')}</p><label>+2 <select id="background-ability-2" class="form-input" onchange="updateWizardCombatStats()">${choices}</select></label><label>+1 <select id="background-ability-1" class="form-input" onchange="updateWizardCombatStats()">${choices}</select></label>`;
     } else abilityChoice.innerHTML = '';
 
     let info = `
         <h4>${bg.name}</h4>
         <p><em>${bg.description}</em></p>
-        <p><strong>Владение навыками:</strong> ${bg.skillProficiencies.join(', ')}</p>
-        ${bg.toolProficiencies.length > 0 ? `<p><strong>Владение инструментами:</strong> ${bg.toolProficiencies.join(', ')}</p>` : ''}
-        ${bg.languages > 0 ? `<p><strong>Языки:</strong> ${bg.languages} на выбор</p>` : ''}
-        <p><strong>Особенность — ${bg.feature.name}:</strong> ${bg.feature.description}</p>
-        <p><strong>Снаряжение:</strong></p>
+        <p>${t('creator.background.skills', { skills: bg.skillProficiencies.join(', ') })}</p>
+        ${bg.toolProficiencies.length > 0 ? `<p>${t('creator.background.tools', { tools: bg.toolProficiencies.join(', ') })}</p>` : ''}
+        ${bg.languages > 0 ? `<p>${t('creator.background.languages', { count: bg.languages })}</p>` : ''}
+        <p>${t('creator.background.feature', { name: bg.feature.name, description: bg.feature.description })}</p>
+        <p>${t('creator.background.equipment')}</p>
         <ul>
             ${bg.equipment.map(item => `<li>${item}</li>`).join('')}
         </ul>
@@ -593,7 +617,7 @@ function loadAlignments() {
     const alignmentSelect = document.getElementById('new-char-alignment');
     if (!alignmentSelect || typeof alignments === 'undefined') return;
 
-    alignmentSelect.innerHTML = '<option value="">-- Выберите мировоззрение --</option>';
+    alignmentSelect.innerHTML = `<option value="">${t('creator.alignment.placeholder')}</option>`;
 
     Object.keys(alignments).forEach(alignKey => {
         const align = alignments[alignKey];
@@ -619,9 +643,9 @@ function updateAlignmentInfo() {
     const align = alignments[alignKey];
 
     let info = `
-        <h4>Мировоззрение: ${align.name} (${align.short})</h4>
+        <h4>${t('creator.alignment.title', { name: align.name, short: align.short })}</h4>
         <p><em>${align.description}</em></p>
-        <p><strong>Что это значит:</strong></p>
+        <p>${t('creator.alignment.meaning')}</p>
         <p style="font-size: 0.8125rem;">${getAlignmentDetails(alignKey)}</p>
     `;
 
@@ -629,18 +653,13 @@ function updateAlignmentInfo() {
 }
 
 function getAlignmentDetails(alignKey) {
-    const details = {
-        'lg': 'Вы верите в порядок, честь и добро. Соблюдаете законы и помогаете другим. Примеры: благородный рыцарь, праведный паладин.',
-        'ng': 'Вы делаете добро без привязки к законам. Помогаете людям руководствуясь совестью. Примеры: добрый отшельник, щедрый авантюрист.',
-        'cg': 'Вы цените свободу и доброту. Действуете по совести, игнорируя несправедливые законы. Примеры: благородный разбойник, мятежный герой.',
-        'ln': 'Вы цените порядок и структуру выше личных убеждений. Следуете закону или кодексу. Примеры: судья, солдат, чиновник.',
-        'tn': 'Вы не склоняетесь ни к добру, ни ко злу, ни к закону, ни к хаосу. Действуете исходя из ситуации. Примеры: крестьянин, наёмник, друид.',
-        'cn': 'Вы цените личную свободу превыше всего. Непредсказуемы и независимы. Примеры: вольный дух, пират, анархист.',
-        'le': 'Вы используете законы и систему для личной выгоды. Методичны и расчётливы в своём зле. Примеры: тиран, коррумпированный чиновник.',
-        'ne': 'Вы делаете то, что хотите, без угрызений совести и без привязки к порядку. Эгоистичны и жестоки. Примеры: наёмный убийца, жадный торговец.',
-        'ce': 'Вы творите зло спонтанно и жестоко. Насилие и хаос — ваша природа. Примеры: демон, безумный убийца, разрушитель.'
-    };
-    return details[alignKey] || 'Описание мировоззрения';
+    const known = ['lg', 'ng', 'cg', 'ln', 'tn', 'cn', 'le', 'ne', 'ce'];
+    if (!known.includes(alignKey)) return t('creator.alignment.detailsFallback');
+    return {
+        lg: t('creator.alignment.details.lg'), ng: t('creator.alignment.details.ng'), cg: t('creator.alignment.details.cg'),
+        ln: t('creator.alignment.details.ln'), tn: t('creator.alignment.details.tn'), cn: t('creator.alignment.details.cn'),
+        le: t('creator.alignment.details.le'), ne: t('creator.alignment.details.ne'), ce: t('creator.alignment.details.ce')
+    }[alignKey];
 }
 
 function closeCharacterCreator() {
@@ -678,17 +697,16 @@ function goToWizardStep(step) {
         const bg = getWizardBackgrounds()[document.getElementById('new-char-background').value];
         if (wizardEdition === '2024') {
             renderRuleEquipmentChoices();
-            document.getElementById('background-equipment-preview').textContent = 'Выберите вариант снаряжения класса и предыстории. Предметы и монеты из наборов попадут в инвентарь и кошелёк. Вложенный выбор внутри набора подставлен первым вариантом; при необходимости замените его в списке ниже.';
+            renderEquipmentPreview();
         } else {
             document.getElementById('equipment-rule-choices').style.display = 'none';
             const classGear = CLASS_STARTING_GEAR[selectedClass] || [];
             document.getElementById('starting-equipment-text').value = [...classGear, ...(bg?.equipment || [])].join('\n');
-            document.getElementById('background-equipment-preview').textContent = `Добавлены начальные предметы класса${bg ? ` и ${bg.name}` : ''}. Список можно редактировать.`;
+            renderEquipmentPreview();
         }
     }
     if (step === 6) {
-        const caster = ['bard','cleric','druid','paladin','ranger','sorcerer','warlock','wizard'].includes(selectedClass);
-        document.getElementById('spellcasting-step-note').textContent = caster ? (wizardEdition === '2014' && ['paladin','ranger'].includes(selectedClass) ? `В редакции 2014 года класс «${classData[selectedClass]?.name || selectedClass}» получает заклинания со 2-го уровня. На 1-м уровне выберите заговоры, если они доступны.` : `Показан каталог заклинаний SRD редакции ${wizardEdition} для класса «${classData[selectedClass]?.name || selectedClass}». Выберите заговор или заклинание 1-го уровня; список можно дополнить вручную.`) : 'У этого класса нет списка заклинаний на первом уровне. Шаг можно пропустить.';
+        renderSpellcastingNote();
         renderStartingSpellOptions();
     }
     if (step === 7) {
@@ -773,15 +791,15 @@ function validateWizardStep(step) {
             const background = document.getElementById('new-char-background').value;
 
             if (!name) {
-                alert('Введите имя персонажа');
+                alert(t('creator.alert.nameRequired'));
                 return false;
             }
             if (!charClass || !selectedClass) {
-                alert('Выберите класс');
+                alert(t('creator.alert.classRequired'));
                 return false;
             }
             if (!race) {
-                alert('Выберите расу');
+                alert(t('creator.alert.raceRequired'));
                 return false;
             }
 
@@ -790,13 +808,13 @@ function validateWizardStep(step) {
             if (raceData && raceData.subraces) {
                 const subrace = document.getElementById('new-char-subrace').value;
                 if (!subrace) {
-                    alert('Выберите родословную для выбранной расы');
+                    alert(t('creator.alert.subraceRequired'));
                     return false;
                 }
             }
 
             if (!background) {
-                alert('Выберите происхождение');
+                alert(t('creator.alert.backgroundRequired'));
                 return false;
             }
             return true;
@@ -806,7 +824,7 @@ function validateWizardStep(step) {
 
         case 3: {
             const count = getWizardSkillCount(selectedClass);
-            if (wizardSelectedClassSkills.size !== count) { alert(`Выберите ровно ${count} навыка класса`); return false; }
+            if (wizardSelectedClassSkills.size !== count) { alert(t('creator.alert.skillsExact', { count })); return false; }
             return true;
         }
 
@@ -820,7 +838,7 @@ function validateWizardStep(step) {
                 const cantrips = spells.filter(spell => spell.level === 0).length;
                 const firstLevel = spells.filter(spell => spell.level === 1).length;
                 if (cantrips !== 3 || firstLevel !== 6) {
-                    alert(`Для волшебника 1-го уровня выберите 3 заговора и 6 заклинаний 1-го уровня. Сейчас: ${cantrips}/3 и ${firstLevel}/6.`);
+                    alert(t('creator.alert.wizardSpells', { cantrips, spells: firstLevel }));
                     return false;
                 }
             }
@@ -906,14 +924,14 @@ function setStatInputs(values) {
 function updateStatsHint() {
     const hint = document.getElementById('stats-mode-hint');
     if (!hint) return;
-    const className = selectedClass && classData[selectedClass] ? classData[selectedClass].name : 'вашего класса';
+    const className = selectedClass && classData[selectedClass] ? classData[selectedClass].name : t('creator.stats.yourClass');
 
     if (statsMode === 'optimized') {
-        hint.textContent = `Набор 15, 14, 13, 12, 10, 8 расставлен под класс «${className}». Можно подправить вручную, потратив все 27 очков.`;
+        hint.textContent = t('creator.stats.hintOptimized', { className });
     } else if (statsMode === 'random') {
-        hint.textContent = 'Для каждой характеристики бросается 4к6, меньший кубик отбрасывается. Можно перебросить сколько угодно раз.';
+        hint.textContent = t('creator.stats.hintRandom');
     } else {
-        hint.textContent = 'У вас есть 27 очков для распределения. Значения от 8 до 15.';
+        hint.textContent = t('creator.stats.hintPointBuy');
     }
 }
 
@@ -1016,7 +1034,7 @@ function resetStatsMode() {
 function validateStatsStep() {
     if (statsMode === 'random') {
         if (!statsRolls.length) {
-            alert('Сначала бросьте кости');
+            alert(t('creator.alert.rollFirst'));
             return false;
         }
         const bad = STAT_KEYS.some(k => {
@@ -1024,7 +1042,7 @@ function validateStatsStep() {
             return isNaN(v) || v < 3 || v > 18;
         });
         if (bad) {
-            alert('Значения характеристик должны быть от 3 до 18');
+            alert(t('creator.alert.statRange'));
             return false;
         }
         return true;
@@ -1032,7 +1050,7 @@ function validateStatsStep() {
 
     const remaining = calculatePointBuy();
     if (remaining !== 0) {
-        alert(`У вас осталось ${remaining} очков. Вы должны потратить все 27 очков.`);
+        alert(t('creator.alert.pointsLeft', { remaining }));
         return false;
     }
     return true;
@@ -1045,7 +1063,7 @@ function renderCharacterSummary() {
     // Раса и родословная
     const raceSelect = document.getElementById('new-char-race');
     const raceKey = raceSelect.value;
-    const raceName = raceSelect.selectedOptions[0]?.text || 'Не выбрана';
+    const raceName = raceSelect.selectedOptions[0]?.text || t('creator.summary.noRace');
 
     const subraceSelect = document.getElementById('new-char-subrace');
     const subraceKey = subraceSelect.value;
@@ -1054,16 +1072,16 @@ function renderCharacterSummary() {
     // Происхождение
     const backgroundSelect = document.getElementById('new-char-background');
     const backgroundKey = backgroundSelect.value;
-    const backgroundName = backgroundSelect.selectedOptions[0]?.text || 'Не выбрано';
+    const backgroundName = backgroundSelect.selectedOptions[0]?.text || t('creator.summary.noBackground');
 
     // Мировоззрение
     const alignmentSelect = document.getElementById('new-char-alignment');
     const alignmentKey = alignmentSelect.value;
-    const alignmentName = alignmentKey ? alignmentSelect.selectedOptions[0]?.text : 'Не выбрано';
+    const alignmentName = alignmentKey ? alignmentSelect.selectedOptions[0]?.text : t('creator.summary.noAlignment');
 
     // Класс
     const classSelect = document.getElementById('new-char-class');
-    const charClass = selectedClass && classData[selectedClass] ? classData[selectedClass].name : 'Не выбран';
+    const charClass = selectedClass && classData[selectedClass] ? classData[selectedClass].name : t('creator.summary.noClass');
     const level = document.getElementById('new-char-level').value;
 
     // Характеристики (базовые из формы)
@@ -1111,52 +1129,52 @@ function renderCharacterSummary() {
     const hpMax = document.getElementById('new-hp-max').value;
 
     const summary = document.getElementById('character-summary');
+    const abilitiesText = [['str', finalStr, str], ['dex', finalDex, dex], ['con', finalCon, con], ['int', finalInt, int], ['wis', finalWis, wis], ['cha', finalCha, cha]]
+        .map(([key, final, base]) => `${abilityShortName(key)} ${final} (${base})`).join(', ');
+    const skillsText = [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []), ...wizardSelectedClassSkills])].join(', ') || '—';
+    const equipmentText = document.querySelector('input[name="starting-equipment"]:checked')?.value === 'empty' ? t('creator.summary.emptyInventory') : document.getElementById('starting-equipment-text').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(', ') || '—';
+    const spellsText = parseStartingSpellEntries().map(spell => `${spell.level === 0 ? t('creator.spells.cantripPrefix') : ''}${spell.name}`).join(', ') || '—';
     summary.innerHTML = `
         <div class="summary-row">
-            <span class="summary-label">Имя:</span>
+            <span class="summary-label">${t('creator.summary.name')}</span>
             <span class="summary-value">${name}</span>
         </div>
         <div class="summary-row">
-            <span class="summary-label">Раса:</span>
+            <span class="summary-label">${t('creator.summary.race')}</span>
             <span class="summary-value">${raceName}${subraceName}</span>
         </div>
         <div class="summary-row">
-            <span class="summary-label">Происхождение:</span>
+            <span class="summary-label">${t('creator.summary.background')}</span>
             <span class="summary-value">${backgroundName}</span>
         </div>
         <div class="summary-row">
-            <span class="summary-label">Мировоззрение:</span>
+            <span class="summary-label">${t('creator.summary.alignment')}</span>
             <span class="summary-value">${alignmentName}</span>
         </div>
         <div class="summary-row">
-            <span class="summary-label">Класс:</span>
-            <span class="summary-value">${charClass} ${level} уровня</span>
+            <span class="summary-label">${t('creator.summary.class')}</span>
+            <span class="summary-value">${t('creator.summary.classLevel', { charClass, level })}</span>
         </div>
         <div class="summary-row">
-            <span class="summary-label">Характеристики:</span>
+            <span class="summary-label">${t('creator.summary.abilities')}</span>
             <span class="summary-value">
-                СЛ ${finalStr} (${str}),
-                ЛВ ${finalDex} (${dex}),
-                ТЛ ${finalCon} (${con}),
-                ИН ${finalInt} (${int}),
-                МД ${finalWis} (${wis}),
-                ХР ${finalCha} (${cha})
+                ${abilitiesText}
             </span>
         </div>
         <div class="summary-row">
-            <span class="summary-label">КД:</span>
+            <span class="summary-label">${t('creator.summary.ac')}</span>
             <span class="summary-value">${ac}</span>
         </div>
         <div class="summary-row">
-            <span class="summary-label">Хиты:</span>
+            <span class="summary-label">${t('creator.summary.hp')}</span>
             <span class="summary-value">${hpMax}</span>
         </div>
-        <div class="summary-row"><span class="summary-label">Редакция:</span><span class="summary-value">D&amp;D 5e (${wizardEdition})</span></div>
-        <div class="summary-row"><span class="summary-label">Навыки:</span><span class="summary-value">${[...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []), ...wizardSelectedClassSkills])].join(', ') || '—'}</span></div>
-        <div class="summary-row"><span class="summary-label">Снаряжение:</span><span class="summary-value">${document.querySelector('input[name="starting-equipment"]:checked')?.value === 'empty' ? 'Пустой инвентарь' : document.getElementById('starting-equipment-text').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(', ') || '—'}</span></div>
-        <div class="summary-row"><span class="summary-label">Заклинания:</span><span class="summary-value">${parseStartingSpellEntries().map(spell => `${spell.level === 0 ? 'Заговор: ' : ''}${spell.name}`).join(', ') || '—'}</span></div>
+        <div class="summary-row"><span class="summary-label">${t('creator.summary.edition')}</span><span class="summary-value">D&amp;D 5e (${wizardEdition})</span></div>
+        <div class="summary-row"><span class="summary-label">${t('creator.summary.skills')}</span><span class="summary-value">${skillsText}</span></div>
+        <div class="summary-row"><span class="summary-label">${t('creator.summary.equipment')}</span><span class="summary-value">${equipmentText}</span></div>
+        <div class="summary-row"><span class="summary-label">${t('creator.summary.spells')}</span><span class="summary-value">${spellsText}</span></div>
         <div class="summary-info">
-            <p><small>Финальные характеристики учитывают бонусы выбранной редакции. В скобках указаны базовые значения.</small></p>
+            <p><small>${t('creator.summary.note')}</small></p>
         </div>
     `;
 }
@@ -1169,15 +1187,15 @@ function createNewCharacter() {
     const alignmentKey = document.getElementById('new-char-alignment').value;
 
     if (!name) {
-        alert('Введите имя персонажа');
+        alert(t('creator.alert.nameRequired'));
         return;
     }
     if (!raceKey) {
-        alert('Выберите расу');
+        alert(t('creator.alert.raceRequired'));
         return;
     }
     if (!backgroundKey) {
-        alert('Выберите происхождение');
+        alert(t('creator.alert.backgroundRequired'));
         return;
     }
 
@@ -1215,7 +1233,7 @@ function createNewCharacter() {
         const bg = getWizardBackgrounds()[backgroundKey];
         const ability2 = document.getElementById('background-ability-2')?.value || bg.abilityScores[0];
         const ability1 = document.getElementById('background-ability-1')?.value || bg.abilityScores[1];
-        if (ability1 === ability2) { alert('Выберите две разные характеристики для бонусов +2 и +1.'); return; }
+        if (ability1 === ability2) { alert(t('creator.alert.bonusDistinct')); return; }
         const scores = { str: baseStr, dex: baseDex, con: baseCon, int: baseInt, wis: baseWis, cha: baseCha };
         scores[ability2] += 2; scores[ability1] += 1;
         ({ str: baseStr, dex: baseDex, con: baseCon, int: baseInt, wis: baseWis, cha: baseCha } = scores);
@@ -1276,14 +1294,14 @@ function createNewCharacter() {
         const quantityMatch = itemWithoutCoins.match(/^(\d+)\s+/);
         const count = quantityMatch ? parseInt(quantityMatch[1], 10) : 1;
         const name = quantityMatch ? itemWithoutCoins.slice(quantityMatch[0].length) : itemWithoutCoins;
-        const detail = background.equipment.includes(item) ? 'От предыстории' : 'Стартовое снаряжение';
+        const detail = background.equipment.includes(item) ? t('creator.inventory.fromBackground') : t('creator.inventory.startingGear');
         if (/^(?:простое|воинское) оружие(?:\s+.*)?$/i.test(name)) {
-            inventory.misc.push({ name, detail: 'Категория выбора. Замените на конкретное оружие, чтобы для него был указан урон.', count: 1, equipped: false });
+            inventory.misc.push({ name, detail: t('creator.inventory.chooseWeapon'), count: 1, equipped: false });
             return;
         }
         const damage = getStartingWeaponDamage(name);
         if (damage || /меч|секир|топор|лук|арбалет|булав|копь|посох|кинжал|дротик|рапир|скимитар|оружие|sword|axe|bow|crossbow|mace|spear|staff|dagger|dart|rapier|scimitar|javelin|weapon/i.test(name)) {
-            inventory.weapon.push({ name, detail: damage || `${detail}. Укажите точные свойства оружия.`, description: damage || '', count, equipped: true });
+            inventory.weapon.push({ name, detail: damage || t('creator.inventory.weaponDetail', { detail }), description: damage || '', count, equipped: true });
         } else if (/брон|доспех|кольчуг|щит/i.test(name)) {
             inventory.armor.push({ name, detail, count, equipped: true });
         } else if (/инструмент|набор|фокус|символ/i.test(name)) {
@@ -1326,7 +1344,7 @@ function createNewCharacter() {
             id: Date.now() + Math.random(),
             name: feature.name,
             description: feature.description,
-            source: `${race.name} (расовая черта)`,
+            source: t('creator.ability.sourceRace', { name: race.name }),
             maxUses: 0,
             currentUses: 0,
             recharge: 'passive'
@@ -1340,7 +1358,7 @@ function createNewCharacter() {
                 id: Date.now() + Math.random(),
                 name: feature.name,
                 description: feature.description,
-                source: `${subrace.name} (родословная)`,
+                source: t('creator.ability.sourceSubrace', { name: subrace.name }),
                 maxUses: 0,
                 currentUses: 0,
                 recharge: 'passive'
@@ -1353,7 +1371,7 @@ function createNewCharacter() {
         id: Date.now() + Math.random(),
         name: background.feature.name,
         description: background.feature.description,
-        source: `${background.name} (происхождение)`,
+        source: t('creator.ability.sourceBackground', { name: background.name }),
         maxUses: 0,
         currentUses: 0,
         recharge: 'passive'
@@ -1365,18 +1383,16 @@ function createNewCharacter() {
     const notes = [];
 
     // Информация о расе и родословной
-    let raceText = `Раса: ${race.name}`;
-    if (subrace) {
-        raceText += ` (${subrace.name})`;
-    }
-    raceText += ` • Скорость: ${race.speed} фт • Языки: ${race.languages.join(', ')}`;
+    const raceText = subrace
+        ? t('creator.note.raceWithSubrace', { race: race.name, subrace: subrace.name, speed: race.speed, languages: race.languages.join(', ') })
+        : t('creator.note.race', { race: race.name, speed: race.speed, languages: race.languages.join(', ') });
     notes.push({
         text: raceText,
         timestamp: Date.now()
     });
 
     // Бонусы к характеристикам
-    let bonusText = 'Расовые бонусы: ' + formatAbilityBonus(race.abilityBonus);
+    let bonusText = t('creator.note.racialBonuses', { bonus: formatAbilityBonus(race.abilityBonus) });
     if (subrace && subrace.abilityBonus) {
         bonusText += ' + ' + formatAbilityBonus(subrace.abilityBonus);
     }
@@ -1389,7 +1405,7 @@ function createNewCharacter() {
     if (alignmentKey && alignments[alignmentKey]) {
         const align = alignments[alignmentKey];
         notes.push({
-            text: `Мировоззрение: ${align.name} (${align.short}) — ${align.description}`,
+            text: t('creator.note.alignment', { name: align.name, short: align.short, description: align.description }),
             timestamp: Date.now() + 2
         });
     }
@@ -1397,28 +1413,28 @@ function createNewCharacter() {
     // Навыки от происхождения
     const bgSkills = background.skillProficiencies.join(', ');
     notes.push({
-        text: `Владение навыками от происхождения (${background.name}): ${bgSkills}`,
+        text: t('creator.note.backgroundSkills', { name: background.name, skills: bgSkills }),
         timestamp: Date.now() + 3
     });
 
     const classInfo = classData[newChar.class];
     if (classInfo) {
         notes.push({
-            text: `Класс: ${classInfo.name}. Спасброски: ${classInfo.savingThrows.join(', ')}. Доспехи: ${classInfo.armorProficiency.join(', ')}. Оружие: ${classInfo.weaponProficiency.join(', ')}.`,
+            text: t('creator.note.class', { name: classInfo.name, saves: classInfo.savingThrows.join(', '), armor: classInfo.armorProficiency.join(', '), weapons: classInfo.weaponProficiency.join(', ') }),
             timestamp: Date.now() + 8
         });
     }
     if (wizardSelectedClassSkills.size) {
-        notes.push({ text: `Навыки класса: ${[...wizardSelectedClassSkills].join(', ')}`, timestamp: Date.now() + 9 });
+        notes.push({ text: t('creator.note.classSkills', { skills: [...wizardSelectedClassSkills].join(', ') }), timestamp: Date.now() + 9 });
     }
     if (newChar.startingSpells.length) {
-        notes.push({ text: `Стартовые заклинания: ${parseStartingSpellEntries().map(spell => `${spell.level === 0 ? 'Заговор: ' : ''}${spell.name}`).join(', ')}`, timestamp: Date.now() + 10 });
+        notes.push({ text: t('creator.note.startingSpells', { spells: parseStartingSpellEntries().map(spell => `${spell.level === 0 ? t('creator.spells.cantripPrefix') : ''}${spell.name}`).join(', ') }), timestamp: Date.now() + 10 });
     }
 
     // Инструменты от происхождения
     if (background.toolProficiencies.length > 0) {
         notes.push({
-            text: `Владение инструментами: ${background.toolProficiencies.join(', ')}`,
+            text: t('creator.note.tools', { tools: background.toolProficiencies.join(', ') }),
             timestamp: Date.now() + 4
         });
     }
@@ -1426,14 +1442,14 @@ function createNewCharacter() {
     // Языки от происхождения
     if (background.languages > 0) {
         notes.push({
-            text: `Дополнительные языки: ${background.languages} на выбор`,
+            text: t('creator.note.languages', { count: background.languages }),
             timestamp: Date.now() + 5
         });
     }
 
     // Особенность происхождения
     notes.push({
-        text: `Особенность происхождения — ${background.feature.name}: ${background.feature.description}`,
+        text: t('creator.note.feature', { name: background.feature.name, description: background.feature.description }),
         timestamp: Date.now() + 6
     });
 
@@ -1446,7 +1462,7 @@ function createNewCharacter() {
 
     // Показываем уведомление
     const alignText = alignmentKey && alignments[alignmentKey] ? alignments[alignmentKey].short : '';
-    showRollResult('✓ Персонаж создан!', `${name} готов к приключениям`,
+    showRollResult(t('creator.created.title'), t('creator.created.body', { name }),
         `${race.name}${subrace ? ' (' + subrace.name + ')' : ''} ${alignText ? '• ' + alignText : ''} • ${background.name}`);
 }
 
@@ -1457,8 +1473,8 @@ function setWizardManualCombatStats(value) { wizardManualCombatStats = value; }
 export { RULES_2024_RU, applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, rules2024Species, setStatsMode, setWizardEquipmentTouched, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep };
 
 // The Creator's class cards, species, backgrounds and alignments come from the catalogs, so when the
-// catalogs change while it is open, redraw them and keep what the player already chose.
-document.addEventListener('catalogs-changed', () => {
+// catalogs or the Locale change while it is open, redraw them and keep what the player already chose.
+function redrawCharacterCreator() {
     if (!document.getElementById('character-creator-modal')?.classList.contains('active')) return;
     const value = id => document.getElementById(id)?.value || '';
     const chosen = { race: value('new-char-race'), subrace: value('new-char-subrace'), background: value('new-char-background'), alignment: value('new-char-alignment') };
@@ -1474,4 +1490,10 @@ document.addEventListener('catalogs-changed', () => {
     updateBackgroundInfo(); updateAlignmentInfo();
     if (selectedClass) renderClassSkillOptions();
     renderStartingSpellOptions();
-});
+    renderEditionHint(); updateStatsHint();
+    if (currentWizardStep === 5) renderEquipmentPreview();
+    if (currentWizardStep === 6) renderSpellcastingNote();
+    if (currentWizardStep === 7) renderCharacterSummary();
+}
+document.addEventListener('catalogs-changed', redrawCharacterCreator);
+onLocaleChange(redrawCharacterCreator);
