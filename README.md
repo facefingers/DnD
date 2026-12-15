@@ -113,7 +113,7 @@ customRoll(2, 6, 3, "Моя атака")
 ```
 
 ### Добавление нового броска
-Добавьте обработчик в `public/legacy/script.js`:
+Добавьте обработчик в `src/legacy/script.js`:
 ```javascript
 'fireball': () => {
     const rolls = rollMultipleDice(8, 6);
@@ -131,16 +131,17 @@ customRoll(2, 6, 3, "Моя атака")
 ├── src/
 │   ├── main.js           # Точка входа: подключает стили в прежнем каскадном порядке
 │   └── styles/           # 8 таблиц стилей (порядок импорта в main.js важен)
-├── public/legacy/        # Классические скрипты, копируются как есть и грузятся по порядку:
+├── src/bridge.js         # Единственное место, где функции для inline-обработчиков (onclick) выставляются в window
+├── src/legacy/           # Скрипты как ES-модули (пока без разбиения по фичам):
 │                         # class-data, race-data, rules-2024, spells-catalog,
-│                         # script, journal, custom-content
+│                         # script, journal, custom-content, character-transfer
 ├── .github/workflows/    # Деплой на GitHub Pages
 ├── CONTEXT.md            # Словарь предметной области
 └── docs/                 # ADR (docs/adr), заметки, архив старых промптов
 ```
 
-Скрипты в `public/legacy/` пока работают через глобальную область видимости и будут
-переведены в ES-модули отдельным шагом реструктуризации (issue #5).
+Inline-обработчики в HTML (`onclick="..."`) вызывают функции через `window`; список таких функций — в `src/bridge.js`.
+По мере перехода на обработчики событий этот список будет сокращаться.
 
 ## 🤝 Вклад в проект
 

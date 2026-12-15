@@ -1,4 +1,4 @@
-﻿const RULES_2024 = {
+export const RULES_2024 = {
     "backgrounds":  [
                         {
                             "index":  "acolyte",

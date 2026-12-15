@@ -1,4 +1,4 @@
-﻿const SPELLS_CATALOG = {
+export const SPELLS_CATALOG = {
     "2014":  {
                  "bard":  [
                               {
