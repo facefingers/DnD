@@ -1,5 +1,8 @@
-import { activeCharacterId, character, getMod, getProficiencyBonus, getWeaponTypeAndProperties, isRixCharacter, rollDice, rollMultipleDice, setupContentCardDragAndDrop, showRollResult } from './script.js';
+import { activeCharacterId, character } from '../characters/characters.js';
 import { defaultInventory } from '../inventory/inventory.js';
+import { getMod, getProficiencyBonus, getWeaponTypeAndProperties, isRixCharacter } from '../sheet/sheet.js';
+import { setupContentCardDragAndDrop } from '../layout/layout.js';
+import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
 // Для всех персонажей, кроме Рикса. Подключать ПОСЛЕ script.js

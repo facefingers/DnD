@@ -1,0 +1,125 @@
+import { applyTabPreferences } from '../layout/layout.js';
+
+// Настройки приложения
+let appSettings = {
+    onlineMode: false,
+    darkTheme: true,
+    language: 'ru',
+    tabReorderEnabled: false,
+    hiddenTabs: []
+};
+
+
+
+// Управление настройками приложения
+function loadAppSettings() {
+    const saved = localStorage.getItem('appSettings');
+    if (saved) {
+        try {
+            appSettings = { ...appSettings, ...JSON.parse(saved) };
+        } catch (error) {
+            localStorage.removeItem('appSettings');
+        }
+    }
+    applyAppSettings();
+}
+
+
+function saveAppSettings() {
+    localStorage.setItem('appSettings', JSON.stringify(appSettings));
+}
+
+
+function applyAppSettings() {
+    document.documentElement.lang = appSettings.language || 'ru';
+    applyTabPreferences();
+    // Применяем онлайн режим
+    if (appSettings.onlineMode) {
+        document.body.classList.add('online-mode');
+    } else {
+        document.body.classList.remove('online-mode');
+    }
+    const onlineBtn = document.getElementById('online-btn');
+    if (onlineBtn) {
+        onlineBtn.classList.toggle('active', appSettings.onlineMode);
+    }
+
+    // Применяем тему
+    if (appSettings.darkTheme) {
+        document.body.classList.add('dark-theme');
+    } else {
+        document.body.classList.remove('dark-theme');
+    }
+    const themeBtn = document.getElementById('theme-btn');
+    if (themeBtn) {
+        themeBtn.innerHTML = appSettings.darkTheme
+            ? '<svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+            : '<svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>';
+        themeBtn.classList.toggle('active', appSettings.darkTheme);
+    }
+    const themeSelect = document.getElementById('setting-theme');
+    const languageSelect = document.getElementById('setting-language');
+    const diceModeSelect = document.getElementById('setting-dice-mode');
+    const mobileHPLabel = document.getElementById('mobile-hp-label');
+    const tabReorderToggle = document.getElementById('setting-tab-reorder');
+    if (themeSelect) themeSelect.value = appSettings.darkTheme ? 'dark' : 'light';
+    if (languageSelect) languageSelect.value = appSettings.language || 'ru';
+    if (diceModeSelect) diceModeSelect.value = appSettings.onlineMode ? 'online' : 'offline';
+    if (mobileHPLabel) mobileHPLabel.textContent = appSettings.language === 'en' ? 'HP' : 'ХП';
+    if (tabReorderToggle) tabReorderToggle.checked = Boolean(appSettings.tabReorderEnabled);
+    document.querySelectorAll('[data-setting-tab]').forEach(toggle => {
+        toggle.checked = !appSettings.hiddenTabs.includes(toggle.dataset.settingTab);
+    });
+}
+
+
+function toggleOnlineMode() {
+    appSettings.onlineMode = !appSettings.onlineMode;
+    saveAppSettings();
+    applyAppSettings();
+}
+
+
+function toggleTheme() {
+    appSettings.darkTheme = !appSettings.darkTheme;
+    saveAppSettings();
+    applyAppSettings();
+}
+
+
+function openSettingsModal() {
+    applyAppSettings();
+    document.getElementById('settings-modal')?.classList.add('active');
+}
+
+
+function closeSettingsModal() {
+    document.getElementById('settings-modal')?.classList.remove('active');
+}
+
+
+function updateAppSetting(setting, value) {
+    if (setting === 'theme') appSettings.darkTheme = value === 'dark';
+    else if (setting === 'language') appSettings.language = value === 'en' ? 'en' : 'ru';
+    else if (setting === 'diceMode') appSettings.onlineMode = value === 'online';
+    else if (setting === 'tabReorderEnabled') appSettings.tabReorderEnabled = Boolean(value);
+    const settingElement = document.getElementById({
+        theme: 'setting-theme', language: 'setting-language', diceMode: 'setting-dice-mode', tabReorderEnabled: 'setting-tab-reorder'
+    }[setting]);
+    settingElement?.closest('.settings-field, .settings-option')?.classList.add('is-changed');
+    saveAppSettings();
+    applyAppSettings();
+}
+
+
+function updateTabVisibility(tabId, isVisible) {
+    const hiddenTabs = new Set(appSettings.hiddenTabs || []);
+    if (isVisible) hiddenTabs.delete(tabId);
+    else hiddenTabs.add(tabId);
+    document.querySelector(`[data-setting-tab="${tabId}"]`)?.closest('.settings-option')?.classList.add('is-changed');
+    appSettings.hiddenTabs = [...hiddenTabs];
+    saveAppSettings();
+    applyAppSettings();
+}
+
+export { appSettings, closeSettingsModal, loadAppSettings, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility };

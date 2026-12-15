@@ -2,13 +2,19 @@
 // onclick/onchange handlers in index.html and in generated HTML strings.
 // Shrinks as handlers are converted to event listeners.
 import { applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, setStatsMode, setWizardEquipmentTouched, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep } from './character-creator/character-creator.js';
+import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } from './characters/character-transfer.js';
+import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
+import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
 import { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
-import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } from './legacy/character-transfer.js';
-import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './legacy/custom-content.js';
-import { addEvent, addSkillBonusSource, advanceEventDay, changeExhaustion, changeHitDice, closeCharacterList, closeConditionsModal, closeExhaustionModal, closeHPModal, closeSettingsModal, closeSkillBonusModal, closeStatsModal, damageHP, deleteCharacter, deleteEvent, healHP, levelUp, openCharacterList, openConditionsModal, openExhaustionModal, openHPModal, openSettingsModal, openSkillBonusModal, openStatsModal, rollSneakAttack, rollSpell, saveCharacterStats, toggleEventForm, toggleInspirationDM, toggleInspirationPlayer, toggleOnlineMode, toggleSkillsFilter, toggleTheme, updateAppSetting, updateConditions, updateTabVisibility } from './legacy/script.js';
-import { shortRest, longRest } from './rest/rest.js';
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal } from './money/money.js';
+import { longRest, shortRest } from './rest/rest.js';
+import { rollSneakAttack } from './rolls/rolls.js';
+import { closeSettingsModal, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility } from './settings/settings.js';
+import { addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, toggleSkillsFilter } from './sheet/sheet.js';
+import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './spells/custom-content.js';
+import { rollSpell } from './spells/spells.js';
+import { changeExhaustion, closeConditionsModal, closeExhaustionModal, openConditionsModal, openExhaustionModal, toggleInspirationDM, toggleInspirationPlayer, updateConditions } from './status/status.js';
 
 Object.assign(window, {
   shortRest,

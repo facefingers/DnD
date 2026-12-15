@@ -1,7 +1,11 @@
-import { activeCharacterId, getActiveCharacter, getEvents, renderEvents, showRollResult, syncMobileHUD, updateExhaustionDisplay } from '../legacy/script.js';
+import { activeCharacterId, getActiveCharacter } from '../characters/characters.js';
 import { openTrainingModal, restoreAbilities } from '../learned-abilities/learned-abilities.js';
-import { restoreCustomSlots } from '../legacy/custom-content.js';
+import { restoreCustomSlots } from '../spells/custom-content.js';
+import { showRollResult } from '../rolls/rolls.js';
+import { syncMobileHUD } from '../sheet/sheet.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
+import { updateExhaustionDisplay } from '../status/status.js';
+import { getEvents, renderEvents } from '../journal/events.js';
 
 // === ФУНКЦИИ ОТДЫХА (объявлены в начале для доступности) ===
 function shortRest() {
