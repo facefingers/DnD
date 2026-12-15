@@ -1,12 +1,23 @@
 // The single place where module code is exposed on `window`, for the inline
 // onclick/onchange handlers in index.html and in generated HTML strings.
 // Shrinks as handlers are converted to event listeners.
-import { addEvent, addInventoryItem, addProgressManual, addSkillBonusSource, advanceEventDay, changeExhaustion, changeHitDice, changeItemCount, closeCharacterList, closeConditionsModal, closeConvertModal, closeExhaustionModal, closeHPModal, closeSettingsModal, closeSkillBonusModal, closeStatsModal, closeTrainingModal, convertToAbility, damageHP, deleteAbility, deleteCharacter, deleteEvent, deleteItem, editItem, healHP, levelUp, openCharacterList, openConditionsModal, openExhaustionModal, openHPModal, openSettingsModal, openSkillBonusModal, openStatsModal, renderTrainingModal, rollSneakAttack, rollSpell, saveAbility, saveCharacterStats, saveProgress, toggleAddItemForm, toggleEventForm, toggleInspirationDM, toggleInspirationPlayer, toggleLearnableFields, toggleOnlineMode, toggleSkillsFilter, toggleTheme, trainAll, trainItem, updateAppSetting, updateConditions, updateTabVisibility, useAbility } from './legacy/script.js';
 import { applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, setStatsMode, setWizardEquipmentTouched, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep } from './character-creator/character-creator.js';
-import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './legacy/custom-content.js';
+import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
+import { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
 import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } from './legacy/character-transfer.js';
+import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './legacy/custom-content.js';
+import { addEvent, addSkillBonusSource, advanceEventDay, changeExhaustion, changeHitDice, closeCharacterList, closeConditionsModal, closeExhaustionModal, closeHPModal, closeSettingsModal, closeSkillBonusModal, closeStatsModal, damageHP, deleteCharacter, deleteEvent, healHP, levelUp, openCharacterList, openConditionsModal, openExhaustionModal, openHPModal, openSettingsModal, openSkillBonusModal, openStatsModal, rollSneakAttack, rollSpell, saveCharacterStats, toggleEventForm, toggleInspirationDM, toggleInspirationPlayer, toggleOnlineMode, toggleSkillsFilter, toggleTheme, updateAppSetting, updateConditions, updateTabVisibility } from './legacy/script.js';
+import { shortRest, longRest } from './rest/rest.js';
+import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal } from './money/money.js';
 
 Object.assign(window, {
+  shortRest,
+  longRest,
+  adjustMoneyModal,
+  closeMoneyModal,
+  editMoney,
+  openMoneyModal,
+  saveMoneyModal,
   addEvent,
   addInventoryItem,
   addProgressManual,

@@ -132,7 +132,11 @@ customRoll(2, 6, 3, "Моя атака")
 │   ├── main.js           # Точка входа: подключает стили в прежнем каскадном порядке
 │   └── styles/           # 8 таблиц стилей (порядок импорта в main.js важен)
 ├── src/bridge.js         # Единственное место, где функции для inline-обработчиков (onclick) выставляются в window
-├── src/character-creator/ # Мастер создания персонажа (фича-модуль)
+├── src/character-creator/ # Мастер создания персонажа
+├── src/inventory/        # Инвентарь: категории, редактирование, порядок
+├── src/money/            # Деньги
+├── src/rest/             # Короткий и длинный отдых
+├── src/learned-abilities/ # Изученные способности и тренировка предметов
 ├── src/legacy/           # Остальные скрипты как ES-модули (пока без разбиения по фичам):
 │                         # class-data, race-data, rules-2024, spells-catalog,
 │                         # script, journal, custom-content, character-transfer
