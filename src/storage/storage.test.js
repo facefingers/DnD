@@ -235,6 +235,64 @@ describe('migration from legacy keys', () => {
     });
 });
 
+describe('recoverFromLegacy', () => {
+    let legacy;
+    beforeEach(() => {
+        legacy = fakeBackend({ ...legacyData(), 'rix-events': JSON.stringify([{ id: 1, name: 'a' }]), 'rix-journal': JSON.stringify([{ id: 10, text: 'x' }]) });
+        store = createStorage(legacy);
+        store.listCharacters(); // migrate
+    });
+
+    it('does nothing when the document already has everything', () => {
+        const before = snapshot(legacy);
+        expect(store.recoverFromLegacy()).toEqual([
+            { id: 'rix', suffix: 'events', added: 0 },
+            { id: 'rix', suffix: 'journal', added: 0 }
+        ]);
+        expect(snapshot(legacy)).toBe(before);
+    });
+
+    it('adds entries that were written to legacy keys after the migration', () => {
+        legacy.setItem('rix-events', JSON.stringify([{ id: 1, name: 'a' }, { id: 2, name: 'late' }]));
+        legacy.setItem('rix-journal', JSON.stringify([{ id: 10, text: 'x' }, { id: 11, text: 'late' }, { id: 12, text: 'later' }]));
+        const report = store.recoverFromLegacy();
+        expect(report.map(r => r.added)).toEqual([1, 2]);
+        expect(JSON.parse(store.getItem('rix-events')).map(e => e.id)).toEqual([1, 2]);
+        expect(JSON.parse(store.getItem('rix-journal')).map(e => e.id)).toEqual([10, 11, 12]);
+    });
+
+    it('is idempotent and keeps entries added in the new build', () => {
+        store.setItem('rix-events', JSON.stringify([{ id: 1, name: 'a' }, { id: 5, name: 'new build' }]));
+        legacy.setItem('rix-events', JSON.stringify([{ id: 1, name: 'a' }, { id: 2, name: 'late' }]));
+        store.recoverFromLegacy();
+        const after = snapshot(legacy);
+        store.recoverFromLegacy();
+        expect(snapshot(legacy)).toBe(after);
+        expect(JSON.parse(store.getItem('rix-events')).map(e => e.id)).toEqual([1, 5, 2]);
+    });
+
+    it('fills in a list that is missing from the document', () => {
+        store.removeItem('rix-events');
+        legacy.setItem('rix-events', JSON.stringify([{ id: 3 }]));
+        expect(store.recoverFromLegacy(['events'])).toEqual([{ id: 'rix', suffix: 'events', added: 1 }]);
+        expect(JSON.parse(store.getItem('rix-events'))).toEqual([{ id: 3 }]);
+    });
+
+    it('skips a corrupt legacy value and leaves the legacy keys alone', () => {
+        legacy.setItem('rix-events', '[{oops');
+        expect(store.recoverFromLegacy(['events'])).toEqual([{ id: 'rix', suffix: 'events', skipped: 'corrupt' }]);
+        expect(JSON.parse(store.getItem('rix-events'))).toEqual([{ id: 1, name: 'a' }]);
+        expect(legacy.getItem('rix-events')).toBe('[{oops');
+    });
+
+    it('does not mix up characters whose ids share a prefix', () => {
+        legacy.setItem('rix-tabaxi-events', JSON.stringify([{ id: 77 }]));
+        store.recoverFromLegacy(['events']);
+        expect(JSON.parse(store.getItem('rix-events')).map(e => e.id)).toEqual([1]);
+        expect(JSON.parse(store.getItem('rix-tabaxi-events')).map(e => e.id)).toEqual([77]);
+    });
+});
+
 describe('export / import', () => {
     beforeEach(() => {
         store = createStorage(fakeBackend(legacyData()));

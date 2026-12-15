@@ -257,6 +257,40 @@ function createStorage(backend) {
         return listCharacters();
     }
 
+    // --- Повторное копирование из старых ключей ---
+
+    // Для случая, когда после миграции данные дописывались в старые ключи (например, старой версией
+    // приложения). Для каждого персонажа добавляет в документ записи из старого ключа, которых там
+    // ещё нет (сравнение по id записи). Ничего не удаляет и не меняет в старых ключах.
+    // Возвращает отчёт: [{ id, suffix, added } | { id, suffix, skipped }].
+    function recoverFromLegacy(suffixes = ['events', 'journal']) {
+        const report = [];
+        app().characterIds.forEach(id => {
+            const charDoc = readCharacter(id);
+            if (!charDoc) return;
+            suffixes.forEach(suffix => {
+                const raw = backend.getItem(`${id}-${suffix}`);
+                if (raw === null) return;
+                let legacyItems;
+                try { legacyItems = JSON.parse(raw); } catch (e) { legacyItems = null; }
+                if (!Array.isArray(legacyItems)) { report.push({ id, suffix, skipped: 'corrupt' }); return; }
+                charDoc.data = charDoc.data || {};
+                let current = [];
+                try { current = JSON.parse(charDoc.data[suffix] ?? '[]'); } catch (e) { current = []; }
+                if (!Array.isArray(current)) current = [];
+                const keyOf = item => (item && typeof item === 'object' && 'id' in item ? `id:${item.id}` : JSON.stringify(item));
+                const have = new Set(current.map(keyOf));
+                const missing = legacyItems.filter(item => !have.has(keyOf(item)));
+                if (missing.length) {
+                    charDoc.data[suffix] = JSON.stringify([...current, ...missing]);
+                    writeCharacter(charDoc);
+                }
+                report.push({ id, suffix, added: missing.length });
+            });
+        });
+        return report;
+    }
+
     // --- Настройки приложения ---
 
     // Возвращает сохранённые настройки или null.
@@ -311,7 +345,7 @@ function createStorage(backend) {
         getItem, setItem, removeItem,
         loadCharacters, listCharacters, loadActiveCharacterId, saveCharacters, deleteCharacter,
         loadSettings, saveSettings,
-        exportCharacter, importCharacter,
+        exportCharacter, importCharacter, recoverFromLegacy,
         migrate: () => { boot(); return migrate(); }
     };
 }

@@ -120,4 +120,14 @@ function deleteEvent(eventId) {
     renderEvents();
 }
 
-export { addEvent, advanceEventDay, deleteEvent, getEvents, renderEvents, toggleEventForm };
+
+// Разовое восстановление событий и дневника из старых ключей, если после миграции их дописывала старая версия.
+function recoverLegacyJournal() {
+    const report = storage.recoverFromLegacy(['events', 'journal']);
+    const added = report.reduce((sum, r) => sum + (r.added || 0), 0);
+    const corrupt = report.filter(r => r.skipped).length;
+    alert(`Восстановлено записей: ${added}.` + (corrupt ? ` Повреждённых значений пропущено: ${corrupt}.` : ''));
+    if (added) location.reload();
+}
+
+export { addEvent, advanceEventDay, deleteEvent, getEvents, renderEvents, toggleEventForm, recoverLegacyJournal };
