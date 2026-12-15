@@ -17,13 +17,14 @@ let wizardRuleEquipmentSelections = [];
 
 const RULES_2024_RU = { barbarian: 'Варвар', bard: 'Бард', cleric: 'Жрец', druid: 'Друид', fighter: 'Воин', monk: 'Монах', paladin: 'Паладин', ranger: 'Следопыт', rogue: 'Плут', sorcerer: 'Чародей', warlock: 'Колдун', wizard: 'Волшебник', dwarf: 'Дварф', elf: 'Эльф', halfling: 'Полурослик', human: 'Человек', dragonborn: 'Драконорождённый', gnome: 'Гном', goliath: 'Голиаф', orc: 'Орк', tiefling: 'Тифлинг', acolyte: 'Послушник', criminal: 'Преступник', sage: 'Мудрец', soldier: 'Солдат' };
 const RULES_2024_SKILLS_RU = Object.fromEntries(Object.entries({ 'Акробатика':'Acrobatics','Атлетика':'Athletics','Внимательность':'Perception','Выживание':'Survival','Выступление':'Performance','Запугивание':'Intimidation','История':'History','Ловкость рук':'Sleight of Hand','Магия':'Arcana','Медицина':'Medicine','Обман':'Deception','Природа':'Nature','Проницательность':'Insight','Расследование':'Investigation','Религия':'Religion','Скрытность':'Stealth','Убеждение':'Persuasion','Уход за животными':'Animal Handling' }).map(([ru,en]) => [en,ru]));
-// The RU overlays below only apply while the 2024 catalog itself is Russian.
+// The RU name overlay below only applies while the 2024 catalog itself is Russian. Skill names are
+// always the sheet's Russian ones: Characters store skillProficiencies by those names.
 const ruOverlay2024 = () => catalogLocales['2024'] === 'ru';
 const name2024 = (index, fallback) => (ruOverlay2024() && RULES_2024_RU[index]) || fallback;
 function rules2024Backgrounds() {
     return Object.fromEntries(RULES_2024.backgrounds.map(bg => [bg.index, {
         name: name2024(bg.index, bg.name), description: `${bg.name} • Черта: ${bg.feat.name}`,
-        skillProficiencies: bg.proficiencies.filter(p => p.index.startsWith('skill-')).map(p => (ruOverlay2024() && RULES_2024_SKILLS_RU[p.index.replace(/^skill-/, '')]) || p.name.replace(/^(?:Skill|Навык):\s*/,'')),
+        skillProficiencies: bg.proficiencies.filter(p => p.index.startsWith('skill-')).map(p => RULES_2024_SKILLS_RU[p.index.replace(/^skill-/, '')] || p.name.replace(/^(?:Skill|Навык):\s*/,'')),
         toolProficiencies: bg.proficiencies.filter(p => p.index.startsWith('tool-')).map(p => p.name.replace(/^(?:Tool|Инструмент):\s*/i,'')), languages: 0,
         equipment: [bg.equipment_options?.[0]?.desc || 'Выберите стартовое снаряжение по правилам предыстории'], feature: { name: bg.feat.name, description: RULES_2024.feats.find(f => f.index === bg.feat.index)?.description || `Черта происхождения SRD 2024: ${bg.feat.name}` }, abilityScores: bg.ability_scores.map(a => a.index), feat: bg.feat.index
     }]));
@@ -234,13 +235,17 @@ const SKILL_LABELS_EN = {
     'Скрытность':'Stealth','Убеждение':'Persuasion','Уход за животными':'Animal Handling'
 };
 
+// Catalog text may list a skill in English; Characters and the sheet use the Russian skill names.
+const SKILL_FROM_LABEL = Object.fromEntries(Object.entries(SKILL_LABELS_EN).map(([ru, en]) => [en, ru]));
+const toSheetSkill = name => SKILL_FROM_LABEL[name] || name;
+
 function renderClassSkillOptions() {
     const container = document.getElementById('class-skill-options');
     if (!container || !selectedClass) return;
     const count = getWizardSkillCount(selectedClass);
     const eligible = getWizardSkillOptions(selectedClass);
     const backgroundSkills = getWizardBackgrounds()[document.getElementById('new-char-background').value]?.skillProficiencies || [];
-    const backgroundSet = new Set(backgroundSkills);
+    const backgroundSet = new Set(backgroundSkills.map(toSheetSkill));
     [...wizardSelectedClassSkills].forEach(skill => { if (!eligible.includes(SKILL_LABELS_EN[skill])) wizardSelectedClassSkills.delete(skill); });
     const hint = document.getElementById('skill-choice-hint');
     if (hint) hint.textContent = `Выберите ${count} навыка класса. Навыки предыстории добавляются автоматически${backgroundSkills.length ? `: ${backgroundSkills.join(', ')}` : ''}.`;
@@ -367,7 +372,7 @@ function renderClassCards() {
         card.setAttribute('data-class', classKey);
         card.onclick = () => selectClass(classKey);
 
-        const complexityClass = `complexity-${classInfo.complexity === 'низкая' ? 'low' : classInfo.complexity === 'средняя' ? 'medium' : 'high'}`;
+        const complexityClass = `complexity-${['низкая', 'low'].includes(classInfo.complexity) ? 'low' : ['средняя', 'medium'].includes(classInfo.complexity) ? 'medium' : 'high'}`;
 
         card.innerHTML = `
             <div class="class-card-header">
@@ -1228,7 +1233,7 @@ function createNewCharacter() {
         alignment: alignmentKey || '',
         class: document.getElementById('new-char-class').value,
         level: parseInt(document.getElementById('new-char-level').value),
-        skillProficiencies: [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []), ...wizardSelectedClassSkills])],
+        skillProficiencies: [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []).map(toSheetSkill), ...wizardSelectedClassSkills])],
         startingSpells: document.getElementById('starting-spells').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
         str: baseStr,
         dex: baseDex,

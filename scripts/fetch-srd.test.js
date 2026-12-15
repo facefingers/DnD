@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SPELLCASTING_CLASSES, buildRules2024, formatFiles } from './fetch-srd.mjs';
+import { SPELLCASTING_CLASSES, buildRules2024, buildSpells, formatFiles } from './fetch-srd.mjs';
 
 // A tiny fake of the 5e-database API.
 const entry = (kind, index, extra = {}) => ({ index, name: index.toUpperCase(), url: `/api/2024/${kind}/${index}`, ...extra });
@@ -17,7 +17,9 @@ const data = {
     '/api/2024/traits/trance': entry('traits', 'trance')
 };
 for (const classIndex of SPELLCASTING_CLASSES) {
-    data[`/api/2024/classes/${classIndex}/spells`] = { results: [{ index: 'light', name: 'Light', level: 0, url: '/api/2024/spells/light' }] };
+    for (const edition of ['2014', '2024']) {
+        data[`/api/${edition}/classes/${classIndex}/spells`] = { results: [{ index: 'light', name: 'Light', level: 0, url: `/api/${edition}/spells/light` }] };
+    }
 }
 const fakeApi = async path => { if (!(path in data)) throw new Error(`unexpected ${path}`); return data[path]; };
 
@@ -35,9 +37,10 @@ describe('fetch-srd generator', () => {
     });
 
     it('is deterministic', async () => {
-        const first = formatFiles(await buildRules2024(fakeApi));
-        const second = formatFiles(await buildRules2024(fakeApi));
-        expect(second).toEqual(first);
-        expect(first['rules-2024.js']).toMatch(/^export const RULES_2024 = /);
+        const make = async () => formatFiles(await buildRules2024(fakeApi), await buildSpells('2014', fakeApi));
+        const first = await make();
+        expect(await make()).toEqual(first);
+        expect(Object.keys(first)).toEqual(['2024/en/rules-2024.js', '2024/en/spells.js', '2014/en/spells.js']);
+        expect(first['2024/en/rules-2024.js']).toMatch(/^export const RULES_2024 = /);
     });
 });
