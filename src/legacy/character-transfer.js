@@ -1,4 +1,5 @@
-import { characters, saveCharacters, defaultInventory } from './script.js';
+import { characters, saveCharacters } from './script.js';
+import { defaultInventory } from '../inventory/inventory.js';
 
 // Экспорт / импорт персонажа в JSON-файл.
 // Работает поверх текущего хранилища: массив `characters` + ключи localStorage вида `${id}-...`.
