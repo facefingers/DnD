@@ -19,7 +19,7 @@ const doc = (backend, key) => JSON.parse(backend.getItem(key));
 const rix = { id: 'rix', name: 'Rix', level: 3, hpMax: 20 };
 const rixTabaxi = { id: 'rix-tabaxi', name: 'Rix Tabaxi', level: 5, hpMax: 30 };
 
-// Legacy keys shaped like the ones the app wrote before the migration.
+// Old keys shaped like the ones the app wrote before the versioned documents.
 function legacyData() {
     return {
         characters: JSON.stringify([rix, rixTabaxi]),
@@ -148,161 +148,81 @@ describe('settings and globals', () => {
     });
 });
 
-describe('migration from legacy keys', () => {
-    let legacy;
-    beforeEach(() => {
-        legacy = fakeBackend(legacyData());
-        store = createStorage(legacy);
+// The state after the owner's migration: versioned documents plus the old keys still lying around.
+function migratedBackend() {
+    const migrated = fakeBackend(legacyData());
+    createStorage(migrated).saveCharacters([rix, rixTabaxi], 'rix-tabaxi');
+    createStorage(migrated).saveSettings({ darkTheme: false, language: 'en' });
+    return migrated;
+}
+
+describe('old keys', () => {
+    it('are no longer read: nothing is migrated from them', () => {
+        const old = createStorage(fakeBackend(legacyData()));
+        expect(old.listCharacters()).toEqual([]);
+        expect(old.loadCharacters()).toBeNull();
+        expect(old.loadActiveCharacterId()).toBeNull();
+        expect(old.loadSettings()).toBeNull();
+        expect(old.getItem('activeTab')).toBeNull();
     });
 
-    it('makes a character available unchanged', () => {
-        expect(store.listCharacters()).toEqual([rix, rixTabaxi]);
-        expect(store.loadActiveCharacterId()).toBe('rix-tabaxi');
-        const data = legacyData();
-        const suffixes = Object.keys(data).filter(k => k.startsWith('rix-') && !k.startsWith('rix-tabaxi-'));
-        expect(suffixes.length).toBeGreaterThan(15);
-        suffixes.forEach(key => expect(store.getItem(key), key).toBe(data[key]));
-        expect(store.getItem('rix-tabaxi-hp')).toBe('99');
-        expect(store.getItem('rix-tabaxi-tab-order')).toBeNull();
-    });
-
-    it('moves global settings into the app document', () => {
-        expect(store.loadSettings()).toEqual({ darkTheme: false, language: 'en' });
-        expect(store.getItem('activeTab')).toBe('combat');
-        expect(store.getItem('skillsOnlyProficient')).toBe('true');
-        expect(doc(legacy, 'dnd:app').migratedAt).toBeTruthy();
-    });
-
-    it('keeps every legacy key', () => {
-        store.listCharacters();
-        Object.entries(legacyData()).forEach(([key, value]) => expect(legacy.getItem(key), key).toBe(value));
-    });
-
-    it('running it twice changes nothing', () => {
-        store.migrate();
-        const after = snapshot(legacy);
-        expect(store.migrate()).toBe(false);
-        expect(snapshot(legacy)).toBe(after);
-        const restarted = createStorage(legacy);
-        restarted.listCharacters();
-        expect(snapshot(legacy)).toBe(after);
-    });
-
-    it('does not read legacy keys again after migration', () => {
-        store.listCharacters();
-        legacy.setItem('rix-hp', '1');
-        const restarted = createStorage(legacy);
+    it('keep working data in the documents after the old keys change', () => {
+        const migrated = migratedBackend();
+        migrated.setItem('rix-hp', '1');
+        const restarted = createStorage(migrated);
         expect(restarted.getItem('rix-hp')).toBe('15');
+        expect(restarted.listCharacters()).toEqual([rix, rixTabaxi]);
+        expect(restarted.loadSettings()).toEqual({ darkTheme: false, language: 'en' });
     });
 
-    it('skips corrupt and unknown values and still starts', () => {
-        const broken = fakeBackend({
-            ...legacyData(),
-            'rix-hp': 'lots',
-            'rix-spells': '{not json',
-            'rix-inspiration-dm': 'maybe',
-            'rix-mystery-key': 'whatever'
-        });
-        const s = createStorage(broken);
-        expect(s.listCharacters()).toEqual([rix, rixTabaxi]);
-        expect(s.getItem('rix-hp')).toBeNull();
-        expect(s.getItem('rix-spells')).toBeNull();
-        expect(s.getItem('rix-inspiration-dm')).toBeNull();
-        expect(s.getItem('rix-mystery-key')).toBeNull(); // unknown: not copied
-        expect(broken.getItem('rix-mystery-key')).toBe('whatever'); // but left in place
-        expect(s.getItem('rix-money')).toBe(legacyData()['rix-money']);
-        expect(broken.getItem('rix-hp')).toBe('lots'); // legacy value untouched
+    it('findLegacyKeys lists them without deleting anything', () => {
+        const migrated = migratedBackend();
+        migrated.setItem('unrelated', 'x');
+        const before = snapshot(migrated);
+        const found = createStorage(migrated).findLegacyKeys();
+        expect(found).toEqual(expect.arrayContaining(['characters', 'appSettings', 'activeTab', 'rix-hp', 'rix-tabaxi-hp']));
+        expect(found).not.toContain('unrelated');
+        expect(found.some(key => key.startsWith('dnd:'))).toBe(false);
+        expect(snapshot(migrated)).toBe(before);
     });
 
-    it('a corrupt character list or settings value does not block startup', () => {
-        const broken = fakeBackend({ characters: '[[[', appSettings: '{', 'rix-hp': '15' });
-        const s = createStorage(broken);
-        expect(s.loadCharacters()).toBeNull();
-        expect(s.loadSettings()).toBeNull();
-        expect(broken.getItem('rix-hp')).toBe('15');
+    it('deleteLegacyKeys removes only them and leaves the documents intact', () => {
+        const migrated = migratedBackend();
+        migrated.setItem('unrelated', 'x');
+        const store = createStorage(migrated);
+        const count = store.findLegacyKeys().length;
+        expect(count).toBeGreaterThan(20);
+        expect(store.deleteLegacyKeys()).toBe(count);
+        expect(store.findLegacyKeys()).toEqual([]);
+        expect(store.deleteLegacyKeys()).toBe(0);
+        expect([...migrated.map.keys()].sort()).toEqual(['dnd:app', 'dnd:character:rix', 'dnd:character:rix-tabaxi', 'unrelated']);
+        const restarted = createStorage(migrated);
+        expect(restarted.listCharacters()).toEqual([rix, rixTabaxi]);
+        expect(restarted.getItem('rix-hp')).toBe('15');
+        expect(restarted.getItem('rix-tabaxi-hp')).toBe('99');
+        expect(restarted.loadSettings()).toEqual({ darkTheme: false, language: 'en' });
     });
 
-    it('skips list entries without an id', () => {
-        const odd = fakeBackend({ characters: JSON.stringify([null, { name: 'x' }, rix]) });
-        expect(createStorage(odd).listCharacters()).toEqual([rix]);
-    });
-
-    it('a fresh install migrates to an empty app document', () => {
-        const fresh = fakeBackend();
-        const s = createStorage(fresh);
-        expect(s.loadCharacters()).toBeNull();
-        expect(doc(fresh, 'dnd:app').characterIds).toEqual([]);
-    });
-});
-
-describe('recoverFromLegacy', () => {
-    let legacy;
-    beforeEach(() => {
-        legacy = fakeBackend({ ...legacyData(), 'rix-events': JSON.stringify([{ id: 1, name: 'a' }]), 'rix-journal': JSON.stringify([{ id: 10, text: 'x' }]) });
-        store = createStorage(legacy);
-        store.listCharacters(); // migrate
-    });
-
-    it('does nothing when the document already has everything', () => {
-        const before = snapshot(legacy);
-        expect(store.recoverFromLegacy()).toEqual([
-            { id: 'rix', suffix: 'events', added: 0 },
-            { id: 'rix', suffix: 'journal', added: 0 }
-        ]);
-        expect(snapshot(legacy)).toBe(before);
-    });
-
-    it('adds entries that were written to legacy keys after the migration', () => {
-        legacy.setItem('rix-events', JSON.stringify([{ id: 1, name: 'a' }, { id: 2, name: 'late' }]));
-        legacy.setItem('rix-journal', JSON.stringify([{ id: 10, text: 'x' }, { id: 11, text: 'late' }, { id: 12, text: 'later' }]));
-        const report = store.recoverFromLegacy();
-        expect(report.map(r => r.added)).toEqual([1, 2]);
-        expect(JSON.parse(store.getItem('rix-events')).map(e => e.id)).toEqual([1, 2]);
-        expect(JSON.parse(store.getItem('rix-journal')).map(e => e.id)).toEqual([10, 11, 12]);
-    });
-
-    it('is idempotent and keeps entries added in the new build', () => {
-        store.setItem('rix-events', JSON.stringify([{ id: 1, name: 'a' }, { id: 5, name: 'new build' }]));
-        legacy.setItem('rix-events', JSON.stringify([{ id: 1, name: 'a' }, { id: 2, name: 'late' }]));
-        store.recoverFromLegacy();
-        const after = snapshot(legacy);
-        store.recoverFromLegacy();
-        expect(snapshot(legacy)).toBe(after);
-        expect(JSON.parse(store.getItem('rix-events')).map(e => e.id)).toEqual([1, 5, 2]);
-    });
-
-    it('fills in a list that is missing from the document', () => {
-        store.removeItem('rix-events');
-        legacy.setItem('rix-events', JSON.stringify([{ id: 3 }]));
-        expect(store.recoverFromLegacy(['events'])).toEqual([{ id: 'rix', suffix: 'events', added: 1 }]);
-        expect(JSON.parse(store.getItem('rix-events'))).toEqual([{ id: 3 }]);
-    });
-
-    it('skips a corrupt legacy value and leaves the legacy keys alone', () => {
-        legacy.setItem('rix-events', '[{oops');
-        expect(store.recoverFromLegacy(['events'])).toEqual([{ id: 'rix', suffix: 'events', skipped: 'corrupt' }]);
-        expect(JSON.parse(store.getItem('rix-events'))).toEqual([{ id: 1, name: 'a' }]);
-        expect(legacy.getItem('rix-events')).toBe('[{oops');
-    });
-
-    it('does not mix up characters whose ids share a prefix', () => {
-        legacy.setItem('rix-tabaxi-events', JSON.stringify([{ id: 77 }]));
-        store.recoverFromLegacy(['events']);
-        expect(JSON.parse(store.getItem('rix-events')).map(e => e.id)).toEqual([1]);
-        expect(JSON.parse(store.getItem('rix-tabaxi-events')).map(e => e.id)).toEqual([77]);
+    it('keys staged for a character that is still being created are not touched', () => {
+        const migrated = migratedBackend();
+        migrated.setItem('new-hero-hp', '8');
+        const store = createStorage(migrated);
+        expect(store.findLegacyKeys()).not.toContain('new-hero-hp');
+        store.deleteLegacyKeys();
+        expect(migrated.getItem('new-hero-hp')).toBe('8');
     });
 });
 
 describe('export / import', () => {
     beforeEach(() => {
-        store = createStorage(fakeBackend(legacyData()));
+        store = createStorage(migratedBackend());
     });
 
     it('returns null for an unknown character', () => {
         expect(store.exportCharacter('nope')).toBeNull();
     });
 
-    it('exports a migrated character with its own data only', () => {
+    it('exports a character with its own data only', () => {
         const payload = store.exportCharacter('rix');
         expect(payload.format).toBe('dnd-character-sheet');
         expect(payload.character).toEqual(rix);
@@ -327,7 +247,7 @@ describe('export / import', () => {
         expect(other.exportCharacter('rix').data).toEqual(payload.data);
     });
 
-    it('accepts a file exported before the migration', () => {
+    it('accepts a file exported before the versioned documents', () => {
         const preMigration = {
             format: 'dnd-character-sheet',
             schemaVersion: 1,

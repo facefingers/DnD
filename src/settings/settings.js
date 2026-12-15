@@ -1,6 +1,6 @@
 import { applyTabPreferences } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
-import { applyLocale, normalizeLocale, setLocale } from '../i18n/i18n.js';
+import { applyLocale, normalizeLocale, setLocale, t } from '../i18n/i18n.js';
 import { reloadCatalogs } from '../data/catalog/active-catalogs.js';
 
 // Настройки приложения
@@ -119,4 +119,16 @@ function updateTabVisibility(tabId, isVisible) {
     applyAppSettings();
 }
 
-export { appSettings, closeSettingsModal, loadAppSettings, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility };
+// One-time, explicit removal of the keys the app wrote before the versioned documents (ADR-0001).
+function deleteLegacyStorage() {
+    const count = storage.findLegacyKeys().length;
+    if (!count) {
+        alert(t('settings.legacy.none'));
+        return;
+    }
+    if (!confirm(t('settings.legacy.confirm', { count }))) return;
+    alert(t('settings.legacy.done', { count: storage.deleteLegacyKeys() }));
+}
+
+
+export { appSettings, closeSettingsModal, deleteLegacyStorage, loadAppSettings, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility };

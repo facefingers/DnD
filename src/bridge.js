@@ -5,12 +5,12 @@ import { applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacte
 import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } from './characters/character-transfer.js';
 import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
-import { addEvent, advanceEventDay, deleteEvent, recoverLegacyJournal, toggleEventForm } from './journal/events.js';
+import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
 import { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal } from './money/money.js';
 import { longRest, shortRest } from './rest/rest.js';
 import { rollSneakAttack } from './rolls/rolls.js';
-import { closeSettingsModal, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility } from './settings/settings.js';
+import { closeSettingsModal, deleteLegacyStorage, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility } from './settings/settings.js';
 import { addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, toggleSkillsFilter } from './sheet/sheet.js';
 import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './spells/custom-content.js';
 import { rollSpell } from './spells/spells.js';
@@ -63,7 +63,6 @@ Object.assign(window, {
   openSettingsModal,
   openSkillBonusModal,
   openStatsModal,
-  recoverLegacyJournal,
   renderStartingSpellOptions,
   renderTrainingModal,
   rollSneakAttack,

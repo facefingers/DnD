@@ -122,15 +122,6 @@ function deleteEvent(eventId) {
 }
 
 
-// Разовое восстановление событий и дневника из старых ключей, если после миграции их дописывала старая версия.
-function recoverLegacyJournal() {
-    const report = storage.recoverFromLegacy(['events', 'journal']);
-    const added = report.reduce((sum, r) => sum + (r.added || 0), 0);
-    const corrupt = report.filter(r => r.skipped).length;
-    alert(t('journal.events.recovered', { added }) + (corrupt ? t('journal.events.recoveredSkipped', { corrupt }) : ''));
-    if (added) location.reload();
-}
-
-export { addEvent, advanceEventDay, deleteEvent, getEvents, renderEvents, toggleEventForm, recoverLegacyJournal };
+export { addEvent, advanceEventDay, deleteEvent, getEvents, renderEvents, toggleEventForm };
 
 onLocaleChange(() => { if (activeCharacterId) renderEvents(); });

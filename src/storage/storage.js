@@ -4,17 +4,16 @@ import { t } from '../i18n/i18n.js';
 // Единственное место, которое обращается к браузерному хранилищу (localStorage). См. ADR-0001.
 //
 // Формат: по одному версионному JSON-документу на персонажа (`dnd:character:<id>`) и один документ
-// приложения (`dnd:app`). Старые ключи (`characters`, `${id}-hp`, ...) при миграции копируются и НЕ
-// удаляются — их уберёт один из следующих релизов. Хранилище подставляется снаружи (в тестах — подделка).
+// приложения (`dnd:app`). Старые ключи (`characters`, `${id}-hp`, ...) приложение больше не читает;
+// удалить их можно только явно: findLegacyKeys / deleteLegacyKeys. Хранилище подставляется снаружи
+// (в тестах — подделка).
 
 const APP_DOC_KEY = 'dnd:app';
 const CHARACTER_DOC_PREFIX = 'dnd:character:';
 const DOC_SCHEMA_VERSION = 1;
 
-// Старые ключи верхнего уровня
-const LEGACY_CHARACTERS_KEY = 'characters';
-const LEGACY_ACTIVE_CHARACTER_KEY = 'activeCharacterId';
-const LEGACY_SETTINGS_KEY = 'appSettings';
+// Старые ключи верхнего уровня (их больше никто не читает; нужны только для явной очистки)
+const LEGACY_TOP_LEVEL_KEYS = ['characters', 'activeCharacterId', 'appSettings', 'activeTab', 'skillsOnlyProficient'];
 
 // Глобальные строковые значения, которые живут в документе приложения.
 const APP_GLOBAL_KEYS = ['activeTab', 'skillsOnlyProficient'];
@@ -22,8 +21,8 @@ const APP_GLOBAL_KEYS = ['activeTab', 'skillsOnlyProficient'];
 const CHARACTER_EXPORT_FORMAT = 'dnd-character-sheet';
 const CHARACTER_EXPORT_SCHEMA_VERSION = 1;
 
-// Какие данные персонажа мы знаем и как проверяем значение при миграции.
-// Неизвестные и повреждённые значения пропускаются (старые ключи при этом остаются на месте).
+// Какие данные персонажа мы знаем и как проверяем значение, которое мастер персонажа положил в
+// временные ключи нового персонажа. Неизвестные и повреждённые значения пропускаются.
 const isJson = v => { try { JSON.parse(v); return true; } catch (e) { return false; } };
 const isInt = v => /^-?\d+$/.test(String(v).trim());
 const KNOWN_CHARACTER_DATA = [
@@ -66,9 +65,9 @@ function createStorage(backend) {
         characterIds.add(doc.id);
     };
 
-    // Ключи `${id}-...` в старом формате, принадлежащие персонажу. Если id одного персонажа — префикс
+    // Временные ключи `${id}-...` нового персонажа, пока для него нет документа. Если id одного персонажа — префикс
     // id другого (rix / rix-tabaxi), чужие ключи исключаются.
-    function legacyKeysOf(id, allIds) {
+    function stagedKeysOf(id, allIds) {
         const prefix = `${id}-`;
         const longer = allIds.filter(other => other !== id && other.startsWith(prefix)).map(other => `${other}-`);
         const result = {};
@@ -81,54 +80,13 @@ function createStorage(backend) {
         return result;
     }
 
-    // Копирует известные, не повреждённые старые значения персонажа в его документ.
+    // Копирует известные, не повреждённые временные значения персонажа в его документ.
     function buildCharacterDoc(character, allIds) {
         const data = {};
-        Object.entries(legacyKeysOf(character.id, allIds)).forEach(([suffix, value]) => {
+        Object.entries(stagedKeysOf(character.id, allIds)).forEach(([suffix, value]) => {
             if (isValidCharacterValue(suffix, value)) data[suffix] = value;
         });
         return { schemaVersion: DOC_SCHEMA_VERSION, id: character.id, character, data };
-    }
-
-    const isCharacterEntry = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id;
-
-    // --- Миграция: копирование старых ключей в документы ---
-
-    // Безопасно вызывать сколько угодно раз: после первого запуска в документе приложения лежит migratedAt.
-    function migrate() {
-        const existing = readApp();
-        if (existing && existing.migratedAt) return false;
-
-        let legacyList = [];
-        try {
-            const parsed = JSON.parse(backend.getItem(LEGACY_CHARACTERS_KEY));
-            if (Array.isArray(parsed)) legacyList = parsed.filter(isCharacterEntry);
-        } catch (e) { /* список повреждён или отсутствует — пропускаем */ }
-        const allIds = legacyList.map(c => c.id);
-
-        legacyList.forEach(character => {
-            if (!readCharacter(character.id)) writeCharacter(buildCharacterDoc(character, allIds));
-            else characterIds.add(character.id);
-        });
-
-        const app = {
-            schemaVersion: DOC_SCHEMA_VERSION,
-            migratedAt: new Date().toISOString(),
-            characterIds: [...new Set(allIds)],
-            activeCharacterId: backend.getItem(LEGACY_ACTIVE_CHARACTER_KEY) || null,
-            appSettings: null,
-            globals: {}
-        };
-        try {
-            const settings = JSON.parse(backend.getItem(LEGACY_SETTINGS_KEY));
-            if (settings && typeof settings === 'object') app.appSettings = settings;
-        } catch (e) { /* пропускаем */ }
-        APP_GLOBAL_KEYS.forEach(key => {
-            const value = backend.getItem(key);
-            if (value !== null) app.globals[key] = value;
-        });
-        writeApp(app); // маркер пишется последним: прерванная миграция просто повторится
-        return true;
     }
 
     function boot() {
@@ -138,7 +96,6 @@ function createStorage(backend) {
             const key = backend.key(i);
             if (key.startsWith(CHARACTER_DOC_PREFIX)) characterIds.add(key.slice(CHARACTER_DOC_PREFIX.length));
         }
-        migrate();
     }
 
     // Приложение с повреждённым документом приложения остаётся рабочим: берём пустой.
@@ -146,7 +103,7 @@ function createStorage(backend) {
         boot();
         let doc = readApp();
         if (!doc) {
-            doc = { schemaVersion: DOC_SCHEMA_VERSION, migratedAt: new Date().toISOString(), characterIds: [], activeCharacterId: null, appSettings: null, globals: {} };
+            doc = { schemaVersion: DOC_SCHEMA_VERSION, characterIds: [], activeCharacterId: null, appSettings: null, globals: {} };
             writeApp(doc);
         }
         doc.characterIds = Array.isArray(doc.characterIds) ? doc.characterIds : [];
@@ -194,7 +151,7 @@ function createStorage(backend) {
                 return;
             }
         }
-        // Персонаж ещё не в списке (его создают): значения лежат в старых ключах и подхватятся в saveCharacters.
+        // Персонаж ещё не в списке (его создают): значения лежат во временных ключах и подхватятся в saveCharacters.
         backend.setItem(key, text);
     }
 
@@ -232,7 +189,7 @@ function createStorage(backend) {
     }
 
     // Записывает список персонажей (и активного, если передан). Новым персонажам заводится документ,
-    // в который копируются их значения из старых ключей (так их создаёт мастер персонажа).
+    // в который копируются их значения из временных ключей (так их создаёт мастер персонажа).
     function saveCharacters(characters, activeCharacterId) {
         const doc = app();
         const allIds = characters.map(c => c.id);
@@ -250,7 +207,7 @@ function createStorage(backend) {
         writeApp(doc);
     }
 
-    // Убирает персонажа из списка. Его документ остаётся (как раньше оставались его ключи).
+    // Убирает персонажа из списка. Его документ остаётся.
     function deleteCharacter(id) {
         const doc = app();
         doc.characterIds = doc.characterIds.filter(existing => existing !== id);
@@ -258,38 +215,25 @@ function createStorage(backend) {
         return listCharacters();
     }
 
-    // --- Повторное копирование из старых ключей ---
+    // --- Явная очистка старых ключей ---
 
-    // Для случая, когда после миграции данные дописывались в старые ключи (например, старой версией
-    // приложения). Для каждого персонажа добавляет в документ записи из старого ключа, которых там
-    // ещё нет (сравнение по id записи). Ничего не удаляет и не меняет в старых ключах.
-    // Возвращает отчёт: [{ id, suffix, added } | { id, suffix, skipped }].
-    function recoverFromLegacy(suffixes = ['events', 'journal']) {
-        const report = [];
-        app().characterIds.forEach(id => {
-            const charDoc = readCharacter(id);
-            if (!charDoc) return;
-            suffixes.forEach(suffix => {
-                const raw = backend.getItem(`${id}-${suffix}`);
-                if (raw === null) return;
-                let legacyItems;
-                try { legacyItems = JSON.parse(raw); } catch (e) { legacyItems = null; }
-                if (!Array.isArray(legacyItems)) { report.push({ id, suffix, skipped: 'corrupt' }); return; }
-                charDoc.data = charDoc.data || {};
-                let current = [];
-                try { current = JSON.parse(charDoc.data[suffix] ?? '[]'); } catch (e) { current = []; }
-                if (!Array.isArray(current)) current = [];
-                const keyOf = item => (item && typeof item === 'object' && 'id' in item ? `id:${item.id}` : JSON.stringify(item));
-                const have = new Set(current.map(keyOf));
-                const missing = legacyItems.filter(item => !have.has(keyOf(item)));
-                if (missing.length) {
-                    charDoc.data[suffix] = JSON.stringify([...current, ...missing]);
-                    writeCharacter(charDoc);
-                }
-                report.push({ id, suffix, added: missing.length });
-            });
-        });
-        return report;
+    // Старые ключи в хранилище: верхнего уровня и `${id}-...` известных персонажей. Только читает.
+    function findLegacyKeys() {
+        boot();
+        const keys = [];
+        for (let i = 0; i < backend.length; i++) {
+            const key = backend.key(i);
+            if (key.startsWith('dnd:')) continue;
+            if (LEGACY_TOP_LEVEL_KEYS.includes(key) || resolveCharacterKey(key)) keys.push(key);
+        }
+        return keys;
+    }
+
+    // Удаляет старые ключи. Вызывать только по явному действию владельца. Возвращает число удалённых.
+    function deleteLegacyKeys() {
+        const keys = findLegacyKeys();
+        keys.forEach(key => backend.removeItem(key));
+        return keys.length;
     }
 
     // --- Настройки приложения ---
@@ -318,7 +262,7 @@ function createStorage(backend) {
     }
 
     // Собирает документ экспорта для персонажа из списка или null, если такого нет.
-    // Формат файла прежний, поэтому файлы, выгруженные до миграции, по-прежнему импортируются.
+    // Формат файла прежний, поэтому файлы, выгруженные до перехода на документы, по-прежнему импортируются.
     function exportCharacter(id) {
         const char = listCharacters().find(c => c.id === id);
         if (!char) return null;
@@ -346,8 +290,8 @@ function createStorage(backend) {
         getItem, setItem, removeItem,
         loadCharacters, listCharacters, loadActiveCharacterId, saveCharacters, deleteCharacter,
         loadSettings, saveSettings,
-        exportCharacter, importCharacter, recoverFromLegacy,
-        migrate: () => { boot(); return migrate(); }
+        exportCharacter, importCharacter,
+        findLegacyKeys, deleteLegacyKeys
     };
 }
 
