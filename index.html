@@ -884,6 +884,8 @@
                 <div class="modal-body">
                     <div id="characters-list"></div>
                     <button class="btn-save full-width" onclick="openCharacterCreator()">+ Создать нового персонажа</button>
+                    <button class="btn-save full-width" onclick="triggerCharacterImport()">Импорт персонажа из файла</button>
+                    <input type="file" id="character-import-input" accept=".json,application/json" hidden onchange="handleCharacterImportFile(this)">
                 </div>
             </div>
         </div>
@@ -1547,6 +1549,7 @@
     <script src="/legacy/script.js"></script>
     <script src="/legacy/journal.js"></script>
     <script src="/legacy/custom-content.js"></script>
+    <script src="/legacy/character-transfer.js"></script>
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>

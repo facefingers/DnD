@@ -2496,6 +2496,7 @@ function renderCharacterList() {
                 <h4>${char.name}</h4>
                 <p>${getRaceName(char.race, char.edition)} ${getClassName(char.class)} ${char.level} ур. · 5e ${char.edition || '2014'}</p>
             </div>
+            <button class="character-export" title="Экспорт в JSON" aria-label="Экспорт в JSON" onclick="event.stopPropagation(); exportCharacter('${char.id}')">⭳</button>
             <button class="character-delete" onclick="event.stopPropagation(); deleteCharacter('${char.id}')">×</button>
         `;
 
