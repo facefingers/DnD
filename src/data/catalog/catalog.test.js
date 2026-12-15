@@ -39,9 +39,9 @@ describe('loadCatalog', () => {
         }
     }
 
-    it('serves Russian when the requested Locale has no catalog yet', async () => {
-        expect(resolveLocale('2014', 'en')).toBe('ru');
-        expect(await loadCatalog('2014', 'en')).toBe(await loadCatalog('2014', 'ru'));
+    it('serves Russian when the requested Locale has no catalog', async () => {
+        expect(resolveLocale('2014', 'de')).toBe('ru');
+        expect(await loadCatalog('2014', 'de')).toBe(await loadCatalog('2014', 'ru'));
     });
 
     it('loads each combination once', async () => {
@@ -80,6 +80,61 @@ describe('English 2024 catalog', () => {
         for (const classIndex of Object.keys(ru.spells)) {
             expect(idsOf(en.spells[classIndex])).toEqual(idsOf(ru.spells[classIndex]));
             expect(en.spells[classIndex].map(s => s.level)).toEqual(ru.spells[classIndex].map(s => s.level));
+        }
+    });
+});
+
+describe('English 2014 catalog', () => {
+    const idsOf = list => list.map(entry => entry.index);
+    const cyrillic = /[А-Яа-яЁё]/;
+    const strings = value => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
+    // The values the app computes with (numbers and ids), not the text it shows.
+    const neutral = value => JSON.parse(JSON.stringify(value, (key, v) => (typeof v === 'string' ? undefined : v)));
+
+    it('is available alongside Russian', () => {
+        expect(availableLocales('2014').sort()).toEqual(['en', 'ru']);
+    });
+
+    it('has no Russian text left in the locally authored data', async () => {
+        const { classes, races, backgrounds, alignments } = await loadCatalog('2014', 'en');
+        expect(strings([classes, races, backgrounds, alignments]).filter(text => cyrillic.test(text))).toEqual([]);
+    });
+
+    it('has an English entry for every Russian class, species, subspecies, background and alignment (parity)', async () => {
+        const en = await loadCatalog('2014', 'en');
+        const ru = await loadCatalog('2014', 'ru');
+        expect(Object.keys(en.classes)).toEqual(Object.keys(ru.classes));
+        expect(Object.keys(en.races)).toEqual(Object.keys(ru.races));
+        for (const id of Object.keys(ru.races)) {
+            expect(Object.keys(en.races[id].subraces || {})).toEqual(Object.keys(ru.races[id].subraces || {}));
+        }
+        expect(Object.keys(en.backgrounds)).toEqual(Object.keys(ru.backgrounds));
+        expect(Object.keys(en.alignments)).toEqual(Object.keys(ru.alignments));
+        expect(Object.keys(en.spells)).toEqual(Object.keys(ru.spells));
+        for (const classIndex of Object.keys(ru.spells)) {
+            expect(idsOf(en.spells[classIndex])).toEqual(idsOf(ru.spells[classIndex]));
+            expect(en.spells[classIndex].map(s => s.level)).toEqual(ru.spells[classIndex].map(s => s.level));
+        }
+    });
+
+    it('keeps every number the app computes with identical to the Russian data', async () => {
+        const en = await loadCatalog('2014', 'en');
+        const ru = await loadCatalog('2014', 'ru');
+        for (const key of ['classes', 'races', 'backgrounds']) {
+            expect(neutral(en[key])).toEqual(neutral(ru[key]));
+        }
+    });
+
+    it('has the same number of features, languages and equipment lines as Russian', async () => {
+        const en = await loadCatalog('2014', 'en');
+        const ru = await loadCatalog('2014', 'ru');
+        for (const id of Object.keys(ru.races)) {
+            expect(en.races[id].features.length).toBe(ru.races[id].features.length);
+            expect(en.races[id].languages.length).toBe(ru.races[id].languages.length);
+        }
+        for (const id of Object.keys(ru.backgrounds)) {
+            expect(en.backgrounds[id].equipment.length).toBe(ru.backgrounds[id].equipment.length);
+            expect(en.backgrounds[id].skillProficiencies.length).toBe(ru.backgrounds[id].skillProficiencies.length);
         }
     });
 });

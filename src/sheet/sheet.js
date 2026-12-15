@@ -1,7 +1,7 @@
 import { applyPinnedVisibility } from '../characters/pinned-content.js';
 import { activeCharacterId, character, characters, saveCharacters } from '../characters/characters.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
-import { classData } from '../data/catalog/active-catalogs.js';
+import { classData, classRules } from '../data/catalog/active-catalogs.js';
 import { rules2024Species } from '../character-creator/character-creator.js';
 import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
@@ -469,7 +469,7 @@ function fitMobileCharacterName() {
 // Спасброски, которыми владеет персонаж (по классу)
 function getSaveProficiencies() {
     const map = { 'Сила': 'str', 'Ловкость': 'dex', 'Телосложение': 'con', 'Интеллект': 'int', 'Мудрость': 'wis', 'Харизма': 'cha' };
-    const info = (typeof classData !== 'undefined') ? classData[character.class] : null;
+    const info = classRules[character.class];
     if (!info) return ['dex', 'int'];
     return info.savingThrows.map(n => map[n]).filter(Boolean);
 }
@@ -637,7 +637,7 @@ function getWeaponProficiencyStatus(item) {
     const martialName = [...MARTIAL_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
     const proficiencyKey = simpleName || martialName || name;
     const group = simpleName ? 'simple' : martialName ? 'martial' : null;
-    const proficiencies = classData?.[character.class]?.weaponProficiency || [];
+    const proficiencies = classRules[character.class]?.weaponProficiency || [];
     const normalized = proficiencies.map(weaponNameKey);
     const specificAliases = (WEAPON_PROFICIENCY_ALIASES[proficiencyKey] || []).map(weaponNameKey);
     const specificMatch = specificAliases.some(alias => normalized.includes(alias));
