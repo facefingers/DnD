@@ -93,7 +93,8 @@ function deleteCharacter(charId) {
 
     if (!confirm('Удалить персонажа?')) return;
 
-    characters = storage.deleteCharacter(charId);
+    characters = characters.filter(c => c.id !== charId);
+    storage.deleteCharacter(charId);
 
     if (activeCharacterId === charId) {
         switchCharacter(characters[0].id);
