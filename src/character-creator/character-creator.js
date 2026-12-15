@@ -1,4 +1,4 @@
-import { abilityShort, skills } from '../sheet/sheet.js';
+import { abilityShort, skillLabel, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
 import { characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
@@ -267,10 +267,10 @@ function renderClassSkillOptions() {
     [...wizardSelectedClassSkills].forEach(skill => { if (!eligible.includes(SKILL_LABELS_EN[skill])) wizardSelectedClassSkills.delete(skill); });
     const hint = document.getElementById('skill-choice-hint');
     if (hint) hint.textContent = backgroundSkills.length
-        ? t('creator.skills.hintWithBackground', { count, skills: backgroundSkills.join(', ') })
+        ? t('creator.skills.hintWithBackground', { count, skills: backgroundSkills.map(skillLabel).join(', ') })
         : t('creator.skills.hint', { count });
     container.innerHTML = skills.filter(s => eligible.includes(SKILL_LABELS_EN[s.name]) && !backgroundSet.has(s.name)).map(skill => `
-        <label class="class-skill-option"><input type="checkbox" value="${skill.name}" ${wizardSelectedClassSkills.has(skill.name) ? 'checked' : ''} onchange="toggleClassSkill(this)"><span>${skill.name}</span><small>${abilityShort[skill.ability]}</small></label>
+        <label class="class-skill-option"><input type="checkbox" value="${skill.name}" ${wizardSelectedClassSkills.has(skill.name) ? 'checked' : ''} onchange="toggleClassSkill(this)"><span>${skillLabel(skill.name)}</span><small>${abilityShort[skill.ability]}</small></label>
     `).join('');
 }
 
@@ -600,7 +600,7 @@ function updateBackgroundInfo() {
     let info = `
         <h4>${bg.name}</h4>
         <p><em>${bg.description}</em></p>
-        <p>${t('creator.background.skills', { skills: bg.skillProficiencies.join(', ') })}</p>
+        <p>${t('creator.background.skills', { skills: bg.skillProficiencies.map(skillLabel).join(', ') })}</p>
         ${bg.toolProficiencies.length > 0 ? `<p>${t('creator.background.tools', { tools: bg.toolProficiencies.join(', ') })}</p>` : ''}
         ${bg.languages > 0 ? `<p>${t('creator.background.languages', { count: bg.languages })}</p>` : ''}
         <p>${t('creator.background.feature', { name: bg.feature.name, description: bg.feature.description })}</p>
@@ -1131,7 +1131,7 @@ function renderCharacterSummary() {
     const summary = document.getElementById('character-summary');
     const abilitiesText = [['str', finalStr, str], ['dex', finalDex, dex], ['con', finalCon, con], ['int', finalInt, int], ['wis', finalWis, wis], ['cha', finalCha, cha]]
         .map(([key, final, base]) => `${abilityShortName(key)} ${final} (${base})`).join(', ');
-    const skillsText = [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []), ...wizardSelectedClassSkills])].join(', ') || '—';
+    const skillsText = [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []), ...wizardSelectedClassSkills])].map(skillLabel).join(', ') || '—';
     const equipmentText = document.querySelector('input[name="starting-equipment"]:checked')?.value === 'empty' ? t('creator.summary.emptyInventory') : document.getElementById('starting-equipment-text').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(', ') || '—';
     const spellsText = parseStartingSpellEntries().map(spell => `${spell.level === 0 ? t('creator.spells.cantripPrefix') : ''}${spell.name}`).join(', ') || '—';
     summary.innerHTML = `
@@ -1411,7 +1411,7 @@ function createNewCharacter() {
     }
 
     // Навыки от происхождения
-    const bgSkills = background.skillProficiencies.join(', ');
+    const bgSkills = background.skillProficiencies.map(skillLabel).join(', ');
     notes.push({
         text: t('creator.note.backgroundSkills', { name: background.name, skills: bgSkills }),
         timestamp: Date.now() + 3
@@ -1425,7 +1425,7 @@ function createNewCharacter() {
         });
     }
     if (wizardSelectedClassSkills.size) {
-        notes.push({ text: t('creator.note.classSkills', { skills: [...wizardSelectedClassSkills].join(', ') }), timestamp: Date.now() + 9 });
+        notes.push({ text: t('creator.note.classSkills', { skills: [...wizardSelectedClassSkills].map(skillLabel).join(', ') }), timestamp: Date.now() + 9 });
     }
     if (newChar.startingSpells.length) {
         notes.push({ text: t('creator.note.startingSpells', { spells: parseStartingSpellEntries().map(spell => `${spell.level === 0 ? t('creator.spells.cantripPrefix') : ''}${spell.name}`).join(', ') }), timestamp: Date.now() + 10 });
