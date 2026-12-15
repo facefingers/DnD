@@ -1095,6 +1095,7 @@ body {
     opacity: 0.8;
 }
 
+.character-export,
 .character-delete {
     background: rgba(255, 255, 255, 0.2);
     border: none;
@@ -1109,6 +1110,11 @@ body {
     justify-content: center;
 }
 
+.character-export {
+    margin-right: 0.5rem;
+}
+
+.character-export:hover,
 .character-delete:hover {
     background: rgba(255, 255, 255, 0.3);
 }
