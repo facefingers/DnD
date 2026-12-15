@@ -8,6 +8,7 @@ import { renderEvents } from '../journal/events.js';
 import { RULES_2024_RU } from '../character-creator/character-creator.js';
 import { RULES_2024, catalogLocales, races as catalogRaces } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
+import { onLocaleChange, t } from '../i18n/i18n.js';
 
 
 // Система персонажей
@@ -88,11 +89,11 @@ function switchCharacter(charId) {
 
 function deleteCharacter(charId) {
     if (characters.length === 1) {
-        alert('Нельзя удалить единственного персонажа');
+        alert(t('characters.list.cannotDeleteLast'));
         return;
     }
 
-    if (!confirm('Удалить персонажа?')) return;
+    if (!confirm(t('characters.list.confirmDelete'))) return;
 
     characters = characters.filter(c => c.id !== charId);
     storage.deleteCharacter(charId);
@@ -130,9 +131,9 @@ function renderCharacterList() {
         div.innerHTML = `
             <div class="character-info">
                 <h4>${char.name}</h4>
-                <p>${getRaceName(char.race, char.edition)} ${getClassName(char.class)} ${char.level} ур. · 5e ${char.edition || '2014'}</p>
+                <p>${getRaceName(char.race, char.edition)} ${getClassName(char.class)} ${t('characters.list.levelEdition', { level: char.level, edition: char.edition || '2014' })}</p>
             </div>
-            <button class="character-export" title="Экспорт в JSON" aria-label="Экспорт в JSON" onclick="event.stopPropagation(); exportCharacter('${char.id}')">⭳</button>
+            <button class="character-export" title="${t('characters.list.exportJson')}" aria-label="${t('characters.list.exportJson')}" onclick="event.stopPropagation(); exportCharacter('${char.id}')">⭳</button>
             <button class="character-delete" onclick="event.stopPropagation(); deleteCharacter('${char.id}')">×</button>
         `;
 
@@ -161,21 +162,19 @@ function getRaceName(race, edition = '2014') {
 
 
 function getClassName(cls) {
-    const classes = {
-        rogue: 'Разбойник',
-        fighter: 'Воин',
-        wizard: 'Волшебник',
-        cleric: 'Жрец',
-        ranger: 'Следопыт',
-        paladin: 'Паладин',
-        bard: 'Бард'
-    };
-    return classes[cls] || cls;
+    const key = `characters.class.${cls}`;
+    const name = t(key);
+    return name === key ? cls : name;
 }
 
 export { activeCharacterId, character, characters, closeCharacterList, deleteCharacter, generateCharacterId, getActiveCharacter, loadCharacters, openCharacterList, saveCharacters, switchCharacter };
 
 // The species names in the list come from the catalog, so redraw it when the catalogs change.
 document.addEventListener('catalogs-changed', () => {
+    if (document.getElementById('characters-list')) renderCharacterList();
+});
+
+// The labels in the list are built in JS, so redraw it when the Locale changes too.
+onLocaleChange(() => {
     if (document.getElementById('characters-list')) renderCharacterList();
 });

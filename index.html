@@ -263,109 +263,109 @@
                 <div class="weapon-proficiency-summary" id="weapon-proficiency-summary">
                     <span class="weapon-proficiency-icon" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="m5 19 9-9M8 5l11 11M5 8l3-3 11 11-3 3L5 8Z"/><path d="m3 21 3-3"/></svg></span>
                     <div class="weapon-proficiency-content">
-                        <div class="weapon-proficiency-heading"><strong>Владение оружием</strong><span>ПО КЛАССУ</span></div>
+                        <div class="weapon-proficiency-heading"><strong data-i18n="combat.proficiency.heading">Владение оружием</strong><span data-i18n="combat.proficiency.byClass">ПО КЛАССУ</span></div>
                         <div class="weapon-proficiency-list" id="weapon-proficiency-list"></div>
                     </div>
                 </div>
                 <div class="combat-weapons">
-                    <h2 class="section-title">Атаки</h2>
+                    <h2 class="section-title" data-i18n="combat.attacks">Атаки</h2>
                     <div id="weapon-attacks-container" class="sortable-card-group weapon-attacks-list" data-sortable-group="combat-weapons"></div>
                 </div>
 
                 <!--pinned:combat-actions-->
 
                 <!-- Памятка боя -->
-                <h2 class="section-title">Памятка боя</h2>
+                <h2 class="section-title" data-i18n="combat.guide.title">Памятка боя</h2>
 
                 <div class="combat-guide sortable-card-group" data-sortable-group="combat-guide">
                     <div class="combat-phase">
-                        <h3 class="combat-phase-title"><span class="combat-step-number">1</span> Инициатива</h3>
-                        <p class="combat-desc">В начале боя все бросают к20 + модификатор Ловкости (<span id="init-bonus-guide">+3</span>). Ходите по очереди от большего к меньшему.</p>
+                        <h3 class="combat-phase-title"><span class="combat-step-number">1</span> <span data-i18n="combat.guide.initiative.title">Инициатива</span></h3>
+                        <p class="combat-desc"><span data-i18n="combat.guide.initiative.before">В начале боя все бросают к20 + модификатор Ловкости (</span><span id="init-bonus-guide">+3</span><span data-i18n="combat.guide.initiative.after">). Ходите по очереди от большего к меньшему.</span></p>
                     </div>
 
                     <div class="combat-phase">
-                        <h3 class="combat-phase-title"><span class="combat-step-number">2</span> Ваш ход</h3>
-                        <p class="combat-desc">В свой ход вы можете:</p>
+                        <h3 class="combat-phase-title"><span class="combat-step-number">2</span> <span data-i18n="combat.guide.turn.title">Ваш ход</span></h3>
+                        <p class="combat-desc" data-i18n="combat.guide.turn.intro">В свой ход вы можете:</p>
 
                         <div class="combat-action-type">
-                        <h4 class="action-type-title">⚔️ Действие</h4>
+                        <h4 class="action-type-title" data-i18n="combat.guide.action.title">⚔️ Действие</h4>
                             <ul class="action-list">
-                                <li><strong>Атака</strong> — атаковать оружием или заклинанием</li>
-                                <li><strong>Сотворение заклинания</strong> — если время произнесения «1 действие»</li>
-                                <li><strong>Рывок</strong> — удвоить скорость передвижения в этом ходу</li>
-                                <li><strong>Отход</strong> — ваше движение не провоцирует атаки</li>
-                                <li><strong>Засада (Скрыться)</strong> — проверка Скрытности</li>
-                                <li><strong>Помощь</strong> — дать союзнику преимущество на следующую проверку</li>
-                                <li><strong>Готовность</strong> — подготовить действие на триггер</li>
-                                <li><strong>Использование предмета</strong> — зелье, свиток и т.д.</li>
+                                <li data-i18n-html="combat.guide.action.attack"><strong>Атака</strong> — атаковать оружием или заклинанием</li>
+                                <li data-i18n-html="combat.guide.action.cast"><strong>Сотворение заклинания</strong> — если время произнесения «1 действие»</li>
+                                <li data-i18n-html="combat.guide.action.dash"><strong>Рывок</strong> — удвоить скорость передвижения в этом ходу</li>
+                                <li data-i18n-html="combat.guide.action.disengage"><strong>Отход</strong> — ваше движение не провоцирует атаки</li>
+                                <li data-i18n-html="combat.guide.action.hide"><strong>Засада (Скрыться)</strong> — проверка Скрытности</li>
+                                <li data-i18n-html="combat.guide.action.help"><strong>Помощь</strong> — дать союзнику преимущество на следующую проверку</li>
+                                <li data-i18n-html="combat.guide.action.ready"><strong>Готовность</strong> — подготовить действие на триггер</li>
+                                <li data-i18n-html="combat.guide.action.useObject"><strong>Использование предмета</strong> — зелье, свиток и т.д.</li>
                             </ul>
                         </div>
 
                         <div class="combat-action-type">
-                        <h4 class="action-type-title">⚡ Бонусное действие</h4>
-                            <p class="combat-desc combat-hint">Используется только если у вас есть способность или заклинание, требующие бонусного действия.</p>
+                        <h4 class="action-type-title" data-i18n="combat.guide.bonus.title">⚡ Бонусное действие</h4>
+                            <p class="combat-desc combat-hint" data-i18n="combat.guide.bonus.hint">Используется только если у вас есть способность или заклинание, требующие бонусного действия.</p>
                             <ul class="action-list">
                 <!--pinned:combat-bonus-actions-->
-                                <li><strong>Атака вторым оружием</strong> — если держите 2 лёгких оружия (без модификатора урона)</li>
+                                <li data-i18n-html="combat.guide.bonus.offhand"><strong>Атака вторым оружием</strong> — если держите 2 лёгких оружия (без модификатора урона)</li>
                             </ul>
                         </div>
 
                         <div class="combat-action-type">
-                        <h4 class="action-type-title">🚶 Движение</h4>
-                            <p class="combat-desc">До <strong id="speed-guide">30 футов</strong> <span class="combat-extra-info">(можно разбить: 10 фт → действие → 20 фт)</span></p>
+                        <h4 class="action-type-title" data-i18n="combat.guide.move.title">🚶 Движение</h4>
+                            <p class="combat-desc"><span data-i18n="combat.guide.move.upTo">До</span> <strong id="speed-guide">30 футов</strong> <span class="combat-extra-info" data-i18n="combat.guide.move.split">(можно разбить: 10 фт → действие → 20 фт)</span></p>
                         </div>
 
                         <div class="combat-action-type">
-                            <h4 class="action-type-title">🗣️ Бесплатное взаимодействие</h4>
+                            <h4 class="action-type-title" data-i18n="combat.guide.free.title">🗣️ Бесплатное взаимодействие</h4>
                             <ul class="action-list">
-                                <li>Достать/убрать оружие</li>
-                                <li>Открыть/закрыть дверь</li>
-                                <li>Что-то сказать (несколько слов)</li>
+                                <li data-i18n="combat.guide.free.weapon">Достать/убрать оружие</li>
+                                <li data-i18n="combat.guide.free.door">Открыть/закрыть дверь</li>
+                                <li data-i18n="combat.guide.free.speak">Что-то сказать (несколько слов)</li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="combat-phase">
-                        <h3 class="combat-phase-title"><span class="combat-step-number">3</span> Реакция</h3>
-                        <p class="combat-desc">1 раз в раунд (восстанавливается в начале вашего хода):</p>
+                        <h3 class="combat-phase-title"><span class="combat-step-number">3</span> <span data-i18n="combat.guide.reaction.title">Реакция</span></h3>
+                        <p class="combat-desc" data-i18n="combat.guide.reaction.intro">1 раз в раунд (восстанавливается в начале вашего хода):</p>
                         <ul class="action-list">
-                            <li><strong>Провоцированная атака</strong> — враг выходит из зоны досягаемости без Отхода</li>
-                            <li><strong>Некоторые заклинания</strong> — например, Щит, Контрзаклинание</li>
+                            <li data-i18n-html="combat.guide.reaction.opportunity"><strong>Провоцированная атака</strong> — враг выходит из зоны досягаемости без Отхода</li>
+                            <li data-i18n-html="combat.guide.reaction.spells"><strong>Некоторые заклинания</strong> — например, Щит, Контрзаклинание</li>
                         </ul>
                     </div>
 
                     <div class="combat-phase special">
-                        <h3 class="combat-phase-title"><svg class="flat-icon combat-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6M5 19l3-3m11 3-3-3"/></svg>Преимущество и помеха</h3>
-                        <p class="combat-desc"><strong>Преимущество:</strong> бросаете 2к20, берёте больший результат</p>
-                        <p class="combat-desc"><strong>Помеха:</strong> бросаете 2к20, берёте меньший результат</p>
+                        <h3 class="combat-phase-title"><svg class="flat-icon combat-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6M5 19l3-3m11 3-3-3"/></svg><span data-i18n="combat.guide.advantage.title">Преимущество и помеха</span></h3>
+                        <p class="combat-desc" data-i18n-html="combat.guide.advantage.adv"><strong>Преимущество:</strong> бросаете 2к20, берёте больший результат</p>
+                        <p class="combat-desc" data-i18n-html="combat.guide.advantage.dis"><strong>Помеха:</strong> бросаете 2к20, берёте меньший результат</p>
                 <!--pinned:combat-advantage-note-->
                     </div>
 
                     <div class="combat-phase special">
-                        <h3 class="combat-phase-title"><svg class="flat-icon combat-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg>Критические попадания и провалы</h3>
-                        <p class="combat-desc"><strong>Критическое попадание (20 на к20):</strong></p>
+                        <h3 class="combat-phase-title"><svg class="flat-icon combat-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg><span data-i18n="combat.guide.crit.title">Критические попадания и провалы</span></h3>
+                        <p class="combat-desc" data-i18n-html="combat.guide.crit.hit"><strong>Критическое попадание (20 на к20):</strong></p>
                         <ul class="action-list">
-                            <li>Автоматическое попадание</li>
-                            <li>Удвоение ВСЕХ костей урона (например: 1к6+3 → 2к6+3)</li>
-                            <li>Модификаторы НЕ удваиваются, только кости</li>
+                            <li data-i18n="combat.guide.crit.autoHit">Автоматическое попадание</li>
+                            <li data-i18n="combat.guide.crit.doubleDice">Удвоение ВСЕХ костей урона (например: 1к6+3 → 2к6+3)</li>
+                            <li data-i18n="combat.guide.crit.modifiers">Модификаторы НЕ удваиваются, только кости</li>
                         </ul>
-                        <p class="combat-desc"><strong>Критический провал (1 на к20):</strong></p>
+                        <p class="combat-desc" data-i18n-html="combat.guide.crit.miss"><strong>Критический провал (1 на к20):</strong></p>
                         <ul class="action-list">
-                            <li>Автоматический промах (независимо от бонусов)</li>
-                            <li>На спасбросках от смерти считается как 2 провала</li>
+                            <li data-i18n="combat.guide.crit.autoMiss">Автоматический промах (независимо от бонусов)</li>
+                            <li data-i18n="combat.guide.crit.deathSave">На спасбросках от смерти считается как 2 провала</li>
                         </ul>
-                        <p class="combat-desc-small"><em>💡 Критические попадания работают только на броски атаки, НЕ на проверки характеристик или спасброски</em></p>
+                        <p class="combat-desc-small"><em data-i18n="combat.guide.crit.note">💡 Критические попадания работают только на броски атаки, НЕ на проверки характеристик или спасброски</em></p>
                     </div>
 
                     <div class="combat-phase special">
-                        <h3 class="combat-phase-title">💀 Смерть и стабилизация</h3>
-                        <p class="combat-desc">При 0 ХП начинаете умирать:</p>
+                        <h3 class="combat-phase-title" data-i18n="combat.guide.death.title">💀 Смерть и стабилизация</h3>
+                        <p class="combat-desc" data-i18n="combat.guide.death.intro">При 0 ХП начинаете умирать:</p>
                         <ul class="action-list">
-                            <li><strong>Успех:</strong> к20 ≥ 10 (3 успеха = стабилизация на 0 ХП)</li>
-                            <li><strong>Провал:</strong> к20 < 10 (3 провала = смерть)</li>
-                            <li><strong>1 на к20</strong> = 2 провала</li>
-                            <li><strong>20 на к20</strong> = восстанавливаете 1 ХП</li>
-                            <li><strong>Получение урона при 0 ХП</strong> = 1 провал (критический = 2 провала)</li>
+                            <li data-i18n-html="combat.guide.death.success"><strong>Успех:</strong> к20 ≥ 10 (3 успеха = стабилизация на 0 ХП)</li>
+                            <li data-i18n-html="combat.guide.death.failure"><strong>Провал:</strong> к20 < 10 (3 провала = смерть)</li>
+                            <li data-i18n-html="combat.guide.death.nat1"><strong>1 на к20</strong> = 2 провала</li>
+                            <li data-i18n-html="combat.guide.death.nat20"><strong>20 на к20</strong> = восстанавливаете 1 ХП</li>
+                            <li data-i18n-html="combat.guide.death.damage"><strong>Получение урона при 0 ХП</strong> = 1 провал (критический = 2 провала)</li>
                         </ul>
                     </div>
                 </div>
@@ -373,7 +373,7 @@
 
             <!-- Магия -->
             <section id="spells" class="tab-content">
-                <h2 class="section-title" id="spell-stats-title">Характеристики заклинателя</h2>
+                <h2 class="section-title" id="spell-stats-title" data-i18n="spells.stats.title">Характеристики заклинателя</h2>
 
                 <div class="spell-stats">
                     <div class="spell-stat" id="spell-dc-calc">
@@ -387,20 +387,20 @@
                 <!-- Компоненты заклинаний -->
                 <div class="action-card components-info">
                     <div class="action-header">
-                        <h4>🎭 Компоненты заклинаний</h4>
+                        <h4 data-i18n="spells.components.title">🎭 Компоненты заклинаний</h4>
                     </div>
                     <div class="components-grid">
                         <div class="component-row">
-                            <span class="component-badge">(В)</span>
-                            <span class="component-text"><strong>Вербальные</strong> — произносить магические слова. Невозможно при молчании.</span>
+                            <span class="component-badge" data-i18n="spells.components.vBadge">(В)</span>
+                            <span class="component-text" data-i18n-html="spells.components.verbal"><strong>Вербальные</strong> — произносить магические слова. Невозможно при молчании.</span>
                         </div>
                         <div class="component-row">
-                            <span class="component-badge">(С)</span>
-                            <span class="component-text"><strong>Соматические</strong> — жесты рукой. Нужна свободная рука.</span>
+                            <span class="component-badge" data-i18n="spells.components.sBadge">(С)</span>
+                            <span class="component-text" data-i18n-html="spells.components.somatic"><strong>Соматические</strong> — жесты рукой. Нужна свободная рука.</span>
                         </div>
                         <div class="component-row">
-                            <span class="component-badge">(М)</span>
-                            <span class="component-text"><strong>Материальные</strong> — ингредиенты или фокус (жезл, посох, символ).</span>
+                            <span class="component-badge" data-i18n="spells.components.mBadge">(М)</span>
+                            <span class="component-text" data-i18n-html="spells.components.material"><strong>Материальные</strong> — ингредиенты или фокус (жезл, посох, символ).</span>
                         </div>
                     </div>
                 </div>
@@ -408,44 +408,44 @@
                 <div id="spells-empty" class="empty-state" style="display: none;"></div>
 
                 <div id="custom-spells" class="unpinned-only">
-                    <h3 class="subsection-title">Ячейки заклинаний</h3>
+                    <h3 class="subsection-title" data-i18n="spells.slots.title">Ячейки заклинаний</h3>
                     <div id="custom-slots-container"></div>
 
                     <div class="section-header custom-spells-header">
-                        <h3 class="subsection-title">Заклинания</h3>
-                        <button class="add-btn" onclick="toggleSpellForm()">+ Заклинание</button>
+                        <h3 class="subsection-title" data-i18n="spells.custom.title">Заклинания</h3>
+                        <button class="add-btn" onclick="toggleSpellForm()" data-i18n="spells.custom.add">+ Заклинание</button>
                     </div>
 
                     <div id="spell-form" class="add-item-form" style="display: none;">
-                        <input type="text" id="spell-name-input" class="form-input" placeholder="Название заклинания">
+                        <input type="text" id="spell-name-input" class="form-input" placeholder="Название заклинания" data-i18n-placeholder="spells.form.name">
                         <select id="spell-level-input" class="form-input">
-                            <option value="0">Заговор</option>
-                            <option value="1" selected>1 уровень</option>
-                            <option value="2">2 уровень</option>
-                            <option value="3">3 уровень</option>
-                            <option value="4">4 уровень</option>
-                            <option value="5">5 уровень</option>
-                            <option value="6">6 уровень</option>
-                            <option value="7">7 уровень</option>
-                            <option value="8">8 уровень</option>
-                            <option value="9">9 уровень</option>
+                            <option value="0" data-i18n="spells.form.cantrip">Заговор</option>
+                            <option value="1" selected data-i18n="spells.form.level1">1 уровень</option>
+                            <option value="2" data-i18n="spells.form.level2">2 уровень</option>
+                            <option value="3" data-i18n="spells.form.level3">3 уровень</option>
+                            <option value="4" data-i18n="spells.form.level4">4 уровень</option>
+                            <option value="5" data-i18n="spells.form.level5">5 уровень</option>
+                            <option value="6" data-i18n="spells.form.level6">6 уровень</option>
+                            <option value="7" data-i18n="spells.form.level7">7 уровень</option>
+                            <option value="8" data-i18n="spells.form.level8">8 уровень</option>
+                            <option value="9" data-i18n="spells.form.level9">9 уровень</option>
                         </select>
                         <div class="form-row">
-                            <input type="text" id="spell-time-input" class="form-input" placeholder="Время (Действие)">
-                            <input type="text" id="spell-range-input" class="form-input" placeholder="Дистанция (30 фт)">
+                            <input type="text" id="spell-time-input" class="form-input" placeholder="Время (Действие)" data-i18n-placeholder="spells.form.time">
+                            <input type="text" id="spell-range-input" class="form-input" placeholder="Дистанция (30 фт)" data-i18n-placeholder="spells.form.range">
                         </div>
-                        <input type="text" id="spell-duration-input" class="form-input" placeholder="Длительность (Мгновенная)">
+                        <input type="text" id="spell-duration-input" class="form-input" placeholder="Длительность (Мгновенная)" data-i18n-placeholder="spells.form.duration">
                         <div class="spell-components-row">
-                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-v"> В</label>
-                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-s"> С</label>
-                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-m"> М</label>
+                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-v"> <span data-i18n="spells.component.v">В</span></label>
+                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-s"> <span data-i18n="spells.component.s">С</span></label>
+                            <label class="checkbox-label"><input type="checkbox" id="spell-comp-m"> <span data-i18n="spells.component.m">М</span></label>
                         </div>
-                        <input type="text" id="spell-material-input" class="form-input" placeholder="Материал (если есть М)">
-                        <input type="text" id="spell-roll-input" class="form-input" placeholder="Бросок урона или лечения, например 8к6 (необязательно)">
-                        <textarea id="spell-desc-input" class="form-input" rows="4" placeholder="Описание"></textarea>
+                        <input type="text" id="spell-material-input" class="form-input" placeholder="Материал (если есть М)" data-i18n-placeholder="spells.form.material">
+                        <input type="text" id="spell-roll-input" class="form-input" placeholder="Бросок урона или лечения, например 8к6 (необязательно)" data-i18n-placeholder="spells.form.roll">
+                        <textarea id="spell-desc-input" class="form-input" rows="4" placeholder="Описание" data-i18n-placeholder="spells.form.description"></textarea>
                         <div class="form-buttons">
-                            <button class="btn-save" onclick="saveSpell()">Сохранить</button>
-                            <button class="btn-cancel" onclick="closeSpellForm()">Отмена</button>
+                            <button class="btn-save" onclick="saveSpell()" data-i18n="spells.form.save">Сохранить</button>
+                            <button class="btn-cancel" onclick="closeSpellForm()" data-i18n="spells.form.cancel">Отмена</button>
                         </div>
                     </div>
 
@@ -638,40 +638,40 @@
             <!-- Дневник -->
             <section id="journal" class="tab-content">
                 <div class="section-header">
-                    <h2 class="section-title">Дневник приключений</h2>
-                    <button class="add-btn" onclick="toggleJournalForm()">+ Запись</button>
+                    <h2 class="section-title" data-i18n="journal.title">Дневник приключений</h2>
+                    <button class="add-btn" onclick="toggleJournalForm()" data-i18n="journal.add">+ Запись</button>
                 </div>
 
                 <div id="journal-form" class="add-item-form" style="display: none;">
-                    <input type="text" id="journal-title-input" class="form-input" placeholder="Заголовок (например: Сессия 5 — Таверна)">
+                    <input type="text" id="journal-title-input" class="form-input" placeholder="Заголовок (например: Сессия 5 — Таверна)" data-i18n-placeholder="journal.form.title">
                     <input type="date" id="journal-date-input" class="form-input">
 
                     <div class="journal-voice-row">
-                        <button type="button" id="journal-voice-btn" class="journal-voice-btn" onclick="toggleVoice()">🎤 Надиктовать</button>
+                        <button type="button" id="journal-voice-btn" class="journal-voice-btn" onclick="toggleVoice()" data-i18n="journal.voice.start">🎤 Надиктовать</button>
                         <span id="journal-voice-hint" class="journal-voice-hint"></span>
                     </div>
 
-                    <textarea id="journal-text-input" class="form-input" placeholder="Что произошло на сессии..."></textarea>
+                    <textarea id="journal-text-input" class="form-input" placeholder="Что произошло на сессии..." data-i18n-placeholder="journal.form.text"></textarea>
 
                     <div class="form-buttons">
-                        <button class="btn-save" onclick="saveJournalEntry()">Сохранить</button>
-                        <button class="btn-cancel" onclick="closeJournalForm()">Отмена</button>
+                        <button class="btn-save" onclick="saveJournalEntry()" data-i18n="journal.form.save">Сохранить</button>
+                        <button class="btn-cancel" onclick="closeJournalForm()" data-i18n="journal.form.cancel">Отмена</button>
                     </div>
                 </div>
 
                 <div id="journal-container"></div>
 
                 <div class="section-header journal-events-heading">
-                    <h2 class="section-title" id="events-title">Трекер событий</h2>
-                    <button class="add-btn" onclick="toggleEventForm()">+ Событие</button>
+                    <h2 class="section-title" id="events-title" data-i18n="journal.events.title">Трекер событий</h2>
+                    <button class="add-btn" onclick="toggleEventForm()" data-i18n="journal.events.add">+ Событие</button>
                 </div>
                 <section class="journal-events" aria-labelledby="events-title">
                     <div id="event-form" class="add-item-form" style="display: none;">
-                        <input type="text" id="event-name" class="form-input" placeholder="Название события">
-                        <input type="text" id="event-location" class="form-input" placeholder="Место (необязательно)">
+                        <input type="text" id="event-name" class="form-input" placeholder="Название события" data-i18n-placeholder="journal.events.formName">
+                        <input type="text" id="event-location" class="form-input" placeholder="Место (необязательно)" data-i18n-placeholder="journal.events.formLocation">
                         <div class="form-row">
-                            <input type="number" id="event-days" class="form-input" placeholder="Через дней" min="0">
-                            <button class="btn-save" onclick="addEvent()">Добавить</button>
+                            <input type="number" id="event-days" class="form-input" placeholder="Через дней" data-i18n-placeholder="journal.events.formDays" min="0">
+                            <button class="btn-save" onclick="addEvent()" data-i18n="journal.events.formAdd">Добавить</button>
                         </div>
                     </div>
                     <div id="events-container"></div>
@@ -683,13 +683,13 @@
         <div id="character-list-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Мои персонажи</h2>
+                    <h2 data-i18n="characters.list.title">Мои персонажи</h2>
                     <button class="close-btn" onclick="closeCharacterList()">×</button>
                 </div>
                 <div class="modal-body">
                     <div id="characters-list"></div>
-                    <button class="btn-save full-width" onclick="openCharacterCreator()">+ Создать нового персонажа</button>
-                    <button class="btn-save full-width" onclick="triggerCharacterImport()">Импорт персонажа из файла</button>
+                    <button class="btn-save full-width" onclick="openCharacterCreator()" data-i18n="characters.list.create">+ Создать нового персонажа</button>
+                    <button class="btn-save full-width" onclick="triggerCharacterImport()" data-i18n="characters.list.import">Импорт персонажа из файла</button>
                     <input type="file" id="character-import-input" accept=".json,application/json" hidden onchange="handleCharacterImportFile(this)">
                 </div>
             </div>
@@ -1018,22 +1018,22 @@
                     <label class="settings-field" for="setting-dice-mode">
                         <span data-i18n="settings.diceMode">Режим бросков</span>
                         <select id="setting-dice-mode" class="form-input" onchange="updateAppSetting('diceMode', this.value)">
-                            <option value="offline">Офлайн — без кнопок бросков</option>
-                            <option value="online">Онлайн — показывать кнопки бросков</option>
+                            <option value="offline" data-i18n="settings.diceMode.offline">Офлайн — без кнопок бросков</option>
+                            <option value="online" data-i18n="settings.diceMode.online">Онлайн — показывать кнопки бросков</option>
                         </select>
                     </label>
                     <label class="settings-option" for="setting-tab-reorder">
                         <input type="checkbox" id="setting-tab-reorder" onchange="updateAppSetting('tabReorderEnabled', this.checked)">
-                        <span>Разрешить перемещать вкладки перетаскиванием</span>
+                        <span data-i18n="settings.tabReorder">Разрешить перемещать вкладки перетаскиванием</span>
                     </label>
                     <fieldset class="settings-tabs-fieldset">
-                        <legend>Видимые вкладки</legend>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="stats" onchange="updateTabVisibility('stats', this.checked)"><span>Статы</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="combat" onchange="updateTabVisibility('combat', this.checked)"><span>Бой</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="spells" onchange="updateTabVisibility('spells', this.checked)"><span>Магия</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="inventory" onchange="updateTabVisibility('inventory', this.checked)"><span>Инвентарь</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span>Заметки и черты</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="journal" onchange="updateTabVisibility('journal', this.checked)"><span>Дневник</span></label>
+                        <legend data-i18n="settings.visibleTabs">Видимые вкладки</legend>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="stats" onchange="updateTabVisibility('stats', this.checked)"><span data-i18n="settings.tab.stats">Статы</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="combat" onchange="updateTabVisibility('combat', this.checked)"><span data-i18n="settings.tab.combat">Бой</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="spells" onchange="updateTabVisibility('spells', this.checked)"><span data-i18n="settings.tab.spells">Магия</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="inventory" onchange="updateTabVisibility('inventory', this.checked)"><span data-i18n="settings.tab.inventory">Инвентарь</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span data-i18n="settings.tab.notes">Заметки и черты</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="journal" onchange="updateTabVisibility('journal', this.checked)"><span data-i18n="settings.tab.journal">Дневник</span></label>
                     </fieldset>
                 </div>
             </div>

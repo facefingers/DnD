@@ -1,5 +1,6 @@
 import { activeCharacterId } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
+import { onLocaleChange, t } from '../i18n/i18n.js';
 
 // === ДНЕВНИК ПРИКЛЮЧЕНИЙ ===
 // Подключать ПОСЛЕ script.js
@@ -47,7 +48,7 @@ import { storage } from '../storage/storage.js';
             (b.date || '').localeCompare(a.date || '') || b.createdAt - a.createdAt);
 
         if (list.length === 0) {
-            container.innerHTML = `<div class="empty-state"><p>Пока пусто. Нажмите "+ Запись", чтобы записать, что случилось на сессии.</p></div>`;
+            container.innerHTML = `<div class="empty-state"><p>${t('journal.empty')}</p></div>`;
             return;
         }
 
@@ -63,8 +64,8 @@ import { storage } from '../storage/storage.js';
                 <div class="action-details">
                     <p class="journal-text">${esc(e.text)}</p>
                     <div class="journal-actions">
-                        <button class="btn-cancel" onclick="openJournalForm(${e.id})">✎ Изменить</button>
-                        <button class="btn-cancel journal-delete" onclick="deleteJournalEntry(${e.id})">× Удалить</button>
+                        <button class="btn-cancel" onclick="openJournalForm(${e.id})">${t('journal.edit')}</button>
+                        <button class="btn-cancel journal-delete" onclick="deleteJournalEntry(${e.id})">${t('journal.delete')}</button>
                     </div>
                 </div>
             </div>`;
@@ -100,10 +101,10 @@ import { storage } from '../storage/storage.js';
         stopVoice();
         const text = $('journal-text-input').value.trim();
         const date = $('journal-date-input').value || todayISO();
-        const title = $('journal-title-input').value.trim() || `Сессия от ${formatDate(date)}`;
+        const title = $('journal-title-input').value.trim() || t('journal.defaultTitle', { date: formatDate(date) });
 
         if (!text) {
-            alert('Напишите или надиктуйте текст записи');
+            alert(t('journal.textRequired'));
             return;
         }
 
@@ -121,7 +122,7 @@ import { storage } from '../storage/storage.js';
     }
 
     function deleteJournalEntry(id) {
-        if (!confirm('Удалить запись?')) return;
+        if (!confirm(t('journal.confirmDelete'))) return;
         saveJournal(getJournal().filter(e => e.id !== id));
         renderJournal();
     }
@@ -131,7 +132,7 @@ import { storage } from '../storage/storage.js';
         const btn = $('journal-voice-btn');
         if (btn) {
             btn.classList.toggle('listening', listening);
-            btn.textContent = listening ? '⏹ Остановить' : '🎤 Надиктовать';
+            btn.textContent = listening ? t('journal.voice.stop') : t('journal.voice.start');
         }
         const h = $('journal-voice-hint');
         if (h) h.textContent = hint || '';
@@ -142,7 +143,7 @@ import { storage } from '../storage/storage.js';
 
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
-            alert('Ваш браузер не поддерживает голосовой ввод. Откройте страницу в Chrome/Edge/Safari или используйте значок микрофона на клавиатуре телефона.');
+            alert(t('journal.voice.unsupported'));
             return;
         }
 
@@ -157,18 +158,18 @@ import { storage } from '../storage/storage.js';
             for (let i = e.resultIndex; i < e.results.length; i++) {
                 const r = e.results[i];
                 if (r.isFinal) {
-                    const t = r[0].transcript.trim();
-                    if (t) ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t;
+                    const text = r[0].transcript.trim();
+                    if (text) ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + text;
                 } else {
                     interim += r[0].transcript;
                 }
             }
-            setVoiceUI(true, interim ? '… ' + interim : '🎤 Слушаю…');
+            setVoiceUI(true, interim ? '… ' + interim : t('journal.voice.listening'));
         };
 
         recognition.onerror = e => {
             if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-                alert('Нет доступа к микрофону. Разрешите его в настройках браузера.');
+                alert(t('journal.voice.denied'));
                 stopVoice();
             }
         };
@@ -183,7 +184,7 @@ import { storage } from '../storage/storage.js';
         try {
             recognition.start();
             isListening = true;
-            setVoiceUI(true, '🎤 Слушаю…');
+            setVoiceUI(true, t('journal.voice.listening'));
         } catch (err) {
             stopVoice();
         }
@@ -209,6 +210,11 @@ import { storage } from '../storage/storage.js';
     }
 
     document.addEventListener('DOMContentLoaded', renderJournal);
+    // applyLocale() runs right after the Locale changes and resets the voice button's label, so fix it afterwards.
+    onLocaleChange(() => {
+        if (activeCharacterId) renderJournal();
+        if (isListening) queueMicrotask(() => setVoiceUI(true, t('journal.voice.listening')));
+    });
 
     Object.assign(window, {
         renderJournal, openJournalForm, closeJournalForm, toggleJournalForm,

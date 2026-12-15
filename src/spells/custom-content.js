@@ -6,14 +6,25 @@ import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { storage } from '../storage/storage.js';
+import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
 // Для всех персонажей, кроме Рикса. Подключать ПОСЛЕ script.js
 
-const ABILITY_NAMES_RU = {
-    str: 'Сила', dex: 'Ловкость', con: 'Телосложение',
-    int: 'Интеллект', wis: 'Мудрость', cha: 'Харизма'
-};
+// Spell components are stored on spells as the Russian letters В / С / М; the keys give their display labels.
+const COMPONENT_KEYS = { 'В': 'spells.component.v', 'С': 'spells.component.s', 'М': 'spells.component.m' };
+
+function componentLabel(c) {
+    return COMPONENT_KEYS[c] ? t(COMPONENT_KEYS[c]) : c;
+}
+
+function abilityName(ability) {
+    return t(`spells.ability.${ability}`);
+}
+
+function critText(roll) {
+    return roll === 20 ? t('combat.roll.crit') : roll === 1 ? t('combat.roll.fail') : '';
+}
 
 function escHtml(s) {
     return String(s).replace(/[&<>"']/g, c => (
@@ -78,14 +89,14 @@ function renderWeaponAttacks() {
     let html = `
         <div class="action-card weapon" data-layout-id="unarmed">
             <div class="action-header">
-                <h4>👊 Безоружный удар</h4>
+                <h4>👊 ${t('combat.weapon.unarmed')}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollUnarmedAttack()">⚔️</button>
                     <button class="roll-btn-inline" onclick="rollUnarmedDamage()">💥</button>
                 </div>
             </div>
-            <p class="action-desc"><strong>Попадание:</strong> 1к20 + Сила (${strMod}) + Мастерство (${prof}) = <strong>${signed(unarmedHit)}</strong>.</p>
-            <p class="action-desc"><strong>Урон:</strong> 1 + Сила (${strMod}) = <strong>${unarmedDmg}</strong> дробящий.</p>
+            <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityName('str'), mod: strMod, prof: t('combat.weapon.profPart', { prof }), total: signed(unarmedHit) })}</p>
+            <p class="action-desc">${t('combat.weapon.unarmedDamage', { ability: abilityName('str'), mod: strMod, total: unarmedDmg })}</p>
         </div>`;
 
     const weapons = getInventoryWeapons()
@@ -94,9 +105,9 @@ function renderWeaponAttacks() {
 
     weapons.forEach(({ w, i }) => {
         const info = getWeaponInfo(w);
-        const abilityName = ABILITY_NAMES_RU[info.ability];
+        const abilityLabel = abilityName(info.ability);
         const hasDamage = info.dice > 0;
-        const profPart = info.prof ? ` + Мастерство (${info.prof})` : '';
+        const profPart = info.prof ? t('combat.weapon.profPart', { prof: info.prof }) : '';
 
         // Получаем тип и свойства оружия
         const typeInfo = typeof getWeaponTypeAndProperties === 'function' ? getWeaponTypeAndProperties(w) : { category: '', properties: [], damageType: '' };
@@ -124,19 +135,19 @@ function renderWeaponAttacks() {
                 </div>
             </div>
             ${weaponDetailsText ? `<p class="combat-weapon-detail">${escHtml(weaponDetailsText)}</p>` : ''}
-            <p class="action-desc"><strong>Попадание:</strong> 1к20 + ${abilityName} (${info.mod})${profPart} = <strong>${signed(info.hit)}</strong>.</p>
+            <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityLabel, mod: info.mod, prof: profPart, total: signed(info.hit) })}</p>
             ${hasDamage
-                ? `<p class="action-desc"><strong>Урон:</strong> ${info.dice}к${info.sides} + ${abilityName} (${info.mod}) = <strong>${info.dice}к${info.sides}${modText(info.mod).replace(/ /g, '')}</strong> ${escHtml(info.dmgType)}.</p>`
-                : `<p class="action-desc"><strong>Урон:</strong> не указан. Добавьте в описание предмета кубик, например «1к6 колющий».</p>`}
+                ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: escHtml(info.dmgType) })}</p>`
+                : `<p class="action-desc">${t('combat.weapon.damageUnknown')}</p>`}
             <label class="checkbox-label">
                 <input type="checkbox" ${w.proficient === false ? '' : 'checked'} onchange="toggleWeaponProficiency(${i}, this.checked)">
-                Владею этим оружием
+                ${t('combat.weapon.proficient')}
             </label>
         </div>`;
     });
 
     if (weapons.length === 0) {
-        html += `<div class="empty-state"><p>Оружие из вкладки «Инвентарь» появится здесь. Укажите в описании урон, например «1к6 колющий».</p></div>`;
+        html += `<div class="empty-state"><p>${t('combat.weapon.empty')}</p></div>`;
     }
 
     box.innerHTML = html;
@@ -156,13 +167,12 @@ function toggleWeaponProficiency(index, checked) {
 function rollUnarmedAttack() {
     const bonus = getMod('str') + getProficiencyBonus(character.level);
     const roll = rollDice(20);
-    const crit = roll === 20 ? ' 🎯 КРИТ!' : roll === 1 ? ' ❌ ПРОВАЛ!' : '';
-    showRollResult('Безоружный удар (попадание)', roll + bonus, `1к20(${roll})${modText(bonus)}${crit}`);
+    showRollResult(t('combat.weapon.unarmedAttackTitle'), roll + bonus, `${t('spells.roll.dice', { dice: 1, sides: 20 })}(${roll})${modText(bonus)}${critText(roll)}`);
 }
 
 function rollUnarmedDamage() {
     const total = Math.max(0, 1 + getMod('str'));
-    showRollResult('Безоружный удар (урон)', total, `1${modText(getMod('str'))} дробящий`);
+    showRollResult(t('combat.weapon.unarmedDamageTitle'), total, t('combat.weapon.unarmedDamageDetail', { mod: modText(getMod('str')) }));
 }
 
 function rollInventoryAttack(index) {
@@ -171,8 +181,7 @@ function rollInventoryAttack(index) {
 
     const info = getWeaponInfo(w);
     const roll = rollDice(20);
-    const crit = roll === 20 ? ' 🎯 КРИТ!' : roll === 1 ? ' ❌ ПРОВАЛ!' : '';
-    showRollResult(`${w.name} (попадание)`, roll + info.hit, `1к20(${roll})${modText(info.hit)}${crit}`);
+    showRollResult(t('combat.weapon.attackTitle', { name: w.name }), roll + info.hit, `${t('spells.roll.dice', { dice: 1, sides: 20 })}(${roll})${modText(info.hit)}${critText(roll)}`);
 }
 
 function rollInventoryDamage(index) {
@@ -186,7 +195,7 @@ function rollInventoryDamage(index) {
     const sum = rolls.reduce((a, b) => a + b, 0);
     const total = Math.max(0, sum + info.mod);
     const typeStr = info.dmgType ? ` ${info.dmgType}` : '';
-    showRollResult(`${w.name} (урон)`, total, `${info.dice}к${info.sides}(${rolls.join(', ')})${modText(info.mod)}${typeStr}`);
+    showRollResult(t('combat.weapon.damageTitle', { name: w.name }), total, `${t('spells.roll.dice', { dice: info.dice, sides: info.sides })}(${rolls.join(', ')})${modText(info.mod)}${typeStr}`);
 }
 
 // ================= ЗАКЛИНАНИЯ ВРУЧНУЮ =================
@@ -220,7 +229,7 @@ function renderCustomSpells() {
 
     const spells = getSpells();
     if (spells.length === 0) {
-        box.innerHTML = `<div class="empty-state"><p>Заклинаний пока нет. Нажмите «+ Заклинание».</p></div>`;
+        box.innerHTML = `<div class="empty-state"><p>${t('spells.custom.empty')}</p></div>`;
         return;
     }
 
@@ -228,32 +237,32 @@ function renderCustomSpells() {
     for (let level = 0; level <= 9; level++) {
         const group = spells
             .filter(s => s.level === level)
-            .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+            .sort((a, b) => a.name.localeCompare(b.name, getLocale()));
         if (group.length === 0) continue;
 
-        html += `<h3 class="subsection-title">${level === 0 ? 'Заговоры' : `Заклинания ${level} уровня`}</h3>`;
+        html += `<h3 class="subsection-title">${level === 0 ? t('spells.custom.cantrips') : t('spells.custom.levelHeading', { level })}</h3>`;
 
         group.forEach(s => {
             const meta = [s.time, s.range, s.duration].filter(Boolean).join(' • ');
             const comps = (s.components || []).map(c =>
-                c === 'М' && s.material ? `М (${escHtml(s.material)})` : c).join(', ');
+                c === 'М' && s.material ? `${componentLabel(c)} (${escHtml(s.material)})` : componentLabel(c)).join(', ');
 
             html += `
             <div class="action-card ${spellLevelClass(level)} expandable">
                 <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
                     <h4>✨ ${escHtml(s.name)}</h4>
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
-                        <span class="spell-level-badge ${spellBadgeClass(level)}">${level === 0 ? 'Заговор' : level + ' ур'}</span>
+                        <span class="spell-level-badge ${spellBadgeClass(level)}">${level === 0 ? t('spells.custom.cantripBadge') : t('spells.custom.levelBadge', { level })}</span>
                         ${s.roll ? `<button class="roll-btn-inline" onclick="event.stopPropagation(); rollCustomSpell(${s.id})">🎲 ${escHtml(s.roll)}</button>` : ''}
                     </div>
                 </div>
                 <div class="action-details">
                     ${meta ? `<p><strong>${escHtml(meta)}</strong></p>` : ''}
-                    ${comps ? `<p><strong>Компоненты:</strong> ${comps}</p>` : ''}
+                    ${comps ? `<p><strong>${t('spells.custom.components')}</strong> ${comps}</p>` : ''}
                     ${s.description ? `<p class="spell-description">${escHtml(s.description)}</p>` : ''}
                     <div class="spell-actions">
-                        <button class="btn-cancel" onclick="openSpellForm(${s.id})">✎ Изменить</button>
-                        <button class="btn-cancel spell-delete" onclick="deleteSpell(${s.id})">× Удалить</button>
+                        <button class="btn-cancel" onclick="openSpellForm(${s.id})">${t('spells.custom.edit')}</button>
+                        <button class="btn-cancel spell-delete" onclick="deleteSpell(${s.id})">${t('spells.custom.delete')}</button>
                     </div>
                 </div>
             </div>`;
@@ -270,7 +279,7 @@ function openSpellForm(id) {
 
     document.getElementById('spell-name-input').value = s ? s.name : '';
     document.getElementById('spell-level-input').value = s ? s.level : 1;
-    document.getElementById('spell-time-input').value = s ? (s.time || '') : 'Действие';
+    document.getElementById('spell-time-input').value = s ? (s.time || '') : t('spells.custom.defaultTime');
     document.getElementById('spell-range-input').value = s ? (s.range || '') : '';
     document.getElementById('spell-duration-input').value = s ? (s.duration || '') : '';
     document.getElementById('spell-comp-v').checked = comps.includes('В');
@@ -299,7 +308,7 @@ function toggleSpellForm() {
 function saveSpell() {
     const name = document.getElementById('spell-name-input').value.trim();
     if (!name) {
-        alert('Введите название заклинания');
+        alert(t('spells.custom.nameRequired'));
         return;
     }
 
@@ -334,7 +343,7 @@ function saveSpell() {
 }
 
 function deleteSpell(id) {
-    if (!confirm('Удалить заклинание?')) return;
+    if (!confirm(t('spells.custom.confirmDelete'))) return;
     saveSpells(getSpells().filter(s => s.id !== id));
     renderCustomSpells();
 }
@@ -346,7 +355,7 @@ function rollCustomSpell(id) {
 
     const m = s.roll.match(/(\d+)\s*[кkdд]\s*(\d+)(?:\s*([+\-−])\s*(\d+))?/i);
     if (!m) {
-        showRollResult(s.name, '?', 'Не удалось разобрать бросок. Формат: 8к6 или 3к6+2');
+        showRollResult(s.name, '?', t('spells.custom.rollParseError'));
         return;
     }
 
@@ -356,7 +365,7 @@ function rollCustomSpell(id) {
 
     const rolls = rollMultipleDice(count, sides);
     const total = Math.max(0, rolls.reduce((a, b) => a + b, 0) + bonus);
-    showRollResult(s.name, total, `${count}к${sides}(${rolls.join(', ')})${modText(bonus)}`);
+    showRollResult(s.name, total, `${t('spells.roll.dice', { dice: count, sides: sides })}(${rolls.join(', ')})${modText(bonus)}`);
 }
 
 // ================= ЯЧЕЙКИ ЗАКЛИНАНИЙ ВРУЧНУЮ =================
@@ -386,7 +395,7 @@ function renderCustomSlots() {
         }
         html += `
         <div class="custom-slot-row">
-            <strong class="custom-slot-level">${level} ур</strong>
+            <strong class="custom-slot-level">${t('spells.custom.levelBadge', { level })}</strong>
             <div class="custom-slot-boxes">${boxes}</div>
             <div class="item-controls">
                 <button class="item-control-btn" onclick="changeSlotTotal(${level}, -1)">−</button>
@@ -396,9 +405,9 @@ function renderCustomSlots() {
     });
 
     if (levels.length === 0) {
-        html += `<p class="field-hint">Ячейки не настроены. Отметьте использованные ячейки галочками, они вернутся после отдыха.</p>`;
+        html += `<p class="field-hint">${t('spells.custom.slotsEmpty')}</p>`;
     }
-    html += `<button class="btn-cancel add-slot-btn" onclick="addSlotLevel()">+ Уровень ячеек</button>`;
+    html += `<button class="btn-cancel add-slot-btn" onclick="addSlotLevel()">${t('spells.custom.addSlotLevel')}</button>`;
 
     box.innerHTML = html;
 }
@@ -425,10 +434,10 @@ function changeSlotTotal(level, delta) {
 }
 
 function addSlotLevel() {
-    const level = parseInt(prompt('Уровень ячеек (1–9):'));
+    const level = parseInt(prompt(t('spells.custom.slotLevelPrompt')));
     if (isNaN(level) || level < 1 || level > 9) return;
 
-    const count = parseInt(prompt('Сколько ячеек этого уровня?', '2'));
+    const count = parseInt(prompt(t('spells.custom.slotCountPrompt'), '2'));
     if (isNaN(count) || count < 1) return;
 
     const slots = getSlots();
@@ -447,5 +456,8 @@ function restoreCustomSlots(restType) {
     saveSlots(slots);
     renderCustomSlots();
 }
+
+// The weapon attacks are built in JS, so redraw them when the Locale changes (the spell list is redrawn by spells.js).
+onLocaleChange(() => { if (character) renderWeaponAttacks(); });
 
 export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency };

@@ -1,3 +1,25 @@
 // characters strings for the en Locale. Keys are 'characters.<name>'.
 export default {
+    'characters.list.title': 'My Characters',
+    'characters.list.create': '+ Create New Character',
+    'characters.list.import': 'Import Character from File',
+    'characters.transfer.readFailed': 'Could not read the file.',
+    'characters.transfer.rejected': 'Import rejected: {error}\nNothing was changed.',
+    'characters.transfer.confirmReplace': 'A character "{name}" with this id already exists. Replace it with the data from the file? The current data will be lost.',
+    'characters.list.cannotDeleteLast': 'You cannot delete the only character',
+    'characters.list.confirmDelete': 'Delete this character?',
+    'characters.list.levelEdition': 'Level {level} · 5e {edition}',
+    'characters.list.exportJson': 'Export to JSON',
+    'characters.class.rogue': 'Rogue',
+    'characters.class.fighter': 'Fighter',
+    'characters.class.wizard': 'Wizard',
+    'characters.class.cleric': 'Cleric',
+    'characters.class.ranger': 'Ranger',
+    'characters.class.paladin': 'Paladin',
+    'characters.class.bard': 'Bard',
+    'characters.import.notJson': 'The file is not valid JSON.',
+    'characters.import.notCharacter': 'This is not a character file of this app.',
+    'characters.import.unsupportedVersion': 'Unsupported file version ({version}). Version {supported} is supported.',
+    'characters.import.noCharacter': 'The file has no character data (id and name).',
+    'characters.import.corruptData': 'The saved character data in the file is corrupt.'
 };

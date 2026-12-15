@@ -2,6 +2,7 @@ import { showRollResult } from '../rolls/rolls.js';
 import { activeCharacterId } from '../characters/characters.js';
 import { escHtml } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
+import { onLocaleChange, t } from '../i18n/i18n.js';
 
 // === ТРЕКЕР СОБЫТИЙ ===
 function toggleEventForm() {
@@ -16,7 +17,7 @@ function addEvent() {
     const days = parseInt(document.getElementById('event-days').value);
 
     if (!name || isNaN(days) || days < 0) {
-        showRollResult('Ошибка', 'Заполните название и количество дней', '');
+        showRollResult(t('journal.events.errorTitle'), t('journal.events.errorFill'), '');
         return;
     }
 
@@ -39,7 +40,7 @@ function addEvent() {
     toggleEventForm();
 
     renderEvents();
-    showRollResult('Событие добавлено', name, location || `Через ${days} дней`);
+    showRollResult(t('journal.events.added'), name, location || t('journal.events.inDays', { days }));
 }
 
 
@@ -56,7 +57,7 @@ function renderEvents() {
 
     if (events.length === 0) {
         container.innerHTML = `<div class="empty-state">
-            <p>Нет событий. Нажмите "+ Событие" чтобы добавить.</p>
+            <p>${t('journal.events.empty')}</p>
         </div>`;
         return;
     }
@@ -70,13 +71,13 @@ function renderEvents() {
 
         if (event.daysLeft === 0) {
             statusClass = 'event-today';
-            statusText = 'Сегодня!';
+            statusText = t('journal.events.today');
         } else if (event.daysLeft <= 3) {
             statusClass = 'event-soon';
-            statusText = `Через ${event.daysLeft} дн.`;
+            statusText = t('journal.events.inDaysShort', { days: event.daysLeft });
         } else {
             statusClass = 'event-future';
-            statusText = `Через ${event.daysLeft} дн.`;
+            statusText = t('journal.events.inDaysShort', { days: event.daysLeft });
         }
 
         return `
@@ -88,9 +89,9 @@ function renderEvents() {
                     </div>
                     <div class="event-controls">
                         <span class="event-countdown">${statusText}</span>
-                        <button class="event-btn" onclick="advanceEventDay(${event.id}, -1)" title="Вычесть день">−</button>
-                        <button class="event-btn" onclick="advanceEventDay(${event.id}, 1)" title="Добавить день">+</button>
-                        <button class="event-btn delete" onclick="deleteEvent(${event.id})" title="Удалить">×</button>
+                        <button class="event-btn" onclick="advanceEventDay(${event.id}, -1)" title="${t('journal.events.subtractDay')}">−</button>
+                        <button class="event-btn" onclick="advanceEventDay(${event.id}, 1)" title="${t('journal.events.addDay')}">+</button>
+                        <button class="event-btn delete" onclick="deleteEvent(${event.id})" title="${t('journal.events.delete')}">×</button>
                     </div>
                 </div>
             </div>
@@ -112,7 +113,7 @@ function advanceEventDay(eventId, delta) {
 
 
 function deleteEvent(eventId) {
-    if (!confirm('Удалить это событие?')) return;
+    if (!confirm(t('journal.events.confirmDelete'))) return;
 
     const events = getEvents();
     const filtered = events.filter(e => e.id !== eventId);
@@ -126,8 +127,10 @@ function recoverLegacyJournal() {
     const report = storage.recoverFromLegacy(['events', 'journal']);
     const added = report.reduce((sum, r) => sum + (r.added || 0), 0);
     const corrupt = report.filter(r => r.skipped).length;
-    alert(`Восстановлено записей: ${added}.` + (corrupt ? ` Повреждённых значений пропущено: ${corrupt}.` : ''));
+    alert(t('journal.events.recovered', { added }) + (corrupt ? t('journal.events.recoveredSkipped', { corrupt }) : ''));
     if (added) location.reload();
 }
 
 export { addEvent, advanceEventDay, deleteEvent, getEvents, renderEvents, toggleEventForm, recoverLegacyJournal };
+
+onLocaleChange(() => { if (activeCharacterId) renderEvents(); });

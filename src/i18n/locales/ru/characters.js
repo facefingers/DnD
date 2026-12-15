@@ -1,3 +1,25 @@
 // characters strings for the ru Locale. Keys are 'characters.<name>'.
 export default {
+    'characters.list.title': 'Мои персонажи',
+    'characters.list.create': '+ Создать нового персонажа',
+    'characters.list.import': 'Импорт персонажа из файла',
+    'characters.transfer.readFailed': 'Не удалось прочитать файл.',
+    'characters.transfer.rejected': 'Импорт отклонён: {error}\nНичего не изменено.',
+    'characters.transfer.confirmReplace': 'Персонаж «{name}» с таким id уже есть. Заменить его данными из файла? Текущие данные будут потеряны.',
+    'characters.list.cannotDeleteLast': 'Нельзя удалить единственного персонажа',
+    'characters.list.confirmDelete': 'Удалить персонажа?',
+    'characters.list.levelEdition': '{level} ур. · 5e {edition}',
+    'characters.list.exportJson': 'Экспорт в JSON',
+    'characters.class.rogue': 'Разбойник',
+    'characters.class.fighter': 'Воин',
+    'characters.class.wizard': 'Волшебник',
+    'characters.class.cleric': 'Жрец',
+    'characters.class.ranger': 'Следопыт',
+    'characters.class.paladin': 'Паладин',
+    'characters.class.bard': 'Бард',
+    'characters.import.notJson': 'Файл не является корректным JSON.',
+    'characters.import.notCharacter': 'Это не файл персонажа этого приложения.',
+    'characters.import.unsupportedVersion': 'Неподдерживаемая версия файла ({version}). Поддерживается версия {supported}.',
+    'characters.import.noCharacter': 'В файле нет данных персонажа (id и имя).',
+    'characters.import.corruptData': 'Сохранённые данные персонажа в файле повреждены.'
 };

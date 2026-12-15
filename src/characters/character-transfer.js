@@ -1,5 +1,6 @@
 import { characters } from './characters.js';
 import { parseCharacterImport, storage } from '../storage/storage.js';
+import { t } from '../i18n/i18n.js';
 
 // Экспорт / импорт персонажа в JSON-файл. Чтение и запись данных — в модуле хранилища.
 
@@ -28,16 +29,16 @@ function handleCharacterImportFile(input) {
     const file = input.files && input.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onerror = () => alert('Не удалось прочитать файл.');
+    reader.onerror = () => alert(t('characters.transfer.readFailed'));
     reader.onload = () => {
         const result = parseCharacterImport(String(reader.result));
         if (!result.ok) {
-            alert(`Импорт отклонён: ${result.error}\nНичего не изменено.`);
+            alert(t('characters.transfer.rejected', { error: result.error }));
             return;
         }
         const { payload } = result;
         const existing = characters.find(c => c.id === payload.character.id);
-        if (existing && !confirm(`Персонаж «${existing.name}» с таким id уже есть. Заменить его данными из файла? Текущие данные будут потеряны.`)) {
+        if (existing && !confirm(t('characters.transfer.confirmReplace', { name: existing.name }))) {
             return;
         }
         storage.importCharacter(payload);
