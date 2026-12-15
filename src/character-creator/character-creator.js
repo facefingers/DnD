@@ -2,7 +2,7 @@ import { abilityShort, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
 import { characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
-import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, classData, races } from '../data/catalog/active-catalogs.js';
+import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 
 // Конструктор персонажа
@@ -17,17 +17,20 @@ let wizardRuleEquipmentSelections = [];
 
 const RULES_2024_RU = { barbarian: 'Варвар', bard: 'Бард', cleric: 'Жрец', druid: 'Друид', fighter: 'Воин', monk: 'Монах', paladin: 'Паладин', ranger: 'Следопыт', rogue: 'Плут', sorcerer: 'Чародей', warlock: 'Колдун', wizard: 'Волшебник', dwarf: 'Дварф', elf: 'Эльф', halfling: 'Полурослик', human: 'Человек', dragonborn: 'Драконорождённый', gnome: 'Гном', goliath: 'Голиаф', orc: 'Орк', tiefling: 'Тифлинг', acolyte: 'Послушник', criminal: 'Преступник', sage: 'Мудрец', soldier: 'Солдат' };
 const RULES_2024_SKILLS_RU = Object.fromEntries(Object.entries({ 'Акробатика':'Acrobatics','Атлетика':'Athletics','Внимательность':'Perception','Выживание':'Survival','Выступление':'Performance','Запугивание':'Intimidation','История':'History','Ловкость рук':'Sleight of Hand','Магия':'Arcana','Медицина':'Medicine','Обман':'Deception','Природа':'Nature','Проницательность':'Insight','Расследование':'Investigation','Религия':'Religion','Скрытность':'Stealth','Убеждение':'Persuasion','Уход за животными':'Animal Handling' }).map(([ru,en]) => [en,ru]));
+// The RU overlays below only apply while the 2024 catalog itself is Russian.
+const ruOverlay2024 = () => catalogLocales['2024'] === 'ru';
+const name2024 = (index, fallback) => (ruOverlay2024() && RULES_2024_RU[index]) || fallback;
 function rules2024Backgrounds() {
     return Object.fromEntries(RULES_2024.backgrounds.map(bg => [bg.index, {
-        name: RULES_2024_RU[bg.index] || bg.name, description: `${bg.name} • Черта: ${bg.feat.name}`,
-        skillProficiencies: bg.proficiencies.filter(p => p.index.startsWith('skill-')).map(p => RULES_2024_SKILLS_RU[p.index.replace(/^skill-/, '')] || p.name.replace(/^(?:Skill|Навык):\s*/,'')),
+        name: name2024(bg.index, bg.name), description: `${bg.name} • Черта: ${bg.feat.name}`,
+        skillProficiencies: bg.proficiencies.filter(p => p.index.startsWith('skill-')).map(p => (ruOverlay2024() && RULES_2024_SKILLS_RU[p.index.replace(/^skill-/, '')]) || p.name.replace(/^(?:Skill|Навык):\s*/,'')),
         toolProficiencies: bg.proficiencies.filter(p => p.index.startsWith('tool-')).map(p => p.name.replace(/^(?:Tool|Инструмент):\s*/i,'')), languages: 0,
         equipment: [bg.equipment_options?.[0]?.desc || 'Выберите стартовое снаряжение по правилам предыстории'], feature: { name: bg.feat.name, description: RULES_2024.feats.find(f => f.index === bg.feat.index)?.description || `Черта происхождения SRD 2024: ${bg.feat.name}` }, abilityScores: bg.ability_scores.map(a => a.index), feat: bg.feat.index
     }]));
 }
 function rules2024Species() {
     return Object.fromEntries(RULES_2024.species.map(sp => [sp.index, {
-        name: RULES_2024_RU[sp.index] || sp.name, description: `${sp.name} • Вид SRD 2024`, abilityBonus: {}, speed: sp.speed, size: sp.size,
+        name: name2024(sp.index, sp.name), description: `${sp.name} • Вид SRD 2024`, abilityBonus: {}, speed: sp.speed, size: sp.size,
         languages: ['Общий'], features: sp.traits.map(t => ({ name: t.name, description: RULES_2024.traits.find(rule => rule.index === t.index)?.description || 'Особенность вида из SRD 2024' })), subraces: null
     }]));
 }
@@ -355,6 +358,10 @@ function renderClassCards() {
     Object.keys(classData).forEach(classKey => {
         const classInfo = classData[classKey];
 
+        const className = wizardEdition === '2024' && catalogLocales['2024'] !== 'ru'
+            ? RULES_2024.classes.find(c => c.index === classKey)?.name || classInfo.name
+            : classInfo.name;
+
         const card = document.createElement('div');
         card.className = 'class-card';
         card.setAttribute('data-class', classKey);
@@ -364,7 +371,7 @@ function renderClassCards() {
 
         card.innerHTML = `
             <div class="class-card-header">
-                <div class="class-name">${classInfo.name}</div>
+                <div class="class-name">${className}</div>
                 <div class="class-name-en">${classInfo.nameEn}</div>
             </div>
             <div class="class-hit-die">${classInfo.hitDie}</div>

@@ -4,7 +4,7 @@ import { DEFAULT_LOCALE } from '../../i18n/i18n.js';
 
 const LOADERS = {
     '2014': { ru: () => import('./2014/ru/index.js') },
-    '2024': { ru: () => import('./2024/ru/index.js') }
+    '2024': { ru: () => import('./2024/ru/index.js'), en: () => import('./2024/en/index.js') }
 };
 
 const cache = new Map();
@@ -18,7 +18,7 @@ function availableEditions() {
 }
 
 // The Locale a catalog is actually served in: the requested one if it exists for the
-// edition, otherwise Russian (English catalogs arrive in later tickets).
+// edition, otherwise Russian (the English 2014 catalog arrives in a later ticket).
 function resolveLocale(edition, locale) {
     return LOADERS[edition]?.[locale] ? locale : DEFAULT_LOCALE;
 }

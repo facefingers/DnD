@@ -6,6 +6,7 @@ import { renderLearnedAbilities } from '../learned-abilities/learned-abilities.j
 import { renderMoney } from '../money/money.js';
 import { renderEvents } from '../journal/events.js';
 import { RULES_2024_RU } from '../character-creator/character-creator.js';
+import { RULES_2024, catalogLocales } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 
 
@@ -142,7 +143,9 @@ function renderCharacterList() {
 
 
 function getRaceName(race, edition = '2014') {
-    if (edition === '2024' && RULES_2024_RU[race]) return RULES_2024_RU[race];
+    if (edition === '2024' && catalogLocales['2024'] === 'ru' && RULES_2024_RU[race]) return RULES_2024_RU[race];
+    const species2024 = edition === '2024' && catalogLocales['2024'] !== 'ru' ? RULES_2024.species.find(entry => entry.index === race) : null;
+    if (species2024) return species2024.name;
     const races = {
         tabaxi: 'Табакси',
         human: 'Человек',

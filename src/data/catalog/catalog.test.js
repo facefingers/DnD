@@ -52,3 +52,34 @@ describe('loadCatalog', () => {
         await expect(loadCatalog('2000', 'ru')).rejects.toThrow('Unknown Rules Edition');
     });
 });
+
+describe('English 2024 catalog', () => {
+    const idsOf = list => list.map(entry => entry.index);
+
+    it('is available alongside Russian', () => {
+        expect(availableLocales('2024').sort()).toEqual(['en', 'ru']);
+        expect(resolveLocale('2024', 'en')).toBe('en');
+    });
+
+    it('is English text', async () => {
+        const { rules, spells } = await loadCatalog('2024', 'en');
+        expect(rules.classes.find(c => c.index === 'wizard').name).toBe('Wizard');
+        expect(rules.species.find(s => s.index === 'dwarf').name).toBe('Dwarf');
+        expect(rules.backgrounds.find(b => b.index === 'sage').name).toBe('Sage');
+        expect(spells.wizard.find(s => s.index === 'fire-bolt').name).toBe('Fire Bolt');
+    });
+
+    // Entry ids are the contract between Locales: saved Characters and the Creator refer to them.
+    it('has the same entry ids as the Russian catalog (parity)', async () => {
+        const en = await loadCatalog('2024', 'en');
+        const ru = await loadCatalog('2024', 'ru');
+        for (const list of ['classes', 'species', 'backgrounds', 'feats', 'traits']) {
+            expect(idsOf(en.rules[list])).toEqual(idsOf(ru.rules[list]));
+        }
+        expect(Object.keys(en.spells)).toEqual(Object.keys(ru.spells));
+        for (const classIndex of Object.keys(ru.spells)) {
+            expect(idsOf(en.spells[classIndex])).toEqual(idsOf(ru.spells[classIndex]));
+            expect(en.spells[classIndex].map(s => s.level)).toEqual(ru.spells[classIndex].map(s => s.level));
+        }
+    });
+});
