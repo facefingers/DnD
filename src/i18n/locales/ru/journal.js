@@ -35,5 +35,6 @@ export default {
     'journal.events.delete': 'Удалить',
     'journal.events.confirmDelete': 'Удалить это событие?',
     'journal.events.recovered': 'Восстановлено записей: {added}.',
-    'journal.events.recoveredSkipped': ' Повреждённых значений пропущено: {corrupt}.'
+    'journal.events.recoveredSkipped': ' Повреждённых значений пропущено: {corrupt}.',
+    'journal.voice.lang': 'ru-RU'
 };

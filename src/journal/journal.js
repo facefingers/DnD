@@ -149,7 +149,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
 
         const ta = $('journal-text-input');
         recognition = new SR();
-        recognition.lang = 'ru-RU';
+        recognition.lang = t('journal.voice.lang');
         recognition.continuous = true;
         recognition.interimResults = true;
 

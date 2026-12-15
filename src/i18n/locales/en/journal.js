@@ -35,5 +35,6 @@ export default {
     'journal.events.delete': 'Delete',
     'journal.events.confirmDelete': 'Delete this event?',
     'journal.events.recovered': 'Entries recovered: {added}.',
-    'journal.events.recoveredSkipped': ' Corrupted values skipped: {corrupt}.'
+    'journal.events.recoveredSkipped': ' Corrupted values skipped: {corrupt}.',
+    'journal.voice.lang': 'en-US'
 };

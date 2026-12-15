@@ -58,12 +58,10 @@ function applyAppSettings() {
     const themeSelect = document.getElementById('setting-theme');
     const languageSelect = document.getElementById('setting-language');
     const diceModeSelect = document.getElementById('setting-dice-mode');
-    const mobileHPLabel = document.getElementById('mobile-hp-label');
     const tabReorderToggle = document.getElementById('setting-tab-reorder');
     if (themeSelect) themeSelect.value = appSettings.darkTheme ? 'dark' : 'light';
     if (languageSelect) languageSelect.value = appSettings.language || 'ru';
     if (diceModeSelect) diceModeSelect.value = appSettings.onlineMode ? 'online' : 'offline';
-    if (mobileHPLabel) mobileHPLabel.textContent = appSettings.language === 'en' ? 'HP' : 'ХП';
     if (tabReorderToggle) tabReorderToggle.checked = Boolean(appSettings.tabReorderEnabled);
     document.querySelectorAll('[data-setting-tab]').forEach(toggle => {
         toggle.checked = !appSettings.hiddenTabs.includes(toggle.dataset.settingTab);

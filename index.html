@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Интерактивный лист персонажа</title>
+    <title data-i18n="app.title">Интерактивный лист персонажа</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -933,7 +933,7 @@
                     </div>
 
                     <div class="hit-dice-section">
-                        <label data-i18n="sheet.hp.hitDie">Кость хитов к8</label>
+                        <label id="hit-die-label">Кость хитов к8</label>
                         <div class="item-controls">
                             <button class="item-control-btn" onclick="changeHitDice(-1)">−</button>
                             <span class="item-count" id="hit-dice-count">3</span>

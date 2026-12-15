@@ -362,17 +362,17 @@ function convertToAbility(type, index) {
         suggestedRecharge = item.reward.recharge || 'long';
     } else {
         // Умные подсказки в зависимости от типа предмета
-        if (item.name.toLowerCase().includes('веревк')) {
+        if (/веревк|rope/i.test(item.name)) {
             suggestedName = t('learned.suggest.rope.name');
             suggestedDescription = t('learned.suggest.rope.desc');
             suggestedUses = 1;
             suggestedRecharge = 'long';
-        } else if (item.name.toLowerCase().includes('оружи')) {
+        } else if (/оружи|weapon/i.test(item.name)) {
             suggestedName = t('learned.suggest.weapon.name', { name: item.name });
             suggestedDescription = t('learned.suggest.weapon.desc');
             suggestedUses = 0; // Пассивная способность
             suggestedRecharge = 'passive';
-        } else if (item.name.toLowerCase().includes('книг') || item.name.toLowerCase().includes('том')) {
+        } else if (/книг|том|book|tome/i.test(item.name)) {
             suggestedName = t('learned.suggest.book.name', { name: item.name });
             suggestedDescription = t('learned.suggest.book.desc');
             suggestedUses = 1;

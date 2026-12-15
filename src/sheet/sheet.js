@@ -135,6 +135,16 @@ function renderSkillBonusSources() {
 }
 
 
+// Fills the skill picker; keeps the chosen skill when it is redrawn after a Locale change.
+function renderSkillBonusSkillOptions() {
+    const skillSelect = document.getElementById('skill-bonus-skill');
+    if (!skillSelect) return;
+    const selected = skillSelect.value;
+    skillSelect.innerHTML = skills.map(skill => `<option value="${escapeSkillBonusText(skill.name)}">${escapeSkillBonusText(skillLabel(skill.name))}</option>`).join('');
+    if (selected) skillSelect.value = selected;
+}
+
+
 function openSkillBonusModal() {
     const modal = document.getElementById('skill-bonus-modal');
     const skillSelect = document.getElementById('skill-bonus-skill');
@@ -142,7 +152,7 @@ function openSkillBonusModal() {
     const suggestions = document.getElementById('skill-bonus-suggestions');
     if (!modal || !skillSelect || !sourceName || !suggestions) return;
 
-    skillSelect.innerHTML = skills.map(skill => `<option value="${escapeSkillBonusText(skill.name)}">${escapeSkillBonusText(skillLabel(skill.name))}</option>`).join('');
+    renderSkillBonusSkillOptions();
     sourceName.value = '';
     document.getElementById('skill-bonus-type').value = 'item';
     document.getElementById('skill-bonus-multiplier').value = '2';
@@ -622,6 +632,20 @@ const WEAPON_PROPERTIES = {
 };
 
 
+// Stored property names stay Russian; only the displayed text follows the Locale.
+const WEAPON_PROPERTY_IDS = {
+    'легкое': 'light', 'фехтовальное': 'finesse', 'метательное': 'thrown', 'двуручное': 'twoHanded',
+    'универсальное': 'versatile', 'боеприпасы': 'ammunition', 'перезарядка': 'loading', 'тяжелое': 'heavy',
+    'досягаемость': 'reach', 'специальное': 'special'
+};
+
+
+function weaponPropertyLabel(property) {
+    const id = WEAPON_PROPERTY_IDS[property];
+    return id ? t(`sheet.weapon.property.${id}`) : property;
+}
+
+
 function weaponNameKey(name) {
     return String(name || '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
 }
@@ -636,19 +660,19 @@ function getWeaponTypeAndProperties(item) {
     let properties = [];
 
     if (simpleName) {
-        category = 'Простое';
-        properties = WEAPON_PROPERTIES[simpleName] || [];
+        category = t('sheet.weapon.category.simple');
+        properties = (WEAPON_PROPERTIES[simpleName] || []).map(weaponPropertyLabel);
     } else if (martialName) {
-        category = 'Воинское';
-        properties = WEAPON_PROPERTIES[martialName] || [];
+        category = t('sheet.weapon.category.martial');
+        properties = (WEAPON_PROPERTIES[martialName] || []).map(weaponPropertyLabel);
     }
 
-    // Определяем тип урона из описания
+    // Determine the damage type from the description (Russian or English wording)
     const detail = String(item.detail || '').toLowerCase();
     let damageType = '';
-    if (detail.includes('колющ')) damageType = 'колющее';
-    else if (detail.includes('рубящ')) damageType = 'рубящее';
-    else if (detail.includes('дробящ')) damageType = 'дробящее';
+    if (detail.includes('колющ') || detail.includes('pierc')) damageType = t('sheet.weapon.damage.piercing');
+    else if (detail.includes('рубящ') || detail.includes('slash')) damageType = t('sheet.weapon.damage.slashing');
+    else if (detail.includes('дробящ') || detail.includes('bludgeon')) damageType = t('sheet.weapon.damage.bludgeoning');
 
     return { category, properties, damageType };
 }
@@ -704,6 +728,15 @@ function updateCharacterSpecificContent() {
 }
 
 
+// "Hit Die d8": the die comes from the Character's class
+function renderHitDieLabel() {
+    const label = document.getElementById('hit-die-label');
+    if (!label) return;
+    const sides = parseInt(String(classRules[character?.class]?.hitDie || '').replace(/\D/g, '')) || 8;
+    label.textContent = t('sheet.hp.hitDie', { sides });
+}
+
+
 // HP Modal
 function openHPModal() {
     const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
@@ -714,6 +747,7 @@ function openHPModal() {
     document.getElementById('hp-modal-max').textContent = character.hpMax;
     document.getElementById('hp-temp').value = tempHP;
     document.getElementById('hit-dice-count').textContent = hitDice;
+    renderHitDieLabel();
 
     document.getElementById('hp-modal').classList.add('active');
 }
@@ -886,4 +920,8 @@ export { abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPMo
 document.addEventListener('catalogs-changed', () => updateAllCalculations());
 
 // Skill names, badges and the weapon proficiency note are built here, so redraw them when the Locale changes.
-onLocaleChange(() => { if (character) updateAllCalculations(); });
+onLocaleChange(() => {
+    if (character) updateAllCalculations();
+    renderHitDieLabel();
+    renderSkillBonusSkillOptions();
+});
