@@ -1,6 +1,7 @@
 import { applyTabPreferences } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
 import { applyLocale, normalizeLocale, setLocale } from '../i18n/i18n.js';
+import { reloadCatalogs } from '../data/catalog/active-catalogs.js';
 
 // Настройки приложения
 let appSettings = {
@@ -106,6 +107,7 @@ function updateAppSetting(setting, value) {
     settingElement?.closest('.settings-field, .settings-option')?.classList.add('is-changed');
     saveAppSettings();
     applyAppSettings();
+    if (setting === 'language') reloadCatalogs(appSettings.language).catch(error => console.error('Не удалось загрузить каталоги правил', error));
 }
 
 

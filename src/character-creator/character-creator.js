@@ -1455,3 +1455,23 @@ function setWizardEquipmentTouched(value) { wizardEquipmentTouched = value; }
 function setWizardManualCombatStats(value) { wizardManualCombatStats = value; }
 
 export { RULES_2024_RU, applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, rules2024Species, setStatsMode, setWizardEquipmentTouched, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep };
+
+// The Creator's class cards, species, backgrounds and alignments come from the catalogs, so when the
+// catalogs change while it is open, redraw them and keep what the player already chose.
+document.addEventListener('catalogs-changed', () => {
+    if (!document.getElementById('character-creator-modal')?.classList.contains('active')) return;
+    const value = id => document.getElementById(id)?.value || '';
+    const chosen = { race: value('new-char-race'), subrace: value('new-char-subrace'), background: value('new-char-background'), alignment: value('new-char-alignment') };
+    renderClassCards();
+    if (selectedClass) document.querySelector(`.class-card[data-class="${selectedClass}"]`)?.classList.add('selected');
+    loadRaces(); loadBackgrounds(); loadAlignments();
+    const restore = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+    restore('new-char-race', chosen.race);
+    updateSubraceOptions();
+    restore('new-char-subrace', chosen.subrace);
+    restore('new-char-background', chosen.background);
+    restore('new-char-alignment', chosen.alignment);
+    updateBackgroundInfo(); updateAlignmentInfo();
+    if (selectedClass) renderClassSkillOptions();
+    renderStartingSpellOptions();
+});

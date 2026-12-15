@@ -6,7 +6,7 @@ import { renderLearnedAbilities } from '../learned-abilities/learned-abilities.j
 import { renderMoney } from '../money/money.js';
 import { renderEvents } from '../journal/events.js';
 import { RULES_2024_RU } from '../character-creator/character-creator.js';
-import { RULES_2024, catalogLocales } from '../data/catalog/active-catalogs.js';
+import { RULES_2024, catalogLocales, races as catalogRaces } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 
 
@@ -146,6 +146,7 @@ function getRaceName(race, edition = '2014') {
     if (edition === '2024' && catalogLocales['2024'] === 'ru' && RULES_2024_RU[race]) return RULES_2024_RU[race];
     const species2024 = edition === '2024' && catalogLocales['2024'] !== 'ru' ? RULES_2024.species.find(entry => entry.index === race) : null;
     if (species2024) return species2024.name;
+    if (edition !== '2024' && catalogLocales['2014'] !== 'ru' && catalogRaces[race]) return catalogRaces[race].name;
     const races = {
         tabaxi: 'Табакси',
         human: 'Человек',
@@ -173,3 +174,8 @@ function getClassName(cls) {
 }
 
 export { activeCharacterId, character, characters, closeCharacterList, deleteCharacter, generateCharacterId, getActiveCharacter, loadCharacters, openCharacterList, saveCharacters, switchCharacter };
+
+// The species names in the list come from the catalog, so redraw it when the catalogs change.
+document.addEventListener('catalogs-changed', () => {
+    if (document.getElementById('characters-list')) renderCharacterList();
+});

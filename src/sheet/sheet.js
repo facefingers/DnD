@@ -860,3 +860,6 @@ function saveCharacterStats() {
 }
 
 export { abilityShort, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+
+// Class and species text on the sheet comes from the catalogs, so redraw it when they change.
+document.addEventListener('catalogs-changed', () => updateAllCalculations());
