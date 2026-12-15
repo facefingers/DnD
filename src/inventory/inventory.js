@@ -1,7 +1,7 @@
 import { getDefaultInventory } from '../seed/seeds.js';
 import { activeCharacterId } from '../characters/characters.js';
 import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
-import { appSettings } from '../settings/settings.js';
+import { t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
 
@@ -187,8 +187,8 @@ function renderInventory() {
         const header = document.createElement('div');
         header.className = 'category-header';
         header.innerHTML = `
-            <span class="inventory-drag-handle" draggable="true" data-category-drag="${type}" title="Перетащите, чтобы переместить категорию" aria-label="Переместить категорию">⠿</span>
-            <span class="item-category category-${type}">${INVENTORY_CATEGORIES[type]}</span>
+            <span class="inventory-drag-handle" draggable="true" data-category-drag="${type}" title="${t('inventory.drag.categoryTitle')}" aria-label="${t('inventory.drag.categoryLabel')}">⠿</span>
+            <span class="item-category category-${type}">${t(`inventory.category.${type}`)}</span>
             <span class="category-count">${items.length}</span>
         `;
         block.appendChild(header);
@@ -199,7 +199,7 @@ function renderInventory() {
             div.setAttribute('data-category', type);
             div.dataset.inventoryIndex = index;
             div.draggable = true;
-            div.title = 'Перетащите, чтобы изменить порядок или категорию предмета';
+            div.title = t('inventory.item.dragTitle');
             div.classList.add(`category-${type}`);
             if (item.equipped) div.classList.add('equipped');
             if (item.learnable) div.classList.add('learnable');
@@ -224,11 +224,11 @@ function renderInventory() {
             }
 
             let content = `<div class="item-main-row">
-                <span class="inventory-item-drag-handle" aria-hidden="true" title="Перетащите предмет">⠿</span>
+                <span class="inventory-item-drag-handle" aria-hidden="true" title="${t('inventory.item.handleTitle')}">⠿</span>
                 <div class="item-name-wrapper">
                     <span class="item-name">${item.name}`;
             if (item.equipped) content += ` <span class="equipped-badge">●</span>`;
-            if (item.learnable) content += ` <span class="learnable-badge" title="Можно изучать" aria-label="Можно изучать"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span>`;
+            if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span>`;
             content += `</span>`;
 
             if (detailText) {
@@ -246,16 +246,14 @@ function renderInventory() {
                 </div>`;
             }
 
-            content += `<button class="item-edit" onclick="editItem('${type}', ${index})" aria-label="Редактировать">✎</button>
-            <button class="item-delete desktop-only" onclick="deleteItem('${type}', ${index})" aria-label="Удалить">×</button>
+            content += `<button class="item-edit" onclick="editItem('${type}', ${index})" aria-label="${t('inventory.item.edit')}">✎</button>
+            <button class="item-delete desktop-only" onclick="deleteItem('${type}', ${index})" aria-label="${t('inventory.item.delete')}">×</button>
             </div></div>`;
 
             if (item.learnable) {
                 const progress = (item.progress / item.target * 100).toFixed(0);
                 const isCompleted = item.progress >= item.target;
-                const progressText = appSettings.language === 'en'
-                    ? `Progress: ${item.progress}/${item.target}`
-                    : `Прогресс: ${item.progress}/${item.target}`;
+                const progressText = t('inventory.item.progress', { progress: item.progress, target: item.target });
 
                 content += `
                 <div class="learn-progress">
@@ -266,10 +264,10 @@ function renderInventory() {
                         <span class="learn-text">${progressText} (${item.dice} + ${item.ability.toUpperCase()})</span>
                         <div class="learn-buttons">
                             ${!isCompleted ? `
-                                <button class="btn-train-small" onclick='trainItem("${type}", ${index})' title="Тренировать (бросок ${item.dice})">🎲 Бросок</button>
-                                <button class="btn-add-progress" onclick='addProgressManual("${type}", ${index})' title="Добавить очки вручную">✏️ +</button>
+                                <button class="btn-train-small" onclick='trainItem("${type}", ${index})' title="${t('inventory.item.trainTitle', { dice: item.dice })}">${t('inventory.item.train')}</button>
+                                <button class="btn-add-progress" onclick='addProgressManual("${type}", ${index})' title="${t('inventory.item.addPointsTitle')}">✏️ +</button>
                             ` : `
-                                <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="Конвертировать в способность"><svg class="flat-icon ability-ready-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg> Способность</button>
+                                <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><svg class="flat-icon ability-ready-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg> ${t('inventory.item.convert')}</button>
                             `}
                         </div>
                     </div>
@@ -326,7 +324,7 @@ function renderInventory() {
                         // Свайп влево - удалить
                         div.style.transform = 'translateX(-100%)';
                         setTimeout(() => {
-                            if (confirm(`Удалить "${item.name}"?`)) {
+                            if (confirm(t('inventory.item.deleteConfirm', { name: item.name }))) {
                                 deleteItem(type, index);
                             } else {
                                 div.style.transform = '';
@@ -350,7 +348,7 @@ function renderInventory() {
         if (!items.length) {
             const emptyHint = document.createElement('div');
             emptyHint.className = 'inventory-empty-dropzone';
-            emptyHint.textContent = 'Пусто · перетащите сюда предмет';
+            emptyHint.textContent = t('inventory.item.emptyDropzone');
             block.appendChild(emptyHint);
         }
         container.appendChild(block);
@@ -449,7 +447,7 @@ function addInventoryItem() {
     const learnable = document.getElementById('item-learnable-input').checked;
 
     if (!name) {
-        const msg = 'Введите название предмета';
+        const msg = t('inventory.alert.nameRequired');
         alert(msg);
         return;
     }
@@ -473,8 +471,8 @@ function addInventoryItem() {
 
         if (rewardName || rewardDesc) {
             item.reward = {
-                name: rewardName || `Мастерство: ${name}`,
-                description: rewardDesc || 'Способность не описана',
+                name: rewardName || t('inventory.reward.defaultName', { name }),
+                description: rewardDesc || t('inventory.reward.noDescription'),
                 uses: parseInt(document.getElementById('item-reward-uses-input').value) || 1,
                 recharge: document.getElementById('item-reward-recharge-input').value || 'long'
             };
@@ -516,9 +514,7 @@ function changeItemCount(type, index, delta) {
 
     // Если количество становится 0, удаляем предмет
     if (newCount <= 0) {
-        const confirmMsg = appSettings.language === 'en'
-            ? 'Remove this item completely?'
-            : 'Удалить предмет полностью?';
+        const confirmMsg = t('inventory.confirm.removeCompletely');
 
         if (confirm(confirmMsg)) {
             inventory[type].splice(index, 1);
@@ -535,9 +531,7 @@ function changeItemCount(type, index, delta) {
 
 
 function deleteItem(type, index) {
-    const confirmMsg = appSettings.language === 'en'
-        ? 'Delete this item?'
-        : 'Удалить предмет?';
+    const confirmMsg = t('inventory.confirm.delete');
 
     if (!confirm(confirmMsg)) return;
 
@@ -547,5 +541,7 @@ function deleteItem(type, index) {
     storage.setItem(inventoryKey, JSON.stringify(inventory));
     renderInventory();
 }
+
+onLocaleChange(renderInventory);
 
 export { addInventoryItem, changeItemCount, deleteItem, editItem, getCharacterInventory, renderInventory, toggleAddItemForm, toggleLearnableFields };

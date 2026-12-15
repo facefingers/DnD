@@ -2,7 +2,7 @@ import { activeCharacterId } from '../characters/characters.js';
 import { getCharacterInventory, renderInventory } from '../inventory/inventory.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
-import { appSettings } from '../settings/settings.js';
+import { t, onLocaleChange } from '../i18n/i18n.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
 
@@ -44,10 +44,10 @@ function renderTrainingModal() {
                 let statusText = '';
                 let statusClass = '';
                 if (item.progress === 0) {
-                    statusText = 'Не начато';
+                    statusText = t('learned.training.notStarted');
                     statusClass = 'status-not-started';
                 } else {
-                    statusText = `Прогресс: ${item.progress}/${item.target}`;
+                    statusText = t('learned.training.progress', { progress: item.progress, target: item.target });
                     statusClass = 'status-in-progress';
                 }
 
@@ -65,7 +65,7 @@ function renderTrainingModal() {
                             <span>${Math.floor(progress)}%</span>
                         </div>
                     </div>
-                    <button class="btn-train" onclick="trainItem('${type}', ${index}); renderTrainingModal()">Тренировать</button>
+                    <button class="btn-train" onclick="trainItem('${type}', ${index}); renderTrainingModal()">${t('learned.training.train')}</button>
                 `;
 
                 container.appendChild(div);
@@ -75,7 +75,7 @@ function renderTrainingModal() {
 
     if (!hasLearnableItems) {
         container.innerHTML = `<div class="empty-state">
-            <p>Нет изучаемых предметов.</p>
+            <p>${t('learned.training.empty')}</p>
         </div>`;
     }
 }
@@ -109,13 +109,13 @@ function renderTraining() {
                 let statusText = '';
                 let statusClass = '';
                 if (isMastered) {
-                    statusText = 'Освоено!';
+                    statusText = t('learned.training.mastered');
                     statusClass = 'status-mastered';
                 } else if (item.progress === 0) {
-                    statusText = 'Не начато';
+                    statusText = t('learned.training.notStarted');
                     statusClass = 'status-not-started';
                 } else {
-                    statusText = `Прогресс: ${item.progress}/${item.target}`;
+                    statusText = t('learned.training.progress', { progress: item.progress, target: item.target });
                     statusClass = 'status-in-progress';
                 }
 
@@ -134,7 +134,7 @@ function renderTraining() {
                         </div>
                     </div>
                     <div class="training-manual">
-                        <label>Прогресс вручную:</label>
+                        <label>${t('learned.training.manual')}</label>
                         <div class="manual-progress-controls">
                             <input type="number" class="progress-input" value="${item.progress}" min="0" max="${item.target}" id="progress-${type}-${index}">
                             <span class="progress-max">/ ${item.target}</span>
@@ -142,8 +142,8 @@ function renderTraining() {
                         </div>
                     </div>
                     ${!isMastered
-                        ? `<button class="btn-train" onclick="trainItem('${type}', ${index})" data-i18n="train">Тренировать</button>`
-                        : `<button class="btn-convert" onclick="convertToAbility('${type}', ${index})">✨ Конвертировать в способность</button>`
+                        ? `<button class="btn-train" onclick="trainItem('${type}', ${index})">${t('learned.training.train')}</button>`
+                        : `<button class="btn-convert" onclick="convertToAbility('${type}', ${index})">${t('learned.training.convert')}</button>`
                     }
                 `;
 
@@ -154,7 +154,7 @@ function renderTraining() {
 
     if (!hasLearnableItems) {
         container.innerHTML = `<div class="empty-state">
-            <p>${'Нет изучаемых предметов. Добавьте их во вкладке Инвентарь!'}</p>
+            <p>${t('learned.training.emptyHint')}</p>
         </div>`;
     }
 }
@@ -170,7 +170,7 @@ function saveProgress(type, index) {
     const newProgress = parseInt(input.value);
 
     if (isNaN(newProgress) || newProgress < 0) {
-        showRollResult('Ошибка', 'Некорректное значение', '');
+        showRollResult(t('learned.training.errorTitle'), t('learned.training.invalidValue'), '');
         return;
     }
 
@@ -181,7 +181,7 @@ function saveProgress(type, index) {
     renderTraining();
     renderInventory();
 
-    showRollResult('Прогресс обновлён', `${oldProgress} → ${item.progress}`, item.name);
+    showRollResult(t('learned.training.updated'), `${oldProgress} → ${item.progress}`, item.name);
 }
 
 
@@ -210,13 +210,11 @@ function trainItem(type, index) {
 
     // Показываем результат
     const resultMsg = `${item.name}: +${total} (${newProgress}/${item.target})`;
-    showRollResult('📚 Тренировка', resultMsg, `${item.dice}(${rolls.join(', ')}) + ${mod}`);
+    showRollResult(t('learned.training.rollTitle'), resultMsg, `${item.dice}(${rolls.join(', ')}) + ${mod}`);
 
     // Если достигнута цель
     if (newProgress >= item.target && oldProgress < item.target) {
-        const completedMsg = appSettings.language === 'en'
-            ? `🎉 You have mastered: ${item.name}!`
-            : `🎉 Вы овладели: ${item.name}!`;
+        const completedMsg = t('learned.training.masteredMsg', { name: item.name });
 
         setTimeout(() => {
             showRollResult('✓', completedMsg, '');
@@ -255,13 +253,11 @@ function trainAll() {
 
                 // Показываем результат
                 const resultMsg = `${item.name}: +${total} (${newProgress}/${item.target})`;
-                showRollResult('📚 Тренировка', resultMsg, `${item.dice}(${rolls.join(', ')}) + ${mod}`);
+                showRollResult(t('learned.training.rollTitle'), resultMsg, `${item.dice}(${rolls.join(', ')}) + ${mod}`);
 
                 // Если достигнута цель
                 if (newProgress >= item.target && oldProgress < item.target) {
-                    const completedMsg = appSettings.language === 'en'
-                        ? `🎉 You have mastered: ${item.name}!`
-                        : `🎉 Вы овладели: ${item.name}!`;
+                    const completedMsg = t('learned.training.masteredMsg', { name: item.name });
 
                     setTimeout(() => {
                         showRollResult('✓', completedMsg, '');
@@ -272,9 +268,7 @@ function trainAll() {
     });
 
     if (trained === 0) {
-        const msg = appSettings.language === 'en'
-            ? 'No items to train!'
-            : 'Нет предметов для тренировки!';
+        const msg = t('learned.training.nothingToTrain');
         alert(msg);
         return;
     }
@@ -298,13 +292,13 @@ function addProgressManual(type, index) {
 
     if (!item || !item.learnable || item.progress >= item.target) return;
 
-    const pointsToAdd = prompt(`Сколько очков добавить к "${item.name}"?\nТекущий прогресс: ${item.progress}/${item.target}`, '5');
+    const pointsToAdd = prompt(t('learned.points.prompt', { name: item.name, progress: item.progress, target: item.target }), '5');
 
     if (pointsToAdd === null) return; // Отмена
 
     const points = parseInt(pointsToAdd);
     if (isNaN(points) || points <= 0) {
-        alert('Введите положительное число');
+        alert(t('learned.points.invalid'));
         return;
     }
 
@@ -317,12 +311,12 @@ function addProgressManual(type, index) {
     storage.setItem(inventoryKey, JSON.stringify(inventory));
 
     // Показываем результат
-    showRollResult('✏️ Очки добавлены', `${item.name}: +${points}`, `${oldProgress} → ${newProgress}/${item.target}`);
+    showRollResult(t('learned.points.addedTitle'), `${item.name}: +${points}`, `${oldProgress} → ${newProgress}/${item.target}`);
 
     // Если достигнута цель
     if (newProgress >= item.target && oldProgress < item.target) {
         setTimeout(() => {
-            showRollResult('🎉 Изучение завершено!', `Вы овладели: ${item.name}`, 'Можете конвертировать в способность');
+            showRollResult(t('learned.points.doneTitle'), t('learned.points.doneMsg', { name: item.name }), t('learned.points.doneHint'));
         }, 1000);
     }
 
@@ -344,7 +338,7 @@ function convertToAbility(type, index) {
 
     if (!item || !item.learnable || item.progress < item.target) {
         console.log('❌ Проверка не пройдена:', { item, learnable: item?.learnable, progress: item?.progress, target: item?.target });
-        alert('Этот предмет еще не освоен!');
+        alert(t('learned.convert.notMastered'));
         return;
     }
 
@@ -362,30 +356,30 @@ function convertToAbility(type, index) {
     // Проверяем, есть ли предварительно заданная награда
     if (item.reward && (item.reward.name || item.reward.description)) {
         // Используем заранее заданные данные
-        suggestedName = item.reward.name || `Мастерство: ${item.name}`;
-        suggestedDescription = item.reward.description || 'Способность не описана';
+        suggestedName = item.reward.name || t('learned.suggest.default.name', { name: item.name });
+        suggestedDescription = item.reward.description || t('learned.suggest.noDescription');
         suggestedUses = item.reward.uses || 1;
         suggestedRecharge = item.reward.recharge || 'long';
     } else {
         // Умные подсказки в зависимости от типа предмета
         if (item.name.toLowerCase().includes('веревк')) {
-            suggestedName = 'Мастерство веревки';
-            suggestedDescription = 'Раз в день можете совершить бросок с использованием веревки с преимуществом (бросаете 2к20, берёте больший результат). Работает для: связывания, лазания, создания ловушек, спасения союзников.';
+            suggestedName = t('learned.suggest.rope.name');
+            suggestedDescription = t('learned.suggest.rope.desc');
             suggestedUses = 1;
             suggestedRecharge = 'long';
         } else if (item.name.toLowerCase().includes('оружи')) {
-            suggestedName = `Владение: ${item.name}`;
-            suggestedDescription = 'Получаете владение этим оружием. Можете добавлять бонус мастерства к броскам атаки.';
+            suggestedName = t('learned.suggest.weapon.name', { name: item.name });
+            suggestedDescription = t('learned.suggest.weapon.desc');
             suggestedUses = 0; // Пассивная способность
             suggestedRecharge = 'passive';
         } else if (item.name.toLowerCase().includes('книг') || item.name.toLowerCase().includes('том')) {
-            suggestedName = `Знания из "${item.name}"`;
-            suggestedDescription = 'Получили знания из книги. Опишите, какую способность или преимущество вы получили.';
+            suggestedName = t('learned.suggest.book.name', { name: item.name });
+            suggestedDescription = t('learned.suggest.book.desc');
             suggestedUses = 1;
             suggestedRecharge = 'long';
         } else {
-            suggestedName = `Мастерство: ${item.name}`;
-            suggestedDescription = `Способность, полученная от изучения предмета "${item.name}". Опишите эффект.`;
+            suggestedName = t('learned.suggest.default.name', { name: item.name });
+            suggestedDescription = t('learned.suggest.default.desc', { name: item.name });
             suggestedUses = 1;
             suggestedRecharge = 'long';
         }
@@ -441,18 +435,14 @@ function updateAbilityPreview() {
 
     preview.style.display = 'block';
 
-    const rechargeText = {
-        'short': 'после Короткого отдыха',
-        'long': 'после Длинного отдыха',
-        'dawn': 'на Рассвете',
-        'passive': 'Пассивная способность'
-    }[recharge] || 'после отдыха';
+    const rechargeKey = ['short', 'long', 'dawn', 'passive'].includes(recharge) ? recharge : 'other';
+    const rechargeText = t(`learned.preview.recharge.${rechargeKey}`);
 
-    const usesText = uses === 0 ? 'Без ограничений' : `${uses} использований в день`;
+    const usesText = uses === 0 ? t('learned.preview.unlimited') : t('learned.preview.usesPerDay', { count: uses });
 
     document.querySelector('.preview-name').innerHTML = `<strong>✨ ${name}</strong>`;
     document.querySelector('.preview-description').textContent = description;
-    document.querySelector('.preview-uses').innerHTML = `<small>${usesText} • Восстановление: ${rechargeText}</small>`;
+    document.querySelector('.preview-uses').innerHTML = `<small>${t('learned.preview.line', { uses: usesText, recharge: rechargeText })}</small>`;
 }
 
 
@@ -475,7 +465,7 @@ function saveAbility() {
     const recharge = document.getElementById('ability-recharge').value;
 
     if (!name || !description) {
-        alert('Заполните название и описание способности!');
+        alert(t('learned.convert.missing'));
         return;
     }
 
@@ -513,7 +503,7 @@ function saveAbility() {
     renderInventory();
     renderTraining();
 
-    showRollResult('✨ Способность создана!', `"${name}" добавлена в изученные способности`, '');
+    showRollResult(t('learned.convert.created'), t('learned.convert.createdMsg', { name }), '');
 }
 
 
@@ -526,18 +516,14 @@ function renderLearnedAbilities() {
     const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
     if (abilities.length === 0) {
-        container.innerHTML = '<div class="empty-state"><p>Нет изученных способностей. Освойте предмет и конвертируйте его!</p></div>';
+        container.innerHTML = '<div class="empty-state"><p>' + t('learned.card.empty') + '</p></div>';
         setupContentCardDragAndDrop();
         return;
     }
 
     container.innerHTML = abilities.map(ability => {
-        const rechargeText = {
-            'short': 'Короткого отдыха',
-            'long': 'Длинного отдыха',
-            'dawn': 'Рассвета',
-            'passive': 'Пассивная'
-        }[ability.recharge] || 'Отдыха';
+        const rechargeKey = ['short', 'long', 'dawn', 'passive'].includes(ability.recharge) ? ability.recharge : 'other';
+        const rechargeText = t(`learned.card.recharge.${rechargeKey}`);
 
         const isPassive = ability.maxUses === 0;
         const usesDisplay = isPassive ? '∞' : `${ability.currentUses}/${ability.maxUses}`;
@@ -549,14 +535,14 @@ function renderLearnedAbilities() {
                 <div class="ability-uses">
                     <span class="uses-count ${!isAvailable ? 'depleted' : ''}">${usesDisplay}</span>
                     <button class="use-ability-btn" onclick="useAbility(${ability.id})" ${!isAvailable ? 'disabled' : ''}>
-                        ${isAvailable ? 'Использовать' : 'Недоступно'}
+                        ${isAvailable ? t('learned.card.use') : t('learned.card.unavailable')}
                     </button>
                 </div>
             `;
         } else {
             usesSection = `
                 <div class="ability-uses">
-                    <span class="passive-badge">Пассивная</span>
+                    <span class="passive-badge">${t('learned.card.passive')}</span>
                 </div>
             `;
         }
@@ -568,7 +554,7 @@ function renderLearnedAbilities() {
                     ${usesSection}
                 </div>
                 <p>${ability.description}</p>
-                <p class="ability-meta"><small>Источник: ${ability.source}${!isPassive ? ' • Восстановление: ' + rechargeText : ''}</small></p>
+                <p class="ability-meta"><small>${!isPassive ? t('learned.card.sourceRecharge', { source: ability.source, recharge: rechargeText }) : t('learned.card.source', { source: ability.source })}</small></p>
                 <button class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>
             </div>
         `;
@@ -587,12 +573,12 @@ function useAbility(id) {
 
     // Пассивные способности нельзя использовать
     if (ability.maxUses === 0) {
-        showRollResult(`✨ ${ability.name}`, 'Это пассивная способность', 'Она действует постоянно');
+        showRollResult(`✨ ${ability.name}`, t('learned.use.passive'), t('learned.use.passiveNote'));
         return;
     }
 
     if (ability.currentUses <= 0) {
-        showRollResult(`✨ ${ability.name}`, 'Использования закончились', `Восстановится после ${ability.recharge === 'short' ? 'короткого' : 'длинного'} отдыха`);
+        showRollResult(`✨ ${ability.name}`, t('learned.use.depleted'), t(ability.recharge === 'short' ? 'learned.use.restoresShort' : 'learned.use.restoresLong'));
         return;
     }
 
@@ -600,13 +586,13 @@ function useAbility(id) {
     storage.setItem(abilitiesKey, JSON.stringify(abilities));
 
     renderLearnedAbilities();
-    showRollResult(`✨ ${ability.name}`, 'Способность использована!', ability.maxUses === 1 ? 'До конца дня использовано' : `Осталось: ${ability.currentUses}/${ability.maxUses}`);
+    showRollResult(`✨ ${ability.name}`, t('learned.use.used'), ability.maxUses === 1 ? t('learned.use.oneUse') : t('learned.use.remaining', { current: ability.currentUses, max: ability.maxUses }));
 }
 
 
 // Удалить способность
 function deleteAbility(id) {
-    if (!confirm('Удалить эту способность?')) return;
+    if (!confirm(t('learned.delete.confirm'))) return;
 
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
     const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
@@ -634,5 +620,8 @@ function restoreAbilities(restType) {
     storage.setItem(abilitiesKey, JSON.stringify(abilities));
     renderLearnedAbilities();
 }
+
+onLocaleChange(renderLearnedAbilities);
+onLocaleChange(renderTraining);
 
 export { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, openTrainingModal, renderLearnedAbilities, renderTraining, renderTrainingModal, restoreAbilities, saveAbility, saveProgress, trainAll, trainItem, useAbility };
