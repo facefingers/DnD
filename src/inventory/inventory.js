@@ -1,55 +1,11 @@
+import { getDefaultInventory } from '../seed/seeds.js';
 import { activeCharacterId } from '../characters/characters.js';
 import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { appSettings } from '../settings/settings.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 
 // Начальный инвентарь с категориями
-const defaultInventory = {
-    weapon: [
-        { name: 'Кинжал', detail: '1к4 колющий', count: 1, equipped: true },
-        { name: 'Короткий меч', detail: '1к6 колющий', count: 1, equipped: true },
-        { name: 'Кошачьи когти', detail: '1к4 рубящий', count: 1, equipped: true },
-        {
-            name: 'Веревка с металлическим наболдашником',
-            detail: '1к8 дробящий',
-            count: 1,
-            equipped: false,
-            learnable: true,
-            target: 100,
-            dice: '1d4',
-            ability: 'str',
-            progress: 0
-        }
-    ],
-    armor: [
-        { name: 'Кожаная броня', detail: '10 фунтов, КБ 11 + Ловкость', count: 1, equipped: true }
-    ],
-    tool: [
-        { name: 'Воровские инструменты', detail: '1 фунт', count: 1, equipped: false },
-        { name: 'Набор игральных костей', detail: '0.5 фунта', count: 1, equipped: false }
-    ],
-    consumable: [
-        { name: 'Рацион', detail: '', count: 6, equipped: false },
-        { name: 'Факел', detail: '', count: 10, equipped: false },
-        { name: 'Ягодки Боблина', detail: '+1 хп', count: 1, equipped: false }
-    ],
-    ingredient: [
-        { name: 'Луковые шелушки', detail: '', count: 1, equipped: false },
-        { name: 'Брикетик жира', detail: '', count: 1, equipped: false },
-        { name: 'Клочки овечьей шерсти', detail: '', count: 1, equipped: false },
-        { name: 'Порошки разных цветов', detail: '', count: 10, equipped: false },
-        { name: 'Лепестки роз', detail: '', count: 10, equipped: false },
-        { name: 'Сверчок', detail: '', count: 10, equipped: false }
-    ],
-    misc: [
-        { name: 'Золотой перстень за 11 монет', detail: '', count: 1, equipped: false },
-        { name: 'Неплохая шляпа в честь Иврана', detail: '', count: 1, equipped: false },
-        { name: 'Пеньковая веревка', detail: '30/60/20 фт', count: 3, equipped: false },
-        { name: 'Карта морских путей контрабандистов', detail: '', count: 1, equipped: false },
-        { name: 'Бумажная птичка', detail: '', count: 1, equipped: false },
-        { name: 'Мел', detail: '', count: 1, equipped: false }
-    ]
-};
+
 
 
 const INVENTORY_CATEGORIES = {
@@ -64,7 +20,7 @@ const INVENTORY_CATEGORIES = {
 
 function getCharacterInventory(characterId = activeCharacterId) {
     const saved = localStorage.getItem(`${characterId}-inventory`);
-    const inventory = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultInventory));
+    const inventory = saved ? JSON.parse(saved) : getDefaultInventory(activeCharacterId);
     Object.keys(INVENTORY_CATEGORIES).forEach(type => {
         if (!Array.isArray(inventory[type])) inventory[type] = [];
     });
@@ -591,4 +547,4 @@ function deleteItem(type, index) {
     renderInventory();
 }
 
-export { addInventoryItem, changeItemCount, defaultInventory, deleteItem, editItem, getCharacterInventory, renderInventory, toggleAddItemForm, toggleLearnableFields };
+export { addInventoryItem, changeItemCount, deleteItem, editItem, getCharacterInventory, renderInventory, toggleAddItemForm, toggleLearnableFields };

@@ -1,6 +1,7 @@
 import { activeCharacterId, character } from '../characters/characters.js';
-import { defaultInventory } from '../inventory/inventory.js';
-import { getMod, getProficiencyBonus, getWeaponTypeAndProperties, isRixCharacter } from '../sheet/sheet.js';
+import { getDefaultInventory } from '../seed/seeds.js';
+import { hasPinnedContent } from '../characters/pinned-content.js';
+import { getMod, getProficiencyBonus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 
@@ -29,7 +30,7 @@ function modText(n) {
 // ================= АТАКИ ИЗ ИНВЕНТАРЯ =================
 
 function getInventoryWeapons() {
-    const inventory = JSON.parse(localStorage.getItem(`${activeCharacterId}-inventory`)) || defaultInventory;
+    const inventory = JSON.parse(localStorage.getItem(`${activeCharacterId}-inventory`)) || getDefaultInventory(activeCharacterId);
     return inventory.weapon || [];
 }
 
@@ -142,7 +143,7 @@ function renderWeaponAttacks() {
 
 function toggleWeaponProficiency(index, checked) {
     const key = `${activeCharacterId}-inventory`;
-    const inventory = JSON.parse(localStorage.getItem(key)) || defaultInventory;
+    const inventory = JSON.parse(localStorage.getItem(key)) || getDefaultInventory(activeCharacterId);
     if (!inventory.weapon || !inventory.weapon[index]) return;
 
     inventory.weapon[index].proficient = checked;
@@ -436,7 +437,7 @@ function addSlotLevel() {
 
 // Длинный отдых возвращает все ячейки, короткий — только у колдуна
 function restoreCustomSlots(restType) {
-    if (isRixCharacter()) return;
+    if (hasPinnedContent()) return;
     if (restType !== 'long' && character.class !== 'warlock') return;
 
     const slots = getSlots();

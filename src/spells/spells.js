@@ -1,4 +1,5 @@
-import { getMod, getProficiencyBonus, isRixCharacter } from '../sheet/sheet.js';
+import { getPinned, hasPinnedContent } from '../characters/pinned-content.js';
+import { getMod, getProficiencyBonus } from '../sheet/sheet.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { classData } from '../legacy/class-data.js';
 import { renderCustomSpells } from './custom-content.js';
@@ -12,7 +13,7 @@ function getSpellSlots(level) {
 }
 
 
-// Характеристика заклинателя по классу (у Рикса — мистический плут, Интеллект)
+// Характеристика заклинателя по классу (у Characters с закреплённым контентом она задана в seed)
 const CLASS_SPELLCASTING_ABILITY = {
     wizard: 'int', cleric: 'wis', druid: 'wis', ranger: 'wis',
     bard: 'cha', paladin: 'cha', sorcerer: 'cha', warlock: 'cha'
@@ -20,7 +21,8 @@ const CLASS_SPELLCASTING_ABILITY = {
 
 
 function getSpellcastingAbility() {
-    if (isRixCharacter()) return 'int';
+    const pinned = getPinned();
+    if (pinned?.spellcastingAbility) return pinned.spellcastingAbility;
     return CLASS_SPELLCASTING_ABILITY[character.class] || null;
 }
 
@@ -37,12 +39,12 @@ function updateSpellCalculations() {
         if (el) el.style.display = ability ? '' : 'none';
     });
 
-    const showCustom = !isRixCharacter() && !!ability;
+    const showCustom = !hasPinnedContent() && !!ability;
     const customSpells = document.getElementById('custom-spells');
     if (customSpells) customSpells.style.display = showCustom ? '' : 'none';
 
     if (emptyBox) {
-        if (!isRixCharacter() && !ability) {
+        if (!hasPinnedContent() && !ability) {
             const clsName = (typeof classData !== 'undefined' && classData[character.class])
                 ? classData[character.class].name : 'Этот класс';
             emptyBox.innerHTML = `<p>Класс «${clsName}» не использует заклинания.</p>`;
@@ -70,7 +72,7 @@ function updateSpellCalculations() {
         `<strong>Бонус атаки заклинаниями</strong><div class="spell-stat-value">${attackText}</div><div class="spell-stat-formula">Мастерство (${prof}) + ${abilityNames[ability]} (${mod})</div>`;
 
     // Заклинания и ячейки Рикса
-    if (isRixCharacter()) {
+    if (hasPinnedContent()) {
         document.getElementById('spell-dc-inline').textContent = spellDC;
         document.getElementById('spell-dc-inline2').textContent = spellDC;
 

@@ -591,9 +591,9 @@ textarea:focus-visible, summary:focus-visible {
     #combat .sortable-card-group:not(.combat-guide) > .action-card { margin: 0; }
     #combat .combat-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     #combat .combat-phase { margin: 0; }
-    #spells > .rix-only { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    #spells > .rix-only > .subsection-title { grid-column: 1 / -1; }
-    #spells > .rix-only > .action-card { margin: 0; }
+    #spells > .pinned-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #spells > .pinned-content > .subsection-title { grid-column: 1 / -1; }
+    #spells > .pinned-content > .action-card { margin: 0; }
     #inventory-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
     #notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
     #notes > .notes-module { margin: 0; }
@@ -730,7 +730,7 @@ textarea:focus-visible, summary:focus-visible {
 
     #combat .sortable-card-group:not(.combat-guide) { display: block; }
     #combat .combat-guide { display: flex; flex-direction: column; gap: 9px; }
-    #spells > .rix-only { display: block; }
+    #spells > .pinned-content { display: block; }
     #inventory-container { display: block; }
     #notes > .notes-module { margin: 0 0 14px; padding: 12px; }
     #journal > .section-header { position: sticky; top: 0; z-index: 3; padding: 7px 0; background: #0d1117; }
