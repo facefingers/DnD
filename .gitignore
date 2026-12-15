@@ -22,10 +22,11 @@ yarn-error.log*
 *.tmp
 *.temp
 
-# Node (если будете использовать в будущем)
+# Node (lockfiles are committed)
 node_modules/
-package-lock.json
-yarn.lock
+
+# Design reference PDFs (kept locally, not in git)
+*.pdf
 
 # Build (если будете использовать сборщик)
 dist/
