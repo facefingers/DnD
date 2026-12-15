@@ -1,9 +1,10 @@
 import { activeCharacterId, character } from '../characters/characters.js';
+import { storage } from '../storage/storage.js';
 
 // === ДЕНЬГИ ===
 function renderMoney() {
     const moneyKey = `${activeCharacterId}-money`;
-    const money = JSON.parse(localStorage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
+    const money = JSON.parse(storage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
 
     document.getElementById('money-platinum').textContent = money.platinum || 0;
     document.getElementById('money-gold').textContent = money.gold || 0;
@@ -14,7 +15,7 @@ function renderMoney() {
 
 function editMoney(type) {
     const moneyKey = `${activeCharacterId}-money`;
-    const money = JSON.parse(localStorage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
+    const money = JSON.parse(storage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
 
     const labels = {
         platinum: 'платины (пм)',
@@ -35,7 +36,7 @@ function editMoney(type) {
     }
 
     money[type] = parsedValue;
-    localStorage.setItem(moneyKey, JSON.stringify(money));
+    storage.setItem(moneyKey, JSON.stringify(money));
     renderMoney();
 }
 
@@ -47,7 +48,7 @@ function openMoneyModal(mode = 'add') {
     moneyModalMode = mode;
 
     const moneyKey = `${activeCharacterId}-money`;
-    const money = JSON.parse(localStorage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
+    const money = JSON.parse(storage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
 
     // Меняем заголовок в зависимости от режима
     document.getElementById('money-modal-title').textContent = mode === 'add' ? 'Добавить' : 'Потратить';
@@ -89,7 +90,7 @@ function adjustMoneyModal(type, delta) {
 
 function saveMoneyModal() {
     const moneyKey = `${activeCharacterId}-money`;
-    const money = JSON.parse(localStorage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
+    const money = JSON.parse(storage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
 
     // Получаем значения из полей ввода
     const platinumChange = parseInt(document.getElementById('modal-platinum-input').value) || 0;
@@ -153,7 +154,7 @@ function saveMoneyModal() {
         money.copper = totalCopper % 10;
     }
 
-    localStorage.setItem(moneyKey, JSON.stringify(money));
+    storage.setItem(moneyKey, JSON.stringify(money));
     renderMoney();
     closeMoneyModal();
 }

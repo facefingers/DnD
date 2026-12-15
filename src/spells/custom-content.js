@@ -5,6 +5,7 @@ import { getMod, getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
+import { storage } from '../storage/storage.js';
 
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
 // Для всех персонажей, кроме Рикса. Подключать ПОСЛЕ script.js
@@ -31,7 +32,7 @@ function modText(n) {
 // ================= АТАКИ ИЗ ИНВЕНТАРЯ =================
 
 function getInventoryWeapons() {
-    const inventory = JSON.parse(localStorage.getItem(`${activeCharacterId}-inventory`)) || getDefaultInventory(activeCharacterId);
+    const inventory = JSON.parse(storage.getItem(`${activeCharacterId}-inventory`)) || getDefaultInventory(activeCharacterId);
     return inventory.weapon || [];
 }
 
@@ -144,11 +145,11 @@ function renderWeaponAttacks() {
 
 function toggleWeaponProficiency(index, checked) {
     const key = `${activeCharacterId}-inventory`;
-    const inventory = JSON.parse(localStorage.getItem(key)) || getDefaultInventory(activeCharacterId);
+    const inventory = JSON.parse(storage.getItem(key)) || getDefaultInventory(activeCharacterId);
     if (!inventory.weapon || !inventory.weapon[index]) return;
 
     inventory.weapon[index].proficient = checked;
-    localStorage.setItem(key, JSON.stringify(inventory));
+    storage.setItem(key, JSON.stringify(inventory));
     renderWeaponAttacks();
 }
 
@@ -193,12 +194,12 @@ function rollInventoryDamage(index) {
 let editingSpellId = null;
 
 function getSpells() {
-    try { return JSON.parse(localStorage.getItem(`${activeCharacterId}-spells`)) || []; }
+    try { return JSON.parse(storage.getItem(`${activeCharacterId}-spells`)) || []; }
     catch (e) { return []; }
 }
 
 function saveSpells(list) {
-    localStorage.setItem(`${activeCharacterId}-spells`, JSON.stringify(list));
+    storage.setItem(`${activeCharacterId}-spells`, JSON.stringify(list));
 }
 
 function spellLevelClass(level) {
@@ -361,12 +362,12 @@ function rollCustomSpell(id) {
 // ================= ЯЧЕЙКИ ЗАКЛИНАНИЙ ВРУЧНУЮ =================
 
 function getSlots() {
-    try { return JSON.parse(localStorage.getItem(`${activeCharacterId}-custom-slots`)) || {}; }
+    try { return JSON.parse(storage.getItem(`${activeCharacterId}-custom-slots`)) || {}; }
     catch (e) { return {}; }
 }
 
 function saveSlots(slots) {
-    localStorage.setItem(`${activeCharacterId}-custom-slots`, JSON.stringify(slots));
+    storage.setItem(`${activeCharacterId}-custom-slots`, JSON.stringify(slots));
 }
 
 function renderCustomSlots() {

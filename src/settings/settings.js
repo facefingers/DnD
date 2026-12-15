@@ -1,4 +1,5 @@
 import { applyTabPreferences } from '../layout/layout.js';
+import { storage } from '../storage/storage.js';
 
 // Настройки приложения
 let appSettings = {
@@ -13,20 +14,14 @@ let appSettings = {
 
 // Управление настройками приложения
 function loadAppSettings() {
-    const saved = localStorage.getItem('appSettings');
-    if (saved) {
-        try {
-            appSettings = { ...appSettings, ...JSON.parse(saved) };
-        } catch (error) {
-            localStorage.removeItem('appSettings');
-        }
-    }
+    const saved = storage.loadSettings();
+    if (saved) appSettings = { ...appSettings, ...saved };
     applyAppSettings();
 }
 
 
 function saveAppSettings() {
-    localStorage.setItem('appSettings', JSON.stringify(appSettings));
+    storage.saveSettings(appSettings);
 }
 
 

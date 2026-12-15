@@ -4,6 +4,7 @@ import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
 import { appSettings } from '../settings/settings.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
+import { storage } from '../storage/storage.js';
 
 // Конвертация предметов в способности
 let convertingItem = null;
@@ -176,7 +177,7 @@ function saveProgress(type, index) {
     const oldProgress = item.progress;
     item.progress = Math.min(newProgress, item.target);
 
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
     renderTraining();
     renderInventory();
 
@@ -205,7 +206,7 @@ function trainItem(type, index) {
     const newProgress = inventory[type][index].progress;
 
     // Сохраняем
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
 
     // Показываем результат
     const resultMsg = `${item.name}: +${total} (${newProgress}/${item.target})`;
@@ -279,7 +280,7 @@ function trainAll() {
     }
 
     // Сохраняем
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
 
     // Перерисовываем
     setTimeout(() => {
@@ -313,7 +314,7 @@ function addProgressManual(type, index) {
     const newProgress = inventory[type][index].progress;
 
     // Сохраняем
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
 
     // Показываем результат
     showRollResult('✏️ Очки добавлены', `${item.name}: +${points}`, `${oldProgress} → ${newProgress}/${item.target}`);
@@ -480,7 +481,7 @@ function saveAbility() {
 
     // Получаем текущие способности
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
-    const abilities = JSON.parse(localStorage.getItem(abilitiesKey)) || [];
+    const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
     // Создаем новую способность
     const newAbility = {
@@ -496,13 +497,13 @@ function saveAbility() {
     abilities.push(newAbility);
 
     // Сохраняем
-    localStorage.setItem(abilitiesKey, JSON.stringify(abilities));
+    storage.setItem(abilitiesKey, JSON.stringify(abilities));
 
     // Удаляем предмет из инвентаря (или помечаем как конвертированный)
     const inventoryKey = `${activeCharacterId}-inventory`;
     const inventory = getCharacterInventory();
     inventory[convertingItem.type].splice(convertingItem.index, 1);
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
 
     // Закрываем модальное окно
     closeConvertModal();
@@ -522,7 +523,7 @@ function renderLearnedAbilities() {
     if (!container) return;
 
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
-    const abilities = JSON.parse(localStorage.getItem(abilitiesKey)) || [];
+    const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
     if (abilities.length === 0) {
         container.innerHTML = '<div class="empty-state"><p>Нет изученных способностей. Освойте предмет и конвертируйте его!</p></div>';
@@ -579,7 +580,7 @@ function renderLearnedAbilities() {
 // Использовать способность
 function useAbility(id) {
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
-    const abilities = JSON.parse(localStorage.getItem(abilitiesKey)) || [];
+    const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
     const ability = abilities.find(a => a.id === id);
     if (!ability) return;
@@ -596,7 +597,7 @@ function useAbility(id) {
     }
 
     ability.currentUses--;
-    localStorage.setItem(abilitiesKey, JSON.stringify(abilities));
+    storage.setItem(abilitiesKey, JSON.stringify(abilities));
 
     renderLearnedAbilities();
     showRollResult(`✨ ${ability.name}`, 'Способность использована!', ability.maxUses === 1 ? 'До конца дня использовано' : `Осталось: ${ability.currentUses}/${ability.maxUses}`);
@@ -608,10 +609,10 @@ function deleteAbility(id) {
     if (!confirm('Удалить эту способность?')) return;
 
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
-    const abilities = JSON.parse(localStorage.getItem(abilitiesKey)) || [];
+    const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
     const filtered = abilities.filter(a => a.id !== id);
-    localStorage.setItem(abilitiesKey, JSON.stringify(filtered));
+    storage.setItem(abilitiesKey, JSON.stringify(filtered));
 
     renderLearnedAbilities();
 }
@@ -620,7 +621,7 @@ function deleteAbility(id) {
 // Восстановить способности после отдыха
 function restoreAbilities(restType) {
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
-    const abilities = JSON.parse(localStorage.getItem(abilitiesKey)) || [];
+    const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
     abilities.forEach(ability => {
         if (restType === 'short' && ability.recharge === 'short') {
@@ -630,7 +631,7 @@ function restoreAbilities(restType) {
         }
     });
 
-    localStorage.setItem(abilitiesKey, JSON.stringify(abilities));
+    storage.setItem(abilitiesKey, JSON.stringify(abilities));
     renderLearnedAbilities();
 }
 
