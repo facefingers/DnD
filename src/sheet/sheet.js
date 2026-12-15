@@ -1,0 +1,883 @@
+import { activeCharacterId, character, characters, saveCharacters } from '../characters/characters.js';
+import { getCharacterInventory } from '../inventory/inventory.js';
+import { classData } from '../legacy/class-data.js';
+import { rules2024Species } from '../character-creator/character-creator.js';
+import { races } from '../legacy/race-data.js';
+import { updateSpellCalculations } from '../spells/spells.js';
+import { showRollResult, updateSneakAttack } from '../rolls/rolls.js';
+import { renderWeaponAttacks } from '../spells/custom-content.js';
+import { appSettings } from '../settings/settings.js';
+
+// Навыки (отсортированы по алфавиту)
+const skills = [
+    { name: 'Акробатика', ability: 'dex', proficient: true, expert: false },
+    { name: 'Атлетика', ability: 'str', proficient: true, expert: false },
+    { name: 'Внимательность', ability: 'wis', proficient: true, expert: true },
+    { name: 'Выживание', ability: 'wis', proficient: false, expert: false },
+    { name: 'Выступление', ability: 'cha', proficient: false, expert: false },
+    { name: 'Запугивание', ability: 'cha', proficient: false, expert: false },
+    { name: 'История', ability: 'int', proficient: false, expert: false },
+    { name: 'Ловкость рук', ability: 'dex', proficient: false, expert: false },
+    { name: 'Магия', ability: 'int', proficient: false, expert: false },
+    { name: 'Медицина', ability: 'wis', proficient: false, expert: false },
+    { name: 'Обман', ability: 'cha', proficient: true, expert: false },
+    { name: 'Природа', ability: 'int', proficient: false, expert: false },
+    { name: 'Проницательность', ability: 'wis', proficient: true, expert: false },
+    { name: 'Расследование', ability: 'int', proficient: false, expert: false },
+    { name: 'Религия', ability: 'int', proficient: false, expert: false },
+    { name: 'Скрытность', ability: 'dex', proficient: true, expert: false },
+    { name: 'Убеждение', ability: 'cha', proficient: true, expert: true },
+    { name: 'Уход за животными', ability: 'wis', proficient: false, expert: false }
+];
+
+
+// Расчет модификатора
+function calculateModifier(score) {
+    return Math.floor((score - 10) / 2);
+}
+
+
+// Расчет бонуса мастерства
+function getProficiencyBonus(level) {
+    return Math.ceil(level / 4) + 1;
+}
+
+
+// Расчет урона скрытой атаки
+function getSneakAttackDice(level) {
+    return Math.ceil(level / 2);
+}
+
+
+// Получить модификатор
+function getMod(ability) {
+    return calculateModifier(character[ability]);
+}
+
+
+function getSkillBonusState(skill) {
+    const hasProficiency = Array.isArray(character.skillProficiencies)
+        ? character.skillProficiencies.includes(skill.name)
+        : skill.proficient;
+    const hasExpertise = Array.isArray(character.expertiseSkills)
+        ? character.expertiseSkills.includes(skill.name)
+        : skill.expert;
+    const sources = (Array.isArray(character.skillBonusSources) ? character.skillBonusSources : [])
+        .filter(source => source && source.skill === skill.name && Number(source.multiplier) > 0);
+    const activeSources = sources.filter(source => source.active !== false);
+    const baseMultiplier = hasExpertise ? 2 : (hasProficiency ? 1 : 0);
+    const multiplier = Math.max(baseMultiplier, ...activeSources.map(source => Number(source.multiplier)));
+
+    return { hasProficiency, hasExpertise, sources, activeSources, multiplier };
+}
+
+
+function getSkillTotalBonus(skill) {
+    const state = getSkillBonusState(skill);
+    return getMod(skill.ability) + Math.floor(getProficiencyBonus(character.level) * state.multiplier);
+}
+
+
+function formatSkillMultiplier(multiplier) {
+    return String(multiplier).replace('.', ',');
+}
+
+
+function escapeSkillBonusText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+}
+
+
+function getSkillBonusSourceTypeLabel(type) {
+    return ({ item: 'Предмет', ability: 'Способность', other: 'Источник' })[type] || 'Источник';
+}
+
+
+function saveSkillBonusSources() {
+    const index = characters.findIndex(c => c.id === activeCharacterId);
+    if (index !== -1) characters[index] = { ...character };
+    saveCharacters();
+}
+
+
+function renderSkillBonusSources() {
+    const list = document.getElementById('skill-bonus-source-list');
+    if (!list) return;
+
+    const sources = Array.isArray(character.skillBonusSources) ? character.skillBonusSources : [];
+    list.innerHTML = sources.map(source => {
+        const safeId = escapeSkillBonusText(source.id);
+        const name = escapeSkillBonusText(source.name || 'Источник без названия');
+        const skillName = escapeSkillBonusText(source.skill || 'Навык не выбран');
+        const multiplier = Number(source.multiplier) || 1;
+        const isActive = source.active !== false;
+        return `
+            <div class="skill-source-item ${isActive ? '' : 'inactive'}">
+                <label class="skill-source-toggle">
+                    <input type="checkbox" data-skill-source-toggle="${safeId}" ${isActive ? 'checked' : ''}>
+                    <span><strong>${escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type))}:</strong> ${name} — ${skillName} <span class="skill-source-multiplier">×${formatSkillMultiplier(multiplier)}</span></span>
+                </label>
+                <button class="skill-source-remove" type="button" data-skill-source-remove="${safeId}" aria-label="Удалить источник ${name}" title="Удалить источник">×</button>
+            </div>
+        `;
+    }).join('');
+
+    list.querySelectorAll('[data-skill-source-toggle]').forEach(input => {
+        input.addEventListener('change', () => toggleSkillBonusSource(input.dataset.skillSourceToggle, input.checked));
+    });
+    list.querySelectorAll('[data-skill-source-remove]').forEach(button => {
+        button.addEventListener('click', () => removeSkillBonusSource(button.dataset.skillSourceRemove));
+    });
+}
+
+
+function openSkillBonusModal() {
+    const modal = document.getElementById('skill-bonus-modal');
+    const skillSelect = document.getElementById('skill-bonus-skill');
+    const sourceName = document.getElementById('skill-bonus-name');
+    const suggestions = document.getElementById('skill-bonus-suggestions');
+    if (!modal || !skillSelect || !sourceName || !suggestions) return;
+
+    skillSelect.innerHTML = skills.map(skill => `<option value="${escapeSkillBonusText(skill.name)}">${escapeSkillBonusText(skill.name)}</option>`).join('');
+    sourceName.value = '';
+    document.getElementById('skill-bonus-type').value = 'item';
+    document.getElementById('skill-bonus-multiplier').value = '2';
+
+    const inventory = getCharacterInventory();
+    const abilities = JSON.parse(localStorage.getItem(`${activeCharacterId}-learned-abilities`)) || [];
+    const names = [
+        ...Object.values(inventory).flatMap(items => Array.isArray(items) ? items.map(item => item.name) : []),
+        ...abilities.map(ability => ability.name)
+    ].filter(Boolean);
+    suggestions.innerHTML = [...new Set(names)].map(name => `<option value="${escapeSkillBonusText(name)}"></option>`).join('');
+
+    modal.classList.add('active');
+    sourceName.focus();
+}
+
+
+function closeSkillBonusModal() {
+    const modal = document.getElementById('skill-bonus-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+
+function addSkillBonusSource() {
+    const skill = document.getElementById('skill-bonus-skill').value;
+    const type = document.getElementById('skill-bonus-type').value;
+    const name = document.getElementById('skill-bonus-name').value.trim();
+    const multiplier = Number(document.getElementById('skill-bonus-multiplier').value);
+    if (!name) {
+        alert('Укажите название предмета или способности.');
+        document.getElementById('skill-bonus-name').focus();
+        return;
+    }
+    if (!skills.some(item => item.name === skill) || !Number.isFinite(multiplier) || multiplier <= 0) return;
+
+    if (!Array.isArray(character.skillBonusSources)) character.skillBonusSources = [];
+    character.skillBonusSources.push({
+        id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+        skill,
+        type,
+        name,
+        multiplier,
+        active: true
+    });
+    saveSkillBonusSources();
+    closeSkillBonusModal();
+    updateAllCalculations();
+}
+
+
+function toggleSkillBonusSource(sourceId, active) {
+    const source = (character.skillBonusSources || []).find(item => String(item.id) === String(sourceId));
+    if (!source) return;
+    source.active = active;
+    saveSkillBonusSources();
+    updateAllCalculations();
+}
+
+
+function removeSkillBonusSource(sourceId) {
+    if (!Array.isArray(character.skillBonusSources)) return;
+    character.skillBonusSources = character.skillBonusSources.filter(item => String(item.id) !== String(sourceId));
+    saveSkillBonusSources();
+    updateAllCalculations();
+}
+
+
+// Обновить все расчеты
+function renderWeaponProficiencySummary() {
+    const container = document.getElementById('weapon-proficiency-list');
+    if (!container) return;
+
+    const classInfo = typeof classData !== 'undefined' ? classData[character.class] : null;
+    const proficiencies = Array.isArray(classInfo?.weaponProficiency) ? classInfo.weaponProficiency : [];
+    container.replaceChildren();
+    if (!proficiencies.length) {
+        const empty = document.createElement('span');
+        empty.className = 'weapon-proficiency-empty';
+        empty.textContent = 'Не указано для этого класса';
+        container.appendChild(empty);
+        return;
+    }
+
+    // Выводим в одну строку через точки
+    const text = proficiencies.join(' · ');
+    const span = document.createElement('span');
+    span.className = 'weapon-proficiency-inline';
+    span.textContent = text;
+    container.appendChild(span);
+}
+
+
+function updateAllCalculations() {
+    updateCharacterSpecificContent();
+    renderWeaponProficiencySummary();
+    const prof = getProficiencyBonus(character.level);
+
+    // Модификаторы
+    const strMod = getMod('str');
+    const dexMod = getMod('dex');
+    const conMod = getMod('con');
+    const intMod = getMod('int');
+    const wisMod = getMod('wis');
+    const chaMod = getMod('cha');
+
+    // Обновляем таблицу характеристик
+    document.getElementById('str-score').textContent = character.str;
+    document.getElementById('dex-score').textContent = character.dex;
+    document.getElementById('con-score').textContent = character.con;
+    document.getElementById('int-score').textContent = character.int;
+    document.getElementById('wis-score').textContent = character.wis;
+    document.getElementById('cha-score').textContent = character.cha;
+
+    document.getElementById('str-mod').textContent = strMod >= 0 ? `+${strMod}` : strMod;
+    document.getElementById('dex-mod').textContent = dexMod >= 0 ? `+${dexMod}` : dexMod;
+    document.getElementById('con-mod').textContent = conMod >= 0 ? `+${conMod}` : conMod;
+    document.getElementById('int-mod').textContent = intMod >= 0 ? `+${intMod}` : intMod;
+    document.getElementById('wis-mod').textContent = wisMod >= 0 ? `+${wisMod}` : wisMod;
+    document.getElementById('cha-mod').textContent = chaMod >= 0 ? `+${chaMod}` : chaMod;
+
+    // Спасброски (владение зависит от класса)
+    const saveProf = getSaveProficiencies();
+    const modsByKey = { str: strMod, dex: dexMod, con: conMod, int: intMod, wis: wisMod, cha: chaMod };
+    Object.keys(modsByKey).forEach(key => {
+        const isProf = saveProf.includes(key);
+        const val = modsByKey[key] + (isProf ? prof : 0);
+        const cell = document.getElementById(`${key}-save`);
+        cell.textContent = val >= 0 ? `+${val}` : val;
+        cell.classList.remove('highlight');
+        cell.classList.toggle('save-proficient', isProf);
+    });
+
+    // Основные показатели
+    document.getElementById('level-display').textContent = character.level;
+    document.getElementById('hp-max-display').textContent = character.hpMax;
+    document.getElementById('ac-display').textContent = character.ac;
+    const initText = dexMod >= 0 ? `+${dexMod}` : `${dexMod}`;
+    document.getElementById('init-display').textContent = initText;
+    const initGuide = document.getElementById('init-bonus-guide');
+    if (initGuide) initGuide.textContent = initText;
+
+    // Скорость по расе
+    const raceInfo = character.edition === '2024' ? rules2024Species()[character.race] : ((typeof races !== 'undefined') ? races[character.race] : null);
+    const speed = raceInfo ? raceInfo.speed + (character.subrace === 'wood-elf' ? 5 : 0) : 30;
+    const speedEl = document.getElementById('speed-display');
+    if (speedEl) speedEl.textContent = speed;
+    const speedGuide = document.getElementById('speed-guide');
+    if (speedGuide) speedGuide.textContent = `${speed} футов`;
+    document.getElementById('prof-bonus-display').textContent = `+${prof}`;
+
+    // Пассивное восприятие использует тот же бонус Внимательности, что и список навыков.
+    const perceptionBonus = getSkillTotalBonus(skills.find(skill => skill.name === 'Внимательность'));
+    document.getElementById('passive-perception').textContent = 10 + perceptionBonus;
+
+    // Обновляем навыки
+    updateSkillsList();
+
+    // Обновляем атаки
+    updateWeaponCalculations();
+
+    // Обновляем заклинания
+    updateSpellCalculations();
+
+    // Обновляем скрытую атаку
+    updateSneakAttack();
+
+    // Атаки из инвентаря (для всех, кроме Рикса)
+    if (typeof renderWeaponAttacks === 'function') renderWeaponAttacks();
+
+    syncMobileHUD();
+}
+
+
+function syncMobileHUD() {
+    const hud = document.getElementById('mobile-hud');
+    if (!hud || typeof character === 'undefined') return;
+
+    const setText = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    };
+    const nameElement = document.getElementById('mobile-character-name');
+    const sourceName = document.getElementById('character-name-display')?.textContent.trim() || character.name || '';
+    const nameParts = sourceName.match(/^(.+?)\s*\((.+)\)$/) || sourceName.match(/^(.+?)\s*\/\/\s*(.+)$/);
+    if (nameElement) {
+        const words = sourceName.split(/\s+/).filter(Boolean);
+        const firstPart = nameParts ? nameParts[1].trim() : words.length > 1 ? words.shift() : sourceName;
+        const secondPart = nameParts ? nameParts[2].trim() : words.length ? words.join(' ') : '';
+        nameElement.dataset.mobileNameFirst = firstPart;
+        nameElement.dataset.mobileNameSecond = secondPart;
+        nameElement.dataset.mobileNameLayout = '';
+        fitMobileCharacterName();
+    }
+
+    setText('mobile-level', character.level);
+    const currentHP = parseInt(document.getElementById('hp-current-display')?.textContent, 10) || 0;
+    const maxHP = Number(character.hpMax) || 1;
+    setText('mobile-hp-current', currentHP);
+    setText('mobile-hp-max', maxHP);
+    const fill = document.getElementById('mobile-hp-fill');
+    if (fill) fill.style.width = `${Math.max(0, Math.min(100, currentHP / maxHP * 100))}%`;
+    setText('mobile-status-hp-value', `${currentHP}/${maxHP}`);
+    const hpChip = document.querySelector('.mobile-status-hp');
+    if (hpChip) hpChip.classList.toggle('low', currentHP / maxHP <= 0.25);
+    const conditionCount = parseInt(document.getElementById('conditions-count')?.textContent, 10) || 0;
+    setText('mobile-status-condition-count', conditionCount);
+    document.querySelector('.mobile-status-condition')?.classList.toggle('has-status', conditionCount > 0);
+    const exhaustionLevel = parseInt(localStorage.getItem(`${activeCharacterId}-exhaustion`) || '0', 10) || 0;
+    setText('mobile-status-exhaustion-level', exhaustionLevel);
+    const exhaustionChip = document.getElementById('mobile-status-exhaustion');
+    if (exhaustionChip) {
+        exhaustionChip.hidden = false;
+        exhaustionChip.classList.toggle('active', exhaustionLevel > 0);
+    }
+    document.getElementById('mobile-status-inspiration-player')?.classList.toggle(
+        'active', localStorage.getItem(`${activeCharacterId}-inspiration-player`) === 'true'
+    );
+    document.getElementById('mobile-status-inspiration-dm')?.classList.toggle(
+        'active', localStorage.getItem(`${activeCharacterId}-inspiration-dm`) === 'true'
+    );
+    setText('mobile-ac', document.getElementById('ac-display')?.textContent || character.ac);
+    setText('mobile-initiative', document.getElementById('init-display')?.textContent || '+0');
+    setText('mobile-speed', document.getElementById('speed-display')?.textContent || '30');
+    setText('mobile-proficiency', document.getElementById('prof-bonus-display')?.textContent || '+2');
+    setText('mobile-passive', document.getElementById('passive-perception')?.textContent || '10');
+
+    const saves = getSaveProficiencies();
+    const savesContainer = document.getElementById('mobile-saves');
+    if (savesContainer) {
+        savesContainer.replaceChildren();
+        Object.entries(abilityShort).forEach(([key, shortName]) => {
+            const save = document.getElementById(`${key}-save`);
+            const item = document.createElement('span');
+            item.className = saves.includes(key) ? 'is-proficient' : '';
+            item.textContent = `${shortName} ${save?.textContent || '+0'}${saves.includes(key) ? '●' : ''}`;
+            savesContainer.appendChild(item);
+        });
+    }
+
+    document.querySelectorAll('[data-mobile-ability]').forEach(card => {
+        const key = card.dataset.mobileAbility;
+        const score = document.getElementById(`${key}-score`);
+        const modifier = document.getElementById(`${key}-mod`);
+        const mobileScore = card.querySelector('[data-mobile-score]');
+        const mobileMod = card.querySelector('[data-mobile-mod]');
+        if (mobileScore && score) mobileScore.textContent = score.textContent;
+        if (mobileMod && modifier) mobileMod.textContent = modifier.textContent;
+        card.classList.toggle('is-primary', key === 'dex');
+    });
+
+    const skillList = document.getElementById('mobile-skills');
+    if (!skillList || typeof skills === 'undefined') return;
+    const onlyProficient = localStorage.getItem('skillsOnlyProficient') === 'true';
+    skillList.replaceChildren();
+    skills.forEach(skill => {
+        const state = getSkillBonusState(skill);
+        if (onlyProficient && state.multiplier <= 0) return;
+        const row = document.createElement('div');
+        row.className = `mobile-skill-row${state.multiplier > 0 ? ' trained' : ''}${state.multiplier > 1 ? ' expert' : ''}`;
+        const label = document.createElement('span');
+        label.textContent = skill.name;
+        if (state.multiplier > 0) {
+            const ability = document.createElement('small');
+            ability.className = 'mobile-skill-ability';
+            ability.textContent = abilityShort[skill.ability];
+            label.append(' ', ability);
+        }
+        const stateLabel = document.createElement('span');
+        stateLabel.className = 'mobile-skill-state';
+        if (state.multiplier > 0) {
+            const baseMultiplier = state.hasExpertise ? 2 : (state.hasProficiency ? 1 : 0);
+            stateLabel.textContent = state.hasExpertise ? 'Экспертиза' : state.hasProficiency ? 'Владение' : `×${formatSkillMultiplier(state.multiplier)}`;
+            if (state.multiplier > baseMultiplier && baseMultiplier > 0) stateLabel.textContent += ` · ×${formatSkillMultiplier(state.multiplier)}`;
+        }
+        const bonus = document.createElement('b');
+        const value = getSkillTotalBonus(skill);
+        bonus.textContent = `${value >= 0 ? '+' : ''}${value}`;
+        row.append(label, stateLabel, bonus);
+        skillList.appendChild(row);
+    });
+}
+
+
+function fitMobileCharacterName() {
+    const nameElement = document.getElementById('mobile-character-name');
+    const heading = nameElement?.parentElement;
+    if (!nameElement || !heading || !window.matchMedia('(max-width: 680px)').matches) return;
+    const availableWidth = Math.max(0, heading.clientWidth - 2);
+    if (!availableWidth) return;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const fontFamily = getComputedStyle(nameElement).fontFamily;
+    const first = nameElement.dataset.mobileNameFirst || '';
+    const second = nameElement.dataset.mobileNameSecond || '';
+    const singleLineText = second ? `${first} // ${second}` : first;
+    context.font = `700 26px ${fontFamily}`;
+    const isSingleLine = !second || context.measureText(singleLineText).width <= availableWidth;
+    const lines = isSingleLine ? [singleLineText] : [`${first} //`, second];
+    let size = 26;
+    for (; size >= 16; size--) {
+        context.font = `700 ${size}px ${fontFamily}`;
+        if (lines.every(line => context.measureText(line).width <= availableWidth)) break;
+    }
+    size = Math.max(16, size);
+
+    const layoutKey = `${isSingleLine ? 'single' : 'double'}:${first}\u001f${second}`;
+    if (nameElement.dataset.mobileNameLayout !== layoutKey) {
+        nameElement.replaceChildren();
+        const makeLine = (parts, className = '') => {
+            const line = document.createElement('span');
+            line.className = `mobile-character-name-line${className ? ` ${className}` : ''}`;
+            const name = document.createElement('span');
+            name.textContent = parts[0];
+            line.appendChild(name);
+            if (parts[1]) {
+                const separator = document.createElement('span');
+                separator.className = 'mobile-character-name-separator';
+                separator.textContent = ' //';
+                line.appendChild(separator);
+            }
+            if (parts[2]) {
+                line.appendChild(document.createTextNode(' '));
+                const nickname = document.createElement('span');
+                nickname.textContent = parts[2];
+                line.appendChild(nickname);
+            }
+            return line;
+        };
+        if (isSingleLine) {
+            nameElement.appendChild(makeLine(second ? [first, true, second] : [first]));
+        } else {
+            nameElement.append(makeLine([first, true]), makeLine([second], 'mobile-character-name-secondary'));
+        }
+        nameElement.dataset.mobileNameLayout = layoutKey;
+    }
+    nameElement.style.setProperty('--mobile-name-size', `${size}px`);
+}
+
+
+// Спасброски, которыми владеет персонаж (по классу)
+function getSaveProficiencies() {
+    const map = { 'Сила': 'str', 'Ловкость': 'dex', 'Телосложение': 'con', 'Интеллект': 'int', 'Мудрость': 'wis', 'Харизма': 'cha' };
+    const info = (typeof classData !== 'undefined') ? classData[character.class] : null;
+    if (!info) return ['dex', 'int'];
+    return info.savingThrows.map(n => map[n]).filter(Boolean);
+}
+
+
+const abilityShort = { str: 'СЛ', dex: 'ЛВ', con: 'ТЛ', int: 'ИН', wis: 'МД', cha: 'ХР' };
+
+
+// Обновить список навыков
+function updateSkillsList() {
+    const prof = getProficiencyBonus(character.level);
+    const skillsList = document.getElementById('skills-list');
+    const onlyProf = localStorage.getItem('skillsOnlyProficient') === 'true';
+    const filterBox = document.getElementById('skills-only-prof');
+    if (filterBox) filterBox.checked = onlyProf;
+    skillsList.innerHTML = '';
+    renderSkillBonusSources();
+
+    skills.forEach(skill => {
+        const state = getSkillBonusState(skill);
+        if (onlyProf && state.multiplier <= 0) return;
+
+        const mod = getMod(skill.ability);
+        const bonus = mod + Math.floor(prof * state.multiplier);
+        let marker = '○';
+        const badges = [];
+
+        if (state.hasExpertise) {
+            marker = '◆';
+            badges.push('<span class="skill-badge expert">Экспертиза ×2</span>');
+        } else if (state.hasProficiency) {
+            marker = '●';
+            badges.push('<span class="skill-badge">Владение ×1</span>');
+        }
+
+        state.activeSources.forEach(source => {
+            marker = state.multiplier > 0 ? (state.multiplier > 1 ? '◆' : '●') : marker;
+            const sourceName = escapeSkillBonusText(source.name || 'Источник');
+            const sourceType = escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type));
+            const sourceMultiplier = Number(source.multiplier) || 1;
+            badges.push(`<span class="skill-badge skill-source-badge" title="${sourceType}: ${sourceName} · ×${formatSkillMultiplier(sourceMultiplier)}">${sourceName} ×${formatSkillMultiplier(sourceMultiplier)}</span>`);
+        });
+
+        const div = document.createElement('div');
+        div.className = 'skill-row';
+        if (state.multiplier > 1) div.classList.add('expert');
+        else if (state.multiplier > 0) div.classList.add('proficient');
+
+        div.innerHTML = `
+            <span class="skill-name">
+                <span class="skill-marker">${marker}</span>
+                ${skill.name}
+                <span class="skill-ability">${abilityShort[skill.ability]}</span>
+            </span>
+            <span class="skill-tags">${badges.join('')}</span>
+            <span class="skill-value">${bonus >= 0 ? '+' : ''}${bonus}</span>
+        `;
+        skillsList.appendChild(div);
+    });
+}
+
+
+function toggleSkillsFilter(checked) {
+    localStorage.setItem('skillsOnlyProficient', checked ? 'true' : 'false');
+    updateSkillsList();
+    syncMobileHUD();
+}
+
+
+// Обновить расчеты оружия
+const SIMPLE_WEAPONS = new Set(['дубинка', 'кинжал', 'дубина', 'ручной топор', 'дротик', 'копье', 'легкий молот', 'булава', 'боевой посох', 'серп', 'короткий лук', 'праща', 'легкий арбалет', 'дротик', 'кошачьи когти']);
+
+const MARTIAL_WEAPONS = new Set(['боевой топор', 'цеп', 'глефа', 'секира', 'двуручный меч', 'алебарда', 'длинное копье', 'длинный меч', 'кувалда', 'моргенштерн', 'пика', 'рапира', 'скимитар', 'короткий меч', 'трезубец', 'кирка', 'боевой молот', 'кнут', 'духовая трубка', 'ручной арбалет', 'тяжелый арбалет', 'длинный лук', 'сеть']);
+
+const WEAPON_PROFICIENCY_ALIASES = {
+    'кинжал': ['кинжалы'], 'дротик': ['дротики'], 'праща': ['пращи'], 'боевой посох': ['боевые посохи'],
+    'легкий арбалет': ['лёгкие арбалеты', 'легкие арбалеты'], 'ручной арбалет': ['ручные арбалеты'],
+    'длинный меч': ['длинные мечи'], 'короткий меч': ['короткие мечи'], 'рапира': ['рапиры'],
+    'булава': ['булавы'], 'копье': ['копья'], 'серп': ['серпы'], 'скимитар': ['скимитары']
+};
+
+
+const WEAPON_PROPERTIES = {
+    // Простое оружие ближнего боя
+    'дубинка': ['легкое'],
+    'кинжал': ['легкое', 'фехтовальное', 'метательное'],
+    'кошачьи когти': ['легкое'],
+    'дубина': ['двуручное'],
+    'ручной топор': ['легкое', 'метательное'],
+    'копье': ['метательное', 'универсальное'],
+    'легкий молот': ['легкое', 'метательное'],
+    'булава': [],
+    'боевой посох': ['универсальное'],
+    'серп': ['легкое'],
+    // Простое оружие дальнего боя
+    'короткий лук': ['двуручное', 'боеприпасы'],
+    'праща': ['боеприпасы'],
+    'легкий арбалет': ['двуручное', 'боеприпасы', 'перезарядка'],
+    'дротик': ['легкое', 'метательное'],
+    // Воинское оружие ближнего боя
+    'боевой топор': ['универсальное'],
+    'цеп': [],
+    'глефа': ['двуручное', 'досягаемость', 'тяжелое'],
+    'секира': ['двуручное', 'тяжелое'],
+    'двуручный меч': ['двуручное', 'тяжелое'],
+    'алебарда': ['двуручное', 'досягаемость', 'тяжелое'],
+    'длинное копье': ['досягаемость', 'специальное'],
+    'длинный меч': ['универсальное'],
+    'кувалда': ['двуручное', 'тяжелое'],
+    'моргенштерн': [],
+    'пика': ['двуручное', 'досягаемость', 'тяжелое'],
+    'рапира': ['фехтовальное'],
+    'скимитар': ['легкое', 'фехтовальное'],
+    'короткий меч': ['легкое', 'фехтовальное'],
+    'трезубец': ['метательное', 'универсальное'],
+    'кирка': [],
+    'боевой молот': ['универсальное'],
+    'кнут': ['досягаемость', 'фехтовальное'],
+    // Воинское оружие дальнего боя
+    'духовая трубка': ['боеприпасы', 'перезарядка'],
+    'ручной арбалет': ['легкое', 'боеприпасы', 'перезарядка'],
+    'тяжелый арбалет': ['двуручное', 'боеприпасы', 'перезарядка', 'тяжелое'],
+    'длинный лук': ['двуручное', 'боеприпасы', 'тяжелое'],
+    'сеть': ['метательное', 'специальное']
+};
+
+
+function weaponNameKey(name) {
+    return String(name || '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
+}
+
+
+function getWeaponTypeAndProperties(item) {
+    const name = weaponNameKey(item.name);
+    const simpleName = [...SIMPLE_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
+    const martialName = [...MARTIAL_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
+
+    let category = '';
+    let properties = [];
+
+    if (simpleName) {
+        category = 'Простое';
+        properties = WEAPON_PROPERTIES[simpleName] || [];
+    } else if (martialName) {
+        category = 'Воинское';
+        properties = WEAPON_PROPERTIES[martialName] || [];
+    }
+
+    // Определяем тип урона из описания
+    const detail = String(item.detail || '').toLowerCase();
+    let damageType = '';
+    if (detail.includes('колющ')) damageType = 'колющее';
+    else if (detail.includes('рубящ')) damageType = 'рубящее';
+    else if (detail.includes('дробящ')) damageType = 'дробящее';
+
+    return { category, properties, damageType };
+}
+
+
+function getWeaponProficiencyStatus(item) {
+    if (typeof item.proficient === 'boolean') return item.proficient;
+    const name = weaponNameKey(item.name);
+    if (name.includes('кошачьи когти')) return true;
+    const simpleName = [...SIMPLE_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
+    const martialName = [...MARTIAL_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
+    const proficiencyKey = simpleName || martialName || name;
+    const group = simpleName ? 'simple' : martialName ? 'martial' : null;
+    const proficiencies = classData?.[character.class]?.weaponProficiency || [];
+    const normalized = proficiencies.map(weaponNameKey);
+    const specificAliases = (WEAPON_PROFICIENCY_ALIASES[proficiencyKey] || []).map(weaponNameKey);
+    const specificMatch = specificAliases.some(alias => normalized.includes(alias));
+    if (group === 'simple') return normalized.includes('простое оружие') || normalized.includes('воинское оружие') || specificMatch;
+    if (group === 'martial') return normalized.includes('воинское оружие') || specificMatch;
+    if (specificMatch) return true;
+    if (normalized.some(proficiency => proficiency.includes(proficiencyKey) || proficiencyKey.includes(proficiency))) return true;
+    return null;
+}
+
+
+function getWeaponRollData(item) {
+    const detail = String(item.detail || '');
+    const damage = detail.match(/(\d+)\s*[кkdд]\s*(\d+)/i);
+    const name = weaponNameKey(item.name);
+    const ranged = /лук|арбалет|пращ|дротик|сеть|метатель/.test(name);
+    const finesse = /кинжал|короткий меч|рапир|скимитар|кнут/.test(name);
+    const attackAbility = item.attackAbility || (name.includes('кошачьи когти') || ranged || finesse ? 'dex' : 'str');
+    const damageAbility = item.damageAbility || (name.includes('кошачьи когти') ? 'str' : attackAbility);
+    const damageType = (detail.match(/колющ(?:ий|его|им)?|рубящ(?:ий|его|им)?|дробящ(?:ий|его|им)?/i) || [''])[0];
+    return {
+        dice: damage ? Number(damage[1]) : 0,
+        sides: damage ? Number(damage[2]) : 0,
+        damageType,
+        attackAbility,
+        damageAbility
+    };
+}
+
+
+function updateWeaponCalculations() {
+    renderWeaponAttacks();
+}
+
+
+// Обновить расчеты заклинаний
+// Контент, закреплённый за Риксом (атаки, заклинания, черты)
+function isRixCharacter() {
+    return !!character && character.id === 'rix-tabaxi';
+}
+
+
+function updateCharacterSpecificContent() {
+    document.body.classList.toggle('not-rix', !isRixCharacter());
+}
+
+
+// HP Modal
+function openHPModal() {
+    const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+    const tempHP = parseInt(localStorage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
+    const hitDice = parseInt(localStorage.getItem(`${activeCharacterId}-hit-dice`)) || character.level;
+
+    document.getElementById('hp-modal-current').textContent = currentHP;
+    document.getElementById('hp-modal-max').textContent = character.hpMax;
+    document.getElementById('hp-temp').value = tempHP;
+    document.getElementById('hit-dice-count').textContent = hitDice;
+
+    document.getElementById('hp-modal').classList.add('active');
+}
+
+
+function closeHPModal() {
+    // Сохраняем временные HP при закрытии
+    const tempHP = parseInt(document.getElementById('hp-temp').value) || 0;
+    localStorage.setItem(`${activeCharacterId}-temp-hp`, tempHP);
+
+    document.getElementById('hp-modal').classList.remove('active');
+}
+
+
+function healHP() {
+    const amount = prompt('Сколько хитов восстановить?');
+    if (amount === null) return;
+
+    const heal = parseInt(amount);
+    if (isNaN(heal) || heal <= 0) return;
+
+    const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+    const newHP = Math.min(currentHP + heal, character.hpMax);
+
+    localStorage.setItem(`${activeCharacterId}-hp`, newHP);
+    document.getElementById('hp-current-display').textContent = newHP;
+    document.getElementById('hp-modal-current').textContent = newHP;
+    syncMobileHUD();
+
+    showRollResult('💚 Лечение', `+${heal} хитов`, `Текущие: ${newHP}/${character.hpMax}`);
+}
+
+
+function damageHP() {
+    const amount = prompt('Сколько урона?');
+    if (amount === null) return;
+
+    const damage = parseInt(amount);
+    if (isNaN(damage) || damage <= 0) return;
+
+    const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+    const tempHP = parseInt(localStorage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
+
+    let remainingDamage = damage;
+    let newTempHP = tempHP;
+
+    // Сначала отнимаем от временных
+    if (tempHP > 0) {
+        if (tempHP >= remainingDamage) {
+            newTempHP = tempHP - remainingDamage;
+            remainingDamage = 0;
+        } else {
+            newTempHP = 0;
+            remainingDamage -= tempHP;
+        }
+        localStorage.setItem(`${activeCharacterId}-temp-hp`, newTempHP);
+        document.getElementById('hp-temp').value = newTempHP;
+    }
+
+    // Затем от обычных
+    const newHP = Math.max(0, currentHP - remainingDamage);
+
+    localStorage.setItem(`${activeCharacterId}-hp`, newHP);
+    document.getElementById('hp-current-display').textContent = newHP;
+    document.getElementById('hp-modal-current').textContent = newHP;
+    syncMobileHUD();
+
+    showRollResult('💔 Урон', `-${damage}`, `Текущие: ${newHP}/${character.hpMax}`);
+}
+
+
+function changeHitDice(delta) {
+    const current = parseInt(document.getElementById('hit-dice-count').textContent);
+    const newValue = Math.max(0, Math.min(character.level, current + delta));
+
+    document.getElementById('hit-dice-count').textContent = newValue;
+    localStorage.setItem(`${activeCharacterId}-hit-dice`, newValue);
+}
+
+
+// Level Up
+function levelUp() {
+    const confirmMsg = appSettings.language === 'en'
+        ? `Level up to ${character.level + 1}?`
+        : `Повысить уровень до ${character.level + 1}?`;
+
+    if (!confirm(confirmMsg)) return;
+
+    character.level += 1;
+
+    // Пересчитываем хиты
+    const conMod = calculateModifier(character.con);
+    const calculatedHP = 8 + conMod + (character.level - 1) * (5 + conMod);
+
+    const hpMsg = appSettings.language === 'en'
+        ? `Recalculate HP to ${calculatedHP}? (or keep current ${character.hpMax})`
+        : `Пересчитать хиты в ${calculatedHP}? (или оставить текущие ${character.hpMax})`;
+
+    if (confirm(hpMsg)) {
+        character.hpMax = calculatedHP;
+        const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+        localStorage.setItem(`${activeCharacterId}-hp`, calculatedHP);
+        document.getElementById('hp-current-display').textContent = calculatedHP;
+    }
+
+    // Обновляем персонажа в массиве
+    const index = characters.findIndex(c => c.id === activeCharacterId);
+    if (index !== -1) {
+        characters[index] = { ...character };
+    }
+
+    saveCharacters();
+    updateAllCalculations();
+
+    showRollResult('🎉', `Уровень ${character.level}!`, 'Поздравляем!');
+}
+
+
+// Stats Modal
+function openStatsModal() {
+    document.getElementById('str-input').value = character.str;
+    document.getElementById('dex-input').value = character.dex;
+    document.getElementById('con-input').value = character.con;
+    document.getElementById('int-input').value = character.int;
+    document.getElementById('wis-input').value = character.wis;
+    document.getElementById('cha-input').value = character.cha;
+    document.getElementById('ac-input').value = character.ac;
+    document.getElementById('hp-max-input').value = character.hpMax;
+    document.getElementById('stats-modal').classList.add('active');
+}
+
+
+function closeStatsModal() {
+    document.getElementById('stats-modal').classList.remove('active');
+}
+
+
+function saveCharacterStats() {
+    const newStr = parseInt(document.getElementById('str-input').value);
+    const newDex = parseInt(document.getElementById('dex-input').value);
+    const newCon = parseInt(document.getElementById('con-input').value);
+    const newInt = parseInt(document.getElementById('int-input').value);
+    const newWis = parseInt(document.getElementById('wis-input').value);
+    const newCha = parseInt(document.getElementById('cha-input').value);
+    const newAC = parseInt(document.getElementById('ac-input').value);
+    const newHPMax = parseInt(document.getElementById('hp-max-input').value);
+
+    // Применяем изменения
+    character.str = newStr;
+    character.dex = newDex;
+    character.con = newCon;
+    character.int = newInt;
+    character.wis = newWis;
+    character.cha = newCha;
+    character.ac = newAC;
+    character.hpMax = newHPMax;
+
+    // Обновляем персонажа в массиве
+    const index = characters.findIndex(c => c.id === activeCharacterId);
+    if (index !== -1) {
+        characters[index] = { ...character };
+    }
+
+    saveCharacters();
+    updateAllCalculations();
+    closeStatsModal();
+
+    showRollResult('✓', 'Персонаж успешно обновлён', '');
+}
+
+export { abilityShort, addSkillBonusSource, calculateModifier, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getProficiencyBonus, getSneakAttackDice, getWeaponTypeAndProperties, healHP, isRixCharacter, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };

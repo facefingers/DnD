@@ -1,4 +1,4 @@
-import { activeCharacterId, switchCharacter } from './script.js';
+import { activeCharacterId } from '../characters/characters.js';
 
 // === ДНЕВНИК ПРИКЛЮЧЕНИЙ ===
 // Подключать ПОСЛЕ script.js

@@ -1,5 +1,9 @@
-import { activeCharacterId, appSettings, escapeSkillBonusText, getMod, rollMultipleDice, setupContentCardDragAndDrop, showRollResult } from '../legacy/script.js';
+import { activeCharacterId } from '../characters/characters.js';
 import { getCharacterInventory, renderInventory } from '../inventory/inventory.js';
+import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
+import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
+import { appSettings } from '../settings/settings.js';
+import { setupContentCardDragAndDrop } from '../layout/layout.js';
 
 // Конвертация предметов в способности
 let convertingItem = null;

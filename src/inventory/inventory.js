@@ -1,5 +1,7 @@
-import { activeCharacterId, appSettings, getWeaponTypeAndProperties } from '../legacy/script.js';
-import { renderWeaponAttacks } from '../legacy/custom-content.js';
+import { activeCharacterId } from '../characters/characters.js';
+import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
+import { appSettings } from '../settings/settings.js';
+import { renderWeaponAttacks } from '../spells/custom-content.js';
 
 // Начальный инвентарь с категориями
 const defaultInventory = {

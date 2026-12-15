@@ -1,4 +1,4 @@
-import { activeCharacterId, character } from '../legacy/script.js';
+import { activeCharacterId, character } from '../characters/characters.js';
 
 // === ДЕНЬГИ ===
 function renderMoney() {
