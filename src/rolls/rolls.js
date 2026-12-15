@@ -1,4 +1,5 @@
-import { escapeSkillBonusText, getMod, getProficiencyBonus, getSneakAttackDice } from '../sheet/sheet.js';
+import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
+import { getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { character } from '../characters/characters.js';
 
 // Функция для броска кости

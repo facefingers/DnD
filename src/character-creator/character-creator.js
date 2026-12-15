@@ -1,4 +1,5 @@
-import { abilityShort, calculateModifier, skills } from '../sheet/sheet.js';
+import { abilityShort, skills } from '../sheet/sheet.js';
+import { calculateModifier } from '../domain/calculations.js';
 import { characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { RULES_2024 } from '../legacy/rules-2024.js';

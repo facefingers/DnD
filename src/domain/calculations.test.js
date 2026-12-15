@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { calculateModifier, getProficiencyBonus, getSneakAttackDice, getSpellSlots } from './calculations.js';
+
+describe('calculateModifier', () => {
+    it.each([
+        [1, -5], [3, -4], [8, -1], [9, -1], [10, 0], [11, 0],
+        [12, 1], [15, 2], [16, 3], [18, 4], [20, 5], [30, 10]
+    ])('score %i -> %i', (score, expected) => {
+        expect(calculateModifier(score)).toBe(expected);
+    });
+});
+
+describe('getProficiencyBonus', () => {
+    it.each([
+        [1, 2], [4, 2], [5, 3], [8, 3], [9, 4], [12, 4],
+        [13, 5], [16, 5], [17, 6], [20, 6]
+    ])('level %i -> +%i', (level, expected) => {
+        expect(getProficiencyBonus(level)).toBe(expected);
+    });
+});
+
+describe('getSneakAttackDice', () => {
+    it.each([
+        [1, 1], [2, 1], [3, 2], [4, 2], [5, 3], [10, 5], [11, 6], [19, 10], [20, 10]
+    ])('level %i -> %id6', (level, expected) => {
+        expect(getSneakAttackDice(level)).toBe(expected);
+    });
+});
+
+describe('getSpellSlots', () => {
+    it.each([
+        [1, 2], [2, 2], [3, 3], [10, 3], [18, 3], [19, 4], [20, 4]
+    ])('level %i -> %i slots', (level, expected) => {
+        expect(getSpellSlots(level)).toBe(expected);
+    });
+});

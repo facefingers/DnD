@@ -1,7 +1,8 @@
 import { activeCharacterId, character } from '../characters/characters.js';
 import { getDefaultInventory } from '../seed/seeds.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
-import { getMod, getProficiencyBonus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
+import { getMod, getWeaponTypeAndProperties } from '../sheet/sheet.js';
+import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 

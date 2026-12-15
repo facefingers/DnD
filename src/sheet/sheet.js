@@ -8,6 +8,7 @@ import { updateSpellCalculations } from '../spells/spells.js';
 import { showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { appSettings } from '../settings/settings.js';
+import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 
 // Навыки (отсортированы по алфавиту)
 const skills = [
@@ -30,24 +31,6 @@ const skills = [
     { name: 'Убеждение', ability: 'cha', proficient: true, expert: true },
     { name: 'Уход за животными', ability: 'wis', proficient: false, expert: false }
 ];
-
-
-// Расчет модификатора
-function calculateModifier(score) {
-    return Math.floor((score - 10) / 2);
-}
-
-
-// Расчет бонуса мастерства
-function getProficiencyBonus(level) {
-    return Math.ceil(level / 4) + 1;
-}
-
-
-// Расчет урона скрытой атаки
-function getSneakAttackDice(level) {
-    return Math.ceil(level / 2);
-}
 
 
 // Получить модификатор
@@ -875,4 +858,4 @@ function saveCharacterStats() {
     showRollResult('✓', 'Персонаж успешно обновлён', '');
 }
 
-export { abilityShort, addSkillBonusSource, calculateModifier, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getProficiencyBonus, getSneakAttackDice, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { abilityShort, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
