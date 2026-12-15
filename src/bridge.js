@@ -5,7 +5,7 @@ import { applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacte
 import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } from './characters/character-transfer.js';
 import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
-import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
+import { addEvent, advanceEventDay, deleteEvent, recoverLegacyJournal, toggleEventForm } from './journal/events.js';
 import { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal } from './money/money.js';
 import { longRest, shortRest } from './rest/rest.js';
@@ -63,6 +63,7 @@ Object.assign(window, {
   openSettingsModal,
   openSkillBonusModal,
   openStatsModal,
+  recoverLegacyJournal,
   renderStartingSpellOptions,
   renderTrainingModal,
   rollSneakAttack,
