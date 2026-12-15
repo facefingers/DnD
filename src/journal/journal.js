@@ -1,4 +1,5 @@
 import { activeCharacterId } from '../characters/characters.js';
+import { storage } from '../storage/storage.js';
 
 // === ДНЕВНИК ПРИКЛЮЧЕНИЙ ===
 // Подключать ПОСЛЕ script.js
@@ -11,12 +12,12 @@ import { activeCharacterId } from '../characters/characters.js';
     const storageKey = () => `${activeCharacterId}-journal`;
 
     function getJournal() {
-        try { return JSON.parse(localStorage.getItem(storageKey())) || []; }
+        try { return JSON.parse(storage.getItem(storageKey())) || []; }
         catch (e) { return []; }
     }
 
     function saveJournal(list) {
-        localStorage.setItem(storageKey(), JSON.stringify(list));
+        storage.setItem(storageKey(), JSON.stringify(list));
     }
 
     function esc(s) {

@@ -1,5 +1,6 @@
 import { activeCharacterId } from '../characters/characters.js';
 import { syncMobileHUD } from '../sheet/sheet.js';
+import { storage } from '../storage/storage.js';
 
 // === ВДОХНОВЕНИЕ ===
 function toggleInspirationPlayer(event) {
@@ -7,7 +8,7 @@ function toggleInspirationPlayer(event) {
     const btn = document.getElementById('inspiration-player');
     const isActive = btn.classList.contains('active');
     btn.classList.toggle('active');
-    localStorage.setItem(`${activeCharacterId}-inspiration-player`, !isActive);
+    storage.setItem(`${activeCharacterId}-inspiration-player`, !isActive);
     syncMobileHUD();
     console.log('Вдохновение игрока:', !isActive);
 }
@@ -18,15 +19,15 @@ function toggleInspirationDM(event) {
     const btn = document.getElementById('inspiration-dm');
     const isActive = btn.classList.contains('active');
     btn.classList.toggle('active');
-    localStorage.setItem(`${activeCharacterId}-inspiration-dm`, !isActive);
+    storage.setItem(`${activeCharacterId}-inspiration-dm`, !isActive);
     syncMobileHUD();
     console.log('Вдохновение мастера:', !isActive);
 }
 
 
 function loadInspiration() {
-    const playerInsp = localStorage.getItem(`${activeCharacterId}-inspiration-player`) === 'true';
-    const dmInsp = localStorage.getItem(`${activeCharacterId}-inspiration-dm`) === 'true';
+    const playerInsp = storage.getItem(`${activeCharacterId}-inspiration-player`) === 'true';
+    const dmInsp = storage.getItem(`${activeCharacterId}-inspiration-dm`) === 'true';
 
     document.getElementById('inspiration-player')?.classList.toggle('active', playerInsp);
     document.getElementById('inspiration-dm')?.classList.toggle('active', dmInsp);
@@ -47,16 +48,16 @@ function closeExhaustionModal() {
 
 
 function changeExhaustion(delta) {
-    const current = parseInt(localStorage.getItem(`${activeCharacterId}-exhaustion`) || '0');
+    const current = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0');
     const newValue = Math.max(0, Math.min(6, current + delta));
-    localStorage.setItem(`${activeCharacterId}-exhaustion`, newValue);
+    storage.setItem(`${activeCharacterId}-exhaustion`, newValue);
     updateExhaustionDisplay();
     updateExhaustionVisual();
 }
 
 
 function updateExhaustionDisplay() {
-    const value = parseInt(localStorage.getItem(`${activeCharacterId}-exhaustion`) || '0');
+    const value = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0');
     document.getElementById('exhaustion-display').textContent = value;
     const levelEl = document.getElementById('exhaustion-level');
     if (levelEl) levelEl.textContent = value;
@@ -65,7 +66,7 @@ function updateExhaustionDisplay() {
 
 
 function updateExhaustionVisual() {
-    const level = parseInt(localStorage.getItem(`${activeCharacterId}-exhaustion`) || '0');
+    const level = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0');
     document.querySelectorAll('.exhaustion-item').forEach((item, index) => {
         if (index < level) {
             item.classList.add('active');
@@ -94,14 +95,14 @@ function updateConditions() {
         conditions.push(checkbox.dataset.condition);
     });
 
-    localStorage.setItem(`${activeCharacterId}-conditions`, JSON.stringify(conditions));
+    storage.setItem(`${activeCharacterId}-conditions`, JSON.stringify(conditions));
     document.getElementById('conditions-count').textContent = conditions.length;
     syncMobileHUD();
 }
 
 
 function loadConditions() {
-    const saved = localStorage.getItem(`${activeCharacterId}-conditions`);
+    const saved = storage.getItem(`${activeCharacterId}-conditions`);
     const conditions = saved ? JSON.parse(saved) : [];
 
     document.querySelectorAll('.condition-check').forEach(checkbox => {

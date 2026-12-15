@@ -6,6 +6,7 @@ import { renderLearnedAbilities } from '../learned-abilities/learned-abilities.j
 import { renderMoney } from '../money/money.js';
 import { renderEvents } from '../journal/events.js';
 import { RULES_2024_RU } from '../character-creator/character-creator.js';
+import { storage } from '../storage/storage.js';
 
 
 // Система персонажей
@@ -30,30 +31,29 @@ function generateCharacterId() {
             ? window.crypto.randomUUID()
             : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
         id = `char-${token}`;
-    } while (characters.some(existing => existing.id === id) || localStorage.getItem(`${id}-learned-abilities`) !== null);
+    } while (characters.some(existing => existing.id === id) || storage.getItem(`${id}-learned-abilities`) !== null);
     return id;
 }
 
 
 // Управление персонажами
 function loadCharacters() {
-    const saved = localStorage.getItem('characters');
+    const saved = storage.loadCharacters();
     if (saved) {
-        characters = JSON.parse(saved);
+        characters = saved;
     } else {
         // First run only: no Characters stored yet. A deleted seed is never re-created.
         characters = createSeedCharacters();
-        localStorage.setItem('characters', JSON.stringify(characters));
+        storage.saveCharacters(characters);
     }
 
-    activeCharacterId = localStorage.getItem('activeCharacterId') || characters[0].id;
+    activeCharacterId = storage.loadActiveCharacterId() || characters[0].id;
     character = getActiveCharacter();
 }
 
 
 function saveCharacters() {
-    localStorage.setItem('characters', JSON.stringify(characters));
-    localStorage.setItem('activeCharacterId', activeCharacterId);
+    storage.saveCharacters(characters, activeCharacterId);
 }
 
 
@@ -76,7 +76,7 @@ function switchCharacter(charId) {
     renderEvents();
 
     // Загружаем хиты персонажа
-    const savedHP = localStorage.getItem(`${charId}-hp`);
+    const savedHP = storage.getItem(`${charId}-hp`);
     const currentHP = savedHP ? parseInt(savedHP) : character.hpMax;
     document.getElementById('hp-current-display').textContent = currentHP;
     syncMobileHUD();
@@ -93,7 +93,7 @@ function deleteCharacter(charId) {
 
     if (!confirm('Удалить персонажа?')) return;
 
-    characters = characters.filter(c => c.id !== charId);
+    characters = storage.deleteCharacter(charId);
 
     if (activeCharacterId === charId) {
         switchCharacter(characters[0].id);

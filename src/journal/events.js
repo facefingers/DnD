@@ -1,6 +1,7 @@
 import { showRollResult } from '../rolls/rolls.js';
 import { activeCharacterId } from '../characters/characters.js';
 import { escHtml } from '../spells/custom-content.js';
+import { storage } from '../storage/storage.js';
 
 // === ТРЕКЕР СОБЫТИЙ ===
 function toggleEventForm() {
@@ -29,7 +30,7 @@ function addEvent() {
     };
 
     events.push(newEvent);
-    localStorage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
+    storage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
 
     // Очищаем форму
     document.getElementById('event-name').value = '';
@@ -43,7 +44,7 @@ function addEvent() {
 
 
 function getEvents() {
-    const saved = localStorage.getItem(`${activeCharacterId}-events`);
+    const saved = storage.getItem(`${activeCharacterId}-events`);
     return saved ? JSON.parse(saved) : [];
 }
 
@@ -104,7 +105,7 @@ function advanceEventDay(eventId, delta) {
 
     if (event) {
         event.daysLeft = Math.max(0, event.daysLeft + delta);
-        localStorage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
+        storage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
         renderEvents();
     }
 }
@@ -115,7 +116,7 @@ function deleteEvent(eventId) {
 
     const events = getEvents();
     const filtered = events.filter(e => e.id !== eventId);
-    localStorage.setItem(`${activeCharacterId}-events`, JSON.stringify(filtered));
+    storage.setItem(`${activeCharacterId}-events`, JSON.stringify(filtered));
     renderEvents();
 }
 

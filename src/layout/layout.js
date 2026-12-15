@@ -1,5 +1,6 @@
 import { activeCharacterId } from '../characters/characters.js';
 import { appSettings } from '../settings/settings.js';
+import { storage } from '../storage/storage.js';
 
 const DEFAULT_TAB_ORDER = ['stats', 'combat', 'spells', 'inventory', 'notes', 'journal'];
 
@@ -14,7 +15,7 @@ const SORTABLE_CARD_DRAG_TYPE = 'application/x-dnd-sortable-card';
 
 function readCharacterLayoutOrder(key, defaults) {
     try {
-        const saved = JSON.parse(localStorage.getItem(`${activeCharacterId}-${key}`) || 'null');
+        const saved = JSON.parse(storage.getItem(`${activeCharacterId}-${key}`) || 'null');
         return [...new Set([...(Array.isArray(saved) ? saved : []).filter(value => defaults.includes(value)), ...defaults])];
     } catch (error) {
         return [...defaults];
@@ -37,7 +38,7 @@ function saveTabOrder() {
     const nav = document.querySelector('.tabs');
     if (!nav) return;
     const order = [...nav.querySelectorAll('.tab')].map(tab => tab.dataset.tab);
-    localStorage.setItem(`${activeCharacterId}-tab-order`, JSON.stringify(order));
+    storage.setItem(`${activeCharacterId}-tab-order`, JSON.stringify(order));
 }
 
 
@@ -47,7 +48,7 @@ function setActiveTab(targetTab) {
     document.body.dataset.activeTab = targetTab;
     document.querySelectorAll('.tabs .tab').forEach(item => item.classList.toggle('active', item === tab));
     document.querySelectorAll('.tab-content').forEach(content => content.classList.toggle('active', content.id === targetTab));
-    localStorage.setItem('activeTab', targetTab);
+    storage.setItem('activeTab', targetTab);
 }
 
 
@@ -77,7 +78,7 @@ function applyTabPreferences() {
 
     const reorderToggle = document.getElementById('setting-tab-reorder');
     if (reorderToggle) reorderToggle.checked = Boolean(appSettings.tabReorderEnabled);
-    const activeTab = document.body.dataset.activeTab || localStorage.getItem('activeTab');
+    const activeTab = document.body.dataset.activeTab || storage.getItem('activeTab');
     if (!visibleTabs.some(tab => tab.dataset.tab === activeTab)) setActiveTab(visibleTabs[0]?.dataset.tab);
 }
 
@@ -97,7 +98,7 @@ function saveNotesModuleOrder() {
     const notes = document.getElementById('notes');
     if (!notes) return;
     const order = [...notes.querySelectorAll(':scope > .notes-module')].map(module => module.dataset.notesModule);
-    localStorage.setItem(`${activeCharacterId}-notes-module-order`, JSON.stringify(order));
+    storage.setItem(`${activeCharacterId}-notes-module-order`, JSON.stringify(order));
 }
 
 
@@ -129,7 +130,7 @@ function setupSortableCardGroup(container, scope, itemSelector) {
 
     const byId = new Map(items.map(item => [item.dataset.sortableId, item]));
     try {
-        const saved = JSON.parse(localStorage.getItem(`${activeCharacterId}-card-order-${scope}`) || '[]');
+        const saved = JSON.parse(storage.getItem(`${activeCharacterId}-card-order-${scope}`) || '[]');
         if (Array.isArray(saved)) {
             [...new Set([...saved.filter(id => byId.has(id)), ...byId.keys()])]
                 .forEach(id => container.appendChild(byId.get(id)));
@@ -178,7 +179,7 @@ function setupSortableCardGroup(container, scope, itemSelector) {
         const order = [...container.querySelectorAll(':scope > .layout-sortable-card')]
             .filter(item => item.dataset.sortableScope === payload.scope)
             .map(item => item.dataset.sortableId);
-        localStorage.setItem(`${activeCharacterId}-card-order-${payload.scope}`, JSON.stringify(order));
+        storage.setItem(`${activeCharacterId}-card-order-${payload.scope}`, JSON.stringify(order));
     });
     container.addEventListener('dragend', () => clearLayoutDropIndicators(container));
 }

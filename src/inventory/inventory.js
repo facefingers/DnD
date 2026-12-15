@@ -3,6 +3,7 @@ import { activeCharacterId } from '../characters/characters.js';
 import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { appSettings } from '../settings/settings.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
+import { storage } from '../storage/storage.js';
 
 // Начальный инвентарь с категориями
 
@@ -19,7 +20,7 @@ const INVENTORY_CATEGORIES = {
 
 
 function getCharacterInventory(characterId = activeCharacterId) {
-    const saved = localStorage.getItem(`${characterId}-inventory`);
+    const saved = storage.getItem(`${characterId}-inventory`);
     const inventory = saved ? JSON.parse(saved) : getDefaultInventory(activeCharacterId);
     Object.keys(INVENTORY_CATEGORIES).forEach(type => {
         if (!Array.isArray(inventory[type])) inventory[type] = [];
@@ -30,7 +31,7 @@ function getCharacterInventory(characterId = activeCharacterId) {
 
 function getInventoryCategoryOrder() {
     const defaults = Object.keys(INVENTORY_CATEGORIES);
-    const saved = localStorage.getItem(`${activeCharacterId}-inventory-category-order`);
+    const saved = storage.getItem(`${activeCharacterId}-inventory-category-order`);
     if (!saved) return defaults;
     try {
         const order = JSON.parse(saved);
@@ -42,7 +43,7 @@ function getInventoryCategoryOrder() {
 
 
 function saveInventoryCategoryOrder(order) {
-    localStorage.setItem(`${activeCharacterId}-inventory-category-order`, JSON.stringify(order));
+    storage.setItem(`${activeCharacterId}-inventory-category-order`, JSON.stringify(order));
 }
 
 
@@ -149,7 +150,7 @@ function moveInventoryItem(fromType, fromIndex, toType, toIndex = null, after = 
         destination.splice(Math.max(0, Math.min(insertAt, destination.length)), 0, item);
     }
 
-    localStorage.setItem(`${activeCharacterId}-inventory`, JSON.stringify(inventory));
+    storage.setItem(`${activeCharacterId}-inventory`, JSON.stringify(inventory));
     renderInventory();
 }
 
@@ -498,7 +499,7 @@ function addInventoryItem() {
         inventory[type].push(item);
     }
 
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
 
     renderInventory();
     toggleAddItemForm();
@@ -528,7 +529,7 @@ function changeItemCount(type, index, delta) {
         inventory[type][index].count = newCount;
     }
 
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
     renderInventory();
 }
 
@@ -543,7 +544,7 @@ function deleteItem(type, index) {
     const inventoryKey = `${activeCharacterId}-inventory`;
     const inventory = getCharacterInventory();
     inventory[type].splice(index, 1);
-    localStorage.setItem(inventoryKey, JSON.stringify(inventory));
+    storage.setItem(inventoryKey, JSON.stringify(inventory));
     renderInventory();
 }
 

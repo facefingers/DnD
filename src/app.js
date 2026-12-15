@@ -9,6 +9,7 @@ import { renderWeaponAttacks } from './spells/custom-content.js';
 import { loadConditions, loadInspiration, updateExhaustionDisplay } from './status/status.js';
 import { renderEvents } from './journal/events.js';
 import { applyNotesModuleOrder, applyTabOrder, setActiveTab, setupLayoutDragAndDrop } from './layout/layout.js';
+import { storage } from './storage/storage.js';
 
 // Инициализация
 function unifyUiPictograms(root = document.body) {
@@ -75,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (editionTag) editionTag.textContent = `5e · ${character.edition || '2014'}`;
 
     // Загружаем хиты текущего персонажа
-    const savedHP = localStorage.getItem(`${activeCharacterId}-hp`);
+    const savedHP = storage.getItem(`${activeCharacterId}-hp`);
     const currentHP = savedHP ? parseInt(savedHP) : character.hpMax;
     const hpDisplay = document.getElementById('hp-current-display');
     if (hpDisplay) {
@@ -121,18 +122,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Восстанавливаем вкладку
-    const savedTab = localStorage.getItem('activeTab');
+    const savedTab = storage.getItem('activeTab');
     const firstVisibleTab = [...tabs].find(tab => !tab.hidden);
     const savedTabButton = savedTab ? document.querySelector(`.tabs .tab[data-tab="${savedTab}"]`) : null;
     setActiveTab(savedTabButton && !savedTabButton.hidden ? savedTab : firstVisibleTab?.dataset.tab);
 
     // Слоты заклинаний
     document.querySelectorAll('.spell-slot-check').forEach((slot, index) => {
-        const savedState = localStorage.getItem(`spell-slot-${index}`);
+        const savedState = storage.getItem(`spell-slot-${index}`);
         if (savedState === 'checked') slot.checked = true;
 
         slot.addEventListener('change', () => {
-            localStorage.setItem(`spell-slot-${index}`, slot.checked ? 'checked' : 'unchecked');
+            storage.setItem(`spell-slot-${index}`, slot.checked ? 'checked' : 'unchecked');
         });
     });
 

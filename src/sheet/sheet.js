@@ -9,6 +9,7 @@ import { showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { appSettings } from '../settings/settings.js';
 import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
+import { storage } from '../storage/storage.js';
 
 // Навыки (отсортированы по алфавиту)
 const skills = [
@@ -130,7 +131,7 @@ function openSkillBonusModal() {
     document.getElementById('skill-bonus-multiplier').value = '2';
 
     const inventory = getCharacterInventory();
-    const abilities = JSON.parse(localStorage.getItem(`${activeCharacterId}-learned-abilities`)) || [];
+    const abilities = JSON.parse(storage.getItem(`${activeCharacterId}-learned-abilities`)) || [];
     const names = [
         ...Object.values(inventory).flatMap(items => Array.isArray(items) ? items.map(item => item.name) : []),
         ...abilities.map(ability => ability.name)
@@ -332,7 +333,7 @@ function syncMobileHUD() {
     const conditionCount = parseInt(document.getElementById('conditions-count')?.textContent, 10) || 0;
     setText('mobile-status-condition-count', conditionCount);
     document.querySelector('.mobile-status-condition')?.classList.toggle('has-status', conditionCount > 0);
-    const exhaustionLevel = parseInt(localStorage.getItem(`${activeCharacterId}-exhaustion`) || '0', 10) || 0;
+    const exhaustionLevel = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0', 10) || 0;
     setText('mobile-status-exhaustion-level', exhaustionLevel);
     const exhaustionChip = document.getElementById('mobile-status-exhaustion');
     if (exhaustionChip) {
@@ -340,10 +341,10 @@ function syncMobileHUD() {
         exhaustionChip.classList.toggle('active', exhaustionLevel > 0);
     }
     document.getElementById('mobile-status-inspiration-player')?.classList.toggle(
-        'active', localStorage.getItem(`${activeCharacterId}-inspiration-player`) === 'true'
+        'active', storage.getItem(`${activeCharacterId}-inspiration-player`) === 'true'
     );
     document.getElementById('mobile-status-inspiration-dm')?.classList.toggle(
-        'active', localStorage.getItem(`${activeCharacterId}-inspiration-dm`) === 'true'
+        'active', storage.getItem(`${activeCharacterId}-inspiration-dm`) === 'true'
     );
     setText('mobile-ac', document.getElementById('ac-display')?.textContent || character.ac);
     setText('mobile-initiative', document.getElementById('init-display')?.textContent || '+0');
@@ -377,7 +378,7 @@ function syncMobileHUD() {
 
     const skillList = document.getElementById('mobile-skills');
     if (!skillList || typeof skills === 'undefined') return;
-    const onlyProficient = localStorage.getItem('skillsOnlyProficient') === 'true';
+    const onlyProficient = storage.getItem('skillsOnlyProficient') === 'true';
     skillList.replaceChildren();
     skills.forEach(skill => {
         const state = getSkillBonusState(skill);
@@ -481,7 +482,7 @@ const abilityShort = { str: 'СЛ', dex: 'ЛВ', con: 'ТЛ', int: 'ИН', wis: 
 function updateSkillsList() {
     const prof = getProficiencyBonus(character.level);
     const skillsList = document.getElementById('skills-list');
-    const onlyProf = localStorage.getItem('skillsOnlyProficient') === 'true';
+    const onlyProf = storage.getItem('skillsOnlyProficient') === 'true';
     const filterBox = document.getElementById('skills-only-prof');
     if (filterBox) filterBox.checked = onlyProf;
     skillsList.innerHTML = '';
@@ -532,7 +533,7 @@ function updateSkillsList() {
 
 
 function toggleSkillsFilter(checked) {
-    localStorage.setItem('skillsOnlyProficient', checked ? 'true' : 'false');
+    storage.setItem('skillsOnlyProficient', checked ? 'true' : 'false');
     updateSkillsList();
     syncMobileHUD();
 }
@@ -680,9 +681,9 @@ function updateCharacterSpecificContent() {
 
 // HP Modal
 function openHPModal() {
-    const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
-    const tempHP = parseInt(localStorage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
-    const hitDice = parseInt(localStorage.getItem(`${activeCharacterId}-hit-dice`)) || character.level;
+    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+    const tempHP = parseInt(storage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
+    const hitDice = parseInt(storage.getItem(`${activeCharacterId}-hit-dice`)) || character.level;
 
     document.getElementById('hp-modal-current').textContent = currentHP;
     document.getElementById('hp-modal-max').textContent = character.hpMax;
@@ -696,7 +697,7 @@ function openHPModal() {
 function closeHPModal() {
     // Сохраняем временные HP при закрытии
     const tempHP = parseInt(document.getElementById('hp-temp').value) || 0;
-    localStorage.setItem(`${activeCharacterId}-temp-hp`, tempHP);
+    storage.setItem(`${activeCharacterId}-temp-hp`, tempHP);
 
     document.getElementById('hp-modal').classList.remove('active');
 }
@@ -709,10 +710,10 @@ function healHP() {
     const heal = parseInt(amount);
     if (isNaN(heal) || heal <= 0) return;
 
-    const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
     const newHP = Math.min(currentHP + heal, character.hpMax);
 
-    localStorage.setItem(`${activeCharacterId}-hp`, newHP);
+    storage.setItem(`${activeCharacterId}-hp`, newHP);
     document.getElementById('hp-current-display').textContent = newHP;
     document.getElementById('hp-modal-current').textContent = newHP;
     syncMobileHUD();
@@ -728,8 +729,8 @@ function damageHP() {
     const damage = parseInt(amount);
     if (isNaN(damage) || damage <= 0) return;
 
-    const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
-    const tempHP = parseInt(localStorage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
+    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+    const tempHP = parseInt(storage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
 
     let remainingDamage = damage;
     let newTempHP = tempHP;
@@ -743,14 +744,14 @@ function damageHP() {
             newTempHP = 0;
             remainingDamage -= tempHP;
         }
-        localStorage.setItem(`${activeCharacterId}-temp-hp`, newTempHP);
+        storage.setItem(`${activeCharacterId}-temp-hp`, newTempHP);
         document.getElementById('hp-temp').value = newTempHP;
     }
 
     // Затем от обычных
     const newHP = Math.max(0, currentHP - remainingDamage);
 
-    localStorage.setItem(`${activeCharacterId}-hp`, newHP);
+    storage.setItem(`${activeCharacterId}-hp`, newHP);
     document.getElementById('hp-current-display').textContent = newHP;
     document.getElementById('hp-modal-current').textContent = newHP;
     syncMobileHUD();
@@ -764,7 +765,7 @@ function changeHitDice(delta) {
     const newValue = Math.max(0, Math.min(character.level, current + delta));
 
     document.getElementById('hit-dice-count').textContent = newValue;
-    localStorage.setItem(`${activeCharacterId}-hit-dice`, newValue);
+    storage.setItem(`${activeCharacterId}-hit-dice`, newValue);
 }
 
 
@@ -788,8 +789,8 @@ function levelUp() {
 
     if (confirm(hpMsg)) {
         character.hpMax = calculatedHP;
-        const currentHP = parseInt(localStorage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
-        localStorage.setItem(`${activeCharacterId}-hp`, calculatedHP);
+        const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
+        storage.setItem(`${activeCharacterId}-hp`, calculatedHP);
         document.getElementById('hp-current-display').textContent = calculatedHP;
     }
 

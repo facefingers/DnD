@@ -6,6 +6,7 @@ import { syncMobileHUD } from '../sheet/sheet.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
 import { updateExhaustionDisplay } from '../status/status.js';
 import { getEvents, renderEvents } from '../journal/events.js';
+import { storage } from '../storage/storage.js';
 
 // === ФУНКЦИИ ОТДЫХА (объявлены в начале для доступности) ===
 function shortRest() {
@@ -18,7 +19,7 @@ function shortRest() {
 
     document.querySelectorAll('.spell-slot-check').forEach((slot, index) => {
         slot.checked = false;
-        localStorage.setItem(`${activeCharacterId}-spell-slot-${index}`, 'unchecked');
+        storage.setItem(`${activeCharacterId}-spell-slot-${index}`, 'unchecked');
     });
 
     // Восстанавливаем способности
@@ -42,7 +43,7 @@ function longRest() {
     }
 
     // Восстанавливаем хиты
-    localStorage.setItem(`${activeCharacterId}-hp`, character.hpMax);
+    storage.setItem(`${activeCharacterId}-hp`, character.hpMax);
     const hpDisplay = document.getElementById('hp-current-display');
     if (hpDisplay) {
         hpDisplay.textContent = character.hpMax;
@@ -52,11 +53,11 @@ function longRest() {
     // Восстанавливаем слоты
     document.querySelectorAll('.spell-slot-check').forEach((slot, index) => {
         slot.checked = false;
-        localStorage.setItem(`${activeCharacterId}-spell-slot-${index}`, 'unchecked');
+        storage.setItem(`${activeCharacterId}-spell-slot-${index}`, 'unchecked');
     });
 
     // Восстанавливаем кости хитов
-    localStorage.setItem(`${activeCharacterId}-hit-dice`, character.level);
+    storage.setItem(`${activeCharacterId}-hit-dice`, character.level);
 
     // Восстанавливаем способности
     if (typeof restoreAbilities === 'function') {
@@ -87,10 +88,10 @@ function longRest() {
     }
 
     // Уменьшаем истощение
-    const exhaustion = parseInt(localStorage.getItem(`${activeCharacterId}-exhaustion`) || '0');
+    const exhaustion = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0');
     if (exhaustion > 0) {
         const newExhaustion = exhaustion - 1;
-        localStorage.setItem(`${activeCharacterId}-exhaustion`, newExhaustion);
+        storage.setItem(`${activeCharacterId}-exhaustion`, newExhaustion);
         if (typeof updateExhaustionDisplay === 'function') {
             updateExhaustionDisplay();
         }
@@ -113,7 +114,7 @@ function longRest() {
         });
 
         if (updatedEvents) {
-            localStorage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
+            storage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
             if (typeof renderEvents === 'function') {
                 renderEvents();
             }

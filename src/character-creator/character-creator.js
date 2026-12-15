@@ -6,6 +6,7 @@ import { RULES_2024 } from '../legacy/rules-2024.js';
 import { alignments, backgrounds, races } from '../legacy/race-data.js';
 import { classData } from '../legacy/class-data.js';
 import { SPELLS_CATALOG } from '../legacy/spells-catalog.js';
+import { storage } from '../storage/storage.js';
 
 // Конструктор персонажа
 // === МАСТЕР СОЗДАНИЯ ПЕРСОНАЖА ===
@@ -1283,29 +1284,29 @@ function createNewCharacter() {
         }
     });
 
-    localStorage.setItem(`${newChar.id}-inventory`, JSON.stringify(inventory));
+    storage.setItem(`${newChar.id}-inventory`, JSON.stringify(inventory));
     const spellEntries = newChar.startingSpells.map((line, index) => {
         const levelMatch = line.match(/^(?:([0-9])\s*[:—-]\s*)/);
         return { id: Date.now() + index, name: levelMatch ? line.slice(levelMatch[0].length).trim() : line, level: levelMatch ? parseInt(levelMatch[1], 10) : 1, time: '', range: '', duration: '', components: [], material: '', roll: '', description: '' };
     }).filter(spell => spell.name);
-    localStorage.setItem(`${newChar.id}-spells`, JSON.stringify(spellEntries));
+    storage.setItem(`${newChar.id}-spells`, JSON.stringify(spellEntries));
 
     // Инициализируем хиты для нового персонажа
-    localStorage.setItem(`${newChar.id}-hp`, newChar.hpMax);
+    storage.setItem(`${newChar.id}-hp`, newChar.hpMax);
 
     // Инициализируем деньги для нового персонажа
     newChar.money = startMoney;
-    localStorage.setItem(`${newChar.id}-money`, JSON.stringify(newChar.money));
+    storage.setItem(`${newChar.id}-money`, JSON.stringify(newChar.money));
 
     // Инициализируем вдохновение для нового персонажа
-    localStorage.setItem(`${newChar.id}-inspiration-player`, 'false');
-    localStorage.setItem(`${newChar.id}-inspiration-dm`, 'false');
+    storage.setItem(`${newChar.id}-inspiration-player`, 'false');
+    storage.setItem(`${newChar.id}-inspiration-dm`, 'false');
 
     // Инициализируем истощение для нового персонажа
-    localStorage.setItem(`${newChar.id}-exhaustion`, '0');
+    storage.setItem(`${newChar.id}-exhaustion`, '0');
 
     // Инициализируем состояния для нового персонажа
-    localStorage.setItem(`${newChar.id}-conditions`, JSON.stringify([]));
+    storage.setItem(`${newChar.id}-conditions`, JSON.stringify([]));
 
     // Сохраняем способности от расы и происхождения
     const raceAbilities = [];
@@ -1349,7 +1350,7 @@ function createNewCharacter() {
         recharge: 'passive'
     });
 
-    localStorage.setItem(`${newChar.id}-learned-abilities`, JSON.stringify(raceAbilities));
+    storage.setItem(`${newChar.id}-learned-abilities`, JSON.stringify(raceAbilities));
 
     // Сохраняем заметки о персонаже
     const notes = [];
@@ -1427,7 +1428,7 @@ function createNewCharacter() {
         timestamp: Date.now() + 6
     });
 
-    localStorage.setItem(`${newChar.id}-notes`, JSON.stringify(notes));
+    storage.setItem(`${newChar.id}-notes`, JSON.stringify(notes));
 
     characters.push(newChar);
     saveCharacters();

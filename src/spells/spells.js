@@ -5,6 +5,7 @@ import { activeCharacterId, character } from '../characters/characters.js';
 import { classData } from '../legacy/class-data.js';
 import { renderCustomSpells } from './custom-content.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
+import { storage } from '../storage/storage.js';
 
 // Характеристика заклинателя по классу (у Characters с закреплённым контентом она задана в seed)
 const CLASS_SPELLCASTING_ABILITY = {
@@ -90,13 +91,13 @@ function updateSpellSlotsUI(totalSlots) {
         input.type = 'checkbox';
         input.className = 'spell-slot-check';
 
-        const savedState = localStorage.getItem(`${activeCharacterId}-spell-slot-${i}`);
+        const savedState = storage.getItem(`${activeCharacterId}-spell-slot-${i}`);
         if (savedState === 'checked') {
             input.checked = true;
         }
 
         input.addEventListener('change', () => {
-            localStorage.setItem(`${activeCharacterId}-spell-slot-${i}`, input.checked ? 'checked' : 'unchecked');
+            storage.setItem(`${activeCharacterId}-spell-slot-${i}`, input.checked ? 'checked' : 'unchecked');
         });
 
         const span = document.createElement('span');
