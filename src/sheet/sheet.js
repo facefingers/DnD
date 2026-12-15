@@ -1,3 +1,4 @@
+import { applyPinnedVisibility } from '../characters/pinned-content.js';
 import { activeCharacterId, character, characters, saveCharacters } from '../characters/characters.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
 import { classData } from '../legacy/class-data.js';
@@ -689,14 +690,8 @@ function updateWeaponCalculations() {
 
 
 // Обновить расчеты заклинаний
-// Контент, закреплённый за Риксом (атаки, заклинания, черты)
-function isRixCharacter() {
-    return !!character && character.id === 'rix-tabaxi';
-}
-
-
 function updateCharacterSpecificContent() {
-    document.body.classList.toggle('not-rix', !isRixCharacter());
+    applyPinnedVisibility();
 }
 
 
@@ -880,4 +875,4 @@ function saveCharacterStats() {
     showRollResult('✓', 'Персонаж успешно обновлён', '');
 }
 
-export { abilityShort, addSkillBonusSource, calculateModifier, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getProficiencyBonus, getSneakAttackDice, getWeaponTypeAndProperties, healHP, isRixCharacter, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { abilityShort, addSkillBonusSource, calculateModifier, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getProficiencyBonus, getSneakAttackDice, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };

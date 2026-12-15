@@ -355,16 +355,16 @@ body.dark-theme .skill-row.expert {
     opacity: 0.5;
 }
 
-/* === КОНТЕНТ, ЗАКРЕПЛЁННЫЙ ЗА РИКСОМ === */
-.non-rix-only {
+/* === КОНТЕНТ, ЗАКРЕПЛЁННЫЙ ЗА ПЕРСОНАЖЕМ (seed) === */
+.unpinned-only {
     display: none;
 }
 
-body.not-rix .rix-only {
+.pinned-content.pinned-inactive {
     display: none !important;
 }
 
-body.not-rix .non-rix-only {
+body.no-pinned .unpinned-only {
     display: block;
 }
 

@@ -1,4 +1,4 @@
-import { defaultInventory } from '../inventory/inventory.js';
+import { getDefaultInventory } from '../seed/seeds.js';
 import { characters, saveCharacters } from './characters.js';
 
 // Экспорт / импорт персонажа в JSON-файл.
@@ -24,7 +24,7 @@ function collectCharacterData(id, allIds, storage) {
 // Значения, которые приложение показывает, пока ничего не сохранено, — в файл они тоже должны попасть.
 function withDefaults(data, char) {
     const full = { ...data };
-    if (!('inventory' in full)) full.inventory = JSON.stringify(defaultInventory);
+    if (!('inventory' in full)) full.inventory = JSON.stringify(getDefaultInventory(char.id));
     if (!('hp' in full)) full.hp = String(char.hpMax);
     if (!('hit-dice' in full)) full['hit-dice'] = String(char.level);
     return full;

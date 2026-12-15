@@ -1,3 +1,4 @@
+import { createSeedCharacters } from '../seed/seeds.js';
 import { applyNotesModuleOrder, applyTabOrder, setupContentCardDragAndDrop } from '../layout/layout.js';
 import { syncMobileHUD, updateAllCalculations } from '../sheet/sheet.js';
 import { renderInventory } from '../inventory/inventory.js';
@@ -13,37 +14,13 @@ let characters = [];
 let activeCharacterId = null;
 
 
-// Дефолтный персонаж - Рикс (Крик Солнца)
-const defaultCharacter = {
-    id: 'rix-tabaxi',
-    name: 'Рикс (Крик Солнца)',
-    race: 'tabaxi',
-    class: 'rogue',
-    level: 3,
-    str: 10,
-    dex: 16,
-    con: 10,
-    int: 12,
-    wis: 13,
-    cha: 15,
-    hpMax: 13,
-    ac: 14,
-    money: {
-        platinum: 0,
-        gold: 0,
-        silver: 0,
-        copper: 0
-    }
-};
-
-
 // Получить активного персонажа
 function getActiveCharacter() {
-    return characters.find(c => c.id === activeCharacterId) || defaultCharacter;
+    return characters.find(c => c.id === activeCharacterId) || characters[0] || null;
 }
 
 
-let character = defaultCharacter;
+let character = null;
 
 
 function generateCharacterId() {
@@ -64,7 +41,9 @@ function loadCharacters() {
     if (saved) {
         characters = JSON.parse(saved);
     } else {
-        characters = [defaultCharacter];
+        // First run only: no Characters stored yet. A deleted seed is never re-created.
+        characters = createSeedCharacters();
+        localStorage.setItem('characters', JSON.stringify(characters));
     }
 
     activeCharacterId = localStorage.getItem('activeCharacterId') || characters[0].id;

@@ -1,3 +1,4 @@
+import { injectPinnedContent } from './characters/pinned-content.js';
 import { fitMobileCharacterName, updateAllCalculations } from './sheet/sheet.js';
 import { loadAppSettings } from './settings/settings.js';
 import { activeCharacterId, character, loadCharacters } from './characters/characters.js';
@@ -63,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Загружаем персонажей
     loadCharacters();
+    injectPinnedContent();
 
     // Устанавливаем имя персонажа
     const nameDisplay = document.getElementById('character-name-display');
