@@ -1,3 +1,5 @@
+import { activeCharacterId, switchCharacter } from './script.js';
+
 // === ДНЕВНИК ПРИКЛЮЧЕНИЙ ===
 // Подключать ПОСЛЕ script.js
 (function () {

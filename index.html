@@ -9,10 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-active-tab="stats">
-    <script src="/legacy/class-data.js"></script>
-    <script src="/legacy/race-data.js"></script>
-    <script src="/legacy/rules-2024.js"></script>
-    <script src="/legacy/spells-catalog.js"></script>
     <div class="app">
         <!-- Шапка персонажа -->
         <header class="header">
@@ -1019,12 +1015,12 @@
                         </div>
 
                         <div class="stat-inputs">
-                            <label>Сила (СЛ): <input type="number" id="new-str" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
-                            <label>Ловкость (ЛВ): <input type="number" id="new-dex" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
-                            <label>Телосложение (ТЛ): <input type="number" id="new-con" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
-                            <label>Интеллект (ИН): <input type="number" id="new-int" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
-                            <label>Мудрость (МД): <input type="number" id="new-wis" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
-                            <label>Харизма (ХР): <input type="number" id="new-cha" min="8" max="15" value="8" onchange="calculatePointBuy(); wizardManualCombatStats=false; updateWizardCombatStats()"></label>
+                            <label>Сила (СЛ): <input type="number" id="new-str" min="8" max="15" value="8" onchange="calculatePointBuy(); setWizardManualCombatStats(false); updateWizardCombatStats()"></label>
+                            <label>Ловкость (ЛВ): <input type="number" id="new-dex" min="8" max="15" value="8" onchange="calculatePointBuy(); setWizardManualCombatStats(false); updateWizardCombatStats()"></label>
+                            <label>Телосложение (ТЛ): <input type="number" id="new-con" min="8" max="15" value="8" onchange="calculatePointBuy(); setWizardManualCombatStats(false); updateWizardCombatStats()"></label>
+                            <label>Интеллект (ИН): <input type="number" id="new-int" min="8" max="15" value="8" onchange="calculatePointBuy(); setWizardManualCombatStats(false); updateWizardCombatStats()"></label>
+                            <label>Мудрость (МД): <input type="number" id="new-wis" min="8" max="15" value="8" onchange="calculatePointBuy(); setWizardManualCombatStats(false); updateWizardCombatStats()"></label>
+                            <label>Харизма (ХР): <input type="number" id="new-cha" min="8" max="15" value="8" onchange="calculatePointBuy(); setWizardManualCombatStats(false); updateWizardCombatStats()"></label>
                         </div>
                     </div>
 
@@ -1040,10 +1036,10 @@
                         <h3 class="wizard-step-title">Шаг 4: Боевые параметры</h3>
                         <p class="wizard-hint">Здоровье и класс доспеха рассчитаны по классу и характеристикам. Их можно изменить вручную.</p>
                         <label>КД (Класс Доспеха):</label>
-                        <input type="number" id="new-ac" min="1" max="30" value="10" class="form-input" onchange="wizardManualCombatStats=true">
+                        <input type="number" id="new-ac" min="1" max="30" value="10" class="form-input" onchange="setWizardManualCombatStats(true)">
 
                         <label>Максимум хитов:</label>
-                        <input type="number" id="new-hp-max" min="1" max="500" value="10" class="form-input" onchange="wizardManualCombatStats=true">
+                        <input type="number" id="new-hp-max" min="1" max="500" value="10" class="form-input" onchange="setWizardManualCombatStats(true)">
                     </div>
 
                     <!-- Шаг 5: Снаряжение -->
@@ -1063,7 +1059,7 @@
                         </div>
                         <div id="equipment-rule-choices" class="equipment-rule-choices"></div>
                         <label for="starting-equipment-text">Стартовые предметы (по одному на строку)</label>
-                        <textarea id="starting-equipment-text" class="form-input" rows="6" placeholder="Оружие, броня, набор путешественника…" oninput="wizardEquipmentTouched=true"></textarea>
+                        <textarea id="starting-equipment-text" class="form-input" rows="6" placeholder="Оружие, броня, набор путешественника…" oninput="setWizardEquipmentTouched(true)"></textarea>
                         <p class="wizard-hint" id="background-equipment-preview"></p>
                     </div>
 
@@ -1545,11 +1541,6 @@
             </div>
         </div>
     </div>
-
-    <script src="/legacy/script.js"></script>
-    <script src="/legacy/journal.js"></script>
-    <script src="/legacy/custom-content.js"></script>
-    <script src="/legacy/character-transfer.js"></script>
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>

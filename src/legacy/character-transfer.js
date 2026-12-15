@@ -1,3 +1,5 @@
+import { characters, saveCharacters, defaultInventory } from './script.js';
+
 // Экспорт / импорт персонажа в JSON-файл.
 // Работает поверх текущего хранилища: массив `characters` + ключи localStorage вида `${id}-...`.
 const CHARACTER_EXPORT_FORMAT = 'dnd-character-sheet';
@@ -18,13 +20,22 @@ function collectCharacterData(id, allIds, storage) {
     return data;
 }
 
+// Значения, которые приложение показывает, пока ничего не сохранено, — в файл они тоже должны попасть.
+function withDefaults(data, char) {
+    const full = { ...data };
+    if (!('inventory' in full)) full.inventory = JSON.stringify(defaultInventory);
+    if (!('hp' in full)) full.hp = String(char.hpMax);
+    if (!('hit-dice' in full)) full['hit-dice'] = String(char.level);
+    return full;
+}
+
 function buildCharacterExport(char, allCharacters, storage) {
     return {
         format: CHARACTER_EXPORT_FORMAT,
         schemaVersion: CHARACTER_EXPORT_SCHEMA_VERSION,
         exportedAt: new Date().toISOString(),
         character: char,
-        data: collectCharacterData(char.id, allCharacters.map(c => c.id), storage)
+        data: withDefaults(collectCharacterData(char.id, allCharacters.map(c => c.id), storage), char)
     };
 }
 
@@ -109,3 +120,5 @@ function handleCharacterImportFile(input) {
     };
     reader.readAsText(file);
 }
+
+export { exportCharacter, handleCharacterImportFile, triggerCharacterImport };

@@ -1,6 +1,6 @@
 // Данные рас D&D 5e
 
-const races = {
+export const races = {
     'human': {
         name: 'Человек',
         description: 'Универсальны и амбициозны',
@@ -207,7 +207,7 @@ const races = {
 };
 
 // Происхождения (Backgrounds)
-const backgrounds = {
+export const backgrounds = {
     'acolyte': {
         name: 'Послушник',
         description: 'Служили в храме богу или пантеону',
@@ -354,7 +354,7 @@ const backgrounds = {
 };
 
 // Мировоззрения
-const alignments = {
+export const alignments = {
     'lg': { name: 'Законопослушный добрый', short: 'ЗД', description: 'Действует по чести, состраданию и ответственности' },
     'ng': { name: 'Нейтральный добрый', short: 'НД', description: 'Делает добро, не ограничиваясь законом' },
     'cg': { name: 'Хаотичный добрый', short: 'ХД', description: 'Действует по совести, презирая правила' },

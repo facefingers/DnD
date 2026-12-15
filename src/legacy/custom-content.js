@@ -1,3 +1,5 @@
+import { activeCharacterId, character, defaultInventory, getMod, getProficiencyBonus, getWeaponTypeAndProperties, isRixCharacter, rollDice, rollMultipleDice, setupContentCardDragAndDrop, showRollResult } from './script.js';
+
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
 // Для всех персонажей, кроме Рикса. Подключать ПОСЛЕ script.js
 
@@ -438,3 +440,5 @@ function restoreCustomSlots(restType) {
     saveSlots(slots);
     renderCustomSlots();
 }
+
+export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency };

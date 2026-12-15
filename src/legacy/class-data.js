@@ -1,5 +1,5 @@
 // Данные о классах D&D 5e
-const classData = {
+export const classData = {
     bard: {
         name: 'Бард',
         nameEn: 'Bard',

@@ -1,3 +1,9 @@
+import { escHtml, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots } from './custom-content.js';
+import { classData } from './class-data.js';
+import { alignments, backgrounds, races } from './race-data.js';
+import { RULES_2024 } from './rules-2024.js';
+import { SPELLS_CATALOG } from './spells-catalog.js';
+
 // Настройки приложения
 let appSettings = {
     onlineMode: false,
@@ -1177,104 +1183,6 @@ function getWeaponRollData(item) {
         attackAbility,
         damageAbility
     };
-}
-
-function renderWeaponAttacks() {
-    console.log('🗡️ Рендерим атаки...');
-    const container = document.getElementById('weapon-attacks-container');
-    if (!container) {
-        console.error('❌ Контейнер weapon-attacks-container не найден!');
-        return;
-    }
-    console.log('✅ Контейнер найден:', container);
-    const weapons = getCharacterInventory().weapon || [];
-    const abilityNames = { str: 'Сила', dex: 'Ловкость', con: 'Телосложение', int: 'Интеллект', wis: 'Мудрость', cha: 'Харизма' };
-    const profBonus = getProficiencyBonus(character.level);
-
-    if (!container.dataset.rollHandlerReady) {
-        container.dataset.rollHandlerReady = 'true';
-        container.addEventListener('click', event => {
-            const button = event.target.closest('[data-weapon-action]');
-            if (!button) return;
-
-            // Безоружная атака
-            if (button.dataset.weaponAction === 'unarmed-attack') {
-                const strMod = getMod('str');
-                rollAttack('Безоружная атака', 'str', true);
-                return;
-            }
-            if (button.dataset.weaponAction === 'unarmed-damage') {
-                const strMod = getMod('str');
-                rollDamage('Безоружная атака', 1, 1, 'str', 'дробящий');
-                return;
-            }
-
-            const weapon = getCharacterInventory().weapon?.[Number(button.dataset.weaponIndex)];
-            if (!weapon) return;
-            const rollData = getWeaponRollData(weapon);
-            const proficient = getWeaponProficiencyStatus(weapon) === true;
-            if (button.dataset.weaponAction === 'attack') {
-                rollAttack(weapon.name, rollData.attackAbility, proficient);
-            } else if (button.dataset.weaponAction === 'damage' && rollData.dice && rollData.sides) {
-                rollDamage(weapon.name, rollData.dice, rollData.sides, rollData.damageAbility, rollData.damageType);
-            }
-        });
-    }
-
-    container.innerHTML = '';
-
-    // Добавляем безоружную атаку
-    const strMod = getMod('str');
-    const unarmedAttackBonus = strMod + profBonus;
-    const unarmedCard = document.createElement('article');
-    unarmedCard.className = 'action-card weapon combat-weapon-card';
-    unarmedCard.innerHTML = `
-        <div class="action-header">
-            <h4><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5m0 10v5M4.93 4.93l3.54 3.54m7.06 7.06 3.54 3.54M2 12h5m10 0h5M4.93 19.07l3.54-3.54m7.06-7.06 3.54-3.54"/><circle cx="12" cy="12" r="3"/></svg>Безоружная атака</h4>
-            <span class="weapon-proficiency-marker is-proficient">✓ Владение</span>
-        </div>
-        <p class="combat-weapon-stat"><strong>Попадание:</strong> к20 + ${abilityNames.str} (${strMod >= 0 ? '+' : ''}${strMod}) + Мастерство (${profBonus}) = <b>${unarmedAttackBonus >= 0 ? '+' : ''}${unarmedAttackBonus}</b></p>
-        <p class="combat-weapon-stat"><strong>Урон:</strong> 1 + ${abilityNames.str} (${strMod >= 0 ? '+' : ''}${strMod}) = ${1 + strMod} дробящий</p>
-        <p class="combat-weapon-detail">Удары кулаком, головой, локтем, коленом или подобные атаки</p>
-        <div class="weapon-rolls">
-            <button class="roll-btn-inline" data-weapon-action="unarmed-attack" aria-label="Бросок безоружной атаки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M4 20l5.5-1.5L20 8l-4-4L5.5 14.5 4 20ZM12 6l6 6M3 21l4-1"/></svg>Атака</button>
-            <button class="roll-btn-inline" data-weapon-action="unarmed-damage" aria-label="Бросок урона безоружной атаки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5m0 10v5M4.93 4.93l3.54 3.54m7.06 7.06 3.54 3.54M2 12h5m10 0h5M4.93 19.07l3.54-3.54m7.06-7.06 3.54-3.54"/><circle cx="12" cy="12" r="3"/></svg>Урон</button>
-        </div>`;
-    container.appendChild(unarmedCard);
-
-    // Добавляем оружие из инвентаря
-    weapons.forEach((weapon, index) => {
-        const profStatus = getWeaponProficiencyStatus(weapon);
-        const rollData = getWeaponRollData(weapon);
-        const attackMod = getMod(rollData.attackAbility);
-        const attackBonus = attackMod + (profStatus === true ? profBonus : 0);
-        const damageMod = getMod(rollData.damageAbility);
-        const damageFormula = rollData.dice ? `${rollData.dice}к${rollData.sides} + ${abilityNames[rollData.damageAbility]} (${damageMod >= 0 ? '+' : ''}${damageMod}) = ${rollData.dice}к${rollData.sides}${damageMod ? (damageMod > 0 ? '+' : '') + damageMod : ''}${rollData.damageType ? ` ${rollData.damageType}` : ''}` : 'Урон не указан в описании предмета';
-        const extraDetail = String(weapon.detail || '')
-            .replace(/\d+\s*[кkdд]\s*\d+/i, '')
-            .replace(/колющ(?:ий|его|им)?|рубящ(?:ий|его|им)?|дробящ(?:ий|его|им)?/i, '')
-            .replace(/^[\s,;:·—-]+|[\s,;:·—-]+$/g, '')
-            .trim();
-        const proficiencyLabel = profStatus === true ? '✓ Владение' : profStatus === false ? '○ Нет владения' : '— Владение не определено';
-        const proficiencyClass = profStatus === true ? 'is-proficient' : 'is-unproficient';
-        const card = document.createElement('article');
-        card.className = 'action-card weapon combat-weapon-card';
-        card.dataset.sortableId = `inventory-weapon-${index}`;
-        card.innerHTML = `
-            <div class="action-header">
-                <h4><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M4 20l5.5-1.5L20 8l-4-4L5.5 14.5 4 20ZM12 6l6 6M3 21l4-1"/></svg>${escapeSkillBonusText(weapon.name)}${Number(weapon.count) > 1 ? ` <span class="weapon-count">×${Number(weapon.count)}</span>` : ''}</h4>
-                <span class="weapon-proficiency-marker ${proficiencyClass}">${proficiencyLabel}</span>
-            </div>
-            <p class="combat-weapon-stat"><strong>Попадание:</strong> к20 + ${abilityNames[rollData.attackAbility]} (${attackMod >= 0 ? '+' : ''}${attackMod})${profStatus === true ? ` + Мастерство (${profBonus})` : ''} = <b>${attackBonus >= 0 ? '+' : ''}${attackBonus}</b></p>
-            <p class="combat-weapon-stat"><strong>Урон:</strong> ${escapeSkillBonusText(damageFormula)}</p>
-            ${extraDetail ? `<p class="combat-weapon-detail">${escapeSkillBonusText(extraDetail)}</p>` : ''}
-            <div class="weapon-rolls">
-                <button class="roll-btn-inline" data-weapon-action="attack" data-weapon-index="${index}" aria-label="Бросок атаки оружием ${escapeSkillBonusText(weapon.name)}"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M4 20l5.5-1.5L20 8l-4-4L5.5 14.5 4 20ZM12 6l6 6M3 21l4-1"/></svg>Атака</button>
-                ${rollData.dice && rollData.sides ? `<button class="roll-btn-inline" data-weapon-action="damage" data-weapon-index="${index}" aria-label="Бросок урона оружием ${escapeSkillBonusText(weapon.name)}"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5m0 10v5M4.93 4.93l3.54 3.54m7.06 7.06 3.54 3.54M2 12h5m10 0h5M4.93 19.07l3.54-3.54m7.06-7.06 3.54-3.54"/><circle cx="12" cy="12" r="3"/></svg>Урон</button>` : ''}
-            </div>`;
-        container.appendChild(card);
-    });
-    setupSortableCardGroup(container, 'combat-weapons', '.combat-weapon-card');
 }
 
 function updateWeaponCalculations() {
@@ -4953,3 +4861,9 @@ window.deleteAbility = deleteAbility;
 
 console.log('🎲 Интерактивный лист персонажа загружен!');
 console.log('✅ Функция convertToAbility экспортирована:', typeof window.convertToAbility);
+
+// Inline handlers in index.html cannot assign module-scoped variables, so they call these.
+function setWizardEquipmentTouched(value) { wizardEquipmentTouched = value; }
+function setWizardManualCombatStats(value) { wizardManualCombatStats = value; }
+
+export { activeCharacterId, addEvent, addInventoryItem, addProgressManual, addSkillBonusSource, advanceEventDay, applyRolledStats, calculatePointBuy, changeExhaustion, changeHitDice, changeItemCount, changeWizardEdition, character, characters, closeCharacterCreator, closeCharacterList, closeConditionsModal, closeConvertModal, closeExhaustionModal, closeHPModal, closeSettingsModal, closeSkillBonusModal, closeStatsModal, closeTrainingModal, convertToAbility, createNewCharacter, damageHP, defaultInventory, deleteAbility, deleteCharacter, deleteEvent, deleteItem, editItem, getMod, getProficiencyBonus, getWeaponTypeAndProperties, healHP, isRixCharacter, levelUp, openCharacterCreator, openCharacterList, openConditionsModal, openExhaustionModal, openHPModal, openSettingsModal, openSkillBonusModal, openStatsModal, renderStartingSpellOptions, renderTrainingModal, rollDice, rollMultipleDice, rollSneakAttack, rollSpell, rollStats, saveAbility, saveCharacterStats, saveCharacters, saveProgress, setStatsMode, setupContentCardDragAndDrop, showRollResult, switchCharacter, toggleAddItemForm, toggleClassSkill, toggleEventForm, toggleInspirationDM, toggleInspirationPlayer, toggleLearnableFields, toggleOnlineMode, toggleSkillsFilter, toggleStartingEquipment, toggleTheme, trainAll, trainItem, updateAppSetting, updateBackgroundInfo, updateConditions, updateSubraceOptions, updateTabVisibility, updateWizardCombatStats, useAbility, setWizardEquipmentTouched, setWizardManualCombatStats, wizardNextStep, wizardPrevStep };
