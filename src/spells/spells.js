@@ -1,17 +1,10 @@
 import { getPinned, hasPinnedContent } from '../characters/pinned-content.js';
-import { getMod, getProficiencyBonus } from '../sheet/sheet.js';
+import { getMod } from '../sheet/sheet.js';
+import { getProficiencyBonus, getSpellSlots } from '../domain/calculations.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { classData } from '../legacy/class-data.js';
 import { renderCustomSpells } from './custom-content.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
-
-// Получить количество слотов заклинаний для мистического плута
-function getSpellSlots(level) {
-    if (level >= 19) return 4;
-    if (level >= 3) return 3;
-    return 2;
-}
-
 
 // Характеристика заклинателя по классу (у Characters с закреплённым контентом она задана в seed)
 const CLASS_SPELLCASTING_ABILITY = {
