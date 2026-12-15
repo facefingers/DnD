@@ -7,7 +7,7 @@ import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
 import { showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
-import { appSettings } from '../settings/settings.js';
+import { onLocaleChange, t } from '../i18n/i18n.js';
 import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { storage } from '../storage/storage.js';
 
@@ -32,6 +32,23 @@ const skills = [
     { name: 'Убеждение', ability: 'cha', proficient: true, expert: true },
     { name: 'Уход за животными', ability: 'wis', proficient: false, expert: false }
 ];
+
+
+// Stable ids for the skill names; the Russian names stay the stored and compared values.
+const SKILL_IDS = {
+    'Акробатика': 'acrobatics', 'Атлетика': 'athletics', 'Внимательность': 'perception', 'Выживание': 'survival',
+    'Выступление': 'performance', 'Запугивание': 'intimidation', 'История': 'history', 'Ловкость рук': 'sleightOfHand',
+    'Магия': 'arcana', 'Медицина': 'medicine', 'Обман': 'deception', 'Природа': 'nature',
+    'Проницательность': 'insight', 'Расследование': 'investigation', 'Религия': 'religion', 'Скрытность': 'stealth',
+    'Убеждение': 'persuasion', 'Уход за животными': 'animalHandling'
+};
+
+
+// Localized label of a skill; falls back to the stored name.
+function skillLabel(name) {
+    const id = SKILL_IDS[name];
+    return id ? t(`sheet.skill.${id}`) : name;
+}
 
 
 // Получить модификатор
@@ -64,7 +81,7 @@ function getSkillTotalBonus(skill) {
 
 
 function formatSkillMultiplier(multiplier) {
-    return String(multiplier).replace('.', ',');
+    return String(multiplier).replace('.', t('sheet.format.decimal'));
 }
 
 
@@ -76,7 +93,7 @@ function escapeSkillBonusText(value) {
 
 
 function getSkillBonusSourceTypeLabel(type) {
-    return ({ item: 'Предмет', ability: 'Способность', other: 'Источник' })[type] || 'Источник';
+    return ({ item: t('sheet.skills.sourceItem'), ability: t('sheet.skills.sourceAbility'), other: t('sheet.skills.sourceOther') })[type] || t('sheet.skills.sourceOther');
 }
 
 
@@ -94,8 +111,8 @@ function renderSkillBonusSources() {
     const sources = Array.isArray(character.skillBonusSources) ? character.skillBonusSources : [];
     list.innerHTML = sources.map(source => {
         const safeId = escapeSkillBonusText(source.id);
-        const name = escapeSkillBonusText(source.name || 'Источник без названия');
-        const skillName = escapeSkillBonusText(source.skill || 'Навык не выбран');
+        const name = escapeSkillBonusText(source.name || t('sheet.skills.sourceUnnamed'));
+        const skillName = escapeSkillBonusText(source.skill ? skillLabel(source.skill) : t('sheet.skills.noSkill'));
         const multiplier = Number(source.multiplier) || 1;
         const isActive = source.active !== false;
         return `
@@ -104,7 +121,7 @@ function renderSkillBonusSources() {
                     <input type="checkbox" data-skill-source-toggle="${safeId}" ${isActive ? 'checked' : ''}>
                     <span><strong>${escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type))}:</strong> ${name} — ${skillName} <span class="skill-source-multiplier">×${formatSkillMultiplier(multiplier)}</span></span>
                 </label>
-                <button class="skill-source-remove" type="button" data-skill-source-remove="${safeId}" aria-label="Удалить источник ${name}" title="Удалить источник">×</button>
+                <button class="skill-source-remove" type="button" data-skill-source-remove="${safeId}" aria-label="${escapeSkillBonusText(t('sheet.skills.removeSourceAria', { name: source.name || t('sheet.skills.sourceUnnamed') }))}" title="${escapeSkillBonusText(t('sheet.skills.removeSource'))}">×</button>
             </div>
         `;
     }).join('');
@@ -125,7 +142,7 @@ function openSkillBonusModal() {
     const suggestions = document.getElementById('skill-bonus-suggestions');
     if (!modal || !skillSelect || !sourceName || !suggestions) return;
 
-    skillSelect.innerHTML = skills.map(skill => `<option value="${escapeSkillBonusText(skill.name)}">${escapeSkillBonusText(skill.name)}</option>`).join('');
+    skillSelect.innerHTML = skills.map(skill => `<option value="${escapeSkillBonusText(skill.name)}">${escapeSkillBonusText(skillLabel(skill.name))}</option>`).join('');
     sourceName.value = '';
     document.getElementById('skill-bonus-type').value = 'item';
     document.getElementById('skill-bonus-multiplier').value = '2';
@@ -155,7 +172,7 @@ function addSkillBonusSource() {
     const name = document.getElementById('skill-bonus-name').value.trim();
     const multiplier = Number(document.getElementById('skill-bonus-multiplier').value);
     if (!name) {
-        alert('Укажите название предмета или способности.');
+        alert(t('sheet.skills.nameRequired'));
         document.getElementById('skill-bonus-name').focus();
         return;
     }
@@ -204,7 +221,7 @@ function renderWeaponProficiencySummary() {
     if (!proficiencies.length) {
         const empty = document.createElement('span');
         empty.className = 'weapon-proficiency-empty';
-        empty.textContent = 'Не указано для этого класса';
+        empty.textContent = t('sheet.stats.weaponProfNone');
         container.appendChild(empty);
         return;
     }
@@ -273,7 +290,7 @@ function updateAllCalculations() {
     const speedEl = document.getElementById('speed-display');
     if (speedEl) speedEl.textContent = speed;
     const speedGuide = document.getElementById('speed-guide');
-    if (speedGuide) speedGuide.textContent = `${speed} футов`;
+    if (speedGuide) speedGuide.textContent = t('sheet.stats.speedFeet', { speed });
     document.getElementById('prof-bonus-display').textContent = `+${prof}`;
 
     // Пассивное восприятие использует тот же бонус Внимательности, что и список навыков.
@@ -386,7 +403,7 @@ function syncMobileHUD() {
         const row = document.createElement('div');
         row.className = `mobile-skill-row${state.multiplier > 0 ? ' trained' : ''}${state.multiplier > 1 ? ' expert' : ''}`;
         const label = document.createElement('span');
-        label.textContent = skill.name;
+        label.textContent = skillLabel(skill.name);
         if (state.multiplier > 0) {
             const ability = document.createElement('small');
             ability.className = 'mobile-skill-ability';
@@ -397,7 +414,7 @@ function syncMobileHUD() {
         stateLabel.className = 'mobile-skill-state';
         if (state.multiplier > 0) {
             const baseMultiplier = state.hasExpertise ? 2 : (state.hasProficiency ? 1 : 0);
-            stateLabel.textContent = state.hasExpertise ? 'Экспертиза' : state.hasProficiency ? 'Владение' : `×${formatSkillMultiplier(state.multiplier)}`;
+            stateLabel.textContent = state.hasExpertise ? t('sheet.skills.stateExpertise') : state.hasProficiency ? t('sheet.skills.stateProficiency') : `×${formatSkillMultiplier(state.multiplier)}`;
             if (state.multiplier > baseMultiplier && baseMultiplier > 0) stateLabel.textContent += ` · ×${formatSkillMultiplier(state.multiplier)}`;
         }
         const bonus = document.createElement('b');
@@ -475,7 +492,15 @@ function getSaveProficiencies() {
 }
 
 
-const abilityShort = { str: 'СЛ', dex: 'ЛВ', con: 'ТЛ', int: 'ИН', wis: 'МД', cha: 'ХР' };
+// Getters, so the label follows the active Locale wherever it is read.
+const abilityShort = {
+    get str() { return t('sheet.ability.short.str'); },
+    get dex() { return t('sheet.ability.short.dex'); },
+    get con() { return t('sheet.ability.short.con'); },
+    get int() { return t('sheet.ability.short.int'); },
+    get wis() { return t('sheet.ability.short.wis'); },
+    get cha() { return t('sheet.ability.short.cha'); }
+};
 
 
 // Обновить список навыков
@@ -499,15 +524,15 @@ function updateSkillsList() {
 
         if (state.hasExpertise) {
             marker = '◆';
-            badges.push('<span class="skill-badge expert">Экспертиза ×2</span>');
+            badges.push(`<span class="skill-badge expert">${t('sheet.skills.badgeExpertise2')}</span>`);
         } else if (state.hasProficiency) {
             marker = '●';
-            badges.push('<span class="skill-badge">Владение ×1</span>');
+            badges.push(`<span class="skill-badge">${t('sheet.skills.badgeProficiency1')}</span>`);
         }
 
         state.activeSources.forEach(source => {
             marker = state.multiplier > 0 ? (state.multiplier > 1 ? '◆' : '●') : marker;
-            const sourceName = escapeSkillBonusText(source.name || 'Источник');
+            const sourceName = escapeSkillBonusText(source.name || t('sheet.skills.sourceOther'));
             const sourceType = escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type));
             const sourceMultiplier = Number(source.multiplier) || 1;
             badges.push(`<span class="skill-badge skill-source-badge" title="${sourceType}: ${sourceName} · ×${formatSkillMultiplier(sourceMultiplier)}">${sourceName} ×${formatSkillMultiplier(sourceMultiplier)}</span>`);
@@ -521,7 +546,7 @@ function updateSkillsList() {
         div.innerHTML = `
             <span class="skill-name">
                 <span class="skill-marker">${marker}</span>
-                ${skill.name}
+                ${skillLabel(skill.name)}
                 <span class="skill-ability">${abilityShort[skill.ability]}</span>
             </span>
             <span class="skill-tags">${badges.join('')}</span>
@@ -704,7 +729,7 @@ function closeHPModal() {
 
 
 function healHP() {
-    const amount = prompt('Сколько хитов восстановить?');
+    const amount = prompt(t('sheet.hp.healPrompt'));
     if (amount === null) return;
 
     const heal = parseInt(amount);
@@ -718,12 +743,12 @@ function healHP() {
     document.getElementById('hp-modal-current').textContent = newHP;
     syncMobileHUD();
 
-    showRollResult('💚 Лечение', `+${heal} хитов`, `Текущие: ${newHP}/${character.hpMax}`);
+    showRollResult(t('sheet.hp.healResultTitle'), t('sheet.hp.healResultValue', { amount: heal }), t('sheet.hp.currentResult', { current: newHP, max: character.hpMax }));
 }
 
 
 function damageHP() {
-    const amount = prompt('Сколько урона?');
+    const amount = prompt(t('sheet.hp.damagePrompt'));
     if (amount === null) return;
 
     const damage = parseInt(amount);
@@ -756,7 +781,7 @@ function damageHP() {
     document.getElementById('hp-modal-current').textContent = newHP;
     syncMobileHUD();
 
-    showRollResult('💔 Урон', `-${damage}`, `Текущие: ${newHP}/${character.hpMax}`);
+    showRollResult(t('sheet.hp.damageResultTitle'), `-${damage}`, t('sheet.hp.currentResult', { current: newHP, max: character.hpMax }));
 }
 
 
@@ -771,9 +796,7 @@ function changeHitDice(delta) {
 
 // Level Up
 function levelUp() {
-    const confirmMsg = appSettings.language === 'en'
-        ? `Level up to ${character.level + 1}?`
-        : `Повысить уровень до ${character.level + 1}?`;
+    const confirmMsg = t('sheet.hp.levelUpConfirm', { level: character.level + 1 });
 
     if (!confirm(confirmMsg)) return;
 
@@ -783,9 +806,7 @@ function levelUp() {
     const conMod = calculateModifier(character.con);
     const calculatedHP = 8 + conMod + (character.level - 1) * (5 + conMod);
 
-    const hpMsg = appSettings.language === 'en'
-        ? `Recalculate HP to ${calculatedHP}? (or keep current ${character.hpMax})`
-        : `Пересчитать хиты в ${calculatedHP}? (или оставить текущие ${character.hpMax})`;
+    const hpMsg = t('sheet.hp.recalcConfirm', { hp: calculatedHP, current: character.hpMax });
 
     if (confirm(hpMsg)) {
         character.hpMax = calculatedHP;
@@ -803,7 +824,7 @@ function levelUp() {
     saveCharacters();
     updateAllCalculations();
 
-    showRollResult('🎉', `Уровень ${character.level}!`, 'Поздравляем!');
+    showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level: character.level }), t('sheet.hp.levelUpResultDetail'));
 }
 
 
@@ -856,10 +877,13 @@ function saveCharacterStats() {
     updateAllCalculations();
     closeStatsModal();
 
-    showRollResult('✓', 'Персонаж успешно обновлён', '');
+    showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { abilityShort, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());
+
+// Skill names, badges and the weapon proficiency note are built here, so redraw them when the Locale changes.
+onLocaleChange(() => { if (character) updateAllCalculations(); });

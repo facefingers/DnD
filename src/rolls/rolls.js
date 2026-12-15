@@ -1,6 +1,7 @@
 import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
 import { getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { character } from '../characters/characters.js';
+import { t } from '../i18n/i18n.js';
 
 // Функция для броска кости
 function rollDice(sides) {
@@ -20,9 +21,9 @@ function rollMultipleDice(count, sides) {
 // Обновить скрытую атаку
 function updateSneakAttack() {
     const dice = getSneakAttackDice(character.level);
-    document.getElementById('sneak-level').textContent = `${character.level} ур`;
+    document.getElementById('sneak-level').textContent = t('sheet.rolls.sneakLevel', { level: character.level });
     document.getElementById('sneak-calc').innerHTML =
-        `<strong>Урон:</strong> +${dice}к6 (увеличивается с уровнем)`;
+        t('sheet.rolls.sneakCalc', { dice });
 }
 
 
@@ -34,8 +35,8 @@ function rollAttack(weaponName, abilityKey, proficient = true) {
 
     const roll = rollDice(20);
     const total = roll + bonus;
-    const crit = roll === 20 ? ' 🎯 КРИТ!' : roll === 1 ? ' ❌ ПРОВАЛ!' : '';
-    showRollResult(`${weaponName} (попадание)`, total, `1к20(${roll}) + ${mod}${proficient ? ` + ${prof}` : ''}${crit}`);
+    const crit = roll === 20 ? t('sheet.rolls.crit') : roll === 1 ? t('sheet.rolls.fail') : '';
+    showRollResult(t('sheet.rolls.attackHit', { name: weaponName }), total, `${t('sheet.rolls.d20', { roll })} + ${mod}${proficient ? ` + ${prof}` : ''}${crit}`);
 }
 
 
@@ -46,7 +47,7 @@ function rollDamage(weaponName, dice, sides, abilityKey, damageType) {
     const total = sum + mod;
     const modStr = mod !== 0 ? ` + ${mod}` : '';
     const typeStr = damageType ? ` ${damageType}` : '';
-    showRollResult(`${weaponName} (урон)`, total, `${dice}к${sides}(${rolls.join(', ')})${modStr}${typeStr}`);
+    showRollResult(t('sheet.rolls.attackDamage', { name: weaponName }), total, `${t('sheet.rolls.dice', { dice, sides, rolls: rolls.join(', ') })}${modStr}${typeStr}`);
 }
 
 
@@ -54,7 +55,7 @@ function rollSneakAttack() {
     const dice = getSneakAttackDice(character.level);
     const rolls = rollMultipleDice(dice, 6);
     const total = rolls.reduce((a, b) => a + b, 0);
-    showRollResult('Скрытая атака', total, `${dice}к6(${rolls.join(', ')}) доп. урон`);
+    showRollResult(t('sheet.rolls.sneakTitle'), total, t('sheet.rolls.sneakDetail', { dice, rolls: rolls.join(', ') }));
 }
 
 

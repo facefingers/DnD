@@ -7,13 +7,14 @@ import { getCharacterInventory } from '../inventory/inventory.js';
 import { updateExhaustionDisplay } from '../status/status.js';
 import { getEvents, renderEvents } from '../journal/events.js';
 import { storage } from '../storage/storage.js';
+import { t } from '../i18n/i18n.js';
 
 // === ФУНКЦИИ ОТДЫХА (объявлены в начале для доступности) ===
 function shortRest() {
     const character = getActiveCharacter();
 
     if (!character) {
-        alert('Ошибка: персонаж не найден. Создайте или выберите персонажа.');
+        alert(t('sheet.rest.noCharacter'));
         return;
     }
 
@@ -29,7 +30,7 @@ function shortRest() {
     if (typeof restoreCustomSlots === 'function') restoreCustomSlots('short');
 
     if (typeof showRollResult === 'function') {
-        showRollResult('Короткий отдых', '✓', 'Слоты заклинаний и способности восстановлены');
+        showRollResult(t('sheet.rest.short'), '✓', t('sheet.rest.shortDone'));
     }
 }
 
@@ -38,7 +39,7 @@ function longRest() {
     const character = getActiveCharacter();
 
     if (!character) {
-        alert('Ошибка: персонаж не найден. Создайте или выберите персонажа.');
+        alert(t('sheet.rest.noCharacter'));
         return;
     }
 
@@ -66,7 +67,7 @@ function longRest() {
     if (typeof restoreCustomSlots === 'function') restoreCustomSlots('long');
 
     if (typeof showRollResult === 'function') {
-        showRollResult('Длинный отдых', '✓', 'Хиты, слоты и способности полностью восстановлены');
+        showRollResult(t('sheet.rest.longTitle'), '✓', t('sheet.rest.longDone'));
     }
 
     // Показываем модальное окно обучения
@@ -97,7 +98,7 @@ function longRest() {
         }
         if (typeof showRollResult === 'function') {
             setTimeout(() => {
-                showRollResult('Истощение', '-1', `Уровень истощения: ${exhaustion} → ${newExhaustion}`);
+                showRollResult(t('sheet.exhaustion.title'), '-1', t('sheet.rest.exhaustionLevel', { from: exhaustion, to: newExhaustion }));
             }, 1500);
         }
     }
@@ -124,7 +125,7 @@ function longRest() {
                 setTimeout(() => {
                     todayEvents.forEach(event => {
                         if (typeof showRollResult === 'function') {
-                            showRollResult('⏰ Событие сегодня!', event.name, event.location || '');
+                            showRollResult(t('sheet.rest.eventToday'), event.name, event.location || '');
                         }
                     });
                 }, 2000);
