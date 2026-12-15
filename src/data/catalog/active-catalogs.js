@@ -2,10 +2,14 @@
 // (top-level await), so features can read them synchronously.
 import { storage } from '../../storage/storage.js';
 import { normalizeLocale } from '../../i18n/i18n.js';
-import { loadCatalog } from './catalog.js';
+import { loadCatalog, resolveLocale } from './catalog.js';
 
 const locale = normalizeLocale(storage.loadSettings()?.language);
 const [catalog2014, catalog2024] = await Promise.all([loadCatalog('2014', locale), loadCatalog('2024', locale)]);
+
+// The Locale each edition's catalog is actually in (it can differ from the player's Locale
+// while an edition has no catalog in that Locale yet).
+export const catalogLocales = { '2014': resolveLocale('2014', locale), '2024': resolveLocale('2024', locale) };
 
 export const classData = catalog2014.classes;
 export const { races, backgrounds, alignments } = catalog2014;

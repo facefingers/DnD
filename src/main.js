@@ -8,10 +8,17 @@ import './styles/style-stats.css';
 import './styles/style-mobile.css';
 import './styles/style-redesign.css';
 
-// Evaluation order matters for DOMContentLoaded listeners: app.js (the sheet initialisation)
-// registers its listener first, journal.js (which renders on DOMContentLoaded) afterwards.
-import './app.js';
-import './spells/custom-content.js';
-import './journal/journal.js';
-import './characters/character-transfer.js';
-import './bridge.js';
+// The Rules Catalogs load first (top-level await in active-catalogs.js), so the feature modules
+// are evaluated late: DOMContentLoaded may already have fired by the time they register their
+// listeners. If it did, it is replayed once for them; otherwise the real event reaches them.
+let featuresReady = false;
+let missedEvent = false;
+window.addEventListener('DOMContentLoaded', event => {
+    if (event.isTrusted && !featuresReady) missedEvent = true;
+}, true);
+
+await import('./data/catalog/active-catalogs.js');
+await import('./features.js');
+featuresReady = true;
+
+if (missedEvent) document.dispatchEvent(new Event('DOMContentLoaded'));
