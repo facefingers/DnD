@@ -2,7 +2,7 @@ import { getPinned, hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod } from '../sheet/sheet.js';
 import { getProficiencyBonus, getSpellSlots } from '../domain/calculations.js';
 import { activeCharacterId, character } from '../characters/characters.js';
-import { classData } from '../legacy/class-data.js';
+import { classData } from '../data/catalog/active-catalogs.js';
 import { renderCustomSpells } from './custom-content.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { storage } from '../storage/storage.js';

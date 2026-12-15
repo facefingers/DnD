@@ -2,10 +2,7 @@ import { abilityShort, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
 import { characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
-import { RULES_2024 } from '../legacy/rules-2024.js';
-import { alignments, backgrounds, races } from '../legacy/race-data.js';
-import { classData } from '../legacy/class-data.js';
-import { SPELLS_CATALOG } from '../legacy/spells-catalog.js';
+import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 
 // Конструктор персонажа

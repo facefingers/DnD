@@ -1,9 +1,9 @@
 import { applyPinnedVisibility } from '../characters/pinned-content.js';
 import { activeCharacterId, character, characters, saveCharacters } from '../characters/characters.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
-import { classData } from '../legacy/class-data.js';
+import { classData } from '../data/catalog/active-catalogs.js';
 import { rules2024Species } from '../character-creator/character-creator.js';
-import { races } from '../legacy/race-data.js';
+import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
 import { showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
