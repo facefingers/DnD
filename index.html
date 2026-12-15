@@ -12,74 +12,74 @@
     <div class="app">
         <!-- Шапка персонажа -->
         <header class="header">
-            <button class="back-btn" onclick="openCharacterList()" aria-label="Персонажи"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0-2-5.2M17 14a5 5 0 0 1 4 5v1"/></svg></button>
-            <h1 class="character-name" onclick="openCharacterList()" title="Сменить персонажа">
+            <button class="back-btn" onclick="openCharacterList()" aria-label="Персонажи" data-i18n-aria-label="sheet.header.characters"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0-2-5.2M17 14a5 5 0 0 1 4 5v1"/></svg></button>
+            <h1 class="character-name" onclick="openCharacterList()" title="Сменить персонажа" data-i18n-title="sheet.header.switchCharacter">
                 <span id="character-name-display" class="desktop-character-name">Рикс (Крик Солнца)</span>
                 <span id="mobile-character-name" class="mobile-character-name">Рикс <i>//</i> Крик Солнца</span>
             </h1>
-            <button class="mobile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="Настройки" title="Настройки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
-            <div class="mobile-status-icons" aria-label="Состояние персонажа">
-                <button class="mobile-status-chip mobile-status-hp" type="button" onclick="openHPModal()" title="Хиты">
+            <button class="mobile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings" title="Настройки" data-i18n-title="sheet.header.settings"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
+            <div class="mobile-status-icons" aria-label="Состояние персонажа" data-i18n-aria-label="sheet.header.status">
+                <button class="mobile-status-chip mobile-status-hp" type="button" onclick="openHPModal()" title="Хиты" data-i18n-title="sheet.hp.title">
                     <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.3 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span id="mobile-status-hp-value">13/13</span>
                 </button>
                 <span class="mobile-status-divider" aria-hidden="true">//</span>
-                <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния">
+                <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
                     <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span id="mobile-status-condition-count">0</span>
                 </button>
-                <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" aria-label="Истощение">
+                <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
                     <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3c0 4 3 4 3 9s-3 5-3 9m6-18c0 4-3 4-3 9s3 5 3 9"/><path d="M12 9v4m0 3h.01"/></svg><span id="mobile-status-exhaustion-level">0</span>
                 </button>
                 <span class="mobile-status-divider" aria-hidden="true">//</span>
-                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-player" type="button" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" aria-label="Вдохновение игрока"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></button>
-                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-dm" type="button" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" aria-label="Вдохновение мастера"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></button>
+                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-player" type="button" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" data-i18n-title="sheet.inspiration.player" aria-label="Вдохновение игрока" data-i18n-aria-label="sheet.inspiration.player"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></button>
+                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-dm" type="button" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm" aria-label="Вдохновение мастера" data-i18n-aria-label="sheet.inspiration.dm"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></button>
             </div>
             <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
             <span id="character-edition-display" class="edition-tag">5e · 2014</span>
             <div class="header-controls">
-                <button class="header-icon-btn" type="button" onclick="openSettingsModal()" title="Настройки" aria-label="Настройки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
-                <button class="header-icon-btn" id="online-btn" onclick="toggleOnlineMode()" title="Онлайн режим" aria-label="Онлайн режим"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1" fill="currentColor" stroke="none"/></svg></button>
-                <button class="header-icon-btn" id="theme-btn" onclick="toggleTheme()" title="Тема" aria-label="Тема"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
+                <button class="header-icon-btn" type="button" onclick="openSettingsModal()" title="Настройки" data-i18n-title="sheet.header.settings" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
+                <button class="header-icon-btn" id="online-btn" onclick="toggleOnlineMode()" title="Онлайн режим" data-i18n-title="sheet.header.online" aria-label="Онлайн режим" data-i18n-aria-label="sheet.header.online"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1" fill="currentColor" stroke="none"/></svg></button>
+                <button class="header-icon-btn" id="theme-btn" onclick="toggleTheme()" title="Тема" data-i18n-title="sheet.header.theme" aria-label="Тема" data-i18n-aria-label="sheet.header.theme"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
             </div>
         </header>
 
-        <section class="mobile-hud" id="mobile-hud" aria-label="Обзор персонажа">
+        <section class="mobile-hud" id="mobile-hud" aria-label="Обзор персонажа" data-i18n-aria-label="sheet.header.overview">
             <button class="mobile-card mobile-hp-card" type="button" onclick="openHPModal()">
-                <span class="mobile-hp-top"><span class="mobile-label" id="mobile-hp-label">ХП</span><strong class="mobile-mono"><span id="mobile-hp-current">13</span> / <span id="mobile-hp-max">13</span></strong></span>
+                <span class="mobile-hp-top"><span class="mobile-label" id="mobile-hp-label" data-i18n="sheet.mobile.hp">ХП</span><strong class="mobile-mono"><span id="mobile-hp-current">13</span> / <span id="mobile-hp-max">13</span></strong></span>
                 <span class="mobile-hp-track"><i id="mobile-hp-fill"></i></span>
             </button>
             <div class="mobile-stat-grid">
-                <div class="mobile-card"><span class="mobile-label">КБ</span><strong class="mobile-mono" id="mobile-ac">14</strong></div>
-                <div class="mobile-card"><span class="mobile-label">Иниц</span><strong class="mobile-mono" id="mobile-initiative">+3</strong></div>
-                <div class="mobile-card"><span class="mobile-label">Скор</span><strong class="mobile-mono" id="mobile-speed">30</strong></div>
+                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.ac">КБ</span><strong class="mobile-mono" id="mobile-ac">14</strong></div>
+                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.initiative">Иниц</span><strong class="mobile-mono" id="mobile-initiative">+3</strong></div>
+                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.speed">Скор</span><strong class="mobile-mono" id="mobile-speed">30</strong></div>
             </div>
-            <div class="mobile-ability-grid" id="mobile-ability-grid" onclick="openStatsModal()" title="Изменить характеристики">
-                <div class="mobile-card" data-mobile-ability="str"><span class="mobile-label">СЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
-                <div class="mobile-card" data-mobile-ability="dex"><span class="mobile-label">ЛВ</span><strong class="mobile-mono" data-mobile-mod>+3</strong><small data-mobile-score>16</small></div>
-                <div class="mobile-card" data-mobile-ability="con"><span class="mobile-label">ТЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
-                <div class="mobile-card" data-mobile-ability="int"><span class="mobile-label">ИН</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>12</small></div>
-                <div class="mobile-card" data-mobile-ability="wis"><span class="mobile-label">МД</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>13</small></div>
-                <div class="mobile-card" data-mobile-ability="cha"><span class="mobile-label">ХР</span><strong class="mobile-mono" data-mobile-mod>+2</strong><small data-mobile-score>15</small></div>
+            <div class="mobile-ability-grid" id="mobile-ability-grid" onclick="openStatsModal()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle">
+                <div class="mobile-card" data-mobile-ability="str"><span class="mobile-label" data-i18n="sheet.ability.short.str">СЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
+                <div class="mobile-card" data-mobile-ability="dex"><span class="mobile-label" data-i18n="sheet.ability.short.dex">ЛВ</span><strong class="mobile-mono" data-mobile-mod>+3</strong><small data-mobile-score>16</small></div>
+                <div class="mobile-card" data-mobile-ability="con"><span class="mobile-label" data-i18n="sheet.ability.short.con">ТЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
+                <div class="mobile-card" data-mobile-ability="int"><span class="mobile-label" data-i18n="sheet.ability.short.int">ИН</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>12</small></div>
+                <div class="mobile-card" data-mobile-ability="wis"><span class="mobile-label" data-i18n="sheet.ability.short.wis">МД</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>13</small></div>
+                <div class="mobile-card" data-mobile-ability="cha"><span class="mobile-label" data-i18n="sheet.ability.short.cha">ХР</span><strong class="mobile-mono" data-mobile-mod>+2</strong><small data-mobile-score>15</small></div>
             </div>
             <div class="mobile-card mobile-saves-card">
-                <span class="mobile-label">Спасброски</span>
+                <span class="mobile-label" data-i18n="sheet.stats.saves">Спасброски</span>
                 <div class="mobile-saves mobile-mono" id="mobile-saves"></div>
             </div>
             <div class="mobile-bonus-grid">
-                <div class="mobile-card"><span class="mobile-label">Мастерство</span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
-                <div class="mobile-card"><span class="mobile-label">Пасс. внимат.</span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
+                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.proficiency">Мастерство</span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
+                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
             </div>
             <section class="mobile-skills-section">
                 <div class="mobile-skills-heading">
-                    <h2>Навыки</h2>
+                    <h2 data-i18n="sheet.skills.title">Навыки</h2>
                     <div class="mobile-skills-actions">
-                        <button type="button" onclick="toggleSkillsFilter(!document.getElementById('skills-only-prof').checked)" aria-label="Показывать только навыки с бонусом">☷</button>
-                        <button type="button" onclick="openSkillBonusModal()" aria-label="Добавить источник бонуса">＋</button>
+                        <button type="button" onclick="toggleSkillsFilter(!document.getElementById('skills-only-prof').checked)" aria-label="Показывать только навыки с бонусом" data-i18n-aria-label="sheet.skills.filterAria">☷</button>
+                        <button type="button" onclick="openSkillBonusModal()" aria-label="Добавить источник бонуса" data-i18n-aria-label="sheet.skills.addSourceAria">＋</button>
                     </div>
                 </div>
                 <div class="mobile-card mobile-skills-card" id="mobile-skills"></div>
                 <details class="mobile-skill-guide">
-                    <summary>Как считаются бонусы и источники</summary>
-                    <p>Владение добавляет бонус мастерства ×1, экспертиза — ×2. Предметы и способности могут задавать свой множитель. Для одного броска применяется наибольший множитель.</p>
+                    <summary data-i18n="sheet.skills.guideSummary">Как считаются бонусы и источники</summary>
+                    <p data-i18n="sheet.skills.guideText">Владение добавляет бонус мастерства ×1, экспертиза — ×2. Предметы и способности могут задавать свой множитель. Для одного броска применяется наибольший множитель.</p>
                 </details>
             </section>
         </section>
@@ -87,22 +87,22 @@
         <!-- Основные показатели -->
         <div class="main-stats">
             <div class="main-stat clickable" onclick="openHPModal()">
-                <div class="main-stat-label">Хиты</div>
+                <div class="main-stat-label" data-i18n="sheet.hp.title">Хиты</div>
                 <div class="main-stat-value">
                     <span id="hp-current-display">13</span>
                     <span class="hp-max">/<span id="hp-max-display">13</span></span>
                 </div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label">КБ</div>
+                <div class="main-stat-label" data-i18n="sheet.stats.ac">КБ</div>
                 <div class="main-stat-value" id="ac-display">14</div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label">Иниц</div>
+                <div class="main-stat-label" data-i18n="sheet.stats.initiative">Иниц</div>
                 <div class="main-stat-value" id="init-display">+3</div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label">Скор</div>
+                <div class="main-stat-label" data-i18n="sheet.stats.speed">Скор</div>
                 <div class="main-stat-value" id="speed-display">30</div>
             </div>
         </div>
@@ -111,12 +111,12 @@
         <div class="secondary-stats">
             <!-- Вдохновение -->
             <div class="stat-card">
-                <div class="stat-card-label">Вдохновение</div>
+                <div class="stat-card-label" data-i18n="sheet.inspiration.label">Вдохновение</div>
                 <div class="stat-card-value">
-                    <button class="inspiration-btn" id="inspiration-player" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока">
+                    <button class="inspiration-btn" id="inspiration-player" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" data-i18n-title="sheet.inspiration.player">
                         <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
                     </button>
-                    <button class="inspiration-btn" id="inspiration-dm" onclick="toggleInspirationDM(event)" title="Вдохновение мастера">
+                    <button class="inspiration-btn" id="inspiration-dm" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm">
                         <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></span>
                     </button>
                 </div>
@@ -124,13 +124,13 @@
 
             <!-- Истощение -->
             <div class="stat-card clickable" onclick="openExhaustionModal()">
-                <div class="stat-card-label">Истощение</div>
+                <div class="stat-card-label" data-i18n="sheet.exhaustion.title">Истощение</div>
                 <div class="stat-card-value" id="exhaustion-display">0</div>
             </div>
 
             <!-- Состояния -->
             <div class="stat-card clickable" onclick="openConditionsModal()">
-                <div class="stat-card-label">Состояния</div>
+                <div class="stat-card-label" data-i18n="sheet.conditions.title">Состояния</div>
                 <div class="stat-card-value" id="conditions-count">0</div>
             </div>
         </div>
@@ -139,22 +139,22 @@
         <div class="rest-bar">
             <button class="rest-bar-btn short" onclick="shortRest()">
                 <span class="rest-bar-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 10h1a3 3 0 0 1 0 6h-2M7 4v2M12 4v2"/></svg></span>
-                <span class="rest-bar-label">Короткий отдых</span>
+                <span class="rest-bar-label" data-i18n="sheet.rest.short">Короткий отдых</span>
             </button>
             <button class="rest-bar-btn long" onclick="longRest()">
                 <span class="rest-bar-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 15h18v4M5 15v-4h5a3 3 0 0 1 3 3v1M13 15v-2a2 2 0 0 1 2-2h3a3 3 0 0 1 3 3v1"/></svg></span>
-                <span class="rest-bar-label">Длительный отдых</span>
+                <span class="rest-bar-label" data-i18n="sheet.rest.long">Длительный отдых</span>
             </button>
         </div>
 
         <!-- Вкладки навигации -->
         <nav class="tabs">
-            <button class="tab active" data-tab="stats">Статы</button>
-            <button class="tab" data-tab="combat">Бой</button>
-            <button class="tab" data-tab="spells">Магия</button>
-            <button class="tab" data-tab="inventory">Инвентарь</button>
-            <button class="tab" data-tab="notes">Заметки и черты</button>
-            <button class="tab" data-tab="journal">Дневник</button>
+            <button class="tab active" data-tab="stats" data-i18n="sheet.tabs.stats">Статы</button>
+            <button class="tab" data-tab="combat" data-i18n="sheet.tabs.combat">Бой</button>
+            <button class="tab" data-tab="spells" data-i18n="sheet.tabs.spells">Магия</button>
+            <button class="tab" data-tab="inventory" data-i18n="sheet.tabs.inventory">Инвентарь</button>
+            <button class="tab" data-tab="notes" data-i18n="sheet.tabs.notes">Заметки и черты</button>
+            <button class="tab" data-tab="journal" data-i18n="sheet.tabs.journal">Дневник</button>
         </nav>
 
         <!-- Контент вкладок -->
@@ -162,25 +162,25 @@
             <!-- Статы -->
             <section id="stats" class="tab-content active">
                 <div class="section-header">
-                    <h2 class="section-title">Характеристики</h2>
-                    <button class="add-btn" onclick="openStatsModal()">⚙️ Изменить</button>
+                    <h2 class="section-title" data-i18n="sheet.stats.abilities">Характеристики</h2>
+                    <button class="add-btn" onclick="openStatsModal()">⚙️ <span data-i18n="sheet.stats.edit">Изменить</span></button>
                 </div>
                 <!-- Таблица характеристик -->
                 <table class="abilities-table">
                     <thead>
                         <tr>
                             <th></th>
-                            <th>СЛ</th>
-                            <th>ЛВ</th>
-                            <th>ТЛ</th>
-                            <th>ИН</th>
-                            <th>МД</th>
-                            <th>ХР</th>
+                            <th data-i18n="sheet.ability.short.str">СЛ</th>
+                            <th data-i18n="sheet.ability.short.dex">ЛВ</th>
+                            <th data-i18n="sheet.ability.short.con">ТЛ</th>
+                            <th data-i18n="sheet.ability.short.int">ИН</th>
+                            <th data-i18n="sheet.ability.short.wis">МД</th>
+                            <th data-i18n="sheet.ability.short.cha">ХР</th>
                         </tr>
                     </thead>
                     <tbody id="abilities-body">
                         <tr>
-                            <td class="row-label">Значение</td>
+                            <td class="row-label" data-i18n="sheet.stats.rowScore">Значение</td>
                             <td id="str-score">10</td>
                             <td id="dex-score">16</td>
                             <td id="con-score">10</td>
@@ -189,7 +189,7 @@
                             <td id="cha-score">15</td>
                         </tr>
                         <tr class="modifier-row">
-                            <td class="row-label">Модиф.</td>
+                            <td class="row-label" data-i18n="sheet.stats.rowModifier">Модиф.</td>
                             <td id="str-mod">0</td>
                             <td class="highlight" id="dex-mod">+3</td>
                             <td id="con-mod">0</td>
@@ -198,7 +198,7 @@
                             <td id="cha-mod">+2</td>
                         </tr>
                         <tr>
-                            <td class="row-label">Спасбросок</td>
+                            <td class="row-label" data-i18n="sheet.stats.rowSave">Спасбросок</td>
                             <td id="str-save">0</td>
                             <td class="highlight" id="dex-save">+5</td>
                             <td id="con-save">0</td>
@@ -208,47 +208,47 @@
                         </tr>
                     </tbody>
                 </table>
-                <p class="table-legend"><span class="legend-dot">●</span> — владение спасброском</p>
+                <p class="table-legend"><span class="legend-dot">●</span> <span data-i18n="sheet.stats.saveLegend">— владение спасброском</span></p>
 
                 <!-- Бонусы -->
                 <div class="info-boxes">
                     <div class="info-box">
                         <div class="info-box-value" id="prof-bonus-display">+2</div>
-                        <div class="info-box-label">Бонус мастерства</div>
+                        <div class="info-box-label" data-i18n="sheet.stats.proficiencyBonus">Бонус мастерства</div>
                     </div>
                     <div class="info-box">
                         <div class="info-box-value" id="passive-perception">15</div>
-                        <div class="info-box-label">Пассивная внимательность</div>
+                        <div class="info-box-label" data-i18n="sheet.stats.passivePerception">Пассивная внимательность</div>
                     </div>
                 </div>
 
                 <!-- Навыки -->
                 <div class="skills-toolbar">
-                    <h3 class="subsection-title">Навыки</h3>
+                    <h3 class="subsection-title" data-i18n="sheet.skills.title">Навыки</h3>
                     <div class="skills-toolbar-actions">
-                        <button class="skills-manage-btn" type="button" onclick="openSkillBonusModal()">＋ Источник</button>
+                        <button class="skills-manage-btn" type="button" onclick="openSkillBonusModal()" data-i18n="sheet.skills.addSource">＋ Источник</button>
                         <label class="skills-filter">
                             <input type="checkbox" id="skills-only-prof" onchange="toggleSkillsFilter(this.checked)">
-                            Только владения
+                            <span data-i18n="sheet.skills.onlyProficient">Только владения</span>
                         </label>
                     </div>
                 </div>
                 <div class="action-card components-info skill-bonus-guide">
                     <div class="action-header">
-                        <h4>🎯 Расшифровка бонуса навыков</h4>
+                        <h4>🎯 <span data-i18n="sheet.skills.guideTitle">Расшифровка бонуса навыков</span></h4>
                     </div>
                     <div class="components-grid">
                         <div class="component-row">
-                            <span class="component-badge">БМ ×1</span>
-                            <span class="component-text"><strong>Владение</strong> — к проверке добавляется бонус мастерства.</span>
+                            <span class="component-badge" data-i18n="sheet.skills.badgeProficient">БМ ×1</span>
+                            <span class="component-text" data-i18n-html="sheet.skills.guideProficient"><strong>Владение</strong> — к проверке добавляется бонус мастерства.</span>
                         </div>
                         <div class="component-row">
-                            <span class="component-badge">БМ ×2</span>
-                            <span class="component-text"><strong>Экспертиза</strong> — бонус мастерства удваивается.</span>
+                            <span class="component-badge" data-i18n="sheet.skills.badgeExpert">БМ ×2</span>
+                            <span class="component-text" data-i18n-html="sheet.skills.guideExpert"><strong>Экспертиза</strong> — бонус мастерства удваивается.</span>
                         </div>
                         <div class="component-row">
-                            <span class="component-badge">Источник ×N</span>
-                            <span class="component-text"><strong>Предметы и способности</strong> — добавьте источник кнопкой «＋ Источник» и укажите навык и множитель. Для одного броска применяется только один множитель БМ.</span>
+                            <span class="component-badge" data-i18n="sheet.skills.badgeSource">Источник ×N</span>
+                            <span class="component-text" data-i18n-html="sheet.skills.guideSource"><strong>Предметы и способности</strong> — добавьте источник кнопкой «＋ Источник» и укажите навык и множитель. Для одного броска применяется только один множитель БМ.</span>
                         </div>
                     </div>
                     <div id="skill-bonus-source-list" class="skill-source-list"></div>
@@ -915,25 +915,25 @@
         <div id="hp-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Хиты</h2>
+                    <h2 data-i18n="sheet.hp.title">Хиты</h2>
                     <button class="close-btn" onclick="closeHPModal()">×</button>
                 </div>
                 <div class="modal-body hp-modal-body">
                     <div class="hp-row">
-                        <label>Здоровье</label>
+                        <label data-i18n="sheet.hp.current">Здоровье</label>
                         <div class="hp-value" id="hp-modal-current">13</div>
                     </div>
                     <div class="hp-row">
-                        <label>Максимум</label>
+                        <label data-i18n="sheet.hp.max">Максимум</label>
                         <div class="hp-value" id="hp-modal-max">13</div>
                     </div>
                     <div class="hp-row">
-                        <label>Временное</label>
+                        <label data-i18n="sheet.hp.temp">Временное</label>
                         <input type="number" id="hp-temp" value="0" min="0" class="hp-input">
                     </div>
 
                     <div class="hit-dice-section">
-                        <label>Кость хитов к8</label>
+                        <label data-i18n="sheet.hp.hitDie">Кость хитов к8</label>
                         <div class="item-controls">
                             <button class="item-control-btn" onclick="changeHitDice(-1)">−</button>
                             <span class="item-count" id="hit-dice-count">3</span>
@@ -942,22 +942,22 @@
                     </div>
 
                     <div class="hp-buttons">
-                        <button class="btn-heal" onclick="healHP()">Лечение</button>
+                        <button class="btn-heal" onclick="healHP()" data-i18n="sheet.hp.heal">Лечение</button>
                         <div class="hp-divider"></div>
-                        <button class="btn-damage" onclick="damageHP()">Урон</button>
+                        <button class="btn-damage" onclick="damageHP()" data-i18n="sheet.hp.damage">Урон</button>
                     </div>
 
                     <!-- Отдыхи -->
                     <div class="rest-section">
-                        <h3 class="rest-title">Отдых</h3>
+                        <h3 class="rest-title" data-i18n="sheet.rest.title">Отдых</h3>
                         <div class="rest-buttons">
                             <button class="btn-rest short" onclick="shortRest()">
                                 <span class="rest-icon">☕</span>
-                                <span class="rest-label">Короткий отдых</span>
+                                <span class="rest-label" data-i18n="sheet.rest.short">Короткий отдых</span>
                             </button>
                             <button class="btn-rest long" onclick="longRest()">
                                 <span class="rest-icon">🛏️</span>
-                                <span class="rest-label">Длительный отдых</span>
+                                <span class="rest-label" data-i18n="sheet.rest.long">Длительный отдых</span>
                             </button>
                         </div>
                     </div>
@@ -969,26 +969,26 @@
         <div id="stats-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Характеристики</h2>
+                    <h2 data-i18n="sheet.stats.abilities">Характеристики</h2>
                     <button class="close-btn" onclick="closeStatsModal()">×</button>
                 </div>
                 <div class="modal-body">
                     <div class="stat-inputs">
-                        <label>Сила (СЛ): <input type="number" id="str-input" min="1" max="30" value="10"></label>
-                        <label>Ловкость (ЛВ): <input type="number" id="dex-input" min="1" max="30" value="16"></label>
-                        <label>Телосложение (ТЛ): <input type="number" id="con-input" min="1" max="30" value="10"></label>
-                        <label>Интеллект (ИН): <input type="number" id="int-input" min="1" max="30" value="12"></label>
-                        <label>Мудрость (МД): <input type="number" id="wis-input" min="1" max="30" value="13"></label>
-                        <label>Харизма (ХР): <input type="number" id="cha-input" min="1" max="30" value="15"></label>
+                        <label><span data-i18n="sheet.stats.abilityLabel.str">Сила (СЛ):</span> <input type="number" id="str-input" min="1" max="30" value="10"></label>
+                        <label><span data-i18n="sheet.stats.abilityLabel.dex">Ловкость (ЛВ):</span> <input type="number" id="dex-input" min="1" max="30" value="16"></label>
+                        <label><span data-i18n="sheet.stats.abilityLabel.con">Телосложение (ТЛ):</span> <input type="number" id="con-input" min="1" max="30" value="10"></label>
+                        <label><span data-i18n="sheet.stats.abilityLabel.int">Интеллект (ИН):</span> <input type="number" id="int-input" min="1" max="30" value="12"></label>
+                        <label><span data-i18n="sheet.stats.abilityLabel.wis">Мудрость (МД):</span> <input type="number" id="wis-input" min="1" max="30" value="13"></label>
+                        <label><span data-i18n="sheet.stats.abilityLabel.cha">Харизма (ХР):</span> <input type="number" id="cha-input" min="1" max="30" value="15"></label>
                     </div>
 
-                    <label>КД (Класс Доспеха):</label>
+                    <label data-i18n="sheet.stats.acLabel">КД (Класс Доспеха):</label>
                     <input type="number" id="ac-input" min="1" max="30" value="14" class="form-input">
 
-                    <label>Максимум хитов:</label>
+                    <label data-i18n="sheet.stats.hpMaxLabel">Максимум хитов:</label>
                     <input type="number" id="hp-max-input" min="1" max="500" value="13" class="form-input">
 
-                    <button class="btn-save full-width" onclick="saveCharacterStats()">Сохранить</button>
+                    <button class="btn-save full-width" onclick="saveCharacterStats()" data-i18n="sheet.stats.save">Сохранить</button>
                 </div>
             </div>
         </div>
@@ -1043,14 +1043,14 @@
         <div id="exhaustion-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Истощение</h2>
+                    <h2 data-i18n="sheet.exhaustion.title">Истощение</h2>
                     <button class="close-btn" onclick="closeExhaustionModal()">×</button>
                 </div>
                 <div class="modal-body">
-                    <p class="modal-description">Уровни истощения накладываются друг на друга. При 6 уровне — смерть.</p>
+                    <p class="modal-description" data-i18n="sheet.exhaustion.description">Уровни истощения накладываются друг на друга. При 6 уровне — смерть.</p>
 
                     <div class="exhaustion-controls">
-                        <label>Уровень истощения:</label>
+                        <label data-i18n="sheet.exhaustion.levelLabel">Уровень истощения:</label>
                         <div class="item-controls">
                             <button class="item-control-btn" onclick="changeExhaustion(-1)">−</button>
                             <span class="item-count" id="exhaustion-level">0</span>
@@ -1060,26 +1060,26 @@
 
                     <div class="exhaustion-levels">
                         <div class="exhaustion-item" data-level="1">
-                            <strong>1:</strong> Помеха на проверки характеристик
+                            <strong>1:</strong> <span data-i18n="sheet.exhaustion.level1">Помеха на проверки характеристик</span>
                         </div>
                         <div class="exhaustion-item" data-level="2">
-                            <strong>2:</strong> Скорость уменьшается вдвое
+                            <strong>2:</strong> <span data-i18n="sheet.exhaustion.level2">Скорость уменьшается вдвое</span>
                         </div>
                         <div class="exhaustion-item" data-level="3">
-                            <strong>3:</strong> Помеха на броски атаки и спасброски
+                            <strong>3:</strong> <span data-i18n="sheet.exhaustion.level3">Помеха на броски атаки и спасброски</span>
                         </div>
                         <div class="exhaustion-item" data-level="4">
-                            <strong>4:</strong> Максимум ХП уменьшается вдвое
+                            <strong>4:</strong> <span data-i18n="sheet.exhaustion.level4">Максимум ХП уменьшается вдвое</span>
                         </div>
                         <div class="exhaustion-item" data-level="5">
-                            <strong>5:</strong> Скорость снижается до 0
+                            <strong>5:</strong> <span data-i18n="sheet.exhaustion.level5">Скорость снижается до 0</span>
                         </div>
                         <div class="exhaustion-item" data-level="6">
-                            <strong>6:</strong> Смерть
+                            <strong>6:</strong> <span data-i18n="sheet.exhaustion.level6">Смерть</span>
                         </div>
                     </div>
 
-                    <p class="modal-note">💡 Длительный отдых убирает 1 уровень истощения</p>
+                    <p class="modal-note">💡 <span data-i18n="sheet.exhaustion.note">Длительный отдых убирает 1 уровень истощения</span></p>
                 </div>
             </div>
         </div>
@@ -1088,95 +1088,95 @@
         <div id="conditions-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Состояния</h2>
+                    <h2 data-i18n="sheet.conditions.title">Состояния</h2>
                     <button class="close-btn" onclick="closeConditionsModal()">×</button>
                 </div>
                 <div class="modal-body">
-                    <p class="modal-description">Отметьте активные состояния персонажа:</p>
+                    <p class="modal-description" data-i18n="sheet.conditions.description">Отметьте активные состояния персонажа:</p>
 
                     <div class="conditions-list">
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="blinded" onchange="updateConditions()">
-                            <span class="condition-name">😵 Ослеплён</span>
-                            <span class="condition-effect">Автопровал проверок зрения. Помеха на атаки. Атаки по вам с преимуществом</span>
+                            <span class="condition-name">😵 <span data-i18n="sheet.conditions.blinded.name">Ослеплён</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.blinded.effect">Автопровал проверок зрения. Помеха на атаки. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="charmed" onchange="updateConditions()">
-                            <span class="condition-name">💖 Очарован</span>
-                            <span class="condition-effect">Не может атаковать очаровавшего. Очаровавший получает преимущество на соц. взаимодействия</span>
+                            <span class="condition-name">💖 <span data-i18n="sheet.conditions.charmed.name">Очарован</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.charmed.effect">Не может атаковать очаровавшего. Очаровавший получает преимущество на соц. взаимодействия</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="deafened" onchange="updateConditions()">
-                            <span class="condition-name">🔇 Оглушён</span>
-                            <span class="condition-effect">Автопровал проверок слуха</span>
+                            <span class="condition-name">🔇 <span data-i18n="sheet.conditions.deafened.name">Оглушён</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.deafened.effect">Автопровал проверок слуха</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="frightened" onchange="updateConditions()">
-                            <span class="condition-name">😱 Напуган</span>
-                            <span class="condition-effect">Помеха на проверки и атаки пока источник страха в поле зрения. Не может приблизиться к источнику</span>
+                            <span class="condition-name">😱 <span data-i18n="sheet.conditions.frightened.name">Напуган</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.frightened.effect">Помеха на проверки и атаки пока источник страха в поле зрения. Не может приблизиться к источнику</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="grappled" onchange="updateConditions()">
-                            <span class="condition-name">🤼 Схвачен</span>
-                            <span class="condition-effect">Скорость = 0. Не может перемещаться</span>
+                            <span class="condition-name">🤼 <span data-i18n="sheet.conditions.grappled.name">Схвачен</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.grappled.effect">Скорость = 0. Не может перемещаться</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="incapacitated" onchange="updateConditions()">
-                            <span class="condition-name">😵‍💫 Недееспособен</span>
-                            <span class="condition-effect">Не может совершать действия и реакции</span>
+                            <span class="condition-name">😵‍💫 <span data-i18n="sheet.conditions.incapacitated.name">Недееспособен</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.incapacitated.effect">Не может совершать действия и реакции</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="invisible" onchange="updateConditions()">
-                            <span class="condition-name">👻 Невидим</span>
-                            <span class="condition-effect">Преимущество на атаки. Атаки по вам с помехой</span>
+                            <span class="condition-name">👻 <span data-i18n="sheet.conditions.invisible.name">Невидим</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.invisible.effect">Преимущество на атаки. Атаки по вам с помехой</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="paralyzed" onchange="updateConditions()">
-                            <span class="condition-name">🧊 Парализован</span>
-                            <span class="condition-effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
+                            <span class="condition-name">🧊 <span data-i18n="sheet.conditions.paralyzed.name">Парализован</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.paralyzed.effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="petrified" onchange="updateConditions()">
-                            <span class="condition-name">🗿 Окаменел</span>
-                            <span class="condition-effect">Превращён в камень. Недееспособен. Автопровал Силы и Ловкости. Сопротивление ко всему урону. Иммунитет к яду и болезням</span>
+                            <span class="condition-name">🗿 <span data-i18n="sheet.conditions.petrified.name">Окаменел</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.petrified.effect">Превращён в камень. Недееспособен. Автопровал Силы и Ловкости. Сопротивление ко всему урону. Иммунитет к яду и болезням</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="poisoned" onchange="updateConditions()">
-                            <span class="condition-name">🤢 Отравлен</span>
-                            <span class="condition-effect">Помеха на атаки и проверки характеристик</span>
+                            <span class="condition-name">🤢 <span data-i18n="sheet.conditions.poisoned.name">Отравлен</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.poisoned.effect">Помеха на атаки и проверки характеристик</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="prone" onchange="updateConditions()">
-                            <span class="condition-name">🤕 Сбит с ног</span>
-                            <span class="condition-effect">Помеха на атаки. Атаки ближнего боя по вам с преимуществом. Дальние атаки по вам с помехой. Половина скорости для подъёма</span>
+                            <span class="condition-name">🤕 <span data-i18n="sheet.conditions.prone.name">Сбит с ног</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.prone.effect">Помеха на атаки. Атаки ближнего боя по вам с преимуществом. Дальние атаки по вам с помехой. Половина скорости для подъёма</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="restrained" onchange="updateConditions()">
-                            <span class="condition-name">⛓️ Опутан</span>
-                            <span class="condition-effect">Скорость = 0. Помеха на атаки и спасброски Ловкости. Атаки по вам с преимуществом</span>
+                            <span class="condition-name">⛓️ <span data-i18n="sheet.conditions.restrained.name">Опутан</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.restrained.effect">Скорость = 0. Помеха на атаки и спасброски Ловкости. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="stunned" onchange="updateConditions()">
-                            <span class="condition-name">⭐ Ошеломлён</span>
-                            <span class="condition-effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом</span>
+                            <span class="condition-name">⭐ <span data-i18n="sheet.conditions.stunned.name">Ошеломлён</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.stunned.effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="unconscious" onchange="updateConditions()">
-                            <span class="condition-name">💤 Без сознания</span>
-                            <span class="condition-effect">Недееспособен. Роняете всё. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
+                            <span class="condition-name">💤 <span data-i18n="sheet.conditions.unconscious.name">Без сознания</span></span>
+                            <span class="condition-effect" data-i18n="sheet.conditions.unconscious.effect">Недееспособен. Роняете всё. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
                         </label>
                     </div>
                 </div>
@@ -1313,38 +1313,38 @@
         <div id="skill-bonus-modal" class="modal" onclick="if(event.target === this) closeSkillBonusModal()">
             <div class="modal-content skill-bonus-modal-content">
                 <div class="modal-header">
-                    <h2>Источник бонуса навыка</h2>
+                    <h2 data-i18n="sheet.skills.modalTitle">Источник бонуса навыка</h2>
                     <button class="close-btn" type="button" onclick="closeSkillBonusModal()">×</button>
                 </div>
                 <div class="modal-body skill-bonus-form">
-                    <label for="skill-bonus-skill">Навык</label>
+                    <label for="skill-bonus-skill" data-i18n="sheet.skills.skill">Навык</label>
                     <select id="skill-bonus-skill" class="form-input"></select>
 
-                    <label for="skill-bonus-type">Тип источника</label>
+                    <label for="skill-bonus-type" data-i18n="sheet.skills.sourceTypeLabel">Тип источника</label>
                     <select id="skill-bonus-type" class="form-input">
-                        <option value="item">Предмет</option>
-                        <option value="ability">Изученная способность</option>
-                        <option value="other">Другой источник</option>
+                        <option value="item" data-i18n="sheet.skills.typeItem">Предмет</option>
+                        <option value="ability" data-i18n="sheet.skills.typeLearned">Изученная способность</option>
+                        <option value="other" data-i18n="sheet.skills.typeOther">Другой источник</option>
                     </select>
 
-                    <label for="skill-bonus-name">Название предмета или способности</label>
-                    <input id="skill-bonus-name" class="form-input" type="text" list="skill-bonus-suggestions" placeholder="Например: Перчатки ловкости">
+                    <label for="skill-bonus-name" data-i18n="sheet.skills.nameLabel">Название предмета или способности</label>
+                    <input id="skill-bonus-name" class="form-input" type="text" list="skill-bonus-suggestions" placeholder="Например: Перчатки ловкости" data-i18n-placeholder="sheet.skills.namePlaceholder">
                     <datalist id="skill-bonus-suggestions"></datalist>
 
-                    <label for="skill-bonus-multiplier">Множитель бонуса мастерства</label>
+                    <label for="skill-bonus-multiplier" data-i18n="sheet.skills.multiplierLabel">Множитель бонуса мастерства</label>
                     <select id="skill-bonus-multiplier" class="form-input">
-                        <option value="0.5">×0,5</option>
+                        <option value="0.5" data-i18n="sheet.skills.multHalf">×0,5</option>
                         <option value="1">×1</option>
-                        <option value="1.5">×1,5</option>
+                        <option value="1.5" data-i18n="sheet.skills.multOneHalf">×1,5</option>
                         <option value="2" selected>×2</option>
                         <option value="3">×3</option>
                         <option value="4">×4</option>
                     </select>
-                    <p class="field-hint">Если к одному навыку подходят несколько множителей, в расчёт берётся только наибольший.</p>
+                    <p class="field-hint" data-i18n="sheet.skills.multiplierHint">Если к одному навыку подходят несколько множителей, в расчёт берётся только наибольший.</p>
 
                     <div class="form-buttons">
-                        <button class="btn-save" type="button" onclick="addSkillBonusSource()">Добавить источник</button>
-                        <button class="btn-cancel" type="button" onclick="closeSkillBonusModal()">Отмена</button>
+                        <button class="btn-save" type="button" onclick="addSkillBonusSource()" data-i18n="sheet.skills.add">Добавить источник</button>
+                        <button class="btn-cancel" type="button" onclick="closeSkillBonusModal()" data-i18n="sheet.skills.cancel">Отмена</button>
                     </div>
                 </div>
             </div>

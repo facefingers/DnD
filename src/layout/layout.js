@@ -1,6 +1,7 @@
 import { activeCharacterId } from '../characters/characters.js';
 import { appSettings } from '../settings/settings.js';
 import { storage } from '../storage/storage.js';
+import { onLocaleChange, t } from '../i18n/i18n.js';
 
 const DEFAULT_TAB_ORDER = ['stats', 'combat', 'spells', 'inventory', 'notes', 'journal'];
 
@@ -67,7 +68,7 @@ function applyTabPreferences() {
         const hidden = appSettings.hiddenTabs.includes(tab.dataset.tab);
         tab.hidden = hidden;
         tab.draggable = Boolean(appSettings.tabReorderEnabled && !hidden);
-        tab.title = appSettings.tabReorderEnabled ? 'Перетащите, чтобы изменить порядок вкладок' : '';
+        tab.title = appSettings.tabReorderEnabled ? t('sheet.layout.tabDrag') : '';
         tab.querySelector('.tab-drag-handle')?.remove();
         const visibilityToggle = document.querySelector(`[data-setting-tab="${tab.dataset.tab}"]`);
         if (visibilityToggle) visibilityToggle.checked = !hidden;
@@ -122,7 +123,7 @@ function setupSortableCardGroup(container, scope, itemSelector) {
             handle.className = 'sortable-card-handle';
             handle.draggable = true;
             handle.textContent = '⠿';
-            handle.title = 'Перетащите карточку';
+            handle.title = t('sheet.layout.cardDrag');
             handle.setAttribute('aria-hidden', 'true');
             title.prepend(handle);
         }
@@ -273,3 +274,14 @@ function setupLayoutDragAndDrop() {
 }
 
 export { applyNotesModuleOrder, applyTabOrder, applyTabPreferences, setActiveTab, setupContentCardDragAndDrop, setupLayoutDragAndDrop };
+
+
+// Tab and card-handle tooltips are set from JS, so refresh them when the Locale changes.
+onLocaleChange(() => {
+    document.querySelectorAll('.tabs .tab').forEach(tab => {
+        tab.title = appSettings.tabReorderEnabled ? t('sheet.layout.tabDrag') : '';
+    });
+    document.querySelectorAll('.sortable-card-handle').forEach(handle => {
+        handle.title = t('sheet.layout.cardDrag');
+    });
+});
