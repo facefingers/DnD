@@ -1,5 +1,6 @@
 import { applyTabPreferences } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
+import { applyLocale, normalizeLocale, setLocale } from '../i18n/i18n.js';
 
 // Настройки приложения
 let appSettings = {
@@ -26,7 +27,8 @@ function saveAppSettings() {
 
 
 function applyAppSettings() {
-    document.documentElement.lang = appSettings.language || 'ru';
+    setLocale(appSettings.language);
+    applyLocale();
     applyTabPreferences();
     // Применяем онлайн режим
     if (appSettings.onlineMode) {
@@ -95,7 +97,7 @@ function closeSettingsModal() {
 
 function updateAppSetting(setting, value) {
     if (setting === 'theme') appSettings.darkTheme = value === 'dark';
-    else if (setting === 'language') appSettings.language = value === 'en' ? 'en' : 'ru';
+    else if (setting === 'language') appSettings.language = normalizeLocale(value);
     else if (setting === 'diceMode') appSettings.onlineMode = value === 'online';
     else if (setting === 'tabReorderEnabled') appSettings.tabReorderEnabled = Boolean(value);
     const settingElement = document.getElementById({

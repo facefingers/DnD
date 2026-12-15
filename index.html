@@ -997,26 +997,26 @@
         <div id="settings-modal" class="modal">
             <div class="modal-content settings-modal-content">
                 <div class="modal-header">
-                    <h2>Настройки</h2>
-                    <button class="close-btn" type="button" onclick="closeSettingsModal()" aria-label="Закрыть">×</button>
+                    <h2 data-i18n="settings.title">Настройки</h2>
+                    <button class="close-btn" type="button" onclick="closeSettingsModal()" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
                 </div>
                 <div class="modal-body settings-modal-body">
                     <label class="settings-field" for="setting-theme">
-                        <span>Тема</span>
+                        <span data-i18n="settings.theme">Тема</span>
                         <select id="setting-theme" class="form-input" onchange="updateAppSetting('theme', this.value)">
-                            <option value="dark">Тёмная</option>
-                            <option value="light">Светлая</option>
+                            <option value="dark" data-i18n="settings.theme.dark">Тёмная</option>
+                            <option value="light" data-i18n="settings.theme.light">Светлая</option>
                         </select>
                     </label>
                     <label class="settings-field" for="setting-language">
-                        <span>Язык</span>
+                        <span data-i18n="settings.language">Язык</span>
                         <select id="setting-language" class="form-input" onchange="updateAppSetting('language', this.value)">
                             <option value="ru">Русский</option>
                             <option value="en">English</option>
                         </select>
                     </label>
                     <label class="settings-field" for="setting-dice-mode">
-                        <span>Режим бросков</span>
+                        <span data-i18n="settings.diceMode">Режим бросков</span>
                         <select id="setting-dice-mode" class="form-input" onchange="updateAppSetting('diceMode', this.value)">
                             <option value="offline">Офлайн — без кнопок бросков</option>
                             <option value="online">Онлайн — показывать кнопки бросков</option>
