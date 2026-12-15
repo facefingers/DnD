@@ -1,5 +1,6 @@
 import { activeCharacterId, character } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
+import { t } from '../i18n/i18n.js';
 
 // === ДЕНЬГИ ===
 function renderMoney() {
@@ -17,21 +18,14 @@ function editMoney(type) {
     const moneyKey = `${activeCharacterId}-money`;
     const money = JSON.parse(storage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
 
-    const labels = {
-        platinum: 'платины (пм)',
-        gold: 'золота (зм)',
-        silver: 'серебра (см)',
-        copper: 'меди (мм)'
-    };
-
     const currentValue = money[type] || 0;
-    const newValue = prompt(`Введите количество ${labels[type]}:`, currentValue);
+    const newValue = prompt(t(`money.prompt.${type}`), currentValue);
 
     if (newValue === null) return; // Отмена
 
     const parsedValue = parseInt(newValue);
     if (isNaN(parsedValue) || parsedValue < 0) {
-        alert('Введите корректное число (0 или больше)');
+        alert(t('money.invalid'));
         return;
     }
 
@@ -51,7 +45,7 @@ function openMoneyModal(mode = 'add') {
     const money = JSON.parse(storage.getItem(moneyKey)) || character.money || { platinum: 0, gold: 0, silver: 0, copper: 0 };
 
     // Меняем заголовок в зависимости от режима
-    document.getElementById('money-modal-title').textContent = mode === 'add' ? 'Добавить' : 'Потратить';
+    document.getElementById('money-modal-title').textContent = mode === 'add' ? t('money.modal.add') : t('money.modal.subtract');
 
     // Меняем текст кнопок в зависимости от режима
     const buttonText = mode === 'add' ? '+' : '−';
@@ -138,7 +132,7 @@ function saveMoneyModal() {
 
         // Проверяем, достаточно ли денег
         if (totalCopper < spendCopper) {
-            alert('Недостаточно денег!');
+            alert(t('money.insufficient'));
             return;
         }
 

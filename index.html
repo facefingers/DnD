@@ -460,87 +460,87 @@
             <!-- Инвентарь -->
             <section id="inventory" class="tab-content">
                 <div class="section-header">
-                    <h2 class="section-title">Инвентарь</h2>
-                    <button class="add-btn" onclick="toggleAddItemForm()">+ Добавить</button>
+                    <h2 class="section-title" data-i18n="inventory.title">Инвентарь</h2>
+                    <button class="add-btn" onclick="toggleAddItemForm()" data-i18n="inventory.add">+ Добавить</button>
                 </div>
-                <p class="inventory-drag-hint">Перетаскивайте значок ⠿ у категории или предмета, чтобы изменить порядок или переместить предмет.</p>
-                <p class="inventory-learnable-legend"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg> Значок на предмете означает, что его можно изучать.</p>
+                <p class="inventory-drag-hint" data-i18n="inventory.dragHint">Перетаскивайте значок ⠿ у категории или предмета, чтобы изменить порядок или переместить предмет.</p>
+                <p class="inventory-learnable-legend"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg> <span data-i18n="inventory.learnableLegend">Значок на предмете означает, что его можно изучать.</span></p>
 
                 <!-- Форма добавления -->
                 <div id="add-item-form" class="add-item-form" style="display: none;">
-                    <input type="text" id="item-name-input" placeholder="Название предмета" class="form-input">
+                    <input type="text" id="item-name-input" placeholder="Название предмета" data-i18n-placeholder="inventory.form.name" class="form-input">
                     <select id="item-type-input" class="form-input">
-                        <option value="weapon">Оружие</option>
-                        <option value="armor">Броня</option>
-                        <option value="tool">Инструменты</option>
-                        <option value="consumable">Расходники</option>
-                        <option value="ingredient">Ингредиенты</option>
-                        <option value="misc">Разное</option>
+                        <option value="weapon" data-i18n="inventory.category.weapon">Оружие</option>
+                        <option value="armor" data-i18n="inventory.category.armor">Броня</option>
+                        <option value="tool" data-i18n="inventory.category.tool">Инструменты</option>
+                        <option value="consumable" data-i18n="inventory.category.consumable">Расходники</option>
+                        <option value="ingredient" data-i18n="inventory.category.ingredient">Ингредиенты</option>
+                        <option value="misc" data-i18n="inventory.category.misc">Разное</option>
                     </select>
                     <div class="form-row">
-                        <input type="text" id="item-detail-input" placeholder="Описание" class="form-input">
+                        <input type="text" id="item-detail-input" placeholder="Описание" data-i18n-placeholder="inventory.form.detail" class="form-input">
                         <input type="number" id="item-count-input" placeholder="×" class="form-input small" min="1" value="1">
                     </div>
                     <label class="checkbox-label">
                         <input type="checkbox" id="item-equipped-input">
-                        Экипировано
+                        <span data-i18n="inventory.form.equipped">Экипировано</span>
                     </label>
 
                     <label class="checkbox-label">
                         <input type="checkbox" id="item-learnable-input" onchange="toggleLearnableFields()">
-                        Можно изучать/тренироваться
+                        <span data-i18n="inventory.form.learnable">Можно изучать/тренироваться</span>
                     </label>
 
                     <div id="learnable-fields" style="display: none;">
                         <div class="learnable-section">
-                            <h4 class="learnable-section-title">Параметры изучения</h4>
+                            <h4 class="learnable-section-title" data-i18n="inventory.form.learnTitle">Параметры изучения</h4>
 
-                            <label>Цель (очков для овладения):</label>
+                            <label data-i18n="inventory.form.target">Цель (очков для овладения):</label>
                             <input type="number" id="item-target-input" placeholder="50" class="form-input" min="1" value="50">
 
-                            <label>Бросок кости:</label>
+                            <label data-i18n="inventory.form.dice">Бросок кости:</label>
                             <select id="item-dice-input" class="form-input">
-                                <option value="1d4">1к4</option>
-                                <option value="1d6">1к6</option>
-                                <option value="1d8">1к8</option>
-                                <option value="1d10">1к10</option>
-                                <option value="1d12">1к12</option>
+                                <option value="1d4" data-i18n="inventory.form.die.d4">1к4</option>
+                                <option value="1d6" data-i18n="inventory.form.die.d6">1к6</option>
+                                <option value="1d8" data-i18n="inventory.form.die.d8">1к8</option>
+                                <option value="1d10" data-i18n="inventory.form.die.d10">1к10</option>
+                                <option value="1d12" data-i18n="inventory.form.die.d12">1к12</option>
                             </select>
 
-                            <label>Модификатор:</label>
+                            <label data-i18n="inventory.form.modifier">Модификатор:</label>
                             <select id="item-ability-input" class="form-input">
-                                <option value="str">Сила (СЛ)</option>
-                                <option value="dex">Ловкость (ЛВ)</option>
-                                <option value="con">Телосложение (ТЛ)</option>
-                                <option value="int" selected>Интеллект (ИН)</option>
-                                <option value="wis">Мудрость (МД)</option>
-                                <option value="cha">Харизма (ХР)</option>
+                                <option value="str" data-i18n="inventory.form.ability.str">Сила (СЛ)</option>
+                                <option value="dex" data-i18n="inventory.form.ability.dex">Ловкость (ЛВ)</option>
+                                <option value="con" data-i18n="inventory.form.ability.con">Телосложение (ТЛ)</option>
+                                <option value="int" selected data-i18n="inventory.form.ability.int">Интеллект (ИН)</option>
+                                <option value="wis" data-i18n="inventory.form.ability.wis">Мудрость (МД)</option>
+                                <option value="cha" data-i18n="inventory.form.ability.cha">Харизма (ХР)</option>
                             </select>
                         </div>
 
                         <div class="learnable-section reward-section">
-                            <h4 class="learnable-section-title">Способность после изучения (опционально)</h4>
-                            <p class="field-hint">Укажите, что скажет мастер после полного изучения</p>
+                            <h4 class="learnable-section-title" data-i18n="inventory.form.rewardTitle">Способность после изучения (опционально)</h4>
+                            <p class="field-hint" data-i18n="inventory.form.rewardHint">Укажите, что скажет мастер после полного изучения</p>
 
-                            <label>Название способности:</label>
-                            <input type="text" id="item-reward-name-input" placeholder="Например: Мастерство веревки" class="form-input">
+                            <label data-i18n="inventory.form.rewardName">Название способности:</label>
+                            <input type="text" id="item-reward-name-input" placeholder="Например: Мастерство веревки" data-i18n-placeholder="inventory.form.rewardNamePlaceholder" class="form-input">
 
-                            <label>Описание способности:</label>
-                            <textarea id="item-reward-desc-input" placeholder="Например: Раз в день можете совершить бросок с веревкой с преимуществом" class="form-input" rows="3"></textarea>
+                            <label data-i18n="inventory.form.rewardDesc">Описание способности:</label>
+                            <textarea id="item-reward-desc-input" placeholder="Например: Раз в день можете совершить бросок с веревкой с преимуществом" data-i18n-placeholder="inventory.form.rewardDescPlaceholder" class="form-input" rows="3"></textarea>
 
                             <div class="form-row">
                                 <div style="flex: 1;">
-                                    <label>Использований в день:</label>
+                                    <label data-i18n="inventory.form.uses">Использований в день:</label>
                                     <input type="number" id="item-reward-uses-input" placeholder="1" class="form-input" min="0" value="1">
-                                    <small class="field-hint">0 = пассивная</small>
+                                    <small class="field-hint" data-i18n="inventory.form.usesHint">0 = пассивная</small>
                                 </div>
                                 <div style="flex: 1;">
-                                    <label>Восстановление:</label>
+                                    <label data-i18n="inventory.form.recharge">Восстановление:</label>
                                     <select id="item-reward-recharge-input" class="form-input">
-                                        <option value="short">Короткий отдых</option>
-                                        <option value="long" selected>Длинный отдых</option>
-                                        <option value="dawn">Рассвет</option>
-                                        <option value="passive">Не требуется</option>
+                                        <option value="short" data-i18n="inventory.form.recharge.short">Короткий отдых</option>
+                                        <option value="long" selected data-i18n="inventory.form.recharge.long">Длинный отдых</option>
+                                        <option value="dawn" data-i18n="inventory.form.recharge.dawn">Рассвет</option>
+                                        <option value="passive" data-i18n="inventory.form.recharge.passive">Не требуется</option>
                                     </select>
                                 </div>
                             </div>
@@ -548,8 +548,8 @@
                     </div>
 
                     <div class="form-buttons">
-                        <button class="btn-save" onclick="addInventoryItem()">Сохранить</button>
-                        <button class="btn-cancel" onclick="toggleAddItemForm()">Отмена</button>
+                        <button class="btn-save" onclick="addInventoryItem()" data-i18n="inventory.form.save">Сохранить</button>
+                        <button class="btn-cancel" onclick="toggleAddItemForm()" data-i18n="inventory.form.cancel">Отмена</button>
                     </div>
                 </div>
 
@@ -565,7 +565,7 @@
                                     <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
                                     <path d="M12 8v8M9 10l3-2 3 2M9 14l3 2 3-2" stroke="currentColor" stroke-width="1" fill="none"/>
                                 </svg>
-                                <div class="money-card-label">ПМ</div>
+                                <div class="money-card-label" data-i18n="money.label.platinum">ПМ</div>
                             </div>
                             <div class="money-card-value" id="money-platinum">0</div>
                         </div>
@@ -577,7 +577,7 @@
                                     <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
                                     <path d="M12 7v10M15 9H11a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9" stroke="currentColor" stroke-width="1" fill="none"/>
                                 </svg>
-                                <div class="money-card-label">ЗМ</div>
+                                <div class="money-card-label" data-i18n="money.label.gold">ЗМ</div>
                             </div>
                             <div class="money-card-value" id="money-gold">0</div>
                         </div>
@@ -589,7 +589,7 @@
                                     <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
                                     <path d="M10 9h4a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h4" stroke="currentColor" stroke-width="1" fill="none"/>
                                 </svg>
-                                <div class="money-card-label">СМ</div>
+                                <div class="money-card-label" data-i18n="money.label.silver">СМ</div>
                             </div>
                             <div class="money-card-value" id="money-silver">0</div>
                         </div>
@@ -602,7 +602,7 @@
                                     <path d="M14 9h-3a2 2 0 0 0 0 4 2 2 0 0 1 0 4h-3" stroke="currentColor" stroke-width="1" fill="none"/>
                                     <path d="M12 7v2M12 15v2" stroke="currentColor" stroke-width="1"/>
                                 </svg>
-                                <div class="money-card-label">ММ</div>
+                                <div class="money-card-label" data-i18n="money.label.copper">ММ</div>
                             </div>
                             <div class="money-card-value" id="money-copper">0</div>
                         </div>
@@ -623,7 +623,7 @@
                 <!--pinned:notes-class-->
 
                 <div class="notes-module" data-notes-module="learned">
-                <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" title="Перетащите блок">⠿</span>✨ Изученные способности</h2>
+                <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="learned.notes.title">✨ Изученные способности</span></h2>
                 <div id="learned-abilities-container">
                     <!-- Способности добавляются динамически -->
                 </div>
@@ -1187,13 +1187,13 @@
         <div id="money-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2 id="money-modal-title">Добавить</h2>
+                    <h2 id="money-modal-title" data-i18n="money.modal.add">Добавить</h2>
                     <button class="close-btn" onclick="closeMoneyModal()">×</button>
                 </div>
                 <div class="modal-body">
                     <div class="money-modal-row">
                         <span class="money-modal-icon" style="color: #e5e4e2;">◈</span>
-                        <span class="money-modal-label">ПМ</span>
+                        <span class="money-modal-label" data-i18n="money.label.platinum">ПМ</span>
                         <span class="money-modal-current" id="modal-platinum-current">0</span>
                         <button class="money-modal-btn" id="btn-platinum" onclick="adjustMoneyModal('platinum', 1)">+</button>
                         <input type="number" id="modal-platinum-input" class="money-modal-input" placeholder="0" min="0">
@@ -1201,7 +1201,7 @@
 
                     <div class="money-modal-row">
                         <span class="money-modal-icon" style="color: #ffd700;">●</span>
-                        <span class="money-modal-label">ЗМ</span>
+                        <span class="money-modal-label" data-i18n="money.label.gold">ЗМ</span>
                         <span class="money-modal-current" id="modal-gold-current">0</span>
                         <button class="money-modal-btn" id="btn-gold" onclick="adjustMoneyModal('gold', 1)">+</button>
                         <input type="number" id="modal-gold-input" class="money-modal-input" placeholder="0" min="0">
@@ -1209,7 +1209,7 @@
 
                     <div class="money-modal-row">
                         <span class="money-modal-icon" style="color: #c0c0c0;">●</span>
-                        <span class="money-modal-label">СМ</span>
+                        <span class="money-modal-label" data-i18n="money.label.silver">СМ</span>
                         <span class="money-modal-current" id="modal-silver-current">0</span>
                         <button class="money-modal-btn" id="btn-silver" onclick="adjustMoneyModal('silver', 1)">+</button>
                         <input type="number" id="modal-silver-input" class="money-modal-input" placeholder="0" min="0">
@@ -1217,15 +1217,15 @@
 
                     <div class="money-modal-row">
                         <span class="money-modal-icon" style="color: #b87333;">●</span>
-                        <span class="money-modal-label">ММ</span>
+                        <span class="money-modal-label" data-i18n="money.label.copper">ММ</span>
                         <span class="money-modal-current" id="modal-copper-current">0</span>
                         <button class="money-modal-btn" id="btn-copper" onclick="adjustMoneyModal('copper', 1)">+</button>
                         <input type="number" id="modal-copper-input" class="money-modal-input" placeholder="0" min="0">
                     </div>
 
                     <div class="money-modal-buttons">
-                        <button class="btn-cancel" onclick="closeMoneyModal()">Отмена</button>
-                        <button class="btn-save" onclick="saveMoneyModal()">Сохранить</button>
+                        <button class="btn-cancel" onclick="closeMoneyModal()" data-i18n="money.modal.cancel">Отмена</button>
+                        <button class="btn-save" onclick="saveMoneyModal()" data-i18n="money.modal.save">Сохранить</button>
                     </div>
                 </div>
             </div>
@@ -1235,14 +1235,14 @@
         <div id="training-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Обучение предметам</h2>
+                    <h2 data-i18n="learned.modal.title">Обучение предметам</h2>
                     <button class="close-btn" onclick="closeTrainingModal()">×</button>
                 </div>
                 <div class="modal-body">
-                    <p class="modal-description">Длительный отдых завершён! Вы можете потренироваться с изучаемыми предметами.</p>
+                    <p class="modal-description" data-i18n="learned.modal.description">Длительный отдых завершён! Вы можете потренироваться с изучаемыми предметами.</p>
 
                     <div class="section-header">
-                        <button class="add-btn full-width" onclick="trainAll(); closeTrainingModal()">Тренировать все</button>
+                        <button class="add-btn full-width" onclick="trainAll(); closeTrainingModal()" data-i18n="learned.modal.trainAll">Тренировать все</button>
                     </div>
 
                     <div id="training-modal-container">
@@ -1256,41 +1256,41 @@
         <div id="convert-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>✨ Конвертация в способность</h2>
+                    <h2 data-i18n="learned.convert.title">✨ Конвертация в способность</h2>
                     <button class="close-btn" onclick="closeConvertModal()">×</button>
                 </div>
                 <div class="modal-body">
                     <div class="convert-info">
-                        <p class="modal-description">🎉 Вы освоили предмет: <strong id="convert-item-name"></strong></p>
-                        <p class="modal-hint">Создайте способность, которую даёт это изучение</p>
+                        <p class="modal-description"><span data-i18n="learned.convert.masteredPrefix">🎉 Вы освоили предмет:</span> <strong id="convert-item-name"></strong></p>
+                        <p class="modal-hint" data-i18n="learned.convert.hint">Создайте способность, которую даёт это изучение</p>
                     </div>
 
-                    <label>Название способности:</label>
-                    <input type="text" id="ability-name" class="form-input" placeholder="Например: Мастерство веревки">
+                    <label data-i18n="learned.convert.name">Название способности:</label>
+                    <input type="text" id="ability-name" class="form-input" placeholder="Например: Мастерство веревки" data-i18n-placeholder="learned.convert.namePlaceholder">
 
-                    <label>Описание эффекта:</label>
-                    <textarea id="ability-description" class="form-input" placeholder="Например: Раз в день можете совершить бросок с использованием веревки с преимуществом (бросаете 2к20, берёте больший результат)" rows="4"></textarea>
+                    <label data-i18n="learned.convert.desc">Описание эффекта:</label>
+                    <textarea id="ability-description" class="form-input" placeholder="Например: Раз в день можете совершить бросок с использованием веревки с преимуществом (бросаете 2к20, берёте больший результат)" data-i18n-placeholder="learned.convert.descPlaceholder" rows="4"></textarea>
 
                     <div class="ability-options">
                         <div class="ability-option">
-                            <label>Использований в день:</label>
+                            <label data-i18n="learned.convert.uses">Использований в день:</label>
                             <input type="number" id="ability-uses" class="form-input" min="0" value="1">
-                            <small class="field-hint">0 = пассивная способность без ограничений</small>
+                            <small class="field-hint" data-i18n="learned.convert.usesHint">0 = пассивная способность без ограничений</small>
                         </div>
 
                         <div class="ability-option">
-                            <label>Восстанавливается после:</label>
+                            <label data-i18n="learned.convert.rechargeLabel">Восстанавливается после:</label>
                             <select id="ability-recharge" class="form-input">
-                                <option value="short">Короткого отдыха</option>
-                                <option value="long" selected>Длинного отдыха</option>
-                                <option value="dawn">Рассвета</option>
-                                <option value="passive">Не требует восстановления</option>
+                                <option value="short" data-i18n="learned.convert.recharge.short">Короткого отдыха</option>
+                                <option value="long" selected data-i18n="learned.convert.recharge.long">Длинного отдыха</option>
+                                <option value="dawn" data-i18n="learned.convert.recharge.dawn">Рассвета</option>
+                                <option value="passive" data-i18n="learned.convert.recharge.passive">Не требует восстановления</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="ability-preview" id="ability-preview" style="display: none;">
-                        <h4>Предпросмотр:</h4>
+                        <h4 data-i18n="learned.convert.previewTitle">Предпросмотр:</h4>
                         <div class="preview-content">
                             <div class="preview-name"></div>
                             <div class="preview-description"></div>
@@ -1299,8 +1299,8 @@
                     </div>
 
                     <div class="form-buttons">
-                        <button class="btn-save" onclick="saveAbility()">✓ Создать способность</button>
-                        <button class="btn-cancel" onclick="closeConvertModal()">Отмена</button>
+                        <button class="btn-save" onclick="saveAbility()" data-i18n="learned.convert.create">✓ Создать способность</button>
+                        <button class="btn-cancel" onclick="closeConvertModal()" data-i18n="learned.convert.cancel">Отмена</button>
                     </div>
                 </div>
             </div>
