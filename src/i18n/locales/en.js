@@ -1,9 +1,21 @@
+import common from './en/common.js';
+import settings from './en/settings.js';
+import creator from './en/creator.js';
+import sheet from './en/sheet.js';
+import inventory from './en/inventory.js';
+import learned from './en/learned.js';
+import spells from './en/spells.js';
+import journal from './en/journal.js';
+import characters from './en/characters.js';
+
 export const en = {
-    'settings.title': 'Settings',
-    'settings.close': 'Close',
-    'settings.theme': 'Theme',
-    'settings.theme.dark': 'Dark',
-    'settings.theme.light': 'Light',
-    'settings.language': 'Language'
-    // 'settings.diceMode' is intentionally absent: it proves the fallback to Russian.
+    ...common,
+    ...settings,
+    ...creator,
+    ...sheet,
+    ...inventory,
+    ...learned,
+    ...spells,
+    ...journal,
+    ...characters,
 };

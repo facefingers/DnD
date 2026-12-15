@@ -48,7 +48,7 @@ describe('applyLocale', () => {
         const title = { dataset: { i18n: 'settings.title' }, textContent: 'x' };
         const close = { dataset: { i18nAriaLabel: 'settings.close' }, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } };
         const root = {
-            querySelectorAll: selector => (selector === '[data-i18n]' ? [title] : [close])
+            querySelectorAll: selector => ({ '[data-i18n]': [title], '[data-i18n-aria-label]': [close] }[selector] || [])
         };
         const fakeDocument = { documentElement: { lang: 'ru' } };
         vi.stubGlobal('document', fakeDocument);
@@ -63,6 +63,26 @@ describe('applyLocale', () => {
         applyLocale(root);
         expect(fakeDocument.documentElement.lang).toBe('ru');
         expect(title.textContent).toBe('Настройки');
+        vi.unstubAllGlobals();
+    });
+});
+
+describe('parameters', () => {
+    it('replaces {name} placeholders and leaves unknown ones visible', () => {
+        const dict = dictionaries.ru;
+        dict['test.greeting'] = 'Привет, {name}! Уровень {level}, {missing}';
+        expect(t('test.greeting', { name: 'Рикс', level: 3 })).toBe('Привет, Рикс! Уровень 3, {missing}');
+        delete dict['test.greeting'];
+    });
+});
+
+describe('locale-changed event', () => {
+    it('fires once per actual change', () => {
+        const events = [];
+        const fakeDocument = { documentElement: { lang: 'ru' }, dispatchEvent: e => events.push(e.detail.locale), addEventListener() {} };
+        vi.stubGlobal('document', fakeDocument);
+        setLocale('en'); setLocale('en'); setLocale('ru');
+        expect(events).toEqual(['en', 'ru']);
         vi.unstubAllGlobals();
     });
 });

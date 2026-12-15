@@ -1,10 +1,22 @@
+import common from './ru/common.js';
+import settings from './ru/settings.js';
+import creator from './ru/creator.js';
+import sheet from './ru/sheet.js';
+import inventory from './ru/inventory.js';
+import learned from './ru/learned.js';
+import spells from './ru/spells.js';
+import journal from './ru/journal.js';
+import characters from './ru/characters.js';
+
 // Russian is the default Locale and the fallback for any key missing elsewhere.
 export const ru = {
-    'settings.title': 'Настройки',
-    'settings.close': 'Закрыть',
-    'settings.theme': 'Тема',
-    'settings.theme.dark': 'Тёмная',
-    'settings.theme.light': 'Светлая',
-    'settings.language': 'Язык',
-    'settings.diceMode': 'Режим бросков'
+    ...common,
+    ...settings,
+    ...creator,
+    ...sheet,
+    ...inventory,
+    ...learned,
+    ...spells,
+    ...journal,
+    ...characters,
 };

@@ -1,5 +1,16 @@
 // i18n seam: a Locale registry, a lookup function and a DOM applier.
-// Only a small set of keys is proven here; extracting the rest of the UI strings comes later.
+//
+// Dictionaries live in src/i18n/locales/<locale>/<feature>.js, one file per feature, keys named
+// '<feature>.<name>'. Russian is the default and the fallback for any missing key.
+//
+//   t('settings.title')                          lookup
+//   t(key, { gold: 12 })                         "{gold}" placeholders are replaced by params
+//   <span data-i18n="settings.title">            textContent
+//   <input data-i18n-placeholder="...">          also: data-i18n-title, data-i18n-aria-label
+//   <span data-i18n-html="...">                  innerHTML, for dictionary strings that carry markup
+//
+// Dynamic content built in JS calls t() when it renders; to redraw it when the Locale changes,
+// listen with onLocaleChange(fn).
 import { ru } from './locales/ru.js';
 import { en } from './locales/en.js';
 
@@ -20,28 +31,54 @@ function getLocale() {
     return activeLocale;
 }
 
+// Fires "locale-changed" on document when the Locale actually changes.
 function setLocale(locale) {
-    activeLocale = normalizeLocale(locale);
+    const next = normalizeLocale(locale);
+    const changed = next !== activeLocale;
+    activeLocale = next;
+    if (changed && typeof document !== 'undefined' && document.dispatchEvent && typeof CustomEvent !== 'undefined') {
+        document.dispatchEvent(new CustomEvent('locale-changed', { detail: { locale: next } }));
+    }
     return activeLocale;
 }
 
-// Looks a key up in the active Locale, then in Russian, then returns the key itself.
-function t(key, locale = activeLocale) {
-    const own = dictionaries[normalizeLocale(locale)][key];
-    if (own !== undefined) return own;
-    const fallback = dictionaries[DEFAULT_LOCALE][key];
-    return fallback !== undefined ? fallback : key;
+function onLocaleChange(handler) {
+    document.addEventListener('locale-changed', handler);
 }
 
-// Sets the document language and fills every [data-i18n] element under root.
+function interpolate(text, params) {
+    if (!params) return text;
+    return text.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined ? String(params[name]) : match));
+}
+
+// Looks a key up in the active Locale, then in Russian, then returns the key itself.
+function t(key, params, locale = activeLocale) {
+    const own = dictionaries[normalizeLocale(locale)][key];
+    if (own !== undefined) return interpolate(own, params);
+    const fallback = dictionaries[DEFAULT_LOCALE][key];
+    return fallback !== undefined ? interpolate(fallback, params) : key;
+}
+
+const ATTRIBUTES = [
+    ['[data-i18n-placeholder]', 'i18nPlaceholder', 'placeholder'],
+    ['[data-i18n-title]', 'i18nTitle', 'title'],
+    ['[data-i18n-aria-label]', 'i18nAriaLabel', 'aria-label']
+];
+
+// Sets the document language and fills every keyed element under root.
 function applyLocale(root = document) {
     document.documentElement.lang = activeLocale;
     root.querySelectorAll('[data-i18n]').forEach(element => {
         element.textContent = t(element.dataset.i18n);
     });
-    root.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
-        element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
+    root.querySelectorAll('[data-i18n-html]').forEach(element => {
+        element.innerHTML = t(element.dataset.i18nHtml);
     });
+    for (const [selector, datasetKey, attribute] of ATTRIBUTES) {
+        root.querySelectorAll(selector).forEach(element => {
+            element.setAttribute(attribute, t(element.dataset[datasetKey]));
+        });
+    }
 }
 
-export { DEFAULT_LOCALE, applyLocale, dictionaries, getLocale, isLocale, normalizeLocale, setLocale, t };
+export { DEFAULT_LOCALE, applyLocale, dictionaries, getLocale, isLocale, normalizeLocale, onLocaleChange, setLocale, t };
