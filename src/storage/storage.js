@@ -1,4 +1,5 @@
 import { getDefaultInventory } from '../seed/seeds.js';
+import { t } from '../i18n/i18n.js';
 
 // Единственное место, которое обращается к браузерному хранилищу (localStorage). См. ADR-0001.
 //
@@ -356,21 +357,21 @@ function parseCharacterImport(text) {
     try {
         payload = JSON.parse(text);
     } catch (e) {
-        return { ok: false, error: 'Файл не является корректным JSON.' };
+        return { ok: false, error: t('characters.import.notJson') };
     }
     if (!payload || typeof payload !== 'object' || payload.format !== CHARACTER_EXPORT_FORMAT) {
-        return { ok: false, error: 'Это не файл персонажа этого приложения.' };
+        return { ok: false, error: t('characters.import.notCharacter') };
     }
     if (payload.schemaVersion !== CHARACTER_EXPORT_SCHEMA_VERSION) {
-        return { ok: false, error: `Неподдерживаемая версия файла (${payload.schemaVersion}). Поддерживается версия ${CHARACTER_EXPORT_SCHEMA_VERSION}.` };
+        return { ok: false, error: t('characters.import.unsupportedVersion', { version: payload.schemaVersion, supported: CHARACTER_EXPORT_SCHEMA_VERSION }) };
     }
     const c = payload.character;
     if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !c.id || typeof c.name !== 'string') {
-        return { ok: false, error: 'В файле нет данных персонажа (id и имя).' };
+        return { ok: false, error: t('characters.import.noCharacter') };
     }
     const d = payload.data;
     if (!d || typeof d !== 'object' || Array.isArray(d) || Object.values(d).some(v => typeof v !== 'string')) {
-        return { ok: false, error: 'Сохранённые данные персонажа в файле повреждены.' };
+        return { ok: false, error: t('characters.import.corruptData') };
     }
     return { ok: true, payload };
 }

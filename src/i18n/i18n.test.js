@@ -33,9 +33,14 @@ describe('locale registry', () => {
     });
 
     it('a missing English key falls back to Russian', () => {
-        expect(dictionaries.en['settings.diceMode']).toBeUndefined();
-        setLocale('en');
-        expect(t('settings.diceMode')).toBe('Режим бросков');
+        dictionaries.ru['test.onlyRussian'] = 'Только по-русски';
+        try {
+            expect(dictionaries.en['test.onlyRussian']).toBeUndefined();
+            setLocale('en');
+            expect(t('test.onlyRussian')).toBe('Только по-русски');
+        } finally {
+            delete dictionaries.ru['test.onlyRussian'];
+        }
     });
 
     it('a key missing everywhere returns the key', () => {
