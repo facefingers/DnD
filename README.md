@@ -18,25 +18,19 @@
 
 ## 🚀 Быстрый старт
 
-1. Клонируйте репозиторий:
+Нужен [Node.js](https://nodejs.org/) (LTS). Открытие `index.html` двойным кликом больше не поддерживается (см. ADR-0002).
+
 ```bash
-git clone https://github.com/yourusername/dnd-character-sheet.git
-cd dnd-character-sheet
+git clone https://github.com/facefingers/DnD.git
+cd DnD
+npm install
+npm run dev       # dev-сервер на http://localhost:5173
+npm run build     # production-сборка в dist/
+npm run preview   # локальный просмотр собранной версии
 ```
 
-2. Откройте `index.html` в браузере:
-```bash
-# На Windows
-start index.html
-
-# На Mac
-open index.html
-
-# На Linux
-xdg-open index.html
-```
-
-Или просто дважды кликните на файл `index.html`.
+Публикация: каждый push в `main` собирает сайт и выкладывает его на GitHub Pages (`.github/workflows/deploy.yml`).
+В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
 
 ## 📋 Разделы
 
@@ -96,7 +90,7 @@ customRoll(2, 6, 3, "Моя атака")
 ## 🎨 Кастомизация
 
 ### Изменение цветов
-Отредактируйте CSS переменные в начале `style.css`:
+Отредактируйте CSS переменные в начале `src/styles/style.css`:
 ```css
 :root {
     --color-blue: #3b82f6;
@@ -119,7 +113,7 @@ customRoll(2, 6, 3, "Моя атака")
 ```
 
 ### Добавление нового броска
-Добавьте обработчик в `script.js`:
+Добавьте обработчик в `public/legacy/script.js`:
 ```javascript
 'fireball': () => {
     const rolls = rollMultipleDice(8, 6);
@@ -131,12 +125,22 @@ customRoll(2, 6, 3, "Моя атака")
 ## 📝 Структура проекта
 
 ```
-dnd-character-sheet/
-├── index.html          # Основная страница
-├── style.css           # Стили и анимации
-├── script.js           # Логика и броски
-└── README.md          # Документация
+├── index.html            # Основная страница (Vite-вход)
+├── vite.config.js        # Конфигурация Vite
+├── package.json          # Скрипты dev/build/preview
+├── src/
+│   ├── main.js           # Точка входа: подключает стили в прежнем каскадном порядке
+│   └── styles/           # 8 таблиц стилей (порядок импорта в main.js важен)
+├── public/legacy/        # Классические скрипты, копируются как есть и грузятся по порядку:
+│                         # class-data, race-data, rules-2024, spells-catalog,
+│                         # script, journal, custom-content
+├── .github/workflows/    # Деплой на GitHub Pages
+├── CONTEXT.md            # Словарь предметной области
+└── docs/                 # ADR (docs/adr), заметки, архив старых промптов
 ```
+
+Скрипты в `public/legacy/` пока работают через глобальную область видимости и будут
+переведены в ES-модули отдельным шагом реструктуризации (issue #5).
 
 ## 🤝 Вклад в проект
 
