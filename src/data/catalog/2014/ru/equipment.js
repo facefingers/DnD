@@ -42,8 +42,8 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon.",
-            "On a hit, the target takes 2d6 acid damage."
+            "Действием вы можете выплеснуть содержимое этого флакона на существо в пределах 5 футов от вас или бросить флакон на расстояние до 20 футов, разбив его при ударе. В любом случае совершите дальнюю атаку по существу или предмету, считая кислоту импровизированным оружием.",
+            "При попадании цель получает 2d6 урона кислотой."
         ]
     },
     {
@@ -67,9 +67,9 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This sticky, adhesive fluid ignites when exposed to air.",
-            "As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon.",
-            "On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames."
+            "Эта липкая, клейкая жидкость воспламеняется при контакте с воздухом.",
+            "Действием вы можете бросить эту флягу на расстояние до 20 футов, разбив её при ударе. Совершите дальнюю атаку по существу или предмету, считая алхимический огонь импровизированным оружием.",
+            "При попадании цель получает 1d4 урона огнём в начале каждого своего хода. Существо может прекратить этот урон, потратив своё действие на проверку Ловкости Сл 10, чтобы потушить пламя."
         ]
     },
     {
@@ -93,7 +93,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -117,7 +117,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A small box for alms, typically found in a priest's pack."
+            "Небольшой ящик для пожертвований, обычно входящий в набор священника."
         ]
     },
     {
@@ -141,8 +141,8 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
-            "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+            "Священный символ — это изображение бога или пантеона. Это может быть амулет с символом божества, тот же символ, тщательно выгравированный или инкрустированный в виде эмблемы на щите, или крошечная коробочка с частицей священной реликвии.",
+            "В Приложении Б перечислены символы, обычно связанные со многими богами мультивселенной. Жрец или паладин может использовать священный символ в качестве заклинательной фокусировки. Чтобы использовать символ таким образом, заклинатель должен держать его в руке, носить на виду или нести на щите."
         ]
     },
     {
@@ -188,7 +188,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefit to undead or constructs."
+            "Существо, выпившее содержимое этого флакона, получает преимущество на спасброски от яда на 1 час. Нежити и конструктам оно пользы не приносит."
         ]
     },
     {
@@ -257,7 +257,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "Несколько самых распространённых видов музыкальных инструментов приведены в таблице в качестве примеров. Если вы владеете данным музыкальным инструментом, вы можете добавлять ваш бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём музыку. Бард может использовать музыкальный инструмент в качестве заклинательной фокусировки. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -281,9 +281,9 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As an action, you can spill these tiny metal balls from their pouch to cover a level, square area that is 10 feet on a side.",
-            "A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone.",
-            "A creature moving through the area at half speed doesn't need to make the save."
+            "Действием вы можете высыпать эти крошечные металлические шарики из мешочка, покрыв ими ровную квадратную область со стороной 10 футов.",
+            "Существо, движущееся по покрытой области, должно преуспеть в спасброске Ловкости Сл 10, иначе упадёт ничком.",
+            "Существу, движущемуся через область с половинной скоростью, совершать спасбросок не нужно."
         ]
     },
     {
@@ -307,7 +307,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -331,7 +331,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -355,7 +355,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -379,7 +379,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -403,7 +403,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -427,7 +427,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -451,7 +451,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -475,7 +475,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -499,7 +499,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -523,7 +523,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -547,7 +547,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -571,7 +571,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+            "Конский доспех — это броня, предназначенная для защиты головы, шеи, груди и туловища животного. Любой вид доспеха из таблицы доспехов можно купить как конский доспех. Он стоит в четыре раза дороже аналогичного доспеха для гуманоидов и весит вдвое больше."
         ]
     },
     {
@@ -762,7 +762,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift."
+            "Блок и таль — это набор шкивов с продетым через них тросом и крюком для крепления к предметам; он позволяет поднимать груз, вчетверо превышающий вес, который вы обычно можете поднять."
         ]
     },
     {
@@ -786,7 +786,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A block of incense, typically found in a priest's pack."
+            "Брусок благовоний, обычно входящий в набор священника."
         ]
     },
     {
@@ -866,7 +866,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook (described later in this section)."
+            "Книга может содержать стихи, исторические хроники, сведения из определённой области знаний, схемы и заметки о гномьих механизмах или почти что угодно ещё, что можно передать текстом или рисунками. Книга заклинаний — это книга заклинаний (описана далее в этом разделе)."
         ]
     },
     {
@@ -938,7 +938,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -1006,7 +1006,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -1030,10 +1030,10 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As an action, you can spread a bag of caltrops to cover a square area that is 5 feet on a side.",
-            "Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving this turn and take 1 piercing damage.",
-            "Taking this damage reduces the creature's walking speed by 10 feet until the creature regains at least 1 hit point.",
-            "A creature moving through the area at half speed doesn't need to make the save."
+            "Действием вы можете рассыпать мешок чесночных шипов, покрыв ими квадратную область со стороной 5 футов.",
+            "Любое существо, входящее в область, должно преуспеть в спасброске Ловкости Сл 15, иначе прекратит движение на этом ходу и получит 1 колющего урона.",
+            "Получив этот урон, существо уменьшает свою скорость ходьбы на 10 футов, пока не восстановит хотя бы 1 хит.",
+            "Существу, движущемуся через область с половинной скоростью, совершать спасбросок не нужно."
         ]
     },
     {
@@ -1079,7 +1079,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for an additional 5 feet."
+            "В течение 1 часа свеча излучает яркий свет в радиусе 5 футов и тусклый свет ещё на 5 футов."
         ]
     },
     {
@@ -1103,7 +1103,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -1173,7 +1173,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -1197,7 +1197,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This wooden case can hold up to twenty crossbow bolts."
+            "В этот деревянный футляр помещается до двадцати арбалетных болтов."
         ]
     },
     {
@@ -1221,7 +1221,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This cylindrical leather case can hold up to ten rolled-up sheets of paper or five rolled-up sheets of parchment."
+            "В этот цилиндрический кожаный футляр помещается до десяти свёрнутых листов бумаги или пяти свёрнутых листов пергамента."
         ]
     },
     {
@@ -1245,7 +1245,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A censer, typically found in a priest's pack."
+            "Кадило, обычно входящее в набор священника."
         ]
     },
     {
@@ -1269,7 +1269,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A chain has 10 hit points. It can be burst with a successful DC 20 Strength check."
+            "У цепи 10 хитов. Её можно разорвать успешной проверкой Силы Сл 20."
         ]
     },
     {
@@ -1412,7 +1412,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor."
+            "Набор скалолаза включает специальные крючья, накладки на носки сапог, перчатки и страховочную обвязку. Вы можете использовать набор скалолаза как действие, чтобы закрепиться; тогда вы не можете упасть дальше чем на 25 футов от точки закрепления и не можете удалиться от этой точки при лазании больше чем на 25 футов, не освободив крепление."
         ]
     },
     {
@@ -1557,7 +1557,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -1581,7 +1581,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)."
+            "Мешочек с компонентами — это небольшая водонепроницаемая кожаная поясная сумка с отделениями для всех материальных компонентов и прочих особых предметов, нужных вам для накладывания заклинаний, кроме компонентов с указанной стоимостью (как сказано в описании заклинания)."
         ]
     },
     {
@@ -1605,7 +1605,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -1755,7 +1755,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied."
+            "Использование лома даёт преимущество на проверки Силы, где можно применить рычаг лома."
         ]
     },
     {
@@ -1779,7 +1779,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+            "Магическая фокусировка — это особый предмет (шар, кристалл, жезл, специально изготовленный посох, похожий на палочку кусок дерева или нечто подобное), предназначенный для направления силы магических заклинаний. Чародей, колдун или волшебник может использовать такой предмет в качестве заклинательной фокусировки."
         ]
     },
     {
@@ -1871,7 +1871,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency."
+            "Этот предмет охватывает широкий круг игровых принадлежностей, включая игральные кости и колоды карт (для игр вроде «Ставки трёх драконов»). Несколько распространённых примеров приведены в таблице инструментов, но существуют и другие виды игровых наборов. Если вы владеете игровым набором, вы можете добавлять ваш бонус мастерства к проверкам характеристик, которые совершаете, играя в игру с этим набором. Каждый вид игрового набора требует отдельного владения."
         ]
     },
     {
@@ -1917,7 +1917,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This pouch of cosmetics, hair dye, and small props lets you create disguises that change your physical appearance. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a visual disguise."
+            "Этот мешочек с косметикой, краской для волос и небольшим реквизитом позволяет создавать маскировку, меняющую вашу внешность. Владение этим набором позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, создавая визуальную маскировку."
         ]
     },
     {
@@ -1963,7 +1963,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "Несколько самых распространённых видов музыкальных инструментов приведены в таблице в качестве примеров. Если вы владеете данным музыкальным инструментом, вы можете добавлять ваш бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём музыку. Бард может использовать музыкальный инструмент в качестве заклинательной фокусировки. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -1987,7 +1987,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "Несколько самых распространённых видов музыкальных инструментов приведены в таблице в качестве примеров. Если вы владеете данным музыкальным инструментом, вы можете добавлять ваш бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём музыку. Бард может использовать музыкальный инструмент в качестве заклинательной фокусировки. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -2055,8 +2055,8 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
-            "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+            "Священный символ — это изображение бога или пантеона. Это может быть амулет с символом божества, тот же символ, тщательно выгравированный или инкрустированный в виде эмблемы на щите, или крошечная коробочка с частицей священной реликвии.",
+            "В Приложении Б перечислены символы, обычно связанные со многими богами мультивселенной. Жрец или паладин может использовать священный символ в качестве заклинательной фокусировки. Чтобы использовать символ таким образом, заклинатель должен держать его в руке, носить на виду или нести на щите."
         ]
     },
     {
@@ -2124,7 +2124,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting."
+            "Этот набор включает деревянное удилище, шёлковую леску, пробковые поплавки, стальные крючки, свинцовые грузила, бархатные приманки и узкую сеть."
         ]
     },
     {
@@ -2200,7 +2200,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "Несколько самых распространённых видов музыкальных инструментов приведены в таблице в качестве примеров. Если вы владеете данным музыкальным инструментом, вы можете добавлять ваш бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём музыку. Бард может использовать музыкальный инструмент в качестве заклинательной фокусировки. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -2224,7 +2224,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This small box contains a variety of papers and parchments, pens and inks, seals and sealing wax, gold and silver leaf, and other supplies necessary to create convincing forgeries of physical documents. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a physical forgery of a document."
+            "В этой небольшой коробке лежат разнообразная бумага и пергамент, перья и чернила, печати и сургуч, сусальное золото и серебро и прочие принадлежности, необходимые для создания убедительных подделок вещественных документов. Владение этим набором позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, создавая вещественную подделку документа."
         ]
     },
     {
@@ -2304,7 +2304,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти специальные инструменты включают всё необходимое для ремесла или занятия. В таблице приведены примеры самых распространённых видов инструментов, каждый из которых содержит предметы для одного ремесла. Владение набором инструментов ремесленника позволяет добавлять ваш бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -2586,7 +2586,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check."
+            "Этот набор — кожаный мешочек с бинтами, мазями и шинами. В наборе десять применений. Действием вы можете потратить одно применение набора, чтобы стабилизировать существо с 0 хитов, не совершая проверку Мудрости (Медицина)."
         ]
     },
     {
@@ -2610,7 +2610,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This kit contains a variety of instruments such as clippers, mortar and pestle, and pouches and vials used by herbalists to create remedies and potions. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to identify or apply herbs. Also, proficiency with this kit is required to create antitoxin and potions of healing."
+            "Этот набор содержит различные приспособления — ножницы для трав, ступку с пестиком, мешочки и флаконы, — которыми травники пользуются для создания снадобий и зелий. Владение этим набором позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, чтобы распознать или применить травы. Кроме того, владение этим набором необходимо для создания антитоксина и зелий лечения."
         ]
     },
     {
@@ -2660,10 +2660,10 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon.",
-            "If the target is a fiend or undead, it takes 2d6 radiant damage.",
-            "A cleric or paladin may create holy water by performing a special ritual.",
-            "The ritual takes 1 hour to perform, uses 25 gp worth of powdered silver, and requires the caster to expend a 1st-level spell slot."
+            "Действием вы можете выплеснуть содержимое этой фляги на существо в пределах 5 футов от вас или бросить её на расстояние до 20 футов, так что она разобьётся при ударе. В любом случае совершите дальнюю атаку по цели, считая святую воду импровизированным оружием.",
+            "Если цель — исчадие или нежить, она получает 2d6 урона излучением.",
+            "Жрец или паладин может создать святую воду, проведя особый ритуал.",
+            "Ритуал длится 1 час, расходует серебряный порошок на 25 зм и требует, чтобы заклинатель потратил ячейку заклинания 1-го уровня."
         ]
     },
     {
@@ -2687,7 +2687,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "В таблице в качестве примеров показаны несколько самых распространённых видов музыкальных инструментов. Если вы владеете данным музыкальным инструментом, вы можете добавлять бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём. Бард может использовать музыкальный инструмент как заклинательную фокусировку. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -2777,9 +2777,9 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "When you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground.",
-            "A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet long).",
-            "A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature."
+            "Когда вы устанавливаете её действием, эта ловушка образует стальное кольцо с зубьями, которое захлопывается, когда существо наступает на нажимную пластину в центре. Ловушка крепится тяжёлой цепью к неподвижному предмету, например к дереву или колу, вбитому в землю.",
+            "Существо, наступившее на пластину, должно преуспеть в спасброске Ловкости со Сл 13, иначе получит 1d4 колющего урона и прекратит движение. После этого, пока существо не вырвется из ловушки, его перемещение ограничено длиной цепи (обычно 3 фута).",
+            "Существо может действием совершить проверку Силы со Сл 13; при успехе оно освобождает себя или другое существо в пределах своей досягаемости. Каждая неудачная проверка наносит пойманному существу 1 колющий урон."
         ]
     },
     {
@@ -2880,7 +2880,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или торговлей. В таблице приведены примеры самых распространённых наборов инструментов, каждый из которых относится к одному ремеслу. Владение набором инструментов ремесленника позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -2926,7 +2926,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Keelboats and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A rowboat weighs 100 pounds, in case adventurers carry it over land."
+            "Килевые и гребные лодки используются на озёрах и реках. При движении вниз по течению добавьте к скорости судна скорость течения (обычно 3 мили в час). Эти суда нельзя грести против сколько-нибудь сильного течения, но их можно тянуть вверх по течению тягловыми животными с берега. Гребная лодка весит 100 фунтов — на случай, если искатели приключений захотят нести её по суше."
         ]
     },
     {
@@ -2972,7 +2972,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil."
+            "Лампа даёт яркий свет в радиусе 15 футов и тусклый свет ещё на 30 футов. Зажжённая, она горит 6 часов на одной фляге (1 пинта) масла."
         ]
     },
     {
@@ -3029,7 +3029,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil."
+            "Фонарь с направленным светом даёт яркий свет в конусе 60 футов и тусклый свет ещё на 60 футов. Зажжённый, он горит 6 часов на одной фляге (1 пинта) масла."
         ]
     },
     {
@@ -3053,7 +3053,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius."
+            "Закрытый фонарь даёт яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов. Зажжённый, он горит 6 часов на одной фляге (1 пинта) масла. Действием вы можете опустить заслонку, уменьшив освещение до тусклого света в радиусе 5 футов."
         ]
     },
     {
@@ -3103,7 +3103,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или торговлей. В таблице приведены примеры самых распространённых наборов инструментов, каждый из которых относится к одному ремеслу. Владение набором инструментов ремесленника позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -3161,7 +3161,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A small bag of sand, typically found in a scholar's pack."
+            "Маленький мешочек с песком, обычно входящий в набор учёного."
         ]
     },
     {
@@ -3185,7 +3185,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your GM may decide that better locks are available for higher prices."
+            "К замку прилагается ключ. Без ключа существо, владеющее воровскими инструментами, может вскрыть этот замок успешной проверкой Ловкости со Сл 15. Мастер может решить, что за более высокую цену доступны замки получше."
         ]
     },
     {
@@ -3300,7 +3300,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "В таблице в качестве примеров показаны несколько самых распространённых видов музыкальных инструментов. Если вы владеете данным музыкальным инструментом, вы можете добавлять бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём. Бард может использовать музыкальный инструмент как заклинательную фокусировку. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -3324,7 +3324,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "В таблице в качестве примеров показаны несколько самых распространённых видов музыкальных инструментов. Если вы владеете данным музыкальным инструментом, вы можете добавлять бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём. Бард может использовать музыкальный инструмент как заклинательную фокусировку. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -3380,8 +3380,8 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This lens allows a closer look at small objects. It is also useful as a substitute for flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite.",
-            "A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed."
+            "Эта линза позволяет лучше рассмотреть мелкие предметы. Она также полезна как замена кремня и огнива при разведении огня. Чтобы зажечь огонь увеличительным стеклом, нужны свет, яркий как солнечный, чтобы сфокусировать его, трут, который можно поджечь, и около 5 минут, пока огонь загорится.",
+            "Увеличительное стекло даёт преимущество при любой проверке характеристики, совершаемой для оценки или осмотра мелкого или очень детального предмета."
         ]
     },
     {
@@ -3405,8 +3405,8 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check.",
-            "Each set of manacles comes with one key. Without the key, a creature proficient with thieves' tools can pick the manacles' lock with a successful DC 15 Dexterity check. Manacles have 15 hit points."
+            "Эти металлические оковы могут сковать маленькое или среднее существо. Чтобы освободиться от наручников, нужна успешная проверка Ловкости со Сл 20. Чтобы сломать их, нужна успешная проверка Силы со Сл 20.",
+            "К каждым наручникам прилагается один ключ. Без ключа существо, владеющее воровскими инструментами, может вскрыть замок наручников успешной проверкой Ловкости со Сл 15. У наручников 15 хитов."
         ]
     },
     {
@@ -3430,7 +3430,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или торговлей. В таблице приведены примеры самых распространённых наборов инструментов, каждый из которых относится к одному ремеслу. Владение набором инструментов ремесленника позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -3509,7 +3509,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl."
+            "В этой жестяной коробке лежат кружка и простые столовые приборы. Коробка смыкается, и одна её сторона может служить сковородой, а другая — тарелкой или неглубокой миской."
         ]
     },
     {
@@ -3607,7 +3607,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This set of instruments is used for navigation at sea. Proficiency with navigator's tools lets you chart a ship's course and follow navigation charts. In addition, these tools allow you to add your proficiency bonus to any ability check you make to avoid getting lost at sea."
+            "Этот набор приборов используется для навигации в море. Владение инструментами штурмана позволяет прокладывать курс корабля и пользоваться навигационными картами. Кроме того, эти инструменты позволяют добавлять бонус мастерства к любой проверке характеристики, которую вы совершаете, чтобы не заблудиться в море."
         ]
     },
     {
@@ -3661,11 +3661,11 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Oil usually comes in a clay flask that holds 1 pint.",
-            "As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon.",
-            "On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil.",
-            "You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level.",
-            "If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn."
+            "Масло обычно хранят в глиняной фляге, вмещающей 1 пинту.",
+            "Действием вы можете выплеснуть масло из этой фляги на существо в пределах 5 футов от вас или бросить её на расстояние до 20 футов, так что она разобьётся при ударе. Совершите дальнюю атаку по существу или предмету, считая масло импровизированным оружием.",
+            "При попадании цель покрывается маслом. Если цель получит урон огнём, пока масло не высохло (через 1 минуту), она получает дополнительно 5 урона огнём от горящего масла.",
+            "Вы также можете вылить флягу масла на землю, чтобы покрыть им квадратную область со стороной 5 футов, если поверхность ровная.",
+            "Если масло подожжено, оно горит 2 раунда и наносит 5 урона огнём любому существу, которое входит в область или заканчивает в ней свой ход. Существо может получить этот урон только один раз за ход."
         ]
     },
     {
@@ -3689,7 +3689,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+            "Это особый предмет — сфера, кристалл, жезл, специально изготовленный посох, палочка из дерева или другой подобный предмет — предназначенный для направления силы тайных заклинаний. Чародей, колдун или волшебник может использовать такой предмет как магическую фокусировку."
         ]
     },
     {
@@ -3739,7 +3739,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или торговлей. В таблице приведены примеры самых распространённых наборов инструментов, каждый из которых относится к одному ремеслу. Владение набором инструментов ремесленника позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -3763,7 +3763,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "В таблице в качестве примеров показаны несколько самых распространённых видов музыкальных инструментов. Если вы владеете данным музыкальным инструментом, вы можете добавлять бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём. Бард может использовать музыкальный инструмент как заклинательную фокусировку. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -3957,7 +3957,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency."
+            "Этот предмет охватывает широкий круг игровых принадлежностей, включая кости и колоды карт (для игр вроде «Ставки трёх драконов»). Несколько распространённых примеров приведены в таблице инструментов, но существуют и другие виды игровых наборов. Если вы владеете игровым набором, вы можете добавлять бонус мастерства к проверкам характеристик, которые совершаете, играя в игру с этим набором. Каждый вид игрового набора требует отдельного владения."
         ]
     },
     {
@@ -3981,7 +3981,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying."
+            "Вы можете использовать яд из этого флакона, чтобы покрыть одно рубящее или колющее оружие либо до трёх единиц боеприпасов. Нанесение яда занимает действие. Существо, поражённое отравленным оружием или боеприпасом, должно совершить спасбросок Телосложения со Сл 10, иначе получит 1d4 урона ядом. После нанесения яд сохраняет силу 1 минуту, а затем высыхает."
         ]
     },
     {
@@ -4005,7 +4005,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A poisoner's kit includes the vials, chemicals, and other equipment necessary for the creation of poisons. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to craft or use poisons."
+            "Набор отравителя включает флаконы, химикаты и прочее снаряжение, необходимое для создания ядов. Владение этим набором позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, чтобы изготовить или применить яды."
         ]
     },
     {
@@ -4095,7 +4095,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или торговлей. В таблице приведены примеры самых распространённых наборов инструментов, каждый из которых относится к одному ремеслу. Владение набором инструментов ремесленника позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -4119,7 +4119,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch (described earlier in this section)."
+            "В тканевую или кожаную поясную сумку помещается, среди прочего, до 20 пуль для пращи или 50 игл для духовой трубки. Сумка с отделениями для хранения компонентов заклинаний называется мешочком с компонентами (описан ранее в этом разделе)."
         ]
     },
     {
@@ -4201,7 +4201,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A quiver can hold up to 20 arrows."
+            "В колчан помещается до 20 стрел."
         ]
     },
     {
@@ -4225,7 +4225,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check."
+            "Вы можете использовать переносной таран, чтобы выбивать двери. При этом вы получаете бонус +4 к проверке Силы. Один другой персонаж может помогать вам с тараном, давая вам преимущество при этой проверке."
         ]
     },
     {
@@ -4281,7 +4281,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts."
+            "Рационы состоят из сухой пищи, пригодной для долгих путешествий: вяленого мяса, сушёных фруктов, сухарей и орехов."
         ]
     },
     {
@@ -4305,8 +4305,8 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
-            "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+            "Священный символ — это изображение божества или пантеона. Это может быть амулет с символом, представляющим божество, тот же символ, тщательно выгравированный или вставленный в качестве эмблемы на щите, или крошечная шкатулка с фрагментом священной реликвии.",
+            "В приложении Б перечислены символы, обычно связанные со многими богами мультивселенной. Жрец или паладин может использовать священный символ как заклинательную фокусировку. Чтобы использовать символ таким образом, заклинатель должен держать его в руке, носить на виду или нести на щите."
         ]
     },
     {
@@ -4378,7 +4378,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+            "Это особый предмет — сфера, кристалл, жезл, специально изготовленный посох, палочка из дерева или другой подобный предмет — предназначенный для направления силы тайных заклинаний. Чародей, колдун или волшебник может использовать такой предмет как магическую фокусировку."
         ]
     },
     {
@@ -4402,7 +4402,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check."
+            "Верёвка, пеньковая или шёлковая, имеет 2 хита и может быть разорвана проверкой Силы со Сл 17."
         ]
     },
     {
@@ -4426,7 +4426,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check."
+            "Верёвка, пеньковая или шёлковая, имеет 2 хита и может быть разорвана проверкой Силы со Сл 17."
         ]
     },
     {
@@ -4450,7 +4450,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Keelboats and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A rowboat weighs 100 pounds, in case adventurers carry it over land."
+            "Килевые и гребные лодки используются на озёрах и реках. При движении вниз по течению добавьте к скорости судна скорость течения (обычно 3 мили в час). Эти суда нельзя грести против сколько-нибудь сильного течения, но их можно тянуть вверх по течению тягловыми животными с берега. Гребная лодка весит 100 фунтов — на случай, если искатели приключений захотят нести её по суше."
         ]
     },
     {
@@ -4496,7 +4496,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An exotic saddle is required for riding any aquatic or flying mount."
+            "Экзотическое седло необходимо для езды верхом на любом водном или летающем ездовом животном."
         ]
     },
     {
@@ -4520,7 +4520,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A military saddle braces the rider, helping you keep your seat on an active mount in battle. It gives you advantage on any check you make to remain mounted."
+            "Военное седло поддерживает всадника и помогает вам удерживаться в седле на активном скакуне в бою. Оно даёт вам преимущество при любой проверке, которую вы совершаете, чтобы остаться в седле."
         ]
     },
     {
@@ -4658,7 +4658,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A scale includes a small balance, pans, and a suitable assortment of weights up to 2 pounds. With it, you can measure the exact weight of small objects, such as raw precious metals or trade goods, to help determine their worth."
+            "Весы включают небольшие коромысло, чаши и подходящий набор гирь до 2 фунтов. С их помощью вы можете измерить точный вес мелких предметов, таких как необработанные драгоценные металлы или торговые товары, чтобы определить их стоимость."
         ]
     },
     {
@@ -4759,7 +4759,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "В таблице в качестве примеров показаны несколько самых распространённых видов музыкальных инструментов. Если вы владеете данным музыкальным инструментом, вы можете добавлять бонус мастерства к любым проверкам характеристик, которые совершаете, играя на нём. Бард может использовать музыкальный инструмент как заклинательную фокусировку. Каждый вид музыкального инструмента требует отдельного владения."
         ]
     },
     {
@@ -5053,7 +5053,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A small knife, typically found in a scholar's pack."
+            "Небольшой нож, обычно входящий в набор учёного."
         ]
     },
     {
@@ -5077,7 +5077,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или торговлей. В таблице приведены примеры самых распространённых наборов инструментов, каждый из которых относится к одному ремеслу. Владение набором инструментов ремесленника позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид инструментов ремесленника требует отдельного владения."
         ]
     },
     {
@@ -5160,7 +5160,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells."
+            "Необходимая волшебникам книга заклинаний — это том в кожаном переплёте с 100 чистыми пергаментными страницами, пригодными для записи заклинаний."
         ]
     },
     {
@@ -5232,7 +5232,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+            "Друидическая фокусировка может быть веточкой омелы или падуба, палочкой или скипетром из тиса или другого особого дерева, посохом, целиком вынутым из живого дерева, или тотемным предметом с перьями, мехом, костями и зубами священных животных. Друид может использовать такой предмет как заклинательную фокусировку."
         ]
     },
     {
@@ -5256,7 +5256,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Objects viewed through a spyglass are magnified to twice their size."
+            "Предметы, видимые через подзорную трубу, увеличиваются вдвое."
         ]
     },
     {
@@ -5302,7 +5302,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+            "Это особый предмет — сфера, кристалл, жезл, специально изготовленный посох, палочка из дерева или другой подобный предмет — предназначенный для направления силы тайных заклинаний. Чародей, колдун или волшебник может использовать такой предмет как магическую фокусировку."
         ]
     },
     {
@@ -5326,7 +5326,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A 10-foot length of string, typically found in a burglar's pack."
+            "Кусок бечёвки длиной 10 футов, обычно входящий в набор взломщика."
         ]
     },
     {
@@ -5376,7 +5376,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A simple and portable canvas shelter, a tent sleeps two."
+            "Простое и переносное полотняное укрытие, в котором могут спать двое."
         ]
     },
     {
@@ -5400,7 +5400,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This set of tools includes a small file, a set of lock picks, a small mirror mounted on a metal handle, a set of narrow-bladed scissors, and a pair of pliers. Proficiency with these tools lets you add your proficiency bonus to any ability checks you make to disarm traps or open locks."
+            "В этот набор входят маленький напильник, набор отмычек, небольшое зеркальце на металлической ручке, ножницы с узкими лезвиями и пара плоскогубцев. Владение этими инструментами позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, чтобы обезвредить ловушки или открыть замки."
         ]
     },
     {
@@ -5424,8 +5424,8 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This small container holds flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch--or anything else with abundant, exposed fuel--takes an action.",
-            "Lighting any other fire takes 1 minute."
+            "В этой небольшой коробочке хранятся кремень, огниво и трут (обычно сухая ткань, пропитанная лёгким маслом), используемые для разжигания огня. Поджечь с её помощью факел или что-либо ещё с обильным открытым горючим материалом — занимает действие.",
+            "Разжечь любой другой огонь занимает 1 минуту."
         ]
     },
     {
@@ -5449,7 +5449,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или промыслом. В таблице приведены примеры самых распространённых видов инструментов, и каждый из них содержит предметы, связанные с одним ремеслом. Владение набором ремесленных инструментов позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид ремесленных инструментов требует отдельного владения."
         ]
     },
     {
@@ -5473,7 +5473,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage."
+            "Факел горит 1 час, давая яркий свет в радиусе 20 футов и тусклый свет ещё на 20 футов. Если вы совершаете рукопашную атаку горящим факелом и попадаете, он наносит 1 урон огнём."
         ]
     },
     {
@@ -5497,7 +5497,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+            "Друидическая фокусировка может быть веточкой омелы или падуба, палочкой или скипетром из тиса или другого особого дерева, посохом, вырезанным целиком из живого дерева, или тотемным предметом с перьями, мехом, костями и зубами священных животных. Друид может использовать такой предмет как заклинательную фокусировку."
         ]
     },
     {
@@ -5557,7 +5557,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Religious clothing, typically found in a priest's pack."
+            "Религиозная одежда, обычно входящая в набор священника."
         ]
     },
     {
@@ -5603,7 +5603,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Several of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency."
+            "В таблице в качестве примеров показаны несколько самых распространённых музыкальных инструментов. Если вы владеете определённым музыкальным инструментом, вы можете добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, играя на нём. Бард может использовать музыкальный инструмент как заклинательную фокусировку. Каждый вид музыкальных инструментов требует отдельного владения."
         ]
     },
     {
@@ -5650,7 +5650,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+            "Магическая фокусировка — особый предмет (сфера, кристалл, жезл, специально изготовленный посох, похожий на палочку кусок дерева или подобный предмет), предназначенный для направления силы тайных заклинаний. Чародей, колдун или волшебник может использовать такой предмет как заклинательную фокусировку."
         ]
     },
     {
@@ -5805,7 +5805,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или промыслом. В таблице приведены примеры самых распространённых видов инструментов, и каждый из них содержит предметы, связанные с одним ремеслом. Владение набором ремесленных инструментов позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид ремесленных инструментов требует отдельного владения."
         ]
     },
     {
@@ -5884,7 +5884,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "These special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency."
+            "Эти особые инструменты включают всё необходимое для занятия ремеслом или промыслом. В таблице приведены примеры самых распространённых видов инструментов, и каждый из них содержит предметы, связанные с одним ремеслом. Владение набором ремесленных инструментов позволяет добавлять бонус мастерства к любым проверкам характеристик, которые вы совершаете, используя эти инструменты в своём ремесле. Каждый вид ремесленных инструментов требует отдельного владения."
         ]
     },
     {
@@ -5908,7 +5908,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+            "Друидическая фокусировка может быть веточкой омелы или падуба, палочкой или скипетром из тиса или другого особого дерева, посохом, вырезанным целиком из живого дерева, или тотемным предметом с перьями, мехом, костями и зубами священных животных. Друид может использовать такой предмет как заклинательную фокусировку."
         ]
     },
     {
@@ -5932,7 +5932,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+            "Друидическая фокусировка может быть веточкой омелы или падуба, палочкой или скипетром из тиса или другого особого дерева, посохом, вырезанным целиком из живого дерева, или тотемным предметом с перьями, мехом, костями и зубами священных животных. Друид может использовать такой предмет как заклинательную фокусировку."
         ]
     }
 ];

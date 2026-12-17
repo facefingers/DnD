@@ -96,6 +96,8 @@ const cyrillic = /[А-Яа-яЁё]/;
 // Typos in the SRD data itself (the English text is wrong, the Russian has the intended value), so the
 // number and dice comparison is skipped for these spells: 2014 moonbeam says "1dl0" for 1d10, and 2014 symbol "10d 10".
 const SOURCE_TYPOS = new Set(['2014/moonbeam', '2014/symbol']);
+// Equipment descriptions with a typo in the English source: 2024 glass bottle says "11/2 pints" for 1½.
+const EQUIPMENT_SOURCE_TYPOS = new Set(['2024/bottle-glass']);
 
 describe('Russian spell details', () => {
     for (const edition of EDITIONS) {
@@ -150,18 +152,26 @@ describe('Russian spell details', () => {
 
 describe('Russian equipment', () => {
     for (const edition of EDITIONS) {
-        it(`${edition} has a Russian name for every item and keeps the numbers`, async () => {
+        it(`${edition} has a Russian name and description for every item and keeps the numbers`, async () => {
             const en = (await loadEquipment(edition, 'en')).data;
             const { locale, data: ru } = await loadEquipment(edition, 'ru');
             expect(locale).toBe('ru');
             expect(ru.map(item => item.index)).toEqual(en.map(item => item.index));
             ru.forEach((item, i) => {
-                const { name, ...structured } = item;
-                const { name: enName, ...enStructured } = en[i];
+                const { name, description, ...structured } = item;
+                const { name: enName, description: enDescription, ...enStructured } = en[i];
                 expect(structured, item.index).toEqual(enStructured);
                 expect(cyrillic.test(name), `${item.index} name is Russian`).toBe(true);
                 expect(latinWords(name), `${item.index} English words`).toEqual([]);
                 expect(digits(name), `${item.index} numbers`).toBe(digits(enName));
+                expect(description.length, `${item.index} paragraphs`).toBe(enDescription.length);
+                description.forEach((paragraph, k) => {
+                    const where = `${item.index} description[${k}]`;
+                    if (/[A-Za-z]/.test(enDescription[k])) expect(cyrillic.test(paragraph), `${where} is Russian`).toBe(true);
+                    if (!EQUIPMENT_SOURCE_TYPOS.has(`${edition}/${item.index}`)) expect(digits(paragraph), `${where} numbers`).toBe(digits(enDescription[k]));
+                    expect(dice(paragraph), `${where} dice`).toBe(dice(enDescription[k]));
+                    expect(latinWords(paragraph), `${where} English words`).toEqual([]);
+                });
             });
         });
     }

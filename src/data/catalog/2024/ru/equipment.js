@@ -19,7 +19,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+            "Когда вы совершаете действие «Атака», вы можете заменить одну из своих атак броском флакона Кислоты. Выберите целью одно существо или предмет, которое вы видите в пределах 20 футов от себя. Цель должна преуспеть в спасброске Ловкости (Сложность 8 плюс ваш модификатор Ловкости и Бонус мастерства), иначе получит 2d6 урона Кислотой."
         ]
     },
     {
@@ -42,7 +42,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist's Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
+            "Когда вы совершаете действие «Атака», вы можете заменить одну из своих атак броском фляги Алхимического огня. Выберите целью одно существо или предмет, которое вы видите в пределах 20 футов от себя. Цель должна преуспеть в спасброске Ловкости (Сложность 8 плюс ваш модификатор Ловкости и Бонус мастерства), иначе получит 1d4 урона Огнём и начнёт гореть (см. «Глоссарий правил»)."
         ]
     },
     {
@@ -88,7 +88,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+            "Священный символ принимает одну из форм, указанных в таблице «Священные символы», и украшается самоцветами или раскрашивается, чтобы направлять божественную магию. Жрец или Паладин может использовать Священный символ как Фокусировку для заклинаний.\nВ таблице указано, нужно ли держать Священный символ в руке, носить на себе или нести на ткани (например, на табарде или знамени) либо на Щите."
         ]
     },
     {
@@ -111,7 +111,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
+            "Бонусным действием вы можете выпить флакон Антитоксина, чтобы получить Преимущество на спасброски, позволяющие избежать состояния Отравленный или прекратить его, на 1 час."
         ]
     },
     {
@@ -155,7 +155,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+            "Рюкзак вмещает до 30 фунтов в пределах 1 кубического фута. Он также может служить седельной сумкой."
         ]
     },
     {
@@ -200,7 +200,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-footsquare area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+            "Действием «Использование» вы можете высыпать Шарикоподшипники из мешочка. Они рассыпаются, покрывая ровную квадратную область со стороной 10 футов в пределах 10 футов от вас. Существо, впервые за ход входящее в эту область, должно преуспеть в спасброске Ловкости со Сложностью 10, иначе получит состояние Лежащий ничком. Чтобы собрать Шарикоподшипники, нужно 10 минут."
         ]
     },
     {
@@ -223,7 +223,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+            "Бочка вмещает до 40 галлонов жидкости или до 4 кубических футов сухих товаров."
         ]
     },
     {
@@ -246,7 +246,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Basket holds up to 40 pounds within 2 cubic feet."
+            "Корзина вмещает до 40 фунтов в пределах 2 кубических футов."
         ]
     },
     {
@@ -304,7 +304,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see “Gameplay Toolbox”)."
+            "Спальник рассчитан на одно существо размера Маленький или Средний. Находясь в Спальнике, вы автоматически преуспеваете в спасбросках от сильного холода (см. «Набор инструментов для игры»)."
         ]
     },
     {
@@ -327,7 +327,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+            "Если позвонить в Колокольчик действием «Использование», он издаёт звук, слышимый на расстоянии до 60 футов."
         ]
     },
     {
@@ -350,7 +350,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see “Gameplay Toolbox”)."
+            "Пока вы укутаны в одеяло, вы имеете Преимущество на спасброски от сильного холода (см. «Набор инструментов для игры»)."
         ]
     },
     {
@@ -373,7 +373,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+            "Блок и таль позволяют поднять груз весом до четырёх раз больше того, который вы обычно можете поднять."
         ]
     },
     {
@@ -450,7 +450,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic."
+            "Книга содержит художественное или научно-популярное произведение. Если вы обращаетесь к точной научно-популярной Книге по её теме, вы получаете бонус +5 к проверкам Интеллекта (Магия, История, Природа или Религия), которые совершаете по этой теме."
         ]
     },
     {
@@ -473,7 +473,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Glass Bottle holds up to 11/2 pints."
+            "Стеклянная бутылка вмещает до 1½ пинты."
         ]
     },
     {
@@ -544,7 +544,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Bucket holds up to half a cubic foot of contents."
+            "Ведро вмещает до половины кубического фута содержимого."
         ]
     },
     {
@@ -610,7 +610,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Burglar's Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin."
+            "Набор взломщика содержит следующие предметы: Рюкзак, Шарикоподшипники, Колокольчик, 10 Свечей, Лом, Закрытый фонарь, 7 фляг Масла, Рационы на 5 дней, Верёвку, Трутницу и Бурдюк."
         ]
     },
     {
@@ -655,7 +655,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+            "Действием «Использование» вы можете рассыпать Чесночные шипы из мешка, покрыв квадратную область со стороной 5 футов в пределах 5 футов от вас. Существо, впервые за ход входящее в эту область, должно преуспеть в спасброске Ловкости со Сложностью 15, иначе получит 1 колющий урон, а его Скорость снизится до 0 до начала его следующего хода. Чтобы собрать Чесночные шипы, нужно 10 минут."
         ]
     },
     {
@@ -678,7 +678,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+            "В течение 1 часа зажжённая Свеча даёт Яркий свет в радиусе 5 футов и Тусклый свет ещё на 5 футов."
         ]
     },
     {
@@ -745,7 +745,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Crossbow Bolt Case holds up to 20 Bolts."
+            "Футляр для арбалетных болтов вмещает до 20 Болтов."
         ]
     },
     {
@@ -768,7 +768,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+            "Футляр для карт или свитков вмещает до 10 листов бумаги или 5 листов пергамента."
         ]
     },
     {
@@ -791,7 +791,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
+            "Действием «Использование» вы можете обмотать Цепью несогласное существо в пределах 5 футов от вас, имеющее состояние Схваченный, Недееспособный или Опутанный, если вы преуспеете в проверке Силы (Атлетика) со Сложностью 13. Если ноги существа связаны, оно имеет состояние Опутанный, пока не освободится. Чтобы освободиться от Цепи, существо должно успешно совершить действием проверку Ловкости (Акробатика) со Сложностью 18. Чтобы разорвать Цепь, нужно успешно совершить действием проверку Силы (Атлетика) со Сложностью 20."
         ]
     },
     {
@@ -866,7 +866,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Chest holds up to 12 cubic feet of contents."
+            "Сундук вмещает до 12 кубических футов содержимого."
         ]
     },
     {
@@ -889,7 +889,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Climber's Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber's Kit to anchor yourself; when you do, you can't fall more than 25 feet from the anchor point, and you can't move more than 25 feet from there without undoing the anchor as a Bonus Action."
+            "Набор скалолаза включает накладки на ботинки, перчатки, скальные крючья и страховочную обвязку. Действием «Использование» вы можете закрепиться с помощью Набора скалолаза; при этом вы не можете упасть более чем на 25 футов от точки крепления и не можете отойти от неё более чем на 25 футов, не отцепив крепление Бонусным действием."
         ]
     },
     {
@@ -912,7 +912,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+            "Дорогая одежда сшита из дорогих тканей и украшена искусно выполненными деталями. Некоторые события и места допускают только людей в такой одежде."
         ]
     },
     {
@@ -935,7 +935,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Traveler's Clothes are resilient garments designed for travel in various environments."
+            "Дорожная одежда — прочные вещи, предназначенные для путешествий в разных условиях."
         ]
     },
     {
@@ -1012,7 +1012,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
+            "Мешочек с компонентами водонепроницаем и разделён на отделения, в которых лежат все бесплатные Материальные компоненты ваших заклинаний."
         ]
     },
     {
@@ -1057,7 +1057,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+            "Пока вы носите Костюм, вы имеете Преимущество на любую проверку характеристики, которую совершаете, чтобы выдать себя за человека или тип людей, которых он изображает."
         ]
     },
     {
@@ -1080,7 +1080,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Using a Crowbar gives you Advantage on Strength checks where the Crowbar's leverage can be applied."
+            "Использование Лома даёт вам Преимущество на проверки Силы, где можно применить рычаг Лома."
         ]
     },
     {
@@ -1215,7 +1215,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Diplomat's Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox."
+            "Набор дипломата содержит следующие предметы: Сундук, Дорогую одежду, Чернила, 5 Перьев для письма, Лампу, 2 Футляра для карт или свитков, 4 фляги Масла, 5 листов Бумаги, 5 листов Пергамента, Духи и Трутницу."
         ]
     },
     {
@@ -1327,7 +1327,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Dungeoneer's Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+            "Набор исследователя подземелий содержит следующие предметы: Рюкзак, Чесночные шипы, Лом, 2 фляги Масла, Рационы на 10 дней, Верёвку, Трутницу, 10 Факелов и Бурдюк."
         ]
     },
     {
@@ -1351,7 +1351,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+            "Священный символ принимает одну из форм, указанных в таблице «Священные символы», и украшается самоцветами или раскрашивается, чтобы направлять божественную магию. Жрец или Паладин может использовать Священный символ как Фокусировку для заклинаний.\nВ таблице указано, нужно ли держать Священный символ в руке, носить на себе или нести на ткани (например, на табарде или знамени) либо на Щите."
         ]
     },
     {
@@ -1375,7 +1375,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An Entertainer’s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin."
+            "Набор артиста содержит следующие предметы: Рюкзак, Спальник, Колокольчик, Фонарь с направленным светом, 3 Костюма, Зеркало, 8 фляг Масла, Рационы на 9 дней, Трутницу и Бурдюк."
         ]
     },
     {
@@ -1399,7 +1399,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+            "Набор путешественника содержит следующие предметы: Рюкзак, Спальник, 2 фляги Масла, Рационы на 10 дней, Верёвку, Трутницу, 10 Факелов и Бурдюк."
         ]
     },
     {
@@ -1452,7 +1452,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Flask holds up to 1 pint."
+            "Фляга вмещает до 1 пинты."
         ]
     },
     {
@@ -1575,7 +1575,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
+            "Действием «Использование» вы можете бросить Абордажный крюк на перила, уступ или другую зацепку в пределах 50 футов от себя; крюк зацепится, если вы преуспеете в проверке Ловкости (Акробатика) со Сложностью 13. Если вы привязали к крюку Верёвку, вы можете по ней взобраться."
         ]
     },
     {
@@ -1823,7 +1823,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Healer's Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check."
+            "Набор целителя рассчитан на десять применений. Действием Использование вы можете потратить одно применение, чтобы стабилизировать Бессознательное существо с 0 хитов без необходимости совершать проверку Мудрости (Медицина)."
         ]
     },
     {
@@ -1929,7 +1929,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+            "Когда вы совершаете действие Атака, вы можете заменить одну из своих атак броском флакона святой воды. Выберите целью одно существо, которое вы видите в пределах 20 футов от себя. Цель должна преуспеть в спасброске Ловкости (Сложность 8 плюс ваш модификатор Ловкости и бонус мастерства), иначе получит 2d8 урона Излучением, если это Исчадие или Нежить."
         ]
     },
     {
@@ -1974,7 +1974,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+            "Действием Использование вы можете установить охотничий капкан — зубчатое стальное кольцо, которое захлопывается, когда существо наступает на нажимную пластину в его центре. Капкан прикреплён тяжёлой цепью к неподвижному предмету, например к дереву или к колышку, вбитому в землю. Существо, наступившее на пластину, должно преуспеть в спасброске Ловкости со Сложностью 13, иначе получит 1d4 колющего урона, а его Скорость снизится до 0 до начала его следующего хода. После этого, пока существо не вырвется из капкана, его перемещение ограничено длиной цепи (обычно 3 фута). Существо может действием совершить проверку Силы (Атлетика) со Сложностью 13; при успехе оно освобождает себя или другое существо в пределах досягаемости. Каждая проваленная проверка наносит пойманному существу 1 колющий урон."
         ]
     },
     {
@@ -1997,7 +1997,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+            "Чернила продаются во флаконе на 1 унцию, которого хватает, чтобы написать около 500 страниц."
         ]
     },
     {
@@ -2020,7 +2020,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Using Ink, an Ink Pen is used to write or draw."
+            "Перо для письма используется вместе с чернилами, чтобы писать или рисовать."
         ]
     },
     {
@@ -2097,7 +2097,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Jug holds up to 1 gallon."
+            "Кувшин вмещает до 1 галлона."
         ]
     },
     {
@@ -2120,7 +2120,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Ladder is 10 feet tall. You must climb to move up or down it. Lamp (5 SP)"
+            "Лестница имеет высоту 10 футов. Чтобы подняться или спуститься по ней, нужно лезть. Лампа (5 СМ)"
         ]
     },
     {
@@ -2143,7 +2143,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet"
+            "Лампа сжигает масло как топливо, излучая яркий свет в радиусе 15 футов и тусклый свет ещё на 30 футов"
         ]
     },
     {
@@ -2200,7 +2200,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+            "Фонарь с направленным светом сжигает масло как топливо, излучая яркий свет в конусе 60 футов и тусклый свет ещё на 60 футов."
         ]
     },
     {
@@ -2223,7 +2223,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+            "Закрытый фонарь сжигает масло как топливо, излучая яркий свет в радиусе 30 футов и тусклый свет ещё на 30 футов. Бонусным действием вы можете опустить заслонку, уменьшив свет до тусклого в радиусе 5 футов, или снова поднять её."
         ]
     },
     {
@@ -2361,7 +2361,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Lock comes with a key. Without the key, a creature can use Thieves' Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+            "Замок поставляется с ключом. Без ключа существо может с помощью воровских инструментов вскрыть этот замок успешной проверкой Ловкости (Ловкость рук) со Сложностью 15."
         ]
     },
     {
@@ -2527,7 +2527,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite."
+            "Увеличительное стекло даёт Преимущество при любой проверке характеристики, совершаемой для оценки или осмотра очень мелкого предмета. Чтобы развести огонь с помощью увеличительного стекла, нужны свет, яркий как солнечный, чтобы сфокусировать его, трут, который можно поджечь, и около 5 минут, пока огонь разгорится."
         ]
     },
     {
@@ -2550,7 +2550,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves' Tools to pick the Manacles' lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+            "Действием Использование вы можете надеть наручники на несогласное существо размера Маленький или Средний, находящееся в пределах 5 футов от вас и имеющее состояние Схваченный, Недееспособный или Опутанный, если вы преуспеете в проверке Ловкости (Ловкость рук) со Сложностью 13. Пока существо скован, оно совершает броски атаки с Помехой, а если наручники прикреплены к цепи или крюку, закреплённым на месте, существо ещё и Опутано. Чтобы высвободиться из наручников, нужно успешно пройти проверку Ловкости (Ловкость рук) со Сложностью 20 действием. Чтобы разорвать их, нужно успешно пройти проверку Силы (Атлетика) со Сложностью 25 действием.\nК каждым наручникам прилагается ключ. Без ключа существо может с помощью воровских инструментов вскрыть замок наручников успешной проверкой Ловкости (Ловкость рук) со Сложностью 15."
         ]
     },
     {
@@ -2573,7 +2573,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
+            "Если вы сверяетесь с точной картой, вы получаете бонус +5 к проверкам Мудрости (Выживание), которые совершаете, чтобы найти дорогу в местности, изображённой на ней."
         ]
     },
     {
@@ -2651,7 +2651,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal."
+            "Ручное стальное зеркало полезно для личной косметики, а также чтобы выглядывать из-за углов и отражать свет для подачи сигнала."
         ]
     },
     {
@@ -2781,7 +2781,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
+            "Когда вы совершаете действие Атака, вы можете заменить одну из своих атак броском сети. Выберите целью существо, которое вы видите в пределах 15 футов от себя. Цель должна преуспеть в спасброске Ловкости (Сложность 8 плюс ваш модификатор Ловкости и бонус мастерства), иначе получит состояние Опутанный, пока не освободится. Цель автоматически преуспевает, если она размера Огромный или больше.\nЧтобы освободиться, цель или существо в пределах 5 футов от неё должно действием совершить проверку Силы (Атлетика) со Сложностью 10; при успехе Опутанное существо освобождается. Уничтожение сети (КД 10; 5 хитов; Иммунитет к дробящему урону, урону Ядом и урону Психической энергией) также освобождает цель, и эффект заканчивается."
         ]
     },
     {
@@ -2804,7 +2804,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n**Dousing a Creature or an Object.** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n**Dousing a Space.** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n**Fuel.**  Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn't need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours"
+            "Вы можете облить маслом существо, предмет или участок местности либо использовать его как топливо, как описано ниже.\n**Обливание существа или предмета.** Когда вы совершаете действие Атака, вы можете заменить одну из своих атак броском флакона с маслом. Выберите целью одно существо или предмет в пределах 20 футов от себя. Цель должна преуспеть в спасброске Ловкости (Сложность 8 плюс ваш модификатор Ловкости и бонус мастерства), иначе будет покрыта маслом. Если цель получит урон Огнём, пока масло не высохло (через 1 минуту), она получит дополнительно 5 урона Огнём от горящего масла.\n**Обливание участка.** Вы можете действием Использование вылить флакон масла на ровную поверхность, покрыв квадратную площадь со стороной в 5 футов в пределах 5 футов от себя. Если масло поджечь, оно горит до конца хода, наступающего через 2 раунда после поджога (или 12 секунд), и наносит 5 урона Огнём любому существу, которое входит в эту область или заканчивает в ней свой ход. Существо может получить этот урон только один раз за ход.\n**Топливо.**  Масло служит топливом для ламп и фонарей. Однажды зажжённый флакон масла горит 6 часов в лампе или фонаре. Это время не обязано быть непрерывным: вы можете потушить горящее масло (действием Использование) и снова зажечь его, пока оно не прогорит в сумме 6 часов"
         ]
     },
     {
@@ -2919,7 +2919,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "One sheet of Paper can hold about 250 handwritten words."
+            "На одном листе бумаги помещается около 250 слов рукописного текста."
         ]
     },
     {
@@ -2942,7 +2942,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "One sheet of Parchment can hold about 250 handwritten words."
+            "На одном листе пергамента помещается около 250 слов рукописного текста."
         ]
     },
     {
@@ -2965,7 +2965,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+            "Духи продаются во флаконе на 4 унции. В течение 1 часа после того, как вы надушились, вы совершаете с Преимуществом проверки Харизмы (Убеждение), чтобы повлиять на Безразличного Гуманоида в пределах 5 футов от вас."
         ]
     },
     {
@@ -3103,7 +3103,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
+            "Бонусным действием вы можете использовать флакон простого яда, чтобы покрыть им одно оружие или до трёх единиц боеприпасов. Существо, получающее колющий или рубящий урон от отравленного оружия или боеприпаса, получает дополнительно 1d4 урона Ядом. После нанесения яд сохраняет силу 1 минуту или пока не будет нанесён его урон, смотря что произойдёт раньше."
         ]
     },
     {
@@ -3148,7 +3148,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check."
+            "Шест имеет длину 10 футов. Им можно коснуться чего-либо на расстоянии до 10 футов. Если в рамках прыжка в высоту или в длину вам нужно совершить проверку Силы (Атлетика), вы можете оттолкнуться шестом, получив Преимущество при этой проверке."
         ]
     },
     {
@@ -3171,7 +3171,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "An Iron Pot holds up to 1 gallon."
+            "Железный котелок вмещает до 1 галлона."
         ]
     },
     {
@@ -3194,7 +3194,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+            "Это зелье — магический предмет. Бонусным действием вы можете выпить его или дать выпить другому существу в пределах 5 футов от себя. Существо, выпившее волшебную красную жидкость из этого флакона, восстанавливает 2d4 + 2 хитов."
         ]
     },
     {
@@ -3239,7 +3239,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Pouch holds up to 6 pounds within one-fifth of a cubic foot."
+            "Поясная сумка вмещает до 6 фунтов в объёме одной пятой кубического фута."
         ]
     },
     {
@@ -3263,7 +3263,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Priest's Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox."
+            "Набор священника содержит следующие предметы: рюкзак, одеяло, святую воду, лампу, рационы на 7 дней, мантию и трутницу."
         ]
     },
     {
@@ -3323,7 +3323,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Quiver holds up to 20 Arrows."
+            "Колчан вмещает до 20 стрел."
         ]
     },
     {
@@ -3346,7 +3346,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+            "Вы можете использовать переносной таран, чтобы выбивать двери. При этом вы получаете бонус +4 к проверке Силы. Один другой персонаж может помогать вам с тараном, давая вам Преимущество при этой проверке."
         ]
     },
     {
@@ -3401,7 +3401,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" in \"Rules Glossary\" for the risks of not eating."
+            "Рационы состоят из пищи, пригодной для дороги: вяленого мяса, сушёных фруктов, сухарей и орехов. Об опасностях голода см. «Недоедание» в «Глоссарии правил»."
         ]
     },
     {
@@ -3425,7 +3425,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+            "Священный символ принимает одну из форм, указанных в таблице священных символов, и украшен самоцветами или расписан, чтобы направлять божественную магию. Жрец или Паладин может использовать священный символ как заклинательную фокусировку.\nТаблица указывает, нужно ли держать священный символ в руке, носить его или нести на ткани (например, на табарде или знамени) или на щите."
         ]
     },
     {
@@ -3474,7 +3474,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols."
+            "Мантия имеет профессиональное или церемониальное значение. На некоторые события и в некоторые места допускаются только люди в мантии определённых цветов или с определёнными символами."
         ]
     },
     {
@@ -3519,7 +3519,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.\n You can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action."
+            "Действием Использование вы можете завязать узел на верёвке, если преуспеете в проверке Ловкости (Ловкость рук) со Сложностью 10. Верёвку можно разорвать успешной проверкой Силы (Атлетика) со Сложностью 20.\n Вы можете связать верёвкой несогласное существо, только если оно имеет состояние Схваченный, Недееспособный или Опутанный. Если ноги существа связаны, оно имеет состояние Опутанный, пока не освободится. Чтобы освободиться от верёвки, существу нужно действием успешно пройти проверку Ловкости (Акробатика) со Сложностью 15."
         ]
     },
     {
@@ -3542,7 +3542,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Sack holds up to 30 pounds within 1 cubic foot."
+            "Мешок вмещает до 30 фунтов в объёме 1 кубического фута."
         ]
     },
     {
@@ -3592,7 +3592,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Scholar's Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox."
+            "Набор учёного содержит следующие предметы: рюкзак, книгу, чернила, перо для письма, лампу, 10 флаконов масла, 10 листов пергамента и трутницу."
         ]
     },
     {
@@ -3762,7 +3762,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material."
+            "Работая в течение 1 часа, вы можете выкопать лопатой яму размером 5 футов с каждой стороны в почве или похожем материале."
         ]
     },
     {
@@ -3817,7 +3817,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
+            "Когда в сигнальный свисток дуют действием Использование, он издаёт звук, слышимый на расстоянии до 600 футов."
         ]
     },
     {
@@ -3930,7 +3930,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+            "*Свиток заклинания* (заговор) или *Свиток заклинания* (1-й уровень) — магический предмет, содержащий слова заговора или заклинания 1-го уровня соответственно, определяемых создателем свитка. Если заклинание есть в списке заклинаний вашего класса, вы можете прочитать свиток и сотворить заклинание с обычным временем накладывания и без предоставления материальных компонентов.\nЕсли заклинание требует спасброска или броска атаки, Сложность спасброска от заклинаний равна 13, а бонус атаки равен +5. Свиток рассыпается в прах, когда накладывание завершено."
         ]
     },
     {
@@ -3953,7 +3953,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+            "*Свиток заклинания* (заговор) или *Свиток заклинания* (1-й уровень) — магический предмет, содержащий слова заговора или заклинания 1-го уровня соответственно, определяемых создателем свитка. Если заклинание есть в списке заклинаний вашего класса, вы можете прочитать свиток и сотворить заклинание с обычным временем накладывания и без предоставления материальных компонентов.\nЕсли заклинание требует спасброска или броска атаки, Сложность спасброска от заклинаний равна 13, а бонус атаки равен +5. Свиток рассыпается в прах, когда накладывание завершено."
         ]
     },
     {
@@ -3976,7 +3976,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells."
+            "Необходимая волшебникам книга заклинаний — это том в кожаном переплёте со 100 чистыми пергаментными страницами, пригодными для записи заклинаний."
         ]
     },
     {
@@ -3999,7 +3999,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+            "Железные костыли продаются связками по десять штук. Действием Использование вы можете с помощью тупого предмета, например лёгкого молота, забить костыль в дерево, землю или похожий материал. Так можно заклинить дверь или привязать к костылю верёвку или цепь."
         ]
     },
     {
@@ -4070,7 +4070,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "Objects viewed through a Spyglass are magnified to twice their size."
+            "Предметы, рассматриваемые через подзорную трубу, увеличиваются вдвое."
         ]
     },
     {
@@ -4116,7 +4116,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "String is 10 feet long. You can tie a knot in it as a Utilize action."
+            "Бечёвка имеет длину 10 футов. Вы можете завязать на ней узел действием Использование."
         ]
     },
     {
@@ -4165,7 +4165,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Tent sleeps up to two Small or Medium creatures."
+            "В палатке могут спать до двух существ размера Маленький или Средний."
         ]
     },
     {
@@ -4232,7 +4232,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+            "Трутница — небольшой контейнер с кремнём, кресалом и трутом (обычно это сухая ткань, пропитанная лёгким маслом), используемый для разведения огня. Зажечь с её помощью свечу, лампу, фонарь или факел — либо что-то ещё с открытым топливом — занимает Бонусное действие. Развести любой другой огонь занимает 1 минуту."
         ]
     },
     {
@@ -4277,7 +4277,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+            "Факел горит 1 час, излучая яркий свет в радиусе 20 футов и тусклый свет ещё на 20 футов. Когда вы совершаете действие Атака, вы можете атаковать факелом как простым рукопашным оружием. При попадании цель получает 1 урон Огнём."
         ]
     },
     {
@@ -4336,7 +4336,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Vial holds up to 4 ounces."
+            "Флакон вмещает до 4 унций."
         ]
     },
     {
@@ -4473,7 +4473,7 @@ export const EQUIPMENT = [
         "strMinimum": null,
         "stealthDisadvantage": false,
         "description": [
-            "A Waterskin holds up to 4 pints. If you don't drink sufficient water, you risk dehydration (see “Rules Glossary”)."
+            "Бурдюк вмещает до 4 пинт. Если вы не пьёте достаточно воды, вам грозит обезвоживание (см. «Глоссарий правил»)."
         ]
     },
     {
