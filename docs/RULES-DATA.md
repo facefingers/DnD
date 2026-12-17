@@ -34,3 +34,17 @@ The 2014 data is hand-written text, so a choice (a background, a class) cannot b
 - `background-structure.js` and `race-structure.js` (hand-written): skills, tools, languages, gold, starting items, speed, darkvision, granted spells and weapons. The conventions are at the top of each file.
 
 `structure.test.js` ties the structure to the localized text in both Locales (same ids, same counts, same gold, same speed) and to the equipment and spell catalogs (every id exists), so a typo or a drift in either side fails a test. Entries the catalog has no item for (a prayer book, a pet mouse) are `null` and are shown as custom items from the localized text.
+
+## One view of both editions (issue #36)
+
+`loadRuleSet(edition, locale)` in `src/data/catalog/ruleset.js` returns classes, species, backgrounds and feats in ONE shape for 2014 and 2024, in either Locale. The adapters (`buildRuleSet2014`, `buildRuleSet2024`) read the raw catalogs, so nothing existing changed: the Character Creator and the sheet still use the raw catalogs until #38 moves them over. The shape is documented at the top of `ruleset.js`. In short:
+
+- Ids and numbers are language-independent (skills, abilities, item ids, hit die, gold as `{ amount, unit: 'gp' }`); only `name`, `description` and `text` are in the Locale.
+- Starting equipment is the same grammar for classes and backgrounds: a choice of options, where an option is an item, an equipment category, money, a bundle, a nested choice or free text. A choice with one option is a package the player simply receives: the 2014 Acolyte is one package with its gear and 15 gp; the 2024 Acolyte is a choice between gear + 8 gp and 50 gp.
+- 2014 has no feats (an empty list); 2024 species have no ability bonuses or languages (the 2024 rules give those through the background).
+
+`ruleset.test.js` checks that Russian and English agree on every id and number, that both editions have the same fields, and that every item and category id exists in the equipment catalog.
+
+### Corrections made to the Russian 2024 catalog
+
+Comparing it with the English one (generated from the SRD API) found real errors in `2024/ru/rules-2024.js`, now fixed there: Fighter was missing Persuasion in its skill list, Wizard was missing Nature, Rogue wrongly listed Performance and longswords, and Dragonborn was missing its "Наследие драконов" trait. The Russian feat categories and currency are words («общая», «зм»); the adapter maps them to ids. The file was also reformatted to the same layout as the English one, so its diff is large.
