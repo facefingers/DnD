@@ -2,7 +2,8 @@
 // The build never runs this: the output is committed, so the app works offline.
 //
 //   node scripts/fetch-srd.mjs            write src/data/catalog/2024/en/* (rules + spells), 2014/en/spells.js and,
-//                                         for both editions, en/spell-details.js and en/equipment.js
+//                                         for both editions, en/spell-details.js and en/equipment.js, and
+//                                         2014/class-structure.js (ids and numbers, no text)
 //   node scripts/fetch-srd.mjs --check    regenerate in memory and compare with the committed files
 //
 // The English 2014 classes, species and backgrounds are not SRD data from this API: they are the
@@ -117,11 +118,50 @@ async function buildEquipment(edition, getJson = fetchJson) {
     return (await fetchAll(results, getJson)).map(normalizeEquipment);
 }
 
+// ---- 2014 class structure ----
+// Language-independent facts about a 2014 class, as ids and numbers only (the localized text stays in
+// the hand-written class-data.js files). It is what the creator needs to apply a class to a sheet.
+//
+// A choice is { choose, from: [option] } or { choose, category }, and an option is
+// { item, count } | { bundle: [option] } | { choice }.
+function normalizeEquipmentOption(option) {
+    if (option.option_type === 'counted_reference') return { item: option.of.index, count: option.count };
+    if (option.option_type === 'multiple') return { bundle: option.items.map(normalizeEquipmentOption) };
+    if (option.option_type === 'choice') return { choice: normalizeEquipmentChoice(option.choice) };
+    throw new Error(`Unknown equipment option type: ${option.option_type}`);
+}
+
+function normalizeEquipmentChoice(choice) {
+    if (choice.from.option_set_type === 'equipment_category') return { choose: choice.choose, category: choice.from.equipment_category.index };
+    return { choose: choice.choose, from: choice.from.options.map(normalizeEquipmentOption) };
+}
+
+function normalizeClass2014(cls) {
+    const skillChoice = cls.proficiency_choices.find(choice => choice.from.options.every(option => option.item.index.startsWith('skill-')));
+    return {
+        hitDie: cls.hit_die,
+        savingThrows: cls.saving_throws.map(ability => ability.index),
+        // Armor, weapon and tool proficiencies (the saving throws are listed above).
+        proficiencies: cls.proficiencies.map(proficiency => proficiency.index).filter(index => !index.startsWith('saving-throw-')),
+        skillChoices: { choose: skillChoice.choose, from: skillChoice.from.options.map(option => option.item.index.replace(/^skill-/, '')) },
+        startingEquipment: cls.starting_equipment.map(entry => ({ item: entry.equipment.index, count: entry.quantity })),
+        startingEquipmentChoices: cls.starting_equipment_options.map(normalizeEquipmentChoice)
+    };
+}
+
+async function buildClassStructure2014(getJson = fetchJson) {
+    const { results } = await getJson('/api/2014/classes');
+    const classes = await fetchAll(results, getJson);
+    return Object.fromEntries(classes.map(cls => [cls.index, normalizeClass2014(cls)]));
+}
+
 const spellsFile = spells => `export const SPELLS = ${JSON.stringify(spells, null, 4)};\n`;
 
 // Spell details and equipment for both editions, as files next to the English catalogs.
 async function buildReferenceFiles(getJson = fetchJson) {
-    const files = {};
+    const files = {
+        '2014/class-structure.js': `export const CLASS_STRUCTURE = ${JSON.stringify(await buildClassStructure2014(getJson), null, 4)};\n`
+    };
     for (const edition of ['2014', '2024']) {
         files[`${edition}/en/spell-details.js`] = `export const SPELL_DETAILS = ${JSON.stringify(await buildSpellDetails(edition, getJson), null, 4)};\n`;
         files[`${edition}/en/equipment.js`] = `export const EQUIPMENT = ${JSON.stringify(await buildEquipment(edition, getJson), null, 4)};\n`;
@@ -159,6 +199,6 @@ async function main(args) {
     }
 }
 
-export { SPELLCASTING_CLASSES, buildEquipment, buildReferenceFiles, buildRules2024, buildSpellDetails, buildSpells, formatFiles, normalizeEquipment, normalizeSpell };
+export { SPELLCASTING_CLASSES, buildClassStructure2014, buildEquipment, buildReferenceFiles, normalizeClass2014, buildRules2024, buildSpellDetails, buildSpells, formatFiles, normalizeEquipment, normalizeSpell };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main(process.argv.slice(2));
