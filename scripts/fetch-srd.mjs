@@ -1,7 +1,8 @@
 // Generates the committed English Rules Catalog files from the 5e-database SRD (ADR-0003).
 // The build never runs this: the output is committed, so the app works offline.
 //
-//   node scripts/fetch-srd.mjs            write src/data/catalog/2024/en/* (rules + spells) and 2014/en/spells.js
+//   node scripts/fetch-srd.mjs            write src/data/catalog/2024/en/* (rules + spells), 2014/en/spells.js and,
+//                                         for both editions, en/spell-details.js and en/equipment.js
 //   node scripts/fetch-srd.mjs --check    regenerate in memory and compare with the committed files
 //
 // The English 2014 classes, species and backgrounds are not SRD data from this API: they are the
@@ -53,7 +54,80 @@ async function buildRules2024(getJson = fetchJson) {
     return { rules: { backgrounds, feats, classes, species, traits }, spells: await buildSpells('2024', getJson) };
 }
 
+// Paragraphs of an API text field: an array in 2014, one string with line breaks in 2024.
+const paragraphs = value => (Array.isArray(value) ? value : String(value || '').split(/\n\s*/)).map(text => text.trim()).filter(Boolean);
+
+// One Spell detail in a shape shared by both Rules Editions.
+function normalizeSpell(spell) {
+    return {
+        index: spell.index,
+        name: spell.name,
+        level: spell.level,
+        school: spell.school?.index || null,
+        castingTime: spell.casting_time,
+        range: spell.range,
+        components: spell.components || [],
+        material: spell.material || null,
+        duration: spell.duration,
+        concentration: Boolean(spell.concentration),
+        ritual: Boolean(spell.ritual),
+        description: paragraphs(spell.description ?? spell.desc),
+        higherLevel: paragraphs(spell.higher_level)
+    };
+}
+
+// Every SRD spell of an edition, in API order, as { [index]: detail }.
+async function buildSpellDetails(edition, getJson = fetchJson) {
+    const { results } = await getJson(`/api/${edition}/spells`);
+    const spells = await fetchAll(results, getJson);
+    return Object.fromEntries(spells.map(spell => [spell.index, normalizeSpell(spell)]));
+}
+
+// One item of equipment in a shape shared by both Rules Editions. `category` is the main kind
+// (weapon, armor, tool or the first API category), `categories` lists every category index.
+function normalizeEquipment(item) {
+    const categories = (item.equipment_categories || [item.equipment_category]).filter(Boolean).map(category => category.index);
+    const damage = entry => (entry ? { dice: entry.damage_dice, type: entry.damage_type?.index || null } : null);
+    let category = categories[0] || null;
+    if (categories.includes('armor')) category = 'armor';
+    else if (categories.some(index => index === 'weapon' || index === 'weapons')) category = 'weapon';
+    else if (categories.some(index => index.startsWith('tool'))) category = 'tool';
+    return {
+        index: item.index,
+        name: item.name,
+        category,
+        categories,
+        cost: item.cost ? { quantity: item.cost.quantity, unit: item.cost.unit } : null,
+        weight: item.weight ?? null,
+        damage: damage(item.damage),
+        twoHandedDamage: damage(item.two_handed_damage),
+        range: item.range ? { normal: item.range.normal ?? null, long: item.range.long ?? null } : null,
+        properties: (item.properties || []).map(property => property.index),
+        armorClass: item.armor_class
+            ? { base: item.armor_class.base, dexBonus: Boolean(item.armor_class.dex_bonus), maxBonus: item.armor_class.max_bonus ?? null }
+            : null,
+        strMinimum: item.str_minimum || null,
+        stealthDisadvantage: Boolean(item.stealth_disadvantage),
+        description: paragraphs(item.description ?? item.desc)
+    };
+}
+
+async function buildEquipment(edition, getJson = fetchJson) {
+    const { results } = await getJson(`/api/${edition}/equipment`);
+    return (await fetchAll(results, getJson)).map(normalizeEquipment);
+}
+
 const spellsFile = spells => `export const SPELLS = ${JSON.stringify(spells, null, 4)};\n`;
+
+// Spell details and equipment for both editions, as files next to the English catalogs.
+async function buildReferenceFiles(getJson = fetchJson) {
+    const files = {};
+    for (const edition of ['2014', '2024']) {
+        files[`${edition}/en/spell-details.js`] = `export const SPELL_DETAILS = ${JSON.stringify(await buildSpellDetails(edition, getJson), null, 4)};\n`;
+        files[`${edition}/en/equipment.js`] = `export const EQUIPMENT = ${JSON.stringify(await buildEquipment(edition, getJson), null, 4)};\n`;
+    }
+    return files;
+}
 
 // File path (relative to src/data/catalog/) -> text.
 function formatFiles({ rules, spells }, spells2014) {
@@ -66,7 +140,7 @@ function formatFiles({ rules, spells }, spells2014) {
 }
 
 async function main(args) {
-    const files = formatFiles(await buildRules2024(), await buildSpells('2014'));
+    const files = { ...formatFiles(await buildRules2024(), await buildSpells('2014')), ...await buildReferenceFiles() };
     const check = args.includes('--check');
     let different = 0;
     for (const [name, text] of Object.entries(files)) {
@@ -85,6 +159,6 @@ async function main(args) {
     }
 }
 
-export { SPELLCASTING_CLASSES, buildRules2024, buildSpells, formatFiles };
+export { SPELLCASTING_CLASSES, buildEquipment, buildReferenceFiles, buildRules2024, buildSpellDetails, buildSpells, formatFiles, normalizeEquipment, normalizeSpell };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main(process.argv.slice(2));
