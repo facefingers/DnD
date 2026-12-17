@@ -1,16 +1,28 @@
 // Reference data that sits beside the Rules Catalogs: full Spell details and the equipment catalog,
 // per Rules Edition. Both are large, so each is its own dynamic import (ADR-0003 loads on demand).
 //
-// Only English exists so far. A Russian request is served the English text and says so in `locale`,
-// so the UI can show a "not translated yet" note instead of pretending.
+// Russian and English exist. A request for any other Locale is served English, and the result's
+// `locale` says so, so the UI never pretends a text is in the player's language.
 const LOADERS = {
     spellDetails: {
-        '2014': { en: () => import('./2014/en/spell-details.js').then(module => module.SPELL_DETAILS) },
-        '2024': { en: () => import('./2024/en/spell-details.js').then(module => module.SPELL_DETAILS) }
+        '2014': {
+            ru: () => import('./2014/ru/spell-details.js').then(module => module.SPELL_DETAILS),
+            en: () => import('./2014/en/spell-details.js').then(module => module.SPELL_DETAILS)
+        },
+        '2024': {
+            ru: () => import('./2024/ru/spell-details.js').then(module => module.SPELL_DETAILS),
+            en: () => import('./2024/en/spell-details.js').then(module => module.SPELL_DETAILS)
+        }
     },
     equipment: {
-        '2014': { en: () => import('./2014/en/equipment.js').then(module => module.EQUIPMENT) },
-        '2024': { en: () => import('./2024/en/equipment.js').then(module => module.EQUIPMENT) }
+        '2014': {
+            ru: () => import('./2014/ru/equipment.js').then(module => module.EQUIPMENT),
+            en: () => import('./2014/en/equipment.js').then(module => module.EQUIPMENT)
+        },
+        '2024': {
+            ru: () => import('./2024/ru/equipment.js').then(module => module.EQUIPMENT),
+            en: () => import('./2024/en/equipment.js').then(module => module.EQUIPMENT)
+        }
     }
 };
 

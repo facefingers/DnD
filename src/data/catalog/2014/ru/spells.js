@@ -522,7 +522,7 @@ export const SPELLS = {
         },
         {
             "index": "feeblemind",
-            "name": "Feeblemind",
+            "name": "Слабоумие",
             "level": 8
         },
         {
@@ -804,12 +804,12 @@ export const SPELLS = {
         },
         {
             "index": "meld-into-stone",
-            "name": "Meld Into Stone",
+            "name": "Слияние с камнем",
             "level": 3
         },
         {
             "index": "protection-from-energy",
-            "name": "Protection From Energy",
+            "name": "Защита от энергии",
             "level": 3
         },
         {
@@ -1271,7 +1271,7 @@ export const SPELLS = {
         },
         {
             "index": "pass-without-trace",
-            "name": "Pass Without Trace",
+            "name": "Бесследное передвижение",
             "level": 2
         },
         {
@@ -1316,7 +1316,7 @@ export const SPELLS = {
         },
         {
             "index": "protection-from-energy",
-            "name": "Protection From Energy",
+            "name": "Защита от энергии",
             "level": 3
         },
         {
@@ -1436,7 +1436,7 @@ export const SPELLS = {
         },
         {
             "index": "commune-with-nature",
-            "name": "Commune With Nature",
+            "name": "Общение с природой",
             "level": 5
         },
         {
@@ -1586,7 +1586,7 @@ export const SPELLS = {
         },
         {
             "index": "feeblemind",
-            "name": "Feeblemind",
+            "name": "Слабоумие",
             "level": 8
         },
         {
@@ -1678,7 +1678,7 @@ export const SPELLS = {
         },
         {
             "index": "branding-smite",
-            "name": "Branding Smite",
+            "name": "Клеймящая кара",
             "level": 2
         },
         {
@@ -1865,7 +1865,7 @@ export const SPELLS = {
         },
         {
             "index": "pass-without-trace",
-            "name": "Pass Without Trace",
+            "name": "Бесследное передвижение",
             "level": 2
         },
         {
@@ -1905,7 +1905,7 @@ export const SPELLS = {
         },
         {
             "index": "protection-from-energy",
-            "name": "Protection From Energy",
+            "name": "Защита от энергии",
             "level": 3
         },
         {
@@ -1950,7 +1950,7 @@ export const SPELLS = {
         },
         {
             "index": "commune-with-nature",
-            "name": "Commune With Nature",
+            "name": "Общение с природой",
             "level": 5
         },
         {
@@ -2287,7 +2287,7 @@ export const SPELLS = {
         },
         {
             "index": "protection-from-energy",
-            "name": "Protection From Energy",
+            "name": "Защита от энергии",
             "level": 3
         },
         {
@@ -2844,7 +2844,7 @@ export const SPELLS = {
         },
         {
             "index": "feeblemind",
-            "name": "Feeblemind",
+            "name": "Слабоумие",
             "level": 8
         },
         {
@@ -3336,7 +3336,7 @@ export const SPELLS = {
         },
         {
             "index": "protection-from-energy",
-            "name": "Protection From Energy",
+            "name": "Защита от энергии",
             "level": 3
         },
         {
@@ -3816,7 +3816,7 @@ export const SPELLS = {
         },
         {
             "index": "feeblemind",
-            "name": "Feeblemind",
+            "name": "Слабоумие",
             "level": 8
         },
         {
