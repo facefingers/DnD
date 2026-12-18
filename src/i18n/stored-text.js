@@ -116,16 +116,32 @@ function buildTextIndex(sources) {
     };
 
     // An item name is translated only when it is one of that item's own catalog names (not something the player typed).
-    const item = (itemId, storedName, target) => {
+    // Items saved by older versions have no id: the name finds the item.
+    const idByName = new Map();
+    for (const locale of locales) for (const [id, name] of names[locale]) if (!idByName.has(name)) idByName.set(name, id);
+    const item = (savedId, storedName, target) => {
+        const itemId = savedId || idByName.get(storedName);
         const own = locales.some(locale => names[locale].get(itemId) === storedName);
         return own && names[target]?.get(itemId) ? names[target].get(itemId) : storedName;
     };
 
     // "1к4 колющий" / "1d4 piercing": the dice letter follows the Locale, the damage word comes from the catalog words.
+    // Also the shapes older versions saved: "Урон: 1к4 колющий" and "<detail>. Укажите точные свойства оружия."
+    const WRAPPED = ['creator.inventory.weaponDetail'];
+    const wrappers = WRAPPED.flatMap(key => locales.map(locale => {
+        const sample = t(key, { detail: '@@D@@' }, locale);
+        return { key, pattern: new RegExp('^' + escapeRegExp(sample).replace(/@@D@@/, '(.+?)') + '$') };
+    }));
     const detail = (text, target) => {
-        const match = typeof text === 'string' ? /^(\d+)[dк](\d+)\s+(.+)$/.exec(text.trim()) : null;
+        if (typeof text !== 'string') return text;
+        for (const { key, pattern } of wrappers) {
+            const wrapped = pattern.exec(text.trim());
+            if (wrapped) return t(key, { detail: detail(wrapped[1], target) }, target);
+        }
+        const match = /^(?:(Урон|Damage):\s*)?(\d+)[dк](\d+)\s+(.+)$/.exec(text.trim());
         if (!match) return translate(text, target);
-        return `${match[1]}${target === 'ru' ? 'к' : 'd'}${match[2]} ${translate(match[3], target)}`;
+        const label = match[1] ? (target === 'ru' ? 'Урон: ' : 'Damage: ') : '';
+        return `${label}${match[2]}${target === 'ru' ? 'к' : 'd'}${match[3]} ${translate(match[4], target)}`;
     };
 
     // A saved spell in the target Locale: each field is translated only when it equals the catalog text of that spell.

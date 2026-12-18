@@ -78,7 +78,7 @@ function localized(character, fn, fallback) {
     if (!index) { ensureTextIndex(); return fallback; }
     return keepsOriginalText(character) ? fallback : fn(index, getLocale());
 }
-const localizedItemName = (character, item) => localized(character, (ix, locale) => (item.itemId ? ix.item(item.itemId, item.name, locale) : item.name), item.name);
+const localizedItemName = (character, item) => localized(character, (ix, locale) => ix.item(item.itemId, item.name, locale), item.name);
 const localizedText = (character, text) => localized(character, (ix, locale) => ix.translate(text, locale), text);
 const localizedDetail = (character, text) => localized(character, (ix, locale) => ix.detail(text, locale), text);
 const localizedSource = (character, text) => localized(character, (ix, locale) => ix.source(text, locale), text);

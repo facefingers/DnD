@@ -130,6 +130,15 @@ describe('damage text and 2024 names', () => {
         expect(index.detail(t('creator.inventory.startingGear', {}, 'ru'), 'en')).toBe(t('creator.inventory.startingGear', {}, 'en'));
         expect(index.detail('Подарок деда', 'en')).toBe('Подарок деда');
     });
+    it('translates items saved without an id, and the older detail shapes', () => {
+        expect(index.item(undefined, 'Кинжал', 'en')).toBe('Dagger');
+        expect(index.item('', 'Dagger', 'ru')).toBe('Кинжал');
+        expect(index.item(undefined, 'Мой клинок', 'en')).toBe('Мой клинок');
+        expect(index.detail('Урон: 1к4 колющий', 'en')).toBe('Damage: 1d4 piercing');
+        expect(index.detail('Damage: 1d6 bludgeoning', 'ru')).toBe('Урон: 1к6 дробящий');
+        expect(index.detail(t('creator.inventory.weaponDetail', { detail: t('creator.inventory.startingGear', {}, 'ru') }, 'ru'), 'en'))
+            .toBe(t('creator.inventory.weaponDetail', { detail: t('creator.inventory.startingGear', {}, 'en') }, 'en'));
+    });
     it('translates 2024 species and background names, also inside sources', async () => {
         const [ru, en] = await Promise.all([loadCatalog('2024', 'ru'), loadCatalog('2024', 'en')]);
         const ruName = ru.rules.species.find(s => s.index === 'dwarf').name; const enName = en.rules.species.find(s => s.index === 'dwarf').name;
