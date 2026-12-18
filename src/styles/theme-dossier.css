@@ -436,7 +436,9 @@ html[data-theme="dossier"]:root {
 }
 @media (min-width: 681px) and (max-width: 1099px) {
     html[data-theme="dossier"]:root .header { grid-template-columns: auto minmax(0, 1fr) auto auto; }
-    html[data-theme="dossier"]:root #stats:not([hidden]) { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+    html[data-theme="dossier"]:root #stats:not([hidden]) { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+    html[data-theme="dossier"]:root body .abilities-table th:first-child, html[data-theme="dossier"]:root body .abilities-table td.row-label { width: 64px; }
+    html[data-theme="dossier"]:root body .abilities-table .modifier-row td:not(.row-label) { font-size: 26px !important; }
 }
 
 /* ---- pass 2 ---- */

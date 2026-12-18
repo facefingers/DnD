@@ -460,8 +460,10 @@ html[data-theme="terminal"] body .main-stat:first-child .main-stat-value :is(#hp
 html[data-theme="terminal"] body .main-stat .main-stat-value > span:not(.hp-max) { font-size: inherit !important; font-weight: inherit !important; }
 html[data-theme="terminal"] :is(.main-stats, .rest-bar)::before { line-height: 1.2; top: -11px; z-index: 3; }
 html[data-theme="terminal"] .abilities-table :is(td.save-proficient, td.save-proficient::after, td.save-proficient::before, .legend-dot, .table-legend *) { color: var(--a) !important; }
-html[data-theme="terminal"] .app > .secondary-stats { height: 160px; }
-html[data-theme="terminal"] .app > .rest-bar { top: 456px; margin-top: 444px; }
+@media (min-width: 1001px) {
+    html[data-theme="terminal"] .app > .secondary-stats { height: 160px; }
+    html[data-theme="terminal"] .app > .rest-bar { top: 456px; margin-top: 444px; }
+}
 html[data-theme="terminal"] body :is(.skill-badge, .component-badge, .combat-step-number, .tag, .badge, .item-badge, .spell-badge, .edition-tag, .equipped-badge) { font-size: 14px !important; }
 
 /* One colour only: category tints, grey handles and blue-grey text from the base sheet fold into amber. */
