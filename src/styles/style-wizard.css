@@ -540,3 +540,15 @@
 .choice-spell-list { max-height: 14rem; overflow-y: auto; margin: 0.4rem 0; }
 .choice-spell-row { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; }
 .choice-spell-row span { flex: 1; }
+
+/* My rules dialog (issue #53) */
+#custom-rules-modal .modal-body { max-height: 70vh; overflow-y: auto; }
+.custom-section { margin-bottom: 0.8rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.6rem; }
+.custom-section summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.custom-section summary h3 { margin: 0; font-size: 1.05rem; }
+.custom-list { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.custom-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; min-height: 44px; }
+.custom-form { display: flex; flex-direction: column; gap: 0.5rem; }
+.custom-field { display: flex; flex-direction: column; gap: 0.2rem; }
+.custom-abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.custom-skills { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); }

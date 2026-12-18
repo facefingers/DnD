@@ -13,8 +13,9 @@ import { storage } from '../storage/storage.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
 import { featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
-import { loadRuleSet } from '../data/catalog/ruleset.js';
+import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { levelUpPreview } from '../level-up/progression.js';
+import { isCustomId } from '../custom-rules/custom-rules.js';
 import { classLevels, isMulticlassed, multiclassCheck, multiclassPreview, storedSlots } from '../level-up/multiclass.js';
 import { previewHtml } from '../level-up/preview-view.js';
 import { loadClassFeatures, loadClassProgression, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
@@ -867,7 +868,7 @@ async function levelUp() {
 
     let current = buildFor(character.class);
     const choosable = hasPinnedContent() || !progression ? [character.class]
-        : [...Object.keys(levels), ...Object.keys(progression).filter(id => !levels[id])].filter(id => (levels[id] || 0) < 20);
+        : [...Object.keys(levels), ...Object.keys(progression).filter(id => !levels[id]), ...Object.keys(classData).filter(id => isCustomId(id) && !levels[id])].filter(id => (levels[id] || 0) < 20);
     openLevelUpDialog({
         character,
         ...viewOf(current),

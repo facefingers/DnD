@@ -94,3 +94,13 @@ Comparing it with the English one (generated from the SRD API) found real errors
 - Features and choices come from the advanced class's own level. Pending choices remember `classId` and `classLevel`; the choices dialog works on one class at a time, and only that class's spells count toward its cantrip and known limits (spells with no class belong to the first class).
 - Proficiency bonus follows the total level. Spell slots: one casting class uses its own table; two or more combine by caster level (full classes in full; Paladin and Ranger half, rounded down in 2014 and up in 2024) on the multiclass table. Warlock pact slots are added to the same pool: a simplification, since pact slots really come back on a short rest.
 - Not modelled: the proficiencies a new class grants, per-class hit dice (one pool for all), third-casters (Eldritch Knight, Arcane Trickster; set `spellcastingAbility` by hand), Extra Attack stacking rules.
+
+## Custom classes, species and feats
+
+`src/custom-rules/` (pure rules in `custom-rules.js`, the "My rules" dialog in `custom-rules-dialog.js`, opened from Settings). Entries are stored once for the whole app under the app key `customRules` (`{ classes, species, feats }`), ids start with `custom-`.
+
+- Feats: name, type (general, origin, fighting style, epic boon), minimum level, description. They join the RuleSet, so the ability score improvement and epic boon choices offer them, also in 2014 (no SRD feats there).
+- Species: size, speed, darkvision, ability bonuses (-2..+3), languages, traits ("Name: description" per line).
+- Classes: hit die, two saving throws, skills to choose and from which, spellcasting ability, proficiencies, subclass names. There is no level table, so level-up gives hit points only; add features by hand.
+- Two merge points: `mergeRuleSet` (RuleSet shape: the creation engine, receipt, level-up choices) and `applyToLegacyCatalogs` (the creator's `classData`, `races`, and the sheet's `classRules`, refreshed whenever the catalogs load or an entry changes). `buildRuleSet2014` skips entries marked `custom` in those legacy catalogs.
+- Known gaps: custom rules are not part of a Character export. A Character whose class or species is custom needs the same entries on the device that imports it. Custom classes do not take part in spell-choice rules.

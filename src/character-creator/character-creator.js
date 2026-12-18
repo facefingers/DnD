@@ -2,6 +2,7 @@ import { abilityShort, skillLabel, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
 import { characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
+import { customSkillOptions, isCustomId, loadCustomRules } from '../custom-rules/custom-rules.js';
 import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
@@ -41,14 +42,16 @@ function rules2024Species() {
     }]));
 }
 function getWizardBackgrounds() { return wizardEdition === '2024' ? rules2024Backgrounds() : backgrounds; }
-function getWizardRaces() { return wizardEdition === '2024' ? rules2024Species() : races; }
+function getWizardRaces() { return wizardEdition === '2024' ? { ...rules2024Species(), ...Object.fromEntries(Object.entries(races).filter(([id]) => isCustomId(id))) } : races; }
 function getWizardSkillOptions(classKey) {
+    if (isCustomId(classKey)) return customSkillOptions(loadCustomRules(), classKey);
     if (wizardEdition !== '2024') return CLASS_SKILL_OPTIONS[classKey] || [];
     const data = RULES_2024.classes.find(c => c.index === classKey);
     const choice = data?.proficiency_choices?.find(c => c.type === 'proficiencies' && /skill|навык/i.test(c.desc || ''));
     return choice?.from?.options?.map(o => (o.item?.index || o.index || '').replace(/^skill-/, '')).filter(Boolean) || CLASS_SKILL_OPTIONS[classKey] || [];
 }
 function getWizardSkillCount(classKey) {
+    if (isCustomId(classKey)) return classData[classKey]?.skillsCount ?? 2;
     if (wizardEdition !== '2024') return classData[classKey]?.skillsCount || 2;
     const data = RULES_2024.classes.find(c => c.index === classKey);
     return data?.proficiency_choices?.find(c => c.type === 'proficiencies' && /skill|навык/i.test(c.desc || ''))?.choose || 2;

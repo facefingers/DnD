@@ -11,6 +11,7 @@ import cards from './en/cards.js';
 import receipt from './en/receipt.js';
 import levelup from './en/levelup.js';
 import choices from './en/choices.js';
+import customRules from './en/custom-rules.js';
 
 export const en = {
     ...common,
@@ -26,4 +27,5 @@ export const en = {
     ...receipt,
     ...levelup,
     ...choices,
+    ...customRules,
 };

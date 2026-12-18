@@ -1,7 +1,7 @@
 // Fills the Character Creator's detail panels with cards: loads the rule data a card needs
 // (RuleSet, class features, spell details) and renders it with cards.js. Rendering is separate so
 // it can be tested; this file only fetches and writes into the DOM.
-import { loadRuleSet } from '../data/catalog/ruleset.js';
+import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { loadClassFeatures, loadSpellDetails } from '../data/catalog/reference.js';
 import { getLocale, t } from '../i18n/i18n.js';
 import { backgroundCardHtml, classCardHtml, speciesCardHtml, spellCardHtml } from './cards.js';

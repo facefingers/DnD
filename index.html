@@ -921,6 +921,19 @@
         </div>
 
         <!-- Модальное окно HP -->
+        <div id="custom-rules-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="customRules.title">Мои правила</h2>
+                    <button class="close-btn" onclick="closeCustomRulesDialog()" aria-label="Закрыть" data-i18n-aria-label="cards.close">×</button>
+                </div>
+                <div class="modal-body">
+                    <p class="detail-card-note" data-i18n="customRules.note"></p>
+                    <div id="custom-rules-body"></div>
+                </div>
+            </div>
+        </div>
+
         <div id="choices-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1088,6 +1101,9 @@
                         <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span data-i18n="settings.tab.notes">Заметки и черты</span></label>
                         <label class="settings-option"><input type="checkbox" data-setting-tab="journal" onchange="updateTabVisibility('journal', this.checked)"><span data-i18n="settings.tab.journal">Дневник</span></label>
                     </fieldset>
+                    <div class="settings-option">
+                        <button class="btn-cancel" type="button" onclick="openCustomRulesDialog()" data-i18n="customRules.open">Свои классы, черты и виды</button>
+                    </div>
                     <div class="settings-option">
                         <button class="btn-cancel" type="button" onclick="deleteLegacyStorage()" data-i18n="settings.legacy.button">Удалить старые ключи хранилища</button>
                     </div>
