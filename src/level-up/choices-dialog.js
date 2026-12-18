@@ -42,7 +42,7 @@ function asiSection(choice, index) {
 function subclassSection(choice, index) {
     const subclasses = subclassOptions(ctx.classFeatures);
     return `<section class="choice-section" data-index="${index}" data-type="subclass">
-        <h3>${escapeHtml(t('choices.subclass.title', { level: choice.level }))}</h3>
+        <h3>${escapeHtml(t('choices.subclass.title', { level: choice.classLevel ?? choice.level }))}</h3>
         <select class="form-input" data-role="subclass"><option value="">${escapeHtml(t('choices.later'))}</option>${options(subclasses.map(sub => [sub.index, sub.name]))}</select>
         <div class="choice-card" data-role="subclass-card"></div>
         <input type="text" class="form-input" data-role="custom-subclass" placeholder="${escapeHtml(t('choices.subclass.custom'))}">

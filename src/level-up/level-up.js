@@ -4,7 +4,7 @@
 import { MAX_LEVEL, hasTough, levelUpHp, parseHitDie, rollHitDie } from './hp.js';
 import { t } from '../i18n/i18n.js';
 
-let state = null; // { die, con, tough, level, hpMax, onApply, method, roll }
+let state = null; // { die, con, tough, level, hpMax, onApply, method, roll, classId, onSelectClass }
 
 const el = id => document.getElementById(id);
 
@@ -35,17 +35,41 @@ function render() {
     el('level-up-total').textContent = result ? t('levelUp.total', { gain: result.gain, from: hpMax, to: hpMax + result.gain }) : '';
 }
 
-// Opens the dialog. `ctx` = { character, die (number or "d8"), newHtml (the "new at this level" part), onApply({ gain, level }) }.
-function openLevelUpDialog({ character, die, newHtml = '', onApply }) {
+// Opens the dialog. `ctx` = { character, die (number or "d8"), newHtml (the "new at this level" part), onApply({ gain, level, classId }),
+// classes [{ id, name, isNew }] and classId (the class to advance; with several to choose from a selector shows),
+// onSelectClass(id) -> { die, newHtml, warning } (called when the player picks another class) }.
+function openLevelUpDialog({ character, die, newHtml = '', onApply, classes = [], classId = null, onSelectClass = null }) {
     const sides = parseHitDie(die) || 8;
     if (character.level >= MAX_LEVEL) { alert(t('levelUp.maxLevel')); return; }
-    state = { die: sides, con: character.con, tough: hasTough(character), level: character.level, hpMax: character.hpMax, onApply, method: 'average', roll: null };
+    state = { die: sides, con: character.con, tough: hasTough(character), level: character.level, hpMax: character.hpMax, onApply, method: 'average', roll: null, classId, onSelectClass };
+    renderClassSelector(classes, classId);
+    el('level-up-class-warning').textContent = '';
     el('level-up-method-average').checked = true;
     el('level-up-roll-input').value = '';
     el('level-up-new').innerHTML = newHtml;
     el('level-up-modal').querySelector('.modal-body').scrollTop = 0;
     render();
     el('level-up-modal').classList.add('active');
+}
+
+function renderClassSelector(classes, classId) {
+    const row = el('level-up-class-row');
+    row.hidden = classes.length < 2;
+    el('level-up-class').innerHTML = classes.map(c => `<option value="${c.id}"${c.id === classId ? ' selected' : ''}>${c.name}${c.isNew ? ' ' + t('levelUp.class.new') : ''}</option>`).join('');
+}
+
+// The player advances another class: its hit die, new features and a prerequisite warning replace the old ones.
+async function setLevelUpClass(classId) {
+    if (!state?.onSelectClass) return;
+    const result = await state.onSelectClass(classId);
+    if (!state) return;
+    state.classId = classId;
+    state.die = parseHitDie(result.die) || state.die;
+    state.roll = null;
+    el('level-up-roll-input').value = '';
+    el('level-up-new').innerHTML = result.newHtml || '';
+    el('level-up-class-warning').textContent = result.warning || '';
+    render();
 }
 
 function closeLevelUpDialog() {
@@ -79,9 +103,9 @@ function confirmLevelUp() {
     if (!state) return;
     const result = current();
     if (!result) return;
-    const { onApply, level } = state;
+    const { onApply, level, classId } = state;
     closeLevelUpDialog();
-    onApply({ gain: result.gain, level: level + 1 });
+    onApply({ gain: result.gain, level: level + 1, classId });
 }
 
-export { closeLevelUpDialog, confirmLevelUp, openLevelUpDialog, rollLevelUpDie, setLevelUpMethod, setLevelUpRoll };
+export { closeLevelUpDialog, confirmLevelUp, openLevelUpDialog, rollLevelUpDie, setLevelUpClass, setLevelUpMethod, setLevelUpRoll };

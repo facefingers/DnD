@@ -12,7 +12,7 @@ import { longRest, shortRest } from './rest/rest.js';
 import { rollSneakAttack } from './rolls/rolls.js';
 import { closeSettingsModal, deleteLegacyStorage, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility } from './settings/settings.js';
 import { applyChoices, closeChoicesDialog } from './level-up/choices-dialog.js';
-import { closeLevelUpDialog, confirmLevelUp, rollLevelUpDie, setLevelUpMethod, setLevelUpRoll } from './level-up/level-up.js';
+import { closeLevelUpDialog, confirmLevelUp, rollLevelUpDie, setLevelUpClass, setLevelUpMethod, setLevelUpRoll } from './level-up/level-up.js';
 import { addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, toggleSkillsFilter } from './sheet/sheet.js';
 import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './spells/custom-content.js';
 import { rollSpell } from './spells/spells.js';
@@ -59,6 +59,7 @@ Object.assign(window, {
   healHP,
   levelUp,
   closeLevelUpDialog,
+  setLevelUpClass,
   applyChoices,
   closeChoicesDialog,
   confirmLevelUp,
