@@ -29,7 +29,7 @@ export default {
     'creator.mode.random': '<strong>Random</strong> — 4d6, drop the lowest die',
     'creator.points.remaining': 'Points remaining:',
     'creator.random.byClass': 'Assign the best values for the class',
-    'creator.random.reroll': '🎲 Reroll',
+    'creator.random.reroll': 'Reroll',
     'creator.ability.str': 'Strength (STR):',
     'creator.ability.dex': 'Dexterity (DEX):',
     'creator.ability.con': 'Constitution (CON):',

@@ -61,7 +61,7 @@ body.dark-theme {
     background: var(--color-card);
     border: none;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
     font-family: var(--font-main);
     font-size: 0.875rem;
     font-weight: 500;
@@ -102,7 +102,7 @@ body.dark-theme {
     border: 1px solid var(--color-border);
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
     align-items: start;
 }
 
@@ -372,7 +372,7 @@ body.dark-theme .event-card {
     font-size: 1.25rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -393,7 +393,7 @@ body.dark-theme .event-card {
     border: 1px solid var(--color-border);
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
     min-width: 80px;
 }
 
@@ -408,7 +408,7 @@ body.dark-theme .event-card {
 
 .money-compact-label {
     font-size: 0.6875rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -416,7 +416,7 @@ body.dark-theme .event-card {
 
 .money-compact-value {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-text);
     margin-left: auto;
 }
@@ -439,7 +439,7 @@ body.dark-theme .event-card {
 
 .money-modal-label {
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -448,7 +448,7 @@ body.dark-theme .event-card {
 
 .money-modal-current {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-text);
     min-width: 50px;
     text-align: right;
@@ -464,7 +464,7 @@ body.dark-theme .event-card {
     font-size: 1.125rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
 }
 
 .money-modal-btn:hover {

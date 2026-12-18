@@ -85,7 +85,7 @@ function renderEvents() {
                 <div class="event-header">
                     <div class="event-info">
                         <h4 class="event-name">${typeof escHtml === 'function' ? escHtml(event.name) : event.name}</h4>
-                        ${event.location ? `<span class="event-location">📍 ${typeof escHtml === 'function' ? escHtml(event.location) : event.location}</span>` : ''}
+                        ${event.location ? `<span class="event-location">${typeof escHtml === 'function' ? escHtml(event.location) : event.location}</span>` : ''}
                     </div>
                     <div class="event-controls">
                         <span class="event-countdown">${statusText}</span>

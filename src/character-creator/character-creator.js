@@ -386,7 +386,7 @@ function renderClassCards() {
             <div class="class-hit-die">${classInfo.hitDie}</div>
             <div class="class-description">${classInfo.description}</div>
             <div class="class-stat">
-                <span class="class-stat-icon">⭐</span>
+                <span class="class-stat-icon"></span>
                 <span class="class-stat-label">${t('creator.classes.primaryStat')}</span>
             </div>
             <div class="class-stat-value">${classInfo.primaryStat}</div>

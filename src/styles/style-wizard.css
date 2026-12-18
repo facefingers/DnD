@@ -34,9 +34,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.875rem;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 .wizard-step-circle.active {
@@ -108,7 +108,7 @@
 
 .wizard-step-title {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-text);
     margin: 0 0 0.5rem 0;
 }
@@ -133,7 +133,7 @@
 
 .point-buy-info strong {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 /* Выбор радио-опций */
@@ -152,7 +152,7 @@
     border: 2px solid var(--color-border);
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .radio-option:hover {
@@ -204,7 +204,7 @@
 .summary-value {
     font-size: 0.9375rem;
     color: var(--color-text);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 /* Навигация мастера */
@@ -262,7 +262,7 @@
     border: 2px solid var(--color-border);
     border-radius: 12px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
     text-align: center;
 }
 
@@ -283,7 +283,7 @@
 
 .class-name {
     font-size: 1.125rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-text);
     margin-bottom: 0.25rem;
 }
@@ -301,7 +301,7 @@
     padding: 0.25rem 0.625rem;
     border-radius: 6px;
     font-size: 0.875rem;
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 0.75rem;
 }
 

@@ -918,7 +918,7 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
     updateAllCalculations();
     import('../learned-abilities/learned-abilities.js').then(module => module.renderLearnedAbilities());
     import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
-    showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level }), note);
+    showRollResult('', t('sheet.hp.levelUpResultTitle', { level }), note);
     if (character.pendingChoices?.length) openPendingChoices();
 }
 
@@ -980,7 +980,7 @@ async function applyChoicesResult(result, edition, locale, classId, shown) {
     saveCharacters();
     updateAllCalculations();
     import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
-    showRollResult('✔', t('choices.title'), t('choices.applied'));
+    showRollResult('', t('choices.title'), t('choices.applied'));
 }
 
 
