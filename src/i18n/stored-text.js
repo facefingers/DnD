@@ -17,12 +17,18 @@ function buildTextIndex(sources) {
     const locales = Object.keys(sources);
     const groups = []; // [{ [locale]: text }]
     const byText = new Map(); // text -> group (first one wins)
+    // Older versions saved the same text with other line breaks or spacing, so a second lookup ignores whitespace.
+    const squash = text => text.replace(/\s+/g, ' ').trim();
+    const bySquashed = new Map();
 
     function add(key, textsByLocale) {
         if (!locales.every(locale => typeof textsByLocale[locale] === 'string' && textsByLocale[locale])) return;
         const group = { ...textsByLocale };
         groups.push(group);
-        for (const text of Object.values(textsByLocale)) if (!byText.has(text)) byText.set(text, group);
+        for (const text of Object.values(textsByLocale)) {
+            if (!byText.has(text)) byText.set(text, group);
+            if (!bySquashed.has(squash(text))) bySquashed.set(squash(text), group);
+        }
     }
     const each = (pick, fn) => {
         const first = sources[locales[0]];
@@ -84,7 +90,7 @@ function buildTextIndex(sources) {
     }
 
     const translate = (text, target) => {
-        const group = typeof text === 'string' ? byText.get(text) : null;
+        const group = typeof text === 'string' ? byText.get(text) || bySquashed.get(squash(text)) : null;
         return group && group[target] ? group[target] : text;
     };
 

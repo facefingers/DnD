@@ -105,6 +105,15 @@ describe('2024 background feats', () => {
             expect(index.translate(other.description, 'ru')).toBe(feat.description);
         }
     });
+    it('text saved with other line breaks or spacing (older versions) still translates', async () => {
+        const [ru, en] = await Promise.all([loadCatalog('2024', 'ru'), loadCatalog('2024', 'en')]);
+        const feat = ru.rules.feats.find(entry => entry.index === 'magic-initiate');
+        const other = en.rules.feats.find(entry => entry.index === 'magic-initiate');
+        expect(feat.description).toContain('\n');
+        expect(index.translate(feat.description.replace(/\n/g, ' '), 'en')).toBe(other.description);
+        expect(index.translate(`  ${feat.description.replace(/\n/g, '\n\n')}`, 'en')).toBe(other.description);
+        expect(index.translate('Вы получаете. Свой текст.', 'en')).toBe('Вы получаете. Свой текст.');
+    });
     it('the Sage example: Magic Initiate', async () => {
         const ru = (await loadCatalog('2024', 'ru')).rules.feats.find(feat => feat.index === 'magic-initiate');
         expect(index.translate(ru.name, 'en')).toBe('Magic Initiate');
