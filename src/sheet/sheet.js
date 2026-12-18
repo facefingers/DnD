@@ -1,7 +1,7 @@
 import { applyPinnedVisibility } from '../characters/pinned-content.js';
 import { activeCharacterId, character, characters, saveCharacters } from '../characters/characters.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
-import { classData, classRules } from '../data/catalog/active-catalogs.js';
+import { SPELLS_CATALOG, classData, classRules } from '../data/catalog/active-catalogs.js';
 import { rules2024Species } from '../character-creator/character-creator.js';
 import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
@@ -11,9 +11,12 @@ import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { storage } from '../storage/storage.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
+import { openChoicesDialog } from '../level-up/choices-dialog.js';
+import { featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
+import { loadRuleSet } from '../data/catalog/ruleset.js';
 import { levelUpPreview, slotsForLevel } from '../level-up/progression.js';
 import { previewHtml } from '../level-up/preview-view.js';
-import { loadClassProgression, loadFeatureText } from '../data/catalog/reference.js';
+import { loadClassFeatures, loadClassProgression, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 
 // Навыки (отсортированы по алфавиту)
@@ -835,6 +838,8 @@ function changeHitDice(delta) {
 
 // Level Up: the dialog (src/level-up) shows what is new and picks the hit points; this applies them.
 async function levelUp() {
+    // Choices still owed from an earlier level-up come first.
+    if (character.pendingChoices?.length) { openPendingChoices(); return; }
     const edition = character.edition || '2014';
     const level = character.level + 1;
     let preview = null;
@@ -891,6 +896,60 @@ async function applyLevelUp({ gain, level, preview, edition }) {
     import('../learned-abilities/learned-abilities.js').then(module => module.renderLearnedAbilities());
     import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
     showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level }), note);
+    if (character.pendingChoices?.length) openPendingChoices();
+}
+
+// The choices dialog for character.pendingChoices (subclass, ability score improvement or feat, epic boon, spells).
+async function openPendingChoices() {
+    const edition = character.edition || '2014';
+    const locale = getLocale();
+    const [ruleSet, features, progression] = await Promise.all([loadRuleSet(edition, locale), loadClassFeatures(edition, locale), loadClassProgression(edition)]);
+    const level = character.level;
+    const spellRules = getSpellRules({ edition, classId: character.class, level, abilityScores: character, row: progression[character.class]?.[level - 1] });
+    openChoicesDialog({
+        character, edition, level, ruleSet, spellRules,
+        pending: character.pendingChoices,
+        classFeatures: features.data[character.class],
+        textLocale: features.locale,
+        classSpells: SPELLS_CATALOG[edition]?.[character.class] || [],
+        chosenSpells: (JSON.parse(storage.getItem(`${activeCharacterId}-spells`)) || []).map(spell => ({ name: spell.name, level: spell.level })),
+        onApply: result => applyChoicesResult(result, edition, locale)
+    });
+}
+
+async function applyChoicesResult(result, edition, locale) {
+    if (result.scores) Object.assign(character, result.scores);
+    for (const feat of result.feats) {
+        character.feats = [...(character.feats || []), feat];
+        // Tough is retroactive: 2 hit points for every level already taken.
+        const bonus = featHitPoints(feat.id, character.level);
+        if (bonus) {
+            character.hpMax += bonus;
+            storage.setItem(`${activeCharacterId}-hp`, (parseInt(storage.getItem(`${activeCharacterId}-hp`)) || 0) + bonus);
+        }
+    }
+    if (result.subclass) character.subclass = result.subclass;
+    if (result.spells.length) {
+        const details = (await loadSpellDetails(edition, locale)).data;
+        const list = JSON.parse(storage.getItem(`${activeCharacterId}-spells`)) || [];
+        result.spells.forEach((spell, i) => {
+            const detail = spell.index ? details[spell.index] : null;
+            list.push({
+                id: Date.now() + i, name: spell.name, level: spell.level,
+                time: detail?.castingTime || '', range: detail?.range || '', duration: detail?.duration || '',
+                components: detail?.components || [], material: detail?.material || '', roll: '',
+                description: detail ? [...detail.description, ...detail.higherLevel].join('\n') : ''
+            });
+        });
+        storage.setItem(`${activeCharacterId}-spells`, JSON.stringify(list));
+    }
+    character.pendingChoices = (character.pendingChoices || []).filter((_, index) => !result.resolved.includes(index));
+    const index = characters.findIndex(c => c.id === activeCharacterId);
+    if (index !== -1) characters[index] = { ...character };
+    saveCharacters();
+    updateAllCalculations();
+    import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
+    showRollResult('✔', t('choices.title'), t('choices.applied'));
 }
 
 

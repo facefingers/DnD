@@ -1,0 +1,26 @@
+// choices strings for the ru Locale. Keys are 'choices.<name>'.
+export default {
+    "choices.title": "Выборы при повышении уровня",
+    "choices.later": "Решить позже",
+    "choices.apply": "Применить",
+    "choices.asi.title": "Повышение характеристик (уровень {level})",
+    "choices.asi.two": "+1 к двум характеристикам",
+    "choices.asi.one": "+2 к одной характеристике",
+    "choices.asi.feat": "Взять черту",
+    "choices.asi.noFeats": "В SRD этой редакции нет черт — введите свою.",
+    "choices.asi.customFeat": "Своя черта (название)",
+    "choices.asi.differ": "Выберите две разные характеристики.",
+    "choices.subclass.title": "Подкласс (уровень {level})",
+    "choices.subclass.custom": "Свой подкласс (название)",
+    "choices.boon.title": "Эпический дар",
+    "choices.boon.custom": "Свой дар (название)",
+    "choices.spells.title": "Заклинания",
+    "choices.spells.cantrips": "Заговоры: {have} из {max}",
+    "choices.spells.known": "Известные: {have} из {max}",
+    "choices.spells.prepared": "Подготовленные: {have} из {max}",
+    "choices.spells.spellbook": "Книга заклинаний: {have} из {max}",
+    "choices.spells.maxLevel": "до {level}-го уровня",
+    "choices.spells.custom": "Другие заклинания, по одному на строку (например «2: Название»)",
+    "choices.spells.none": "Для этого класса нет заклинаний.",
+    "choices.applied": "Выбор сохранён."
+};

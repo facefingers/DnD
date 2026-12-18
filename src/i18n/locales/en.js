@@ -10,6 +10,7 @@ import characters from './en/characters.js';
 import cards from './en/cards.js';
 import receipt from './en/receipt.js';
 import levelup from './en/levelup.js';
+import choices from './en/choices.js';
 
 export const en = {
     ...common,
@@ -24,4 +25,5 @@ export const en = {
     ...cards,
     ...receipt,
     ...levelup,
+    ...choices,
 };

@@ -33,5 +33,6 @@ export default {
     "levelUp.choice.epic-boon": "an epic boon",
     "levelUp.pending": "To choose: {choices}",
     "levelUp.skippedPinned": "This Character keeps features and slots by hand, so they were not added automatically.",
-    "levelUp.source": "{name} class, level {level}"
+    "levelUp.source": "{name} class, level {level}",
+    "levelUp.choice.spells": "spells"
 };

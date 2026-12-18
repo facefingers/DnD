@@ -527,3 +527,16 @@
 .level-up-new .detail-card { margin-bottom: 0.6rem; }
 .level-up-facts { margin: 0.3rem 0; padding-left: 1.2rem; }
 .level-up-choices-title { margin: 0.6rem 0 0; font-weight: 600; }
+
+/* Level-up choices dialog (issue #41) */
+#choices-modal .modal-body { max-height: 65vh; overflow-y: auto; }
+.choice-section { margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+.choice-section h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.choice-section .radio-option { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.choice-row { display: flex; flex-direction: column; gap: 0.5rem; margin: 0 0 0.5rem 1.6rem; }
+.choice-row[hidden] { display: none; }
+.choice-card { margin-top: 0.5rem; }
+.choice-counter { margin: 0 0 0.4rem; font-weight: 600; }
+.choice-spell-list { max-height: 14rem; overflow-y: auto; margin: 0.4rem 0; }
+.choice-spell-row { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; }
+.choice-spell-row span { flex: 1; }

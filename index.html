@@ -921,6 +921,20 @@
         </div>
 
         <!-- Модальное окно HP -->
+        <div id="choices-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="choices.title">Выборы при повышении уровня</h2>
+                    <button class="close-btn" onclick="closeChoicesDialog()" aria-label="Закрыть" data-i18n-aria-label="cards.close">×</button>
+                </div>
+                <div class="modal-body choices-body"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeChoicesDialog()" data-i18n="choices.later">Решить позже</button>
+                    <button type="button" class="btn-save" onclick="applyChoices()" data-i18n="choices.apply">Применить</button>
+                </div>
+            </div>
+        </div>
+
         <div id="level-up-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">

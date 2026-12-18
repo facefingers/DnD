@@ -6,6 +6,7 @@
 //           slots { from[9], to[9], changed }, cantrips { from, to }, spells { known|prepared: { from, to } },
 //           newSpellLevel|null, choices [{ type: 'subclass'|'asi'|'epic-boon' }] }
 //
+// choices: 'subclass', 'asi', 'epic-boon' and 'spells' (new cantrips or spells to pick).
 // A feature `kind` is 'feature' (a normal one), 'subclass' (the choice of a subclass), 'subclassFeature'
 // (a placeholder that the chosen subclass fills in, e.g. "Primal Path Feature"), 'asi' or 'epic-boon'.
 // Subclass features themselves are not in the data, so a level only says that one is due.
@@ -64,6 +65,13 @@ function levelUpPreview({ edition, classId, level, progression, featureText }) {
     if (features.some(f => f.kind === 'subclass')) choices.push({ type: 'subclass' });
     if (features.some(f => f.kind === 'asi')) choices.push({ type: 'asi' });
     if (features.some(f => f.kind === 'epic-boon')) choices.push({ type: 'epic-boon' });
+    // Spells to learn or prepare: new cantrips, a bigger known/prepared list (2014 prepared casters choose daily, so only
+    // the table's own numbers count), a bigger spellbook, or the first slots of a half-caster.
+    if (row.spellcasting) {
+        const prev = before?.spellcasting;
+        const up = field => (row.spellcasting[field] ?? 0) > (prev?.[field] ?? 0);
+        if (classId === 'wizard' || up('cantrips') || up('known') || up('prepared') || newMax > maxSpellLevel(slotsBefore)) choices.push({ type: 'spells' });
+    }
 
     return {
         level,
