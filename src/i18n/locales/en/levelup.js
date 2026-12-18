@@ -1,5 +1,9 @@
 // levelUp strings for the en Locale. Keys are 'levelUp.<name>'.
 export default {
+    "levelUp.class.label": "Class to advance",
+    "levelUp.class.new": "(new class)",
+    "levelUp.class.missing": "Multiclass requirements not met: {list}. You may continue if you decide so.",
+    "levelUp.class.ability": "{class}: {ability} 13+",
     "levelUp.title": "Level up to {level}",
     "levelUp.hitDie": "Hit die: d{die}",
     "levelUp.average": "Average: {value}",

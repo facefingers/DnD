@@ -1,5 +1,9 @@
 // levelUp strings for the ru Locale. Keys are 'levelUp.<name>'.
 export default {
+    "levelUp.class.label": "Класс для повышения",
+    "levelUp.class.new": "(новый класс)",
+    "levelUp.class.missing": "Не хватает требований мультикласса: {list}. Можно продолжить по своему решению.",
+    "levelUp.class.ability": "{class}: {ability} 13+",
     "levelUp.title": "Повышение до уровня {level}",
     "levelUp.hitDie": "Кость хитов: d{die}",
     "levelUp.average": "Среднее значение: {value}",

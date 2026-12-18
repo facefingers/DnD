@@ -20,7 +20,9 @@ function getSpellcastingAbility() {
     if (pinned?.spellcastingAbility) return pinned.spellcastingAbility;
     // A Character can name its own ability: a subclass that casts (Arcane Trickster, Eldritch Knight) on a class that does not.
     if (character.spellcastingAbility) return character.spellcastingAbility;
-    return CLASS_SPELLCASTING_ABILITY[character.class] || null;
+    // The first class the Character has that casts (a multiclassed Character may cast only with its second class).
+    const owned = character.classLevels ? Object.keys(character.classLevels) : [character.class];
+    return CLASS_SPELLCASTING_ABILITY[owned.find(id => CLASS_SPELLCASTING_ABILITY[id])] || null;
 }
 
 

@@ -14,7 +14,8 @@ import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
 import { featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
 import { loadRuleSet } from '../data/catalog/ruleset.js';
-import { levelUpPreview, slotsForLevel } from '../level-up/progression.js';
+import { levelUpPreview } from '../level-up/progression.js';
+import { classLevels, isMulticlassed, multiclassCheck, multiclassPreview, storedSlots } from '../level-up/multiclass.js';
 import { previewHtml } from '../level-up/preview-view.js';
 import { loadClassFeatures, loadClassProgression, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
@@ -842,25 +843,47 @@ async function levelUp() {
     if (character.pendingChoices?.length) { openPendingChoices(); return; }
     const edition = character.edition || '2014';
     const level = character.level + 1;
-    let preview = null;
-    let textLocale = getLocale();
+    const levels = classLevels(character);
+    let progression = null;
+    let text = { data: {}, locale: getLocale() };
     try {
-        const [progression, text] = await Promise.all([loadClassProgression(edition), loadFeatureText(edition, getLocale())]);
-        textLocale = text.locale;
-        if (progression[character.class]) preview = levelUpPreview({ edition, classId: character.class, level, progression, featureText: text.data });
+        [progression, text] = await Promise.all([loadClassProgression(edition), loadFeatureText(edition, getLocale())]);
     } catch (error) { console.error(error); }
+
+    // What advancing `classId` gives: its preview (adjusted when several classes share slots and proficiency), hit die, warning.
+    const buildFor = classId => {
+        const classLevel = (levels[classId] || 0) + 1;
+        const after = { ...levels, [classId]: classLevel };
+        let preview = null;
+        if (progression?.[classId] && classLevel <= 20) {
+            preview = levelUpPreview({ edition, classId, level: classLevel, progression, featureText: text.data });
+            if (Object.keys(after).length > 1) preview = multiclassPreview(preview, { edition, levelsBefore: levels, levelsAfter: after, progression });
+        }
+        const check = multiclassCheck(character, classId);
+        const list = check.missing.map(m => t('levelUp.class.ability', { class: classData[m.classId]?.name || m.classId, ability: t(`creator.abilityName.${m.ability.split('/')[0]}`) })).join(', ');
+        return { classId, classLevel, preview, die: classRules[classId]?.hitDie, warning: check.ok ? '' : t('levelUp.class.missing', { list }) };
+    };
+    const viewOf = built => ({ die: built.die, warning: built.warning, newHtml: built.preview ? previewHtml(built.preview, { locale: getLocale(), textLocale: text.locale }) : '' });
+
+    let current = buildFor(character.class);
+    const choosable = hasPinnedContent() || !progression ? [character.class]
+        : [...Object.keys(levels), ...Object.keys(progression).filter(id => !levels[id])].filter(id => (levels[id] || 0) < 20);
     openLevelUpDialog({
         character,
-        die: classRules[character.class]?.hitDie,
-        newHtml: preview ? previewHtml(preview, { locale: getLocale(), textLocale }) : '',
-        onApply: result => applyLevelUp({ ...result, preview, edition })
+        ...viewOf(current),
+        classId: character.class,
+        classes: choosable.map(id => ({ id, name: classData[id]?.name || id, isNew: !levels[id] })),
+        onSelectClass: id => { current = buildFor(id); return viewOf(current); },
+        onApply: result => applyLevelUp({ ...result, classId: current.classId, classLevel: current.classLevel, preview: current.preview, edition })
     });
 }
 
 const FEATURE_KINDS_FROM_CHOICES = new Set(['asi', 'epic-boon', 'subclass', 'subclassFeature']);
 
-async function applyLevelUp({ gain, level, preview, edition }) {
+async function applyLevelUp({ gain, level, classId = character.class, classLevel = level, preview, edition }) {
+    const classesNow = { ...classLevels(character), [classId]: classLevel }; // before the total level changes
     character.level = level;
+    if (Object.keys(classesNow).length > 1) character.classLevels = classesNow;
     character.hpMax += gain;
     const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || 0;
     storage.setItem(`${activeCharacterId}-hp`, currentHP + gain);
@@ -872,7 +895,7 @@ async function applyLevelUp({ gain, level, preview, edition }) {
     if (preview && !hasPinnedContent()) {
         const abilitiesKey = `${activeCharacterId}-learned-abilities`;
         const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
-        const source = t('levelUp.source', { name: classData[character.class]?.name || character.class, level });
+        const source = t('levelUp.source', { name: classData[classId]?.name || classId, level: classLevel });
         for (const feature of preview.features) {
             if (FEATURE_KINDS_FROM_CHOICES.has(feature.kind) || abilities.some(a => a.name === feature.name)) continue;
             abilities.push({ id: Date.now() + Math.random(), name: feature.name, description: feature.description.join('\n'), source, maxUses: 0, currentUses: 0, recharge: 'passive' });
@@ -880,11 +903,10 @@ async function applyLevelUp({ gain, level, preview, edition }) {
         storage.setItem(abilitiesKey, JSON.stringify(abilities));
         if (preview.slots.changed) {
             const existing = JSON.parse(storage.getItem(`${activeCharacterId}-custom-slots`)) || {};
-            const progression = await loadClassProgression(edition);
-            storage.setItem(`${activeCharacterId}-custom-slots`, JSON.stringify(slotsForLevel(progression, character.class, level, existing)));
+            storage.setItem(`${activeCharacterId}-custom-slots`, JSON.stringify(storedSlots(preview.slots.to, existing)));
         }
         if (preview.choices.length) {
-            character.pendingChoices = [...(character.pendingChoices || []), ...preview.choices.map(choice => ({ ...choice, level }))];
+            character.pendingChoices = [...(character.pendingChoices || []), ...preview.choices.map(choice => ({ ...choice, level, classId, classLevel }))];
             note += ' ' + t('levelUp.pending', { choices: preview.choices.map(choice => t(`levelUp.choice.${choice.type}`)).join(', ') });
         }
     }
@@ -904,20 +926,24 @@ async function openPendingChoices() {
     const edition = character.edition || '2014';
     const locale = getLocale();
     const [ruleSet, features, progression] = await Promise.all([loadRuleSet(edition, locale), loadClassFeatures(edition, locale), loadClassProgression(edition)]);
-    const level = character.level;
-    const spellRules = getSpellRules({ edition, classId: character.class, level, abilityScores: character, row: progression[character.class]?.[level - 1] });
+    // One class at a time: the first pending choice names the class, the others wait.
+    const classId = character.pendingChoices[0].classId || character.class;
+    const shown = character.pendingChoices.filter(choice => (choice.classId || character.class) === classId);
+    const level = shown[0].classLevel ?? character.level;
+    const spellRules = getSpellRules({ edition, classId, level, abilityScores: character, row: progression[classId]?.[level - 1] });
     openChoicesDialog({
         character, edition, level, ruleSet, spellRules,
-        pending: character.pendingChoices,
-        classFeatures: features.data[character.class],
+        pending: shown,
+        classFeatures: features.data[classId],
         textLocale: features.locale,
-        classSpells: SPELLS_CATALOG[edition]?.[character.class] || [],
-        chosenSpells: (JSON.parse(storage.getItem(`${activeCharacterId}-spells`)) || []).map(spell => ({ name: spell.name, level: spell.level })),
-        onApply: result => applyChoicesResult(result, edition, locale)
+        classSpells: SPELLS_CATALOG[edition]?.[classId] || [],
+        // Only this class's spells count toward its limits (spells without a class belong to the first class).
+        chosenSpells: (JSON.parse(storage.getItem(`${activeCharacterId}-spells`)) || []).filter(spell => (spell.classId || character.class) === classId).map(spell => ({ name: spell.name, level: spell.level })),
+        onApply: result => applyChoicesResult(result, edition, locale, classId, shown)
     });
 }
 
-async function applyChoicesResult(result, edition, locale) {
+async function applyChoicesResult(result, edition, locale, classId, shown) {
     if (result.scores) Object.assign(character, result.scores);
     for (const feat of result.feats) {
         character.feats = [...(character.feats || []), feat];
@@ -928,14 +954,17 @@ async function applyChoicesResult(result, edition, locale) {
             storage.setItem(`${activeCharacterId}-hp`, (parseInt(storage.getItem(`${activeCharacterId}-hp`)) || 0) + bonus);
         }
     }
-    if (result.subclass) character.subclass = result.subclass;
+    if (result.subclass) {
+        if (classId === character.class) character.subclass = result.subclass;
+        else character.subclasses = { ...(character.subclasses || {}), [classId]: result.subclass };
+    }
     if (result.spells.length) {
         const details = (await loadSpellDetails(edition, locale)).data;
         const list = JSON.parse(storage.getItem(`${activeCharacterId}-spells`)) || [];
         result.spells.forEach((spell, i) => {
             const detail = spell.index ? details[spell.index] : null;
             list.push({
-                id: Date.now() + i, name: spell.name, level: spell.level,
+                id: Date.now() + i, name: spell.name, level: spell.level, classId,
                 time: detail?.castingTime || '', range: detail?.range || '', duration: detail?.duration || '',
                 components: detail?.components || [], material: detail?.material || '', roll: '',
                 description: detail ? [...detail.description, ...detail.higherLevel].join('\n') : ''
@@ -943,7 +972,8 @@ async function applyChoicesResult(result, edition, locale) {
         });
         storage.setItem(`${activeCharacterId}-spells`, JSON.stringify(list));
     }
-    character.pendingChoices = (character.pendingChoices || []).filter((_, index) => !result.resolved.includes(index));
+    const done = new Set(result.resolved.map(index => shown[index]));
+    character.pendingChoices = (character.pendingChoices || []).filter(choice => !done.has(choice));
     const index = characters.findIndex(c => c.id === activeCharacterId);
     if (index !== -1) characters[index] = { ...character };
     saveCharacters();

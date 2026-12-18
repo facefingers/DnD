@@ -942,6 +942,11 @@
                     <button class="close-btn" onclick="closeLevelUpDialog()" aria-label="Закрыть" data-i18n-aria-label="cards.close">×</button>
                 </div>
                 <div class="modal-body level-up-body">
+                    <div id="level-up-class-row" class="level-up-class" hidden>
+                        <label for="level-up-class" data-i18n="levelUp.class.label">Класс для повышения</label>
+                        <select id="level-up-class" class="form-input" onchange="setLevelUpClass(this.value)"></select>
+                        <p id="level-up-class-warning" class="detail-card-note" aria-live="polite"></p>
+                    </div>
                     <p id="level-up-die" class="level-up-die"></p>
                     <label class="radio-option"><input type="radio" name="level-up-method" id="level-up-method-average" value="average" checked onchange="setLevelUpMethod('average')"><span id="level-up-average-label"></span></label>
                     <label class="radio-option"><input type="radio" name="level-up-method" value="rolled" onchange="setLevelUpMethod('rolled')"><span data-i18n="levelUp.rolled">Бросок кости</span></label>
