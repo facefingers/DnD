@@ -1,0 +1,66 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadFeatureText, loadEquipment } from '../data/catalog/reference.js';
+import { loadCatalog } from '../data/catalog/catalog.js';
+import { ensureTextIndex, keepsOriginalText } from './stored-text-loader.js';
+import { t } from './i18n.js';
+
+let index;
+beforeAll(async () => { index = await ensureTextIndex(); }, 60000);
+
+describe('equipment names', () => {
+    it('translates a catalog name both ways, whichever language it was saved in', async () => {
+        const [ru, en] = await Promise.all([loadEquipment('2014', 'ru'), loadEquipment('2014', 'en')]);
+        const nameOf = (set, id) => set.data.find(item => item.index === id).name;
+        expect(nameOf(ru, 'dagger')).not.toBe(nameOf(en, 'dagger'));
+        expect(index.item('dagger', nameOf(ru, 'dagger'), 'en')).toBe(nameOf(en, 'dagger'));
+        expect(index.item('dagger', nameOf(en, 'dagger'), 'ru')).toBe(nameOf(ru, 'dagger'));
+    });
+    it('leaves a name the player typed, and an unknown item, alone', () => {
+        expect(index.item('dagger', 'Мой фамильный кинжал', 'en')).toBe('Мой фамильный кинжал');
+        expect(index.item('no-such-item', 'Кинжал', 'en')).toBe('Кинжал');
+    });
+});
+
+describe('ability names and descriptions', () => {
+    it('translates class features by their saved text, name and description separately', async () => {
+        const [ru, en] = await Promise.all([loadFeatureText('2014', 'ru'), loadFeatureText('2014', 'en')]);
+        const id = Object.keys(en.data).find(key => ru.data[key] && ru.data[key].name !== en.data[key].name && ru.data[key].description.length);
+        expect(index.translate(ru.data[id].name, 'en')).toBe(en.data[id].name);
+        expect(index.translate(ru.data[id].description.join('\n'), 'en')).toBe(en.data[id].description.join('\n'));
+        expect(index.translate(en.data[id].name, 'ru')).toBe(ru.data[id].name);
+    });
+    it('translates race and background features', async () => {
+        const [ru, en] = await Promise.all([loadCatalog('2014', 'ru'), loadCatalog('2014', 'en')]);
+        const raceId = Object.keys(ru.races).find(id => ru.races[id].features.length && ru.races[id].features[0].name !== en.races[id].features[0].name);
+        expect(index.translate(ru.races[raceId].features[0].name, 'en')).toBe(en.races[raceId].features[0].name);
+        const bgId = Object.keys(ru.backgrounds).find(id => ru.backgrounds[id].feature && ru.backgrounds[id].feature.name !== en.backgrounds[id].feature.name);
+        expect(index.translate(ru.backgrounds[bgId].feature.description, 'en')).toBe(en.backgrounds[bgId].feature.description);
+    });
+    it('keeps text the player edited', () => {
+        expect(index.translate('Моё собственное умение', 'en')).toBe('Моё собственное умение');
+        expect(index.translate('', 'en')).toBe('');
+    });
+});
+
+describe('sources', () => {
+    it('rebuilds the saved template in the target language with the name translated', async () => {
+        const [ru, en] = await Promise.all([loadCatalog('2014', 'ru'), loadCatalog('2014', 'en')]);
+        const rogueRu = ru.classes.rogue.name; const rogueEn = en.classes.rogue.name;
+        expect(index.source(t('levelUp.source', { name: rogueRu, level: 3 }, 'ru'), 'en')).toBe(t('levelUp.source', { name: rogueEn, level: 3 }, 'en'));
+        expect(index.source(t('levelUp.source', { name: rogueEn, level: 12 }, 'en'), 'ru')).toBe(t('levelUp.source', { name: rogueRu, level: 12 }, 'ru'));
+        const elfRu = ru.races.elf.name; const elfEn = en.races.elf.name;
+        expect(index.source(t('creator.ability.sourceRace', { name: elfRu }, 'ru'), 'en')).toBe(t('creator.ability.sourceRace', { name: elfEn }, 'en'));
+    });
+    it('leaves a source it does not know', () => {
+        expect(index.source('Подарок мастера', 'en')).toBe('Подарок мастера');
+    });
+});
+
+describe('Characters that keep their own text', () => {
+    it('the seed Rix and his copy, and any marked Character', () => {
+        expect(keepsOriginalText({ id: 'rix-tabaxi' })).toBe(true);
+        expect(keepsOriginalText({ id: 'rix-tabaxi-v2' })).toBe(true);
+        expect(keepsOriginalText({ id: 'x', keepOriginalText: true })).toBe(true);
+        expect(keepsOriginalText({ id: 'char-123' })).toBe(false);
+    });
+});

@@ -13,6 +13,7 @@ export default {
     'settings.visibleTabs': 'Видимые вкладки',
     'settings.tab.stats': 'Статы',
     'settings.tab.combat': 'Бой',
+    'settings.tab.guide': 'Памятка',
     'settings.tab.spells': 'Магия',
     'settings.tab.inventory': 'Инвентарь',
     'settings.tab.notes': 'Заметки и черты',

@@ -36,6 +36,7 @@ export default {
     'sheet.rest.long': 'Длительный отдых',
     'sheet.tabs.stats': 'Статы',
     'sheet.tabs.combat': 'Бой',
+    'sheet.tabs.guide': 'Памятка',
     'sheet.tabs.spells': 'Магия',
     'sheet.tabs.inventory': 'Инвентарь',
     'sheet.tabs.notes': 'Заметки и черты',

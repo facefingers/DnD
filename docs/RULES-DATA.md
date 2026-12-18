@@ -113,3 +113,14 @@ Comparing it with the English one (generated from the SRD API) found real errors
 - SRD spells are matched by slug against the imported edition's spell details (book, prepared, granted). Spells that are not found are counted in a warning, not guessed. An unknown class keeps a default class and says so.
 - Not imported: bonuses and effects, attunement, the avatar, saving throw overrides (the app derives saves from the class), subraces other than the id, equipment text blocks beyond notes. Only structure is read; none of their text is bundled. The schema page carries no licence note, so keep to the structure.
 - Export to their format is out of scope.
+
+## Saved text in the current language
+
+Names and texts saved for a Character in the language it was created in are shown in the player's current language, without rewriting them. `src/i18n/stored-text.js` (pure) pairs every catalog string across Locales (equipment names, class feature names and descriptions, race, subrace and background features, 2024 species traits, class and race names); `stored-text-loader.js` builds the pairs from the catalogs of both Locales once and redraws the inventory, weapon cards and learned abilities when ready (until then the saved text shows).
+
+- A stored string is translated only if it equals a catalog string, so anything the player typed or edited is shown as saved. An item is translated only by its own `itemId`.
+- Sources such as "Эльф (расовая черта)" or "Класс Плут, уровень 3" are matched against the saved templates of every Locale and rebuilt in the current one.
+- The seed Rix and his converted copy keep their text in every Locale (`keepsOriginalText`).
+- Not covered: spells and notes saved with text, weapon damage text ("1к4 колющий"), 2024 species names.
+
+The Combat Cheat Sheet ("Памятка боя") is its own tab, `guide`, after Combat; it can be hidden in Settings like the other tabs. A Character whose saved tab order has no `guide` gets it at the end.

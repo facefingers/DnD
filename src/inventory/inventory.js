@@ -1,5 +1,6 @@
 import { getDefaultInventory } from '../seed/seeds.js';
-import { activeCharacterId } from '../characters/characters.js';
+import { activeCharacterId, character } from '../characters/characters.js';
+import { localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
@@ -226,7 +227,7 @@ function renderInventory() {
             let content = `<div class="item-main-row">
                 <span class="inventory-item-drag-handle" aria-hidden="true" title="${t('inventory.item.handleTitle')}">⠿</span>
                 <div class="item-name-wrapper">
-                    <span class="item-name">${item.name}`;
+                    <span class="item-name">${localizedItemName(character, item)}`;
             if (item.equipped) content += ` <span class="equipped-badge">●</span>`;
             if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span>`;
             content += `</span>`;
@@ -543,5 +544,6 @@ function deleteItem(type, index) {
 }
 
 onLocaleChange(renderInventory);
+onTextIndexReady(renderInventory);
 
 export { addInventoryItem, changeItemCount, deleteItem, editItem, getCharacterInventory, renderInventory, toggleAddItemForm, toggleLearnableFields };

@@ -1,0 +1,105 @@
+// Text the app saved for a Character in the language it was created in (item names, ability names and
+// descriptions, their sources) shown in the player's current language (issue #57).
+//
+// The saved text is never rewritten. The catalogs exist in every Locale, so each catalog string belongs to a group
+// ("the name of equipment item dagger", "the description of feature rogue-sneak-attack") holding one text per Locale.
+// A stored string that equals a member of a group is translated to the group's text in the target Locale; any other
+// string (typed or edited by the player) is returned as it is. Pure: the loader builds the groups from the catalogs.
+import { t } from './i18n.js';
+
+const escapeRegExp = text => text.replace(/[.*+?^${}()[\]\\|]/g, '\\$&');
+
+// sources: { [locale]: { equipment [{ index, name }], features { id: { name, description[] } },
+//            races { id: { name, features [{ name, description }], subraces { id: { name, features } } } },
+//            backgrounds { id: { name, feature { name, description } } }, classes { id: { name } },
+//            traits [{ index, name, description }] } }
+function buildTextIndex(sources) {
+    const locales = Object.keys(sources);
+    const groups = []; // [{ [locale]: text }]
+    const byText = new Map(); // text -> group (first one wins)
+
+    function add(key, textsByLocale) {
+        if (!locales.every(locale => typeof textsByLocale[locale] === 'string' && textsByLocale[locale])) return;
+        const group = { ...textsByLocale };
+        groups.push(group);
+        for (const text of Object.values(textsByLocale)) if (!byText.has(text)) byText.set(text, group);
+    }
+    const each = (pick, fn) => {
+        const first = sources[locales[0]];
+        for (const key of Object.keys(pick(first) || {})) fn(key, locale => pick(sources[locale])?.[key]);
+    };
+    const texts = (get) => Object.fromEntries(locales.map(locale => [locale, get(locale)]));
+
+    // equipment
+    const names = Object.fromEntries(locales.map(locale => [locale, new Map((sources[locale].equipment || []).map(item => [item.index, item.name]))]));
+    for (const index of names[locales[0]].keys()) add(`item:${index}`, texts(locale => names[locale].get(index)));
+
+    // class features: name, and description as it is saved (paragraphs joined by a line break)
+    each(s => s.features, (id, at) => {
+        add(`feature:${id}:name`, texts(locale => at(locale)?.name));
+        add(`feature:${id}:desc`, texts(locale => (at(locale)?.description || []).join('\n')));
+    });
+    each(s => s.classes, (id, at) => add(`class:${id}`, texts(locale => at(locale)?.name)));
+    each(s => s.backgrounds, (id, at) => {
+        add(`background:${id}`, texts(locale => at(locale)?.name));
+        add(`background:${id}:feature:name`, texts(locale => at(locale)?.feature?.name));
+        add(`background:${id}:feature:desc`, texts(locale => at(locale)?.feature?.description));
+    });
+    const addFeatures = (key, at) => {
+        const count = Math.max(...locales.map(locale => at(locale)?.length || 0));
+        for (let i = 0; i < count; i++) {
+            add(`${key}:${i}:name`, texts(locale => at(locale)?.[i]?.name));
+            add(`${key}:${i}:desc`, texts(locale => at(locale)?.[i]?.description));
+        }
+    };
+    each(s => s.races, (id, at) => {
+        add(`race:${id}`, texts(locale => at(locale)?.name));
+        addFeatures(`race:${id}`, locale => at(locale)?.features);
+        for (const subId of Object.keys(at(locales[0])?.subraces || {})) {
+            add(`race:${id}:${subId}`, texts(locale => at(locale)?.subraces?.[subId]?.name));
+            addFeatures(`race:${id}:${subId}`, locale => at(locale)?.subraces?.[subId]?.features);
+        }
+    });
+    // 2024 species traits
+    const traitMaps = Object.fromEntries(locales.map(locale => [locale, new Map((sources[locale].traits || []).map(trait => [trait.index, trait]))]));
+    for (const index of traitMaps[locales[0]].keys()) {
+        add(`trait:${index}:name`, texts(locale => traitMaps[locale].get(index)?.name));
+        add(`trait:${index}:desc`, texts(locale => traitMaps[locale].get(index)?.description));
+    }
+
+    const translate = (text, target) => {
+        const group = typeof text === 'string' ? byText.get(text) : null;
+        return group && group[target] ? group[target] : text;
+    };
+
+    // "Human (racial trait)", "Rogue, level 3": the saved template filled in the old Locale. Rebuilt in the target Locale.
+    const SOURCE_KEYS = ['creator.ability.sourceRace', 'creator.ability.sourceSubrace', 'creator.ability.sourceBackground', 'levelUp.source'];
+    const sourcePatterns = SOURCE_KEYS.flatMap(key => locales.map(locale => {
+        const sample = t(key, { name: '@@NAME@@', level: '@@LEVEL@@' }, locale);
+        const order = [...sample.matchAll(/@@(NAME|LEVEL)@@/g)].map(match => match[1].toLowerCase());
+        const pattern = new RegExp('^' + escapeRegExp(sample).replace(/@@NAME@@/, '(.+)').replace(/@@LEVEL@@/, '(\\d+)') + '$');
+        return { key, pattern, order };
+    }));
+    const source = (text, target) => {
+        if (typeof text !== 'string') return text;
+        for (const { key, pattern, order } of sourcePatterns) {
+            const match = pattern.exec(text);
+            if (!match) continue;
+            const params = {};
+            order.forEach((name, i) => { params[name] = match[i + 1]; });
+            if (params.name !== undefined) params.name = translate(params.name, target);
+            return t(key, params, target);
+        }
+        return text;
+    };
+
+    // An item name is translated only when it is one of that item's own catalog names (not something the player typed).
+    const item = (itemId, storedName, target) => {
+        const own = locales.some(locale => names[locale].get(itemId) === storedName);
+        return own && names[target]?.get(itemId) ? names[target].get(itemId) : storedName;
+    };
+
+    return { translate, source, item };
+}
+
+export { buildTextIndex };

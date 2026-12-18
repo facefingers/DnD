@@ -1,4 +1,5 @@
-import { activeCharacterId } from '../characters/characters.js';
+import { activeCharacterId, character } from '../characters/characters.js';
+import { localizedSource, localizedText, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getCharacterInventory, renderInventory } from '../inventory/inventory.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
@@ -550,11 +551,11 @@ function renderLearnedAbilities() {
         return `
             <div class="feature-card feature-learned ${!isAvailable && !isPassive ? 'depleted' : ''}" data-layout-id="ability-${escapeSkillBonusText(ability.id)}">
                 <div class="ability-header">
-                    <h4><svg class="flat-icon ability-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg>${ability.name}</h4>
+                    <h4><svg class="flat-icon ability-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg>${localizedText(character, ability.name)}</h4>
                     ${usesSection}
                 </div>
-                <p>${ability.description}</p>
-                <p class="ability-meta"><small>${!isPassive ? t('learned.card.sourceRecharge', { source: ability.source, recharge: rechargeText }) : t('learned.card.source', { source: ability.source })}</small></p>
+                <p>${localizedText(character, ability.description)}</p>
+                <p class="ability-meta"><small>${!isPassive ? t('learned.card.sourceRecharge', { source: localizedSource(character, ability.source), recharge: rechargeText }) : t('learned.card.source', { source: localizedSource(character, ability.source) })}</small></p>
                 <button class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>
             </div>
         `;
@@ -622,6 +623,7 @@ function restoreAbilities(restType) {
 }
 
 onLocaleChange(renderLearnedAbilities);
+onTextIndexReady(renderLearnedAbilities);
 onLocaleChange(renderTraining);
 
 export { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, openTrainingModal, renderLearnedAbilities, renderTraining, renderTrainingModal, restoreAbilities, saveAbility, saveProgress, trainAll, trainItem, useAbility };

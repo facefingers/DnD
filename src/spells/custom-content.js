@@ -7,6 +7,7 @@ import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { storage } from '../storage/storage.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
+import { localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
 // Для всех персонажей, кроме Рикса. Подключать ПОСЛЕ script.js
@@ -128,7 +129,7 @@ function renderWeaponAttacks() {
         html += `
         <div class="action-card weapon" data-layout-id="weapon-${i}">
             <div class="action-header">
-                <h4>🗡️ ${escHtml(w.name)}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
+                <h4>🗡️ ${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">⚔️</button>
                     ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">💥</button>` : ''}
@@ -459,5 +460,6 @@ function restoreCustomSlots(restType) {
 
 // The weapon attacks are built in JS, so redraw them when the Locale changes (the spell list is redrawn by spells.js).
 onLocaleChange(() => { if (character) renderWeaponAttacks(); });
+onTextIndexReady(() => { if (character) renderWeaponAttacks(); });
 
 export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency };
