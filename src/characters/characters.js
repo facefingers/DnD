@@ -1,4 +1,4 @@
-import { createSeedCharacters } from '../seed/seeds.js';
+import { createSeedCharacters, getConvertedSeeds } from '../seed/seeds.js';
 import { applyNotesModuleOrder, applyTabOrder, setupContentCardDragAndDrop } from '../layout/layout.js';
 import { syncMobileHUD, updateAllCalculations } from '../sheet/sheet.js';
 import { renderInventory } from '../inventory/inventory.js';
@@ -49,8 +49,29 @@ function loadCharacters() {
         storage.saveCharacters(characters);
     }
 
+    offerConvertedSeeds();
+
     activeCharacterId = storage.loadActiveCharacterId() || characters[0].id;
     character = getActiveCharacter();
+}
+
+
+// Adds each converted seed once per storage (also for browsers that already hold the original Rix).
+// The ids already offered are remembered, so a copy the owner deleted does not come back.
+function offerConvertedSeeds() {
+    let offered;
+    try { offered = JSON.parse(storage.getItem('offeredSeeds')) || []; } catch (e) { offered = []; }
+    const fresh = getConvertedSeeds().filter(seed => !offered.includes(seed.character.id));
+    if (!fresh.length) return;
+    fresh.forEach(seed => {
+        if (characters.some(c => c.id === seed.character.id)) return;
+        characters.push(JSON.parse(JSON.stringify(seed.character)));
+    });
+    storage.saveCharacters(characters);
+    fresh.forEach(seed => Object.entries(seed.data()).forEach(([suffix, value]) => {
+        if (storage.getItem(`${seed.character.id}-${suffix}`) === null) storage.setItem(`${seed.character.id}-${suffix}`, value);
+    }));
+    storage.setItem('offeredSeeds', JSON.stringify([...offered, ...fresh.map(seed => seed.character.id)]));
 }
 
 

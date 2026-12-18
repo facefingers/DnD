@@ -19,7 +19,7 @@ export default {
     'characters.class.bard': 'Бард',
     'characters.import.notJson': 'Файл не является корректным JSON.',
     'characters.import.notCharacter': 'Это не файл персонажа этого приложения.',
-    'characters.import.unsupportedVersion': 'Неподдерживаемая версия файла ({version}). Поддерживается версия {supported}.',
+    'characters.import.unsupportedVersion': 'Неподдерживаемая версия файла ({version}). Поддерживаются версии до {supported}.',
     'characters.import.noCharacter': 'В файле нет данных персонажа (id и имя).',
     'characters.import.corruptData': 'Сохранённые данные персонажа в файле повреждены.'
 };
