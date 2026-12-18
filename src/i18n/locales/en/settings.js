@@ -13,6 +13,7 @@ export default {
     'settings.visibleTabs': 'Visible tabs',
     'settings.tab.stats': 'Stats',
     'settings.tab.combat': 'Combat',
+    'settings.tab.guide': 'Cheat Sheet',
     'settings.tab.spells': 'Magic',
     'settings.tab.inventory': 'Inventory',
     'settings.tab.notes': 'Notes and Features',

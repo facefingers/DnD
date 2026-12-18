@@ -36,6 +36,7 @@ export default {
     'sheet.rest.long': 'Long Rest',
     'sheet.tabs.stats': 'Stats',
     'sheet.tabs.combat': 'Combat',
+    'sheet.tabs.guide': 'Cheat Sheet',
     'sheet.tabs.spells': 'Magic',
     'sheet.tabs.inventory': 'Inventory',
     'sheet.tabs.notes': 'Notes & Features',

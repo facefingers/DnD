@@ -3,7 +3,7 @@ import { appSettings } from '../settings/settings.js';
 import { storage } from '../storage/storage.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
 
-const DEFAULT_TAB_ORDER = ['stats', 'combat', 'spells', 'inventory', 'notes', 'journal'];
+const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal'];
 
 const DEFAULT_NOTES_MODULE_ORDER = ['racial', 'class', 'learned', 'personality', 'info'];
 
@@ -187,7 +187,7 @@ function setupSortableCardGroup(container, scope, itemSelector) {
 
 
 function setupContentCardDragAndDrop() {
-    document.querySelectorAll('#combat [data-sortable-group]').forEach(group => {
+    document.querySelectorAll('#combat [data-sortable-group], #guide [data-sortable-group]').forEach(group => {
         const scope = group.dataset.sortableGroup;
         setupSortableCardGroup(group, scope, scope === 'combat-guide' ? '.combat-phase' : '.action-card');
     });

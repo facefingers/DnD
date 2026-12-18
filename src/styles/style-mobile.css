@@ -674,7 +674,7 @@
 
     #spells .action-card,
     #combat .action-card,
-    #combat .combat-phase,
+    :is(#combat, #guide) .combat-phase,
     #notes .feature-card,
     #notes .note-card,
     #inventory-container .inventory-item,

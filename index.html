@@ -151,6 +151,7 @@
         <nav class="tabs">
             <button class="tab active" data-tab="stats" data-i18n="sheet.tabs.stats">Статы</button>
             <button class="tab" data-tab="combat" data-i18n="sheet.tabs.combat">Бой</button>
+            <button class="tab" data-tab="guide" data-i18n="sheet.tabs.guide">Памятка</button>
             <button class="tab" data-tab="spells" data-i18n="sheet.tabs.spells">Магия</button>
             <button class="tab" data-tab="inventory" data-i18n="sheet.tabs.inventory">Инвентарь</button>
             <button class="tab" data-tab="notes" data-i18n="sheet.tabs.notes">Заметки и черты</button>
@@ -258,7 +259,7 @@
                 </div>
             </section>
 
-            <!-- Бой (объединено: атаки + памятка) -->
+            <!-- Бой: атаки -->
             <section id="combat" class="tab-content">
                 <div class="weapon-proficiency-summary" id="weapon-proficiency-summary">
                     <span class="weapon-proficiency-icon" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="m5 19 9-9M8 5l11 11M5 8l3-3 11 11-3 3L5 8Z"/><path d="m3 21 3-3"/></svg></span>
@@ -273,7 +274,10 @@
                 </div>
 
                 <!--pinned:combat-actions-->
+            </section>
 
+            <!-- Памятка по бою (отдельная вкладка) -->
+            <section id="guide" class="tab-content">
                 <!-- Памятка боя -->
                 <h2 class="section-title" data-i18n="combat.guide.title">Памятка боя</h2>
 
@@ -1096,6 +1100,7 @@
                         <legend data-i18n="settings.visibleTabs">Видимые вкладки</legend>
                         <label class="settings-option"><input type="checkbox" data-setting-tab="stats" onchange="updateTabVisibility('stats', this.checked)"><span data-i18n="settings.tab.stats">Статы</span></label>
                         <label class="settings-option"><input type="checkbox" data-setting-tab="combat" onchange="updateTabVisibility('combat', this.checked)"><span data-i18n="settings.tab.combat">Бой</span></label>
+                        <label class="settings-option"><input type="checkbox" data-setting-tab="guide" onchange="updateTabVisibility('guide', this.checked)"><span data-i18n="settings.tab.guide">Памятка</span></label>
                         <label class="settings-option"><input type="checkbox" data-setting-tab="spells" onchange="updateTabVisibility('spells', this.checked)"><span data-i18n="settings.tab.spells">Магия</span></label>
                         <label class="settings-option"><input type="checkbox" data-setting-tab="inventory" onchange="updateTabVisibility('inventory', this.checked)"><span data-i18n="settings.tab.inventory">Инвентарь</span></label>
                         <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span data-i18n="settings.tab.notes">Заметки и черты</span></label>

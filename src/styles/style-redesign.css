@@ -589,8 +589,8 @@ textarea:focus-visible, summary:focus-visible {
     #combat .sortable-card-group:not(.combat-guide) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     #combat .sortable-card-group:not(.combat-guide) > .section-title { grid-column: 1 / -1; }
     #combat .sortable-card-group:not(.combat-guide) > .action-card { margin: 0; }
-    #combat .combat-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-    #combat .combat-phase { margin: 0; }
+    :is(#combat, #guide) .combat-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    :is(#combat, #guide) .combat-phase { margin: 0; }
     #spells > .pinned-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     #spells > .pinned-content > .subsection-title { grid-column: 1 / -1; }
     #spells > .pinned-content > .action-card { margin: 0; }
@@ -607,7 +607,7 @@ textarea:focus-visible, summary:focus-visible {
 @media (min-width: 681px) and (max-width: 1199px) {
     .app { width: min(100% - 32px, 1040px); }
     .content { padding: 18px; }
-    #combat .combat-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    :is(#combat, #guide) .combat-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     #inventory-container, #notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
     #journal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
     #journal > .section-header, #journal > #journal-form { grid-column: 1 / -1; }
@@ -729,7 +729,7 @@ textarea:focus-visible, summary:focus-visible {
     .tab-drag-handle { display: block; font-size: 9px; line-height: 1; opacity: 0.25; }
 
     #combat .sortable-card-group:not(.combat-guide) { display: block; }
-    #combat .combat-guide { display: flex; flex-direction: column; gap: 9px; }
+    :is(#combat, #guide) .combat-guide { display: flex; flex-direction: column; gap: 9px; }
     #spells > .pinned-content { display: block; }
     #inventory-container { display: block; }
     #notes > .notes-module { margin: 0 0 14px; padding: 12px; }
