@@ -119,6 +119,7 @@ Comparing it with the English one (generated from the SRD API) found real errors
 Names and texts saved for a Character in the language it was created in are shown in the player's current language, without rewriting them. `src/i18n/stored-text.js` (pure) pairs every catalog string across Locales (equipment names, class feature names and descriptions, race, subrace and background features, 2024 species traits, class and race names); `stored-text-loader.js` builds the pairs from the catalogs of both Locales once and redraws the inventory, weapon cards and learned abilities when ready (until then the saved text shows).
 
 - A stored string is translated only if it equals a catalog string, so anything the player typed or edited is shown as saved. An item is translated only by its own `itemId`.
+- 2024 feats are in the index too (a 2024 background's feat is saved as a learned ability with the feat's name and text).
 - Sources such as "Эльф (расовая черта)" or "Класс Плут, уровень 3" are matched against the saved templates of every Locale and rebuilt in the current one.
 - The seed Rix and his converted copy keep their text in every Locale (`keepsOriginalText`).
 - Saved spells: the spell index (`ensureSpellIndex`) is built per edition only when a Character shows spells, since the spell details are large. Name, casting time, range, duration, material and description are each translated only when they equal the catalog text of that spell; a spell the player edited or invented keeps its own text. The spell component letters V/S/M and В/С/М both show as labels.

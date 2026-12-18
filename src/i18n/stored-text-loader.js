@@ -39,6 +39,7 @@ async function sourceFor(locale) {
         backgrounds: catalogs.backgrounds,
         classes: catalogs.classData,
         traits: catalogs.RULES_2024?.traits || [],
+        feats: catalogs.RULES_2024?.feats || [],
         names: namesOf(locale, catalogs.RULES_2024)
     };
 }

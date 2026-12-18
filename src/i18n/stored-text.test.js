@@ -93,6 +93,24 @@ describe('saved spells', () => {
     });
 });
 
+describe('2024 background feats', () => {
+    it('a feat saved as a learned ability (name and text) shows in the other language', async () => {
+        const [ru, en] = await Promise.all([loadCatalog('2024', 'ru'), loadCatalog('2024', 'en')]);
+        const feats = ru.rules.feats.filter(feat => feat.description && en.rules.feats.find(other => other.index === feat.index)?.description);
+        expect(feats.length).toBeGreaterThan(10);
+        for (const feat of feats) {
+            const other = en.rules.feats.find(entry => entry.index === feat.index);
+            expect(index.translate(feat.name, 'en')).toBe(other.name);
+            expect(index.translate(feat.description, 'en')).toBe(other.description);
+            expect(index.translate(other.description, 'ru')).toBe(feat.description);
+        }
+    });
+    it('the Sage example: Magic Initiate', async () => {
+        const ru = (await loadCatalog('2024', 'ru')).rules.feats.find(feat => feat.index === 'magic-initiate');
+        expect(index.translate(ru.name, 'en')).toBe('Magic Initiate');
+    });
+});
+
 describe('damage text and 2024 names', () => {
     it('translates "1к4 колющий" both ways', () => {
         expect(index.detail('1к4 колющий', 'en')).toBe('1d4 piercing');
