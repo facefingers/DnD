@@ -72,6 +72,12 @@ function buildTextIndex(sources) {
     });
     // 2024 species traits
     const traitMaps = Object.fromEntries(locales.map(locale => [locale, new Map((sources[locale].traits || []).map(trait => [trait.index, trait]))]));
+    // 2024 feats: a background's feat is saved as a learned ability with the feat's name and text
+    const featMaps = Object.fromEntries(locales.map(locale => [locale, new Map((sources[locale].feats || []).map(feat => [feat.index, feat]))]));
+    for (const index of featMaps[locales[0]].keys()) {
+        add(`feat:${index}:name`, texts(locale => featMaps[locale].get(index)?.name));
+        add(`feat:${index}:desc`, texts(locale => featMaps[locale].get(index)?.description));
+    }
     for (const index of traitMaps[locales[0]].keys()) {
         add(`trait:${index}:name`, texts(locale => traitMaps[locale].get(index)?.name));
         add(`trait:${index}:desc`, texts(locale => traitMaps[locale].get(index)?.description));
