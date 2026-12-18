@@ -14,6 +14,16 @@ const LOADERS = {
             en: () => import('./2024/en/spell-details.js').then(module => module.SPELL_DETAILS)
         }
     },
+    classFeatures: {
+        '2014': {
+            ru: () => import('./2014/ru/class-features.js').then(module => module.CLASS_FEATURES),
+            en: () => import('./2014/en/class-features.js').then(module => module.CLASS_FEATURES)
+        },
+        '2024': {
+            ru: () => import('./2024/ru/class-features.js').then(module => module.CLASS_FEATURES),
+            en: () => import('./2024/en/class-features.js').then(module => module.CLASS_FEATURES)
+        }
+    },
     equipment: {
         '2014': {
             ru: () => import('./2014/ru/equipment.js').then(module => module.EQUIPMENT),
@@ -46,4 +56,8 @@ const loadSpellDetails = (edition, locale) => loadReference('spellDetails', edit
 // { locale, data } with data = [item, ...] in API order.
 const loadEquipment = (edition, locale) => loadReference('equipment', edition, locale);
 
-export { loadEquipment, loadSpellDetails };
+// { locale, data } with data = { [class index]: { features: [{ index, name, description[] }], subclasses: [{ index, name, summary, description[] }] } }:
+// the class's level-1 features and a description of its SRD subclass(es).
+const loadClassFeatures = (edition, locale) => loadReference('classFeatures', edition, locale);
+
+export { loadClassFeatures, loadEquipment, loadSpellDetails };

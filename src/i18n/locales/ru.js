@@ -7,6 +7,7 @@ import learned from './ru/learned.js';
 import spells from './ru/spells.js';
 import journal from './ru/journal.js';
 import characters from './ru/characters.js';
+import cards from './ru/cards.js';
 
 // Russian is the default Locale and the fallback for any key missing elsewhere.
 export const ru = {
@@ -19,4 +20,5 @@ export const ru = {
     ...spells,
     ...journal,
     ...characters,
+    ...cards,
 };

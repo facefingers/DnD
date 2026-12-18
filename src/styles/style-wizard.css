@@ -483,3 +483,24 @@
     white-space: nowrap;
 }
 
+
+/* Detail cards (issue #37): phone-first, one column, readable text, big tap targets */
+.detail-panel { margin: 0.5rem 0 1rem; }
+.detail-card { padding: 0.9rem 1rem; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-card); color: var(--color-text); text-align: left; line-height: 1.45; }
+.detail-card-title { margin: 0; font-size: 1.1rem; }
+.detail-card-subtitle { margin: 0.15rem 0 0; font-size: 0.85rem; opacity: 0.75; }
+.detail-card-body { margin-top: 0.6rem; }
+.detail-card-body p { margin: 0.45rem 0; }
+.detail-card-body ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+.detail-card-section { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--color-border); }
+.detail-card-section h5 { margin: 0 0 0.25rem; font-size: 1rem; }
+.detail-card-subhead { margin-top: 0.8rem; font-weight: 600; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.04em; opacity: 0.8; }
+.detail-card-note { margin: 0.5rem 0 0; font-size: 0.82rem; opacity: 0.75; }
+.detail-card-link { display: inline-block; margin-top: 0.6rem; padding: 0.5rem 0; color: var(--color-primary); }
+.detail-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.4rem 0.8rem; margin: 0; }
+.detail-fact dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; }
+.detail-fact dd { margin: 0; }
+.spell-option-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: stretch; }
+.spell-option-row .spell-catalog-option { flex: 1 1 0; }
+.spell-option-info { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-card); color: var(--color-text); cursor: pointer; }
+.spell-option-detail { flex: 1 1 100%; }
