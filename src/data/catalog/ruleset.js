@@ -162,7 +162,8 @@ function backgroundEquipment2014(structure, lines) {
 function buildRuleSet2014(catalog, structure) {
     return {
         edition: '2014',
-        classes: Object.entries(catalog.classes).map(([id, data]) => {
+        // The player's custom entries are merged in later (custom-rules.js); the legacy catalogs may already hold them.
+        classes: Object.entries(catalog.classes).filter(([, data]) => !data.custom).map(([id, data]) => {
             const entry = structure.classes[id];
             return {
                 id,
@@ -176,7 +177,7 @@ function buildRuleSet2014(catalog, structure) {
                 subclasses: []
             };
         }),
-        species: Object.entries(catalog.races).map(([id, data]) => {
+        species: Object.entries(catalog.races).filter(([, data]) => !data.custom).map(([id, data]) => {
             const entry = structure.races[id];
             return {
                 id,

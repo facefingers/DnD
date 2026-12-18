@@ -1,7 +1,7 @@
 // Glue between the Character Creator and the creation rules engine (src/rules-engine): loads the rule
 // data, runs the engine on what the form currently says, and turns its answer into labels, inventory
 // records and the receipt. No DOM here: the Creator passes values in and draws what comes back.
-import { loadRuleSet } from '../data/catalog/ruleset.js';
+import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { loadEquipment } from '../data/catalog/reference.js';
 import { SKILL_NAMES_RU, resolveCreation } from '../rules-engine/engine.js';
 import { escapeHtml } from '../cards/cards.js';

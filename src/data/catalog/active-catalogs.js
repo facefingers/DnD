@@ -6,11 +6,18 @@ import { storage } from '../../storage/storage.js';
 import { normalizeLocale } from '../../i18n/i18n.js';
 import { loadCatalogSet } from './catalog-set.js';
 import { classData as classRules } from './2014/ru/class-data.js';
+import { applyToLegacyCatalogs, loadCustomRules } from '../../custom-rules/custom-rules.js';
 
 export let catalogLocales, classData, races, backgrounds, alignments, RULES_2024, SPELLS_CATALOG;
 
 function apply(set) {
     ({ catalogLocales, classData, races, backgrounds, alignments, RULES_2024, SPELLS_CATALOG } = set);
+    refreshCustomRules();
+}
+
+// The player's custom classes and species appear in the legacy catalogs the Character Creator reads.
+export function refreshCustomRules() {
+    applyToLegacyCatalogs({ classData, classRules, races }, loadCustomRules());
 }
 
 apply(await loadCatalogSet(normalizeLocale(storage.loadSettings()?.language)));
