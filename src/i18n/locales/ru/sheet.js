@@ -70,8 +70,6 @@ export default {
     'sheet.hp.healResultValue': '+{amount} хитов',
     'sheet.hp.damageResultTitle': '💔 Урон',
     'sheet.hp.currentResult': 'Текущие: {current}/{max}',
-    'sheet.hp.levelUpConfirm': 'Повысить уровень до {level}?',
-    'sheet.hp.recalcConfirm': 'Пересчитать хиты в {hp}? (или оставить текущие {current})',
     'sheet.hp.levelUpResultTitle': 'Уровень {level}!',
     'sheet.hp.levelUpResultDetail': 'Поздравляем!',
     'sheet.stats.abilityLabel.str': 'Сила (СЛ):',
