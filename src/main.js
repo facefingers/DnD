@@ -8,6 +8,7 @@ import './styles/style-stats.css';
 import './styles/style-mobile.css';
 import './styles/style-redesign.css';
 import './styles/style-unslop.css';
+<<<<<<< HEAD
 import './styles/theme-dossier.css';
 
 // Theme hook: <html data-theme="..."> comes from localStorage 'dnd-theme'. Unset keeps the default look.
@@ -16,6 +17,10 @@ import './styles/theme-dossier.css';
     if (theme) document.documentElement.dataset.theme = theme;
     if (theme === 'dossier') import('./themes/dossier.js');
 }
+=======
+import './styles/theme-swiss.css';
+import './theme-swiss.js';
+>>>>>>> refs/heads/claude/theme-swiss-07a593
 
 // The Rules Catalogs load first (top-level await in active-catalogs.js), so the feature modules
 // are evaluated late: DOMContentLoaded may already have fired by the time they register their
