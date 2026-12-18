@@ -520,3 +520,10 @@
 .level-up-total { font-weight: 600; margin: 0.25rem 0 0; }
 .level-up-sum { margin: 0.5rem 0 0; opacity: 0.85; }
 .level-up-body [hidden] { display: none; }
+#level-up-modal .modal-body { max-height: 65vh; overflow-y: auto; }
+.level-up-new { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--color-border); }
+.level-up-new h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.level-up-new h4 { margin: 0.8rem 0 0.4rem; }
+.level-up-new .detail-card { margin-bottom: 0.6rem; }
+.level-up-facts { margin: 0.3rem 0; padding-left: 1.2rem; }
+.level-up-choices-title { margin: 0.6rem 0 0; font-weight: 600; }

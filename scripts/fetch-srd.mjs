@@ -179,6 +179,41 @@ async function buildClassFeatures(edition, getJson = fetchJson) {
     return result;
 }
 
+// Level 1-20 progression of every class, language-independent, plus the text of each feature it lists.
+//   progression { [class]: [{ level, profBonus, abilityScoreImprovements, features[ids],
+//                             spellcasting { cantrips, known|null, prepared|null, slots[9] } | null, classSpecific }] }
+//   featureText { [feature index]: { name, description[] } }
+// Subclass features are not included (they depend on the subclass chosen).
+async function buildClassProgression(edition, getJson = fetchJson) {
+    const { results } = await getJson(`/api/${edition}/classes`);
+    const progression = {};
+    const ids = new Map();
+    for (const entry of results) {
+        const levels = await getJson(`/api/${edition}/classes/${entry.index}/levels`);
+        progression[entry.index] = levels.map(level => {
+            const slots = level.spellcasting ? Array.from({ length: 9 }, (_, i) => level.spellcasting[`spell_slots_level_${i + 1}`] || 0) : null;
+            level.features.forEach(feature => ids.set(feature.index, feature.url));
+            return {
+                level: level.level,
+                profBonus: level.prof_bonus,
+                abilityScoreImprovements: level.ability_score_bonuses ?? 0,
+                features: level.features.map(feature => feature.index),
+                spellcasting: level.spellcasting ? {
+                    cantrips: level.spellcasting.cantrips_known ?? 0,
+                    known: level.spellcasting.spells_known ?? null,
+                    prepared: level.spellcasting.prepared_spells ?? null,
+                    slots
+                } : null,
+                classSpecific: level.class_specific || {}
+            };
+        });
+    }
+    const featureText = {};
+    const features = await fetchAll([...ids].map(([index, url]) => ({ index, url })), getJson);
+    for (const feature of features) featureText[feature.index] = { name: feature.name, description: paragraphs(feature.description ?? feature.desc) };
+    return { progression, featureText };
+}
+
 const spellsFile = spells => `export const SPELLS = ${JSON.stringify(spells, null, 4)};\n`;
 
 // Spell details and equipment for both editions, as files next to the English catalogs.
@@ -189,6 +224,9 @@ async function buildReferenceFiles(getJson = fetchJson) {
     for (const edition of ['2014', '2024']) {
         files[`${edition}/en/spell-details.js`] = `export const SPELL_DETAILS = ${JSON.stringify(await buildSpellDetails(edition, getJson), null, 4)};\n`;
         files[`${edition}/en/class-features.js`] = `export const CLASS_FEATURES = ${JSON.stringify(await buildClassFeatures(edition, getJson), null, 4)};\n`;
+        const { progression, featureText } = await buildClassProgression(edition, getJson);
+        files[`${edition}/class-progression.js`] = `export const CLASS_PROGRESSION = ${JSON.stringify(progression, null, 4)};\n`;
+        files[`${edition}/en/class-feature-text.js`] = `export const FEATURE_TEXT = ${JSON.stringify(featureText, null, 4)};\n`;
         files[`${edition}/en/equipment.js`] = `export const EQUIPMENT = ${JSON.stringify(await buildEquipment(edition, getJson), null, 4)};\n`;
     }
     return files;
@@ -224,6 +262,6 @@ async function main(args) {
     }
 }
 
-export { SPELLCASTING_CLASSES, buildClassFeatures, buildClassStructure2014, buildEquipment, buildReferenceFiles, normalizeClass2014, buildRules2024, buildSpellDetails, buildSpells, formatFiles, normalizeEquipment, normalizeSpell };
+export { SPELLCASTING_CLASSES, buildClassFeatures, buildClassProgression, buildClassStructure2014, buildEquipment, buildReferenceFiles, normalizeClass2014, buildRules2024, buildSpellDetails, buildSpells, formatFiles, normalizeEquipment, normalizeSpell };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main(process.argv.slice(2));
