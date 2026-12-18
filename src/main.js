@@ -8,19 +8,11 @@ import './styles/style-stats.css';
 import './styles/style-mobile.css';
 import './styles/style-redesign.css';
 import './styles/style-unslop.css';
-<<<<<<< HEAD
+// Optional looks. Every rule in these sheets is scoped to html[data-theme="..."], so they stay inert unless chosen.
 import './styles/theme-dossier.css';
-
-// Theme hook: <html data-theme="..."> comes from localStorage 'dnd-theme'. Unset keeps the default look.
-{
-    const theme = localStorage.getItem('dnd-theme');
-    if (theme) document.documentElement.dataset.theme = theme;
-    if (theme === 'dossier') import('./themes/dossier.js');
-}
-=======
 import './styles/theme-swiss.css';
 import './theme-swiss.js';
->>>>>>> refs/heads/claude/theme-swiss-07a593
+import './themes/switcher.js';
 
 // The Rules Catalogs load first (top-level await in active-catalogs.js), so the feature modules
 // are evaluated late: DOMContentLoaded may already have fired by the time they register their
@@ -31,13 +23,13 @@ window.addEventListener('DOMContentLoaded', event => {
     if (event.isTrusted && !featuresReady) missedEvent = true;
 }, true);
 
-// Optional look, chosen by localStorage "dnd-theme". Unset or unknown keeps the default look.
-// The theme sheet loads after the base styles and every rule in it is scoped to html[data-theme].
+// Optional look, chosen in Settings and stored in localStorage "dnd-theme" (dossier, swiss, terminal).
+// Unset or unknown keeps the default look. Keep this block after the listener above: the terminal
+// theme awaits its stylesheet here, and doing that earlier leaves the sheet uninitialised.
 const theme = (() => { try { return localStorage.getItem('dnd-theme'); } catch { return null; } })();
-if (theme === 'terminal') {
-    document.documentElement.dataset.theme = theme;
-    await import('./styles/theme-terminal.css');
-}
+if (theme === 'dossier' || theme === 'swiss' || theme === 'terminal') document.documentElement.dataset.theme = theme;
+if (theme === 'dossier') import('./themes/dossier.js');
+if (theme === 'terminal') await import('./styles/theme-terminal.css');
 
 await import('./data/catalog/active-catalogs.js');
 await import('./features.js');

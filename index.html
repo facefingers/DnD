@@ -1079,6 +1079,15 @@
                             <option value="light" data-i18n="settings.theme.light">Светлая</option>
                         </select>
                     </label>
+                    <label class="settings-field" for="setting-look">
+                        <span data-i18n="settings.look">Оформление</span>
+                        <select id="setting-look" class="form-input">
+                            <option value="" data-i18n="settings.look.default">По умолчанию</option>
+                            <option value="dossier">Dossier</option>
+                            <option value="swiss">Swiss</option>
+                            <option value="terminal">Terminal</option>
+                        </select>
+                    </label>
                     <label class="settings-field" for="setting-language">
                         <span data-i18n="settings.language">Язык</span>
                         <select id="setting-language" class="form-input" onchange="updateAppSetting('language', this.value)">
