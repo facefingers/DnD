@@ -8,6 +8,8 @@ import './styles/style-stats.css';
 import './styles/style-mobile.css';
 import './styles/style-redesign.css';
 import './styles/style-unslop.css';
+import './styles/theme-swiss.css';
+import './theme-swiss.js';
 
 // The Rules Catalogs load first (top-level await in active-catalogs.js), so the feature modules
 // are evaluated late: DOMContentLoaded may already have fired by the time they register their
