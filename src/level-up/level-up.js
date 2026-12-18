@@ -35,13 +35,15 @@ function render() {
     el('level-up-total').textContent = result ? t('levelUp.total', { gain: result.gain, from: hpMax, to: hpMax + result.gain }) : '';
 }
 
-// Opens the dialog. `ctx` = { character, die (number or "d8"), onApply({ gain, level }) }.
-function openLevelUpDialog({ character, die, onApply }) {
+// Opens the dialog. `ctx` = { character, die (number or "d8"), newHtml (the "new at this level" part), onApply({ gain, level }) }.
+function openLevelUpDialog({ character, die, newHtml = '', onApply }) {
     const sides = parseHitDie(die) || 8;
     if (character.level >= MAX_LEVEL) { alert(t('levelUp.maxLevel')); return; }
     state = { die: sides, con: character.con, tough: hasTough(character), level: character.level, hpMax: character.hpMax, onApply, method: 'average', roll: null };
     el('level-up-method-average').checked = true;
     el('level-up-roll-input').value = '';
+    el('level-up-new').innerHTML = newHtml;
+    el('level-up-modal').querySelector('.modal-body').scrollTop = 0;
     render();
     el('level-up-modal').classList.add('active');
 }

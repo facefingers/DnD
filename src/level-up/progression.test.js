@@ -1,0 +1,152 @@
+import { describe, expect, it } from 'vitest';
+import { loadClassProgression, loadFeatureText } from '../data/catalog/reference.js';
+import { getProficiencyBonus } from '../domain/calculations.js';
+import { levelUpPreview, maxSpellLevel, slotsForLevel } from './progression.js';
+
+const CLASSES = ['barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', 'rogue', 'sorcerer', 'warlock', 'wizard'];
+const CASTERS = ['bard', 'cleric', 'druid', 'paladin', 'ranger', 'sorcerer', 'warlock', 'wizard'];
+const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+async function load(edition, locale = 'en') {
+    const [progression, text] = await Promise.all([loadClassProgression(edition), loadFeatureText(edition, locale)]);
+    return { progression, featureText: text.data, textLocale: text.locale };
+}
+const preview = async (edition, classId, level, locale) => levelUpPreview({ edition, classId, level, ...await load(edition, locale) });
+
+for (const edition of ['2014', '2024']) {
+    describe(`every SRD class, levels 2-20, ${edition}`, () => {
+        for (const classId of CLASSES) {
+            it(classId, async () => {
+                const data = await load(edition);
+                expect(data.progression[classId]).toHaveLength(20);
+                let subclassChoices = 0;
+                let asi = 0;
+                for (const level of range(2, 20)) {
+                    const p = levelUpPreview({ edition, classId, level, ...data });
+                    expect(p.profBonus.to, `${classId} ${level}`).toBe(getProficiencyBonus(level));
+                    expect(p.profBonus.changed).toBe(getProficiencyBonus(level) !== getProficiencyBonus(level - 1));
+                    for (const feature of p.features) {
+                        expect(feature.name, feature.id).not.toBe(feature.id);
+                        expect(feature.description.length, feature.id).toBeGreaterThan(0);
+                    }
+                    subclassChoices += p.choices.filter(c => c.type === 'subclass').length;
+                    asi += p.choices.filter(c => c.type === 'asi').length;
+                    if (!CASTERS.includes(classId) || (classId === 'paladin' || classId === 'ranger') && level < 2) continue;
+                    // Slots never shrink as a caster levels (Warlock pact slots swap in place and are checked separately).
+                    if (classId !== 'warlock') expect(p.slots.to.reduce((a, b) => a + b, 0)).toBeGreaterThanOrEqual(p.slots.from.reduce((a, b) => a + b, 0));
+                }
+                // Level 1 gives the Cleric, Sorcerer and Warlock (2014) their subclass at creation, so only later levels count here.
+                const atCreation = edition === '2014' && ['cleric', 'sorcerer', 'warlock'].includes(classId);
+                expect(subclassChoices).toBe(atCreation ? 0 : 1);
+                expect(asi).toBeGreaterThanOrEqual(4);
+            });
+        }
+    });
+}
+
+describe('the 2014 ability score improvement count matches the class table', () => {
+    it('one ASI feature per +1 in ability_score_bonuses', async () => {
+        const { progression } = await load('2014');
+        // The SRD table counts 5 for the Rogue, which also has an ASI at 10: its 6 features are right, so it is skipped.
+        for (const classId of CLASSES.filter(id => id !== 'rogue')) {
+            const rows = progression[classId];
+            const features = rows.reduce((n, row) => n + row.features.filter(id => /ability-score-improvement/.test(id)).length, 0);
+            expect(features, classId).toBe(rows[19].abilityScoreImprovements);
+        }
+    });
+});
+
+describe('known levels', () => {
+    it('2014 Wizard level 3: second-level slots and spells arrive', async () => {
+        const p = await preview('2014', 'wizard', 3);
+        expect(p.slots).toMatchObject({ from: [3, 0, 0, 0, 0, 0, 0, 0, 0], to: [4, 2, 0, 0, 0, 0, 0, 0, 0], changed: true });
+        expect(p.newSpellLevel).toBe(2);
+        expect(p.cantrips).toEqual({ from: 3, to: 3 });
+    });
+
+    it('2014 Wizard level 2 asks for the arcane tradition', async () => {
+        const p = await preview('2014', 'wizard', 2);
+        expect(p.features.map(f => [f.id, f.kind])).toContainEqual(['arcane-tradition', 'subclass']);
+        expect(p.choices).toEqual([{ type: 'subclass' }]);
+    });
+
+    it('2014 Wizard level 4: an ability score improvement and a fourth cantrip', async () => {
+        const p = await preview('2014', 'wizard', 4);
+        expect(p.choices).toEqual([{ type: 'asi' }]);
+        expect(p.cantrips).toEqual({ from: 3, to: 4 });
+    });
+
+    it('2014 Barbarian: path at 3, a path feature at 6, Extra Attack at 5, proficiency bonus at 5', async () => {
+        expect((await preview('2014', 'barbarian', 3)).choices).toEqual([{ type: 'subclass' }]);
+        expect((await preview('2014', 'barbarian', 6)).features.find(f => f.id === 'primal-path-improvement-1').kind).toBe('subclassFeature');
+        const five = await preview('2014', 'barbarian', 5);
+        expect(five.features.map(f => f.id)).toContain('barbarian-extra-attack');
+        expect(five.profBonus).toEqual({ from: 2, to: 3, changed: true });
+    });
+
+    it('2024 Fighter level 3 picks a subclass and level 5 gets Extra Attack', async () => {
+        expect((await preview('2024', 'fighter', 3)).choices).toEqual([{ type: 'subclass' }]);
+        expect((await preview('2024', 'fighter', 5)).features.map(f => f.id)).toContain('fighter-extra-attack');
+    });
+
+    it('2024 Wizard prepares more spells as levels pass', async () => {
+        const p = await preview('2024', 'wizard', 2);
+        expect(p.spells).toEqual({ kind: 'prepared', from: 4, to: 5 });
+    });
+
+    it('2024 level 19 offers an epic boon', async () => {
+        expect((await preview('2024', 'cleric', 19)).choices).toEqual([{ type: 'epic-boon' }]);
+    });
+
+    it('2024 later subclass features are placeholders, not new choices', async () => {
+        const p = await preview('2024', 'barbarian', 6);
+        expect(p.choices).toEqual([]);
+        expect(p.features.find(f => f.id === 'barbarian-subclass').kind).toBe('subclassFeature');
+    });
+
+    it('a Warlock keeps a few slots and raises their level (pact magic)', async () => {
+        const p = await preview('2014', 'warlock', 3);
+        expect(maxSpellLevel(p.slots.to)).toBe(2);
+        expect(p.newSpellLevel).toBe(2);
+    });
+
+    it('a non-caster has no slots, cantrips or spells', async () => {
+        const p = await preview('2014', 'fighter', 5);
+        expect(p.slots.changed).toBe(false);
+        expect(p.cantrips).toBeNull();
+        expect(p.spells).toBeNull();
+    });
+
+    it('refuses a level the class does not have', async () => {
+        await expect(preview('2014', 'wizard', 21)).rejects.toThrow();
+    });
+});
+
+describe('slots as the sheet stores them', () => {
+    it('keeps used slots up to the new total', async () => {
+        const { progression } = await load('2014');
+        expect(slotsForLevel(progression, 'wizard', 3, { 1: { total: 3, used: 3 } })).toEqual({ 1: { total: 4, used: 3 }, 2: { total: 2, used: 0 } });
+        expect(slotsForLevel(progression, 'fighter', 5)).toEqual({});
+    });
+});
+
+describe('Russian feature text', () => {
+    for (const edition of ['2014', '2024']) {
+        it(`covers every feature of every class with the same paragraphs, ${edition}`, async () => {
+            const en = await load(edition, 'en');
+            const ru = await load(edition, 'ru');
+            expect(ru.textLocale).toBe('ru');
+            expect(Object.keys(ru.featureText).sort()).toEqual(Object.keys(en.featureText).sort());
+            for (const [id, text] of Object.entries(en.featureText)) {
+                expect(ru.featureText[id].description.length, id).toBe(text.description.length);
+                text.description.forEach((paragraph, i) => expect(ru.featureText[id].description[i].startsWith('- '), id).toBe(paragraph.startsWith('- ')));
+                const digits = value => value.join(' ').match(/\d+/g)?.sort().join(',') ?? '';
+                expect(digits(ru.featureText[id].description), id).toBe(digits(text.description));
+            }
+        });
+    }
+    it('a Russian level-up preview names the feature in Russian', async () => {
+        const p = await preview('2014', 'barbarian', 5, 'ru');
+        expect(p.features.map(f => f.name)).toContain('Дополнительная атака');
+    });
+});

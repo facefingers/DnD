@@ -7,10 +7,14 @@ import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
 import { showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
-import { onLocaleChange, t } from '../i18n/i18n.js';
+import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { storage } from '../storage/storage.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
+import { levelUpPreview, slotsForLevel } from '../level-up/progression.js';
+import { previewHtml } from '../level-up/preview-view.js';
+import { loadClassProgression, loadFeatureText } from '../data/catalog/reference.js';
+import { hasPinnedContent } from '../characters/pinned-content.js';
 
 // Навыки (отсортированы по алфавиту)
 const skills = [
@@ -829,23 +833,64 @@ function changeHitDice(delta) {
 }
 
 
-// Level Up: the dialog (src/level-up) picks the hit points; this applies them.
-function levelUp() {
-    openLevelUpDialog({ character, die: classRules[character.class]?.hitDie, onApply: applyLevelUp });
+// Level Up: the dialog (src/level-up) shows what is new and picks the hit points; this applies them.
+async function levelUp() {
+    const edition = character.edition || '2014';
+    const level = character.level + 1;
+    let preview = null;
+    let textLocale = getLocale();
+    try {
+        const [progression, text] = await Promise.all([loadClassProgression(edition), loadFeatureText(edition, getLocale())]);
+        textLocale = text.locale;
+        if (progression[character.class]) preview = levelUpPreview({ edition, classId: character.class, level, progression, featureText: text.data });
+    } catch (error) { console.error(error); }
+    openLevelUpDialog({
+        character,
+        die: classRules[character.class]?.hitDie,
+        newHtml: preview ? previewHtml(preview, { locale: getLocale(), textLocale }) : '',
+        onApply: result => applyLevelUp({ ...result, preview, edition })
+    });
 }
 
-function applyLevelUp({ gain, level }) {
+const FEATURE_KINDS_FROM_CHOICES = new Set(['asi', 'epic-boon', 'subclass', 'subclassFeature']);
+
+async function applyLevelUp({ gain, level, preview, edition }) {
     character.level = level;
     character.hpMax += gain;
     const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || 0;
     storage.setItem(`${activeCharacterId}-hp`, currentHP + gain);
     const hitDice = parseInt(storage.getItem(`${activeCharacterId}-hit-dice`));
     storage.setItem(`${activeCharacterId}-hit-dice`, Math.min(level, (Number.isNaN(hitDice) ? level - 1 : hitDice) + 1));
+
+    // Features, slots and choices. A Character with hand-kept features and slots (the pinned Seed Character) keeps them.
+    let note = t('levelUp.applied', { gain });
+    if (preview && !hasPinnedContent()) {
+        const abilitiesKey = `${activeCharacterId}-learned-abilities`;
+        const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
+        const source = t('levelUp.source', { name: classData[character.class]?.name || character.class, level });
+        for (const feature of preview.features) {
+            if (FEATURE_KINDS_FROM_CHOICES.has(feature.kind) || abilities.some(a => a.name === feature.name)) continue;
+            abilities.push({ id: Date.now() + Math.random(), name: feature.name, description: feature.description.join('\n'), source, maxUses: 0, currentUses: 0, recharge: 'passive' });
+        }
+        storage.setItem(abilitiesKey, JSON.stringify(abilities));
+        if (preview.slots.changed) {
+            const existing = JSON.parse(storage.getItem(`${activeCharacterId}-custom-slots`)) || {};
+            const progression = await loadClassProgression(edition);
+            storage.setItem(`${activeCharacterId}-custom-slots`, JSON.stringify(slotsForLevel(progression, character.class, level, existing)));
+        }
+        if (preview.choices.length) {
+            character.pendingChoices = [...(character.pendingChoices || []), ...preview.choices.map(choice => ({ ...choice, level }))];
+            note += ' ' + t('levelUp.pending', { choices: preview.choices.map(choice => t(`levelUp.choice.${choice.type}`)).join(', ') });
+        }
+    }
+
     const index = characters.findIndex(c => c.id === activeCharacterId);
     if (index !== -1) characters[index] = { ...character };
     saveCharacters();
     updateAllCalculations();
-    showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level }), t('levelUp.applied', { gain }));
+    import('../learned-abilities/learned-abilities.js').then(module => module.renderLearnedAbilities());
+    import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
+    showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level }), note);
 }
 
 

@@ -24,6 +24,16 @@ const LOADERS = {
             en: () => import('./2024/en/class-features.js').then(module => module.CLASS_FEATURES)
         }
     },
+    featureText: {
+        '2014': {
+            ru: () => import('./2014/ru/class-feature-text.js').then(module => module.FEATURE_TEXT),
+            en: () => import('./2014/en/class-feature-text.js').then(module => module.FEATURE_TEXT)
+        },
+        '2024': {
+            ru: () => import('./2024/ru/class-feature-text.js').then(module => module.FEATURE_TEXT),
+            en: () => import('./2024/en/class-feature-text.js').then(module => module.FEATURE_TEXT)
+        }
+    },
     equipment: {
         '2014': {
             ru: () => import('./2014/ru/equipment.js').then(module => module.EQUIPMENT),
@@ -60,4 +70,19 @@ const loadEquipment = (edition, locale) => loadReference('equipment', edition, l
 // the class's level-1 features and a description of its SRD subclass(es).
 const loadClassFeatures = (edition, locale) => loadReference('classFeatures', edition, locale);
 
-export { loadClassFeatures, loadEquipment, loadSpellDetails };
+// { locale, data } with data = { [feature index]: { name, description[] } }: the text of every class feature of levels 1-20.
+const loadFeatureText = (edition, locale) => loadReference('featureText', edition, locale);
+
+// Language-independent: { [class index]: [{ level, profBonus, features[ids], spellcasting|null, ... }] } for levels 1-20.
+const PROGRESSION_LOADERS = {
+    '2014': () => import('./2014/class-progression.js').then(module => module.CLASS_PROGRESSION),
+    '2024': () => import('./2024/class-progression.js').then(module => module.CLASS_PROGRESSION)
+};
+const progressionCache = new Map();
+function loadClassProgression(edition) {
+    if (!PROGRESSION_LOADERS[edition]) return Promise.reject(new Error(`Unknown Rules Edition: ${edition}`));
+    if (!progressionCache.has(edition)) progressionCache.set(edition, PROGRESSION_LOADERS[edition]());
+    return progressionCache.get(edition);
+}
+
+export { loadClassFeatures, loadClassProgression, loadFeatureText, loadEquipment, loadSpellDetails };
