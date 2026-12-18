@@ -139,7 +139,7 @@ function renderTraining() {
                         <div class="manual-progress-controls">
                             <input type="number" class="progress-input" value="${item.progress}" min="0" max="${item.target}" id="progress-${type}-${index}">
                             <span class="progress-max">/ ${item.target}</span>
-                            <button class="btn-save-progress" onclick="saveProgress('${type}', ${index})">💾</button>
+                            <button class="btn-save-progress" onclick="saveProgress('${type}', ${index})">OK</button>
                         </div>
                     </div>
                     ${!isMastered
@@ -441,7 +441,7 @@ function updateAbilityPreview() {
 
     const usesText = uses === 0 ? t('learned.preview.unlimited') : t('learned.preview.usesPerDay', { count: uses });
 
-    document.querySelector('.preview-name').innerHTML = `<strong>✨ ${name}</strong>`;
+    document.querySelector('.preview-name').innerHTML = `<strong>${name}</strong>`;
     document.querySelector('.preview-description').textContent = description;
     document.querySelector('.preview-uses').innerHTML = `<small>${t('learned.preview.line', { uses: usesText, recharge: rechargeText })}</small>`;
 }
@@ -574,12 +574,12 @@ function useAbility(id) {
 
     // Пассивные способности нельзя использовать
     if (ability.maxUses === 0) {
-        showRollResult(`✨ ${ability.name}`, t('learned.use.passive'), t('learned.use.passiveNote'));
+        showRollResult(`${ability.name}`, t('learned.use.passive'), t('learned.use.passiveNote'));
         return;
     }
 
     if (ability.currentUses <= 0) {
-        showRollResult(`✨ ${ability.name}`, t('learned.use.depleted'), t(ability.recharge === 'short' ? 'learned.use.restoresShort' : 'learned.use.restoresLong'));
+        showRollResult(`${ability.name}`, t('learned.use.depleted'), t(ability.recharge === 'short' ? 'learned.use.restoresShort' : 'learned.use.restoresLong'));
         return;
     }
 
@@ -587,7 +587,7 @@ function useAbility(id) {
     storage.setItem(abilitiesKey, JSON.stringify(abilities));
 
     renderLearnedAbilities();
-    showRollResult(`✨ ${ability.name}`, t('learned.use.used'), ability.maxUses === 1 ? t('learned.use.oneUse') : t('learned.use.remaining', { current: ability.currentUses, max: ability.maxUses }));
+    showRollResult(`${ability.name}`, t('learned.use.used'), ability.maxUses === 1 ? t('learned.use.oneUse') : t('learned.use.remaining', { current: ability.currentUses, max: ability.maxUses }));
 }
 
 

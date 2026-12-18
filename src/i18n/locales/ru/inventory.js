@@ -53,7 +53,7 @@ export default {
     'inventory.item.delete': 'Удалить',
     'inventory.item.progress': 'Прогресс: {progress}/{target}',
     'inventory.item.trainTitle': 'Тренировать (бросок {dice})',
-    'inventory.item.train': '🎲 Бросок',
+    'inventory.item.train': 'Бросок',
     'inventory.item.addPointsTitle': 'Добавить очки вручную',
     'inventory.item.convertTitle': 'Конвертировать в способность',
     'inventory.item.convert': 'Способность',

@@ -53,7 +53,7 @@ export default {
     'inventory.item.delete': 'Delete',
     'inventory.item.progress': 'Progress: {progress}/{target}',
     'inventory.item.trainTitle': 'Train (roll {dice})',
-    'inventory.item.train': '🎲 Roll',
+    'inventory.item.train': 'Roll',
     'inventory.item.addPointsTitle': 'Add points manually',
     'inventory.item.convertTitle': 'Convert to ability',
     'inventory.item.convert': 'Ability',

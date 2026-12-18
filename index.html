@@ -6,7 +6,7 @@
     <title data-i18n="app.title">Интерактивный лист персонажа</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500&display=swap" rel="stylesheet">
 </head>
 <body data-active-tab="stats">
     <div class="app">
@@ -164,7 +164,7 @@
             <section id="stats" class="tab-content active">
                 <div class="section-header">
                     <h2 class="section-title" data-i18n="sheet.stats.abilities">Характеристики</h2>
-                    <button class="add-btn" onclick="openStatsModal()">⚙️ <span data-i18n="sheet.stats.edit">Изменить</span></button>
+                    <button class="add-btn" onclick="openStatsModal()"><span data-i18n="sheet.stats.edit">Изменить</span></button>
                 </div>
                 <!-- Таблица характеристик -->
                 <table class="abilities-table">
@@ -236,7 +236,7 @@
                 </div>
                 <div class="action-card components-info skill-bonus-guide">
                     <div class="action-header">
-                        <h4>🎯 <span data-i18n="sheet.skills.guideTitle">Расшифровка бонуса навыков</span></h4>
+                        <h4><span data-i18n="sheet.skills.guideTitle">Расшифровка бонуса навыков</span></h4>
                     </div>
                     <div class="components-grid">
                         <div class="component-row">
@@ -292,7 +292,7 @@
                         <p class="combat-desc" data-i18n="combat.guide.turn.intro">В свой ход вы можете:</p>
 
                         <div class="combat-action-type">
-                        <h4 class="action-type-title" data-i18n="combat.guide.action.title">⚔️ Действие</h4>
+                        <h4 class="action-type-title" data-i18n="combat.guide.action.title">Действие</h4>
                             <ul class="action-list">
                                 <li data-i18n-html="combat.guide.action.attack"><strong>Атака</strong> — атаковать оружием или заклинанием</li>
                                 <li data-i18n-html="combat.guide.action.cast"><strong>Сотворение заклинания</strong> — если время произнесения «1 действие»</li>
@@ -306,7 +306,7 @@
                         </div>
 
                         <div class="combat-action-type">
-                        <h4 class="action-type-title" data-i18n="combat.guide.bonus.title">⚡ Бонусное действие</h4>
+                        <h4 class="action-type-title" data-i18n="combat.guide.bonus.title">Бонусное действие</h4>
                             <p class="combat-desc combat-hint" data-i18n="combat.guide.bonus.hint">Используется только если у вас есть способность или заклинание, требующие бонусного действия.</p>
                             <ul class="action-list">
                 <!--pinned:combat-bonus-actions-->
@@ -315,12 +315,12 @@
                         </div>
 
                         <div class="combat-action-type">
-                        <h4 class="action-type-title" data-i18n="combat.guide.move.title">🚶 Движение</h4>
+                        <h4 class="action-type-title" data-i18n="combat.guide.move.title">Движение</h4>
                             <p class="combat-desc"><span data-i18n="combat.guide.move.upTo">До</span> <strong id="speed-guide">30 футов</strong> <span class="combat-extra-info" data-i18n="combat.guide.move.split">(можно разбить: 10 фт → действие → 20 фт)</span></p>
                         </div>
 
                         <div class="combat-action-type">
-                            <h4 class="action-type-title" data-i18n="combat.guide.free.title">🗣️ Бесплатное взаимодействие</h4>
+                            <h4 class="action-type-title" data-i18n="combat.guide.free.title">Бесплатное взаимодействие</h4>
                             <ul class="action-list">
                                 <li data-i18n="combat.guide.free.weapon">Достать/убрать оружие</li>
                                 <li data-i18n="combat.guide.free.door">Открыть/закрыть дверь</li>
@@ -358,11 +358,11 @@
                             <li data-i18n="combat.guide.crit.autoMiss">Автоматический промах (независимо от бонусов)</li>
                             <li data-i18n="combat.guide.crit.deathSave">На спасбросках от смерти считается как 2 провала</li>
                         </ul>
-                        <p class="combat-desc-small"><em data-i18n="combat.guide.crit.note">💡 Критические попадания работают только на броски атаки, НЕ на проверки характеристик или спасброски</em></p>
+                        <p class="combat-desc-small"><em data-i18n="combat.guide.crit.note">Критические попадания работают только на броски атаки, НЕ на проверки характеристик или спасброски</em></p>
                     </div>
 
                     <div class="combat-phase special">
-                        <h3 class="combat-phase-title" data-i18n="combat.guide.death.title">💀 Смерть и стабилизация</h3>
+                        <h3 class="combat-phase-title" data-i18n="combat.guide.death.title">Смерть и стабилизация</h3>
                         <p class="combat-desc" data-i18n="combat.guide.death.intro">При 0 ХП начинаете умирать:</p>
                         <ul class="action-list">
                             <li data-i18n-html="combat.guide.death.success"><strong>Успех:</strong> к20 ≥ 10 (3 успеха = стабилизация на 0 ХП)</li>
@@ -391,7 +391,7 @@
                 <!-- Компоненты заклинаний -->
                 <div class="action-card components-info">
                     <div class="action-header">
-                        <h4 data-i18n="spells.components.title">🎭 Компоненты заклинаний</h4>
+                        <h4 data-i18n="spells.components.title">Компоненты заклинаний</h4>
                     </div>
                     <div class="components-grid">
                         <div class="component-row">
@@ -627,7 +627,7 @@
                 <!--pinned:notes-class-->
 
                 <div class="notes-module" data-notes-module="learned">
-                <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="learned.notes.title">✨ Изученные способности</span></h2>
+                <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="learned.notes.title">Изученные способности</span></h2>
                 <div id="learned-abilities-container">
                     <!-- Способности добавляются динамически -->
                 </div>
@@ -651,7 +651,7 @@
                     <input type="date" id="journal-date-input" class="form-input">
 
                     <div class="journal-voice-row">
-                        <button type="button" id="journal-voice-btn" class="journal-voice-btn" onclick="toggleVoice()" data-i18n="journal.voice.start">🎤 Надиктовать</button>
+                        <button type="button" id="journal-voice-btn" class="journal-voice-btn" onclick="toggleVoice()" data-i18n="journal.voice.start">Надиктовать</button>
                         <span id="journal-voice-hint" class="journal-voice-hint"></span>
                     </div>
 
@@ -835,7 +835,7 @@
                                 <input type="checkbox" id="random-by-class" onchange="applyRolledStats()">
                                 <span data-i18n="creator.random.byClass">Расставить лучшие значения под класс</span>
                             </label>
-                            <button type="button" class="btn-save full-width" onclick="rollStats()" data-i18n="creator.random.reroll">🎲 Перебросить</button>
+                            <button type="button" class="btn-save full-width" onclick="rollStats()" data-i18n="creator.random.reroll">Перебросить</button>
                         </div>
 
                         <div class="stat-inputs">
@@ -1156,7 +1156,7 @@
                         </div>
                     </div>
 
-                    <p class="modal-note">💡 <span data-i18n="sheet.exhaustion.note">Длительный отдых убирает 1 уровень истощения</span></p>
+                    <p class="modal-note"><span data-i18n="sheet.exhaustion.note">Длительный отдых убирает 1 уровень истощения</span></p>
                 </div>
             </div>
         </div>
@@ -1174,85 +1174,85 @@
                     <div class="conditions-list">
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="blinded" onchange="updateConditions()">
-                            <span class="condition-name">😵 <span data-i18n="sheet.conditions.blinded.name">Ослеплён</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.blinded.name">Ослеплён</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.blinded.effect">Автопровал проверок зрения. Помеха на атаки. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="charmed" onchange="updateConditions()">
-                            <span class="condition-name">💖 <span data-i18n="sheet.conditions.charmed.name">Очарован</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.charmed.name">Очарован</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.charmed.effect">Не может атаковать очаровавшего. Очаровавший получает преимущество на соц. взаимодействия</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="deafened" onchange="updateConditions()">
-                            <span class="condition-name">🔇 <span data-i18n="sheet.conditions.deafened.name">Оглушён</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.deafened.name">Оглушён</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.deafened.effect">Автопровал проверок слуха</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="frightened" onchange="updateConditions()">
-                            <span class="condition-name">😱 <span data-i18n="sheet.conditions.frightened.name">Напуган</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.frightened.name">Напуган</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.frightened.effect">Помеха на проверки и атаки пока источник страха в поле зрения. Не может приблизиться к источнику</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="grappled" onchange="updateConditions()">
-                            <span class="condition-name">🤼 <span data-i18n="sheet.conditions.grappled.name">Схвачен</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.grappled.name">Схвачен</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.grappled.effect">Скорость = 0. Не может перемещаться</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="incapacitated" onchange="updateConditions()">
-                            <span class="condition-name">😵‍💫 <span data-i18n="sheet.conditions.incapacitated.name">Недееспособен</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.incapacitated.name">Недееспособен</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.incapacitated.effect">Не может совершать действия и реакции</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="invisible" onchange="updateConditions()">
-                            <span class="condition-name">👻 <span data-i18n="sheet.conditions.invisible.name">Невидим</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.invisible.name">Невидим</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.invisible.effect">Преимущество на атаки. Атаки по вам с помехой</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="paralyzed" onchange="updateConditions()">
-                            <span class="condition-name">🧊 <span data-i18n="sheet.conditions.paralyzed.name">Парализован</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.paralyzed.name">Парализован</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.paralyzed.effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="petrified" onchange="updateConditions()">
-                            <span class="condition-name">🗿 <span data-i18n="sheet.conditions.petrified.name">Окаменел</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.petrified.name">Окаменел</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.petrified.effect">Превращён в камень. Недееспособен. Автопровал Силы и Ловкости. Сопротивление ко всему урону. Иммунитет к яду и болезням</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="poisoned" onchange="updateConditions()">
-                            <span class="condition-name">🤢 <span data-i18n="sheet.conditions.poisoned.name">Отравлен</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.poisoned.name">Отравлен</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.poisoned.effect">Помеха на атаки и проверки характеристик</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="prone" onchange="updateConditions()">
-                            <span class="condition-name">🤕 <span data-i18n="sheet.conditions.prone.name">Сбит с ног</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.prone.name">Сбит с ног</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.prone.effect">Помеха на атаки. Атаки ближнего боя по вам с преимуществом. Дальние атаки по вам с помехой. Половина скорости для подъёма</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="restrained" onchange="updateConditions()">
-                            <span class="condition-name">⛓️ <span data-i18n="sheet.conditions.restrained.name">Опутан</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.restrained.name">Опутан</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.restrained.effect">Скорость = 0. Помеха на атаки и спасброски Ловкости. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="stunned" onchange="updateConditions()">
-                            <span class="condition-name">⭐ <span data-i18n="sheet.conditions.stunned.name">Ошеломлён</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.stunned.name">Ошеломлён</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.stunned.effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="unconscious" onchange="updateConditions()">
-                            <span class="condition-name">💤 <span data-i18n="sheet.conditions.unconscious.name">Без сознания</span></span>
+                            <span class="condition-name"><span data-i18n="sheet.conditions.unconscious.name">Без сознания</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.unconscious.effect">Недееспособен. Роняете всё. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
                         </label>
                     </div>
@@ -1333,12 +1333,12 @@
         <div id="convert-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2 data-i18n="learned.convert.title">✨ Конвертация в способность</h2>
+                    <h2 data-i18n="learned.convert.title">Конвертация в способность</h2>
                     <button class="close-btn" onclick="closeConvertModal()">×</button>
                 </div>
                 <div class="modal-body">
                     <div class="convert-info">
-                        <p class="modal-description"><span data-i18n="learned.convert.masteredPrefix">🎉 Вы освоили предмет:</span> <strong id="convert-item-name"></strong></p>
+                        <p class="modal-description"><span data-i18n="learned.convert.masteredPrefix">Вы освоили предмет:</span> <strong id="convert-item-name"></strong></p>
                         <p class="modal-hint" data-i18n="learned.convert.hint">Создайте способность, которую даёт это изучение</p>
                     </div>
 

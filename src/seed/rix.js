@@ -83,7 +83,7 @@ export const RIX_SEED = {
 
                 <div class="action-card">
                     <div class="action-header">
-                        <h4>🎯 Скрытая атака <span class="level-badge" id="sneak-level">3 ур</span></h4>
+                        <h4>Скрытая атака <span class="level-badge" id="sneak-level">3 ур</span></h4>
                         <button class="roll-btn-inline" onclick="rollSneakAttack()" aria-label="Бросок скрытой атаки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg></button>
                     </div>
                     <p class="action-desc" id="sneak-calc"></p>
@@ -92,14 +92,14 @@ export const RIX_SEED = {
 
                 <div class="action-card">
                     <div class="action-header">
-                        <h4>⚡ Хитрое действие</h4>
+                        <h4>Хитрое действие</h4>
                     </div>
                     <p class="action-desc"><strong>Бонусное действие:</strong> Рывок, Отход или Засада (Скрыться)</p>
                 </div>
 
                 <div class="action-card">
                     <div class="action-header">
-                        <h4>🏃 Кошачье проворство</h4>
+                        <h4>Кошачье проворство</h4>
                     </div>
                     <p class="action-desc"><strong>Использование:</strong> 1 раз между отдыхами</p>
                     <p class="action-desc">Удваивает скорость (30 → 60 фт) до конца хода. Восстанавливается после 0 футов движения в один из ваших ходов.</p>
@@ -117,7 +117,7 @@ export const RIX_SEED = {
 
                 <div class="action-card spell-cantrip expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>🎯 Улучшенная волшебная рука</h4>
+                        <h4>Улучшенная волшебная рука</h4>
                         <span class="spell-level-badge badge-cantrip">Заговор</span>
                     </div>
                     <div class="action-details">
@@ -129,7 +129,7 @@ export const RIX_SEED = {
 
                 <div class="action-card spell-cantrip expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>✨ Малая иллюзия</h4>
+                        <h4>Малая иллюзия</h4>
                         <span class="spell-level-badge badge-cantrip">Заговор</span>
                     </div>
                     <div class="action-details">
@@ -141,7 +141,7 @@ export const RIX_SEED = {
 
                 <div class="action-card spell-cantrip expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>🎪 Фокусы</h4>
+                        <h4>Фокусы</h4>
                         <span class="spell-level-badge badge-cantrip">Заговор</span>
                     </div>
                     <div class="action-details">
@@ -161,7 +161,7 @@ export const RIX_SEED = {
 
                 <div class="action-card spell-level-1 expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>😴 Усыпление</h4>
+                        <h4>Усыпление</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="spell-level-badge badge-spell-1">1 ур</span>
                             <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Усыпление', 5, 8)"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg> 5к8</button>
@@ -176,7 +176,7 @@ export const RIX_SEED = {
 
                 <div class="action-card spell-level-1 expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>🎭 Маскировка</h4>
+                        <h4>Маскировка</h4>
                         <span class="spell-level-badge badge-spell-1">1 ур</span>
                     </div>
                     <div class="action-details">
@@ -188,7 +188,7 @@ export const RIX_SEED = {
 
                 <div class="action-card spell-level-1 expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>✨ Сверкающие брызги</h4>
+                        <h4>Сверкающие брызги</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="spell-level-badge badge-spell-1">1 ур</span>
                             <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Сверкающие брызги', 6, 10)"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg> 6к10</button>
@@ -206,17 +206,17 @@ export const RIX_SEED = {
                 <h2 class="section-title title-racial"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="racial" title="Перетащите блок">⠿</span>Расовые черты (Табакси)</h2>
 
                 <div class="feature-card feature-racial">
-                    <h4>🌙 Тёмное зрение (60 фт)</h4>
+                    <h4>Тёмное зрение (60 фт)</h4>
                     <p>В темноте видите как при тусклом освещении (оттенки серого).</p>
                 </div>
 
                 <div class="feature-card feature-racial">
-                    <h4>🐾 Кошачьи когти</h4>
+                    <h4>Кошачьи когти</h4>
                     <p>Безоружная атака 1к4 + Сила рубящим. Скорость лазания 20 фт.</p>
                 </div>
 
                 <div class="feature-card feature-racial">
-                    <h4>🏃 Кошачье проворство</h4>
+                    <h4>Кошачье проворство</h4>
                     <p>Удвоение скорости в бою (1 раз). Восстановление после 0 фт движения.</p>
                 </div>
 
@@ -226,27 +226,27 @@ export const RIX_SEED = {
                 <h2 class="section-title title-class"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="class" title="Перетащите блок">⠿</span>Классовые черты (Разбойник)</h2>
 
                 <div class="feature-card feature-class">
-                    <h4>⭐ Компетентность (Экспертиза)</h4>
+                    <h4>Компетентность (Экспертиза)</h4>
                     <p>Удвоенный бонус мастерства для: Восприятие, Убеждение</p>
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>🎯 Скрытая атака</h4>
+                    <h4>Скрытая атака</h4>
                     <p>Дополнительный урон раз в ход при определённых условиях. Растёт с уровнем.</p>
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>⚡ Хитрое действие</h4>
+                    <h4>Хитрое действие</h4>
                     <p>Бонусное действие: Рывок, Отход, Засада.</p>
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>🗣️ Воровской жаргон</h4>
+                    <h4>Воровской жаргон</h4>
                     <p>Секретный язык воров. Зашифрованные сообщения, специальные символы.</p>
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>🎯 Мистический плут</h4>
+                    <h4>Мистический плут</h4>
                     <p>Заклинания от Интеллекта. Улучшенная волшебная рука.</p>
                 </div>
                 </div>`,
@@ -255,17 +255,17 @@ export const RIX_SEED = {
                 <h2 class="section-title title-personality"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="personality" title="Перетащите блок">⠿</span>Личность</h2>
 
                 <div class="feature-card feature-personality">
-                    <h4>🎭 Черты</h4>
+                    <h4>Черты</h4>
                     <p>Осторожен и уважителен в делах, находясь в заброшенных землях.</p>
                 </div>
 
                 <div class="feature-card feature-personality">
-                    <h4>💎 Идеалы</h4>
+                    <h4>Идеалы</h4>
                     <p>Свобода - величайшее сокровище. Никто не отберёт её снова.</p>
                 </div>
 
                 <div class="feature-card feature-personality">
-                    <h4>🔗 Привязанности</h4>
+                    <h4>Привязанности</h4>
                     <p>Притворяюсь, что не понимаю местный язык, чтобы избежать нежелательных взаимодействий.</p>
                 </div>
 

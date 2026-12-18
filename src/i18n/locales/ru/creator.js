@@ -29,7 +29,7 @@ export default {
     'creator.mode.random': '<strong>Случайно</strong> — 4к6, меньший кубик отбрасывается',
     'creator.points.remaining': 'Очков осталось:',
     'creator.random.byClass': 'Расставить лучшие значения под класс',
-    'creator.random.reroll': '🎲 Перебросить',
+    'creator.random.reroll': 'Перебросить',
     'creator.ability.str': 'Сила (СЛ):',
     'creator.ability.dex': 'Ловкость (ЛВ):',
     'creator.ability.con': 'Телосложение (ТЛ):',

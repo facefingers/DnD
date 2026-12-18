@@ -90,10 +90,10 @@ function renderWeaponAttacks() {
     let html = `
         <div class="action-card weapon" data-layout-id="unarmed">
             <div class="action-header">
-                <h4>👊 ${t('combat.weapon.unarmed')}</h4>
+                <h4>${t('combat.weapon.unarmed')}</h4>
                 <div class="weapon-rolls">
-                    <button class="roll-btn-inline" onclick="rollUnarmedAttack()">⚔️</button>
-                    <button class="roll-btn-inline" onclick="rollUnarmedDamage()">💥</button>
+                    <button class="roll-btn-inline" onclick="rollUnarmedAttack()">${t('combat.hitShort')}</button>
+                    <button class="roll-btn-inline" onclick="rollUnarmedDamage()">${t('combat.dmgShort')}</button>
                 </div>
             </div>
             <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityName('str'), mod: strMod, prof: t('combat.weapon.profPart', { prof }), total: signed(unarmedHit) })}</p>
@@ -129,10 +129,10 @@ function renderWeaponAttacks() {
         html += `
         <div class="action-card weapon" data-layout-id="weapon-${i}">
             <div class="action-header">
-                <h4>🗡️ ${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
+                <h4>${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
                 <div class="weapon-rolls">
-                    <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">⚔️</button>
-                    ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">💥</button>` : ''}
+                    <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">${t('combat.hitShort')}</button>
+                    ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">${t('combat.dmgShort')}</button>` : ''}
                 </div>
             </div>
             ${weaponDetailsText ? `<p class="combat-weapon-detail">${escHtml(weaponDetailsText)}</p>` : ''}
@@ -252,10 +252,10 @@ function renderCustomSpells() {
             html += `
             <div class="action-card ${spellLevelClass(level)} expandable">
                 <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                    <h4>✨ ${escHtml(s.name)}</h4>
+                    <h4>${escHtml(s.name)}</h4>
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
                         <span class="spell-level-badge ${spellBadgeClass(level)}">${level === 0 ? t('spells.custom.cantripBadge') : t('spells.custom.levelBadge', { level })}</span>
-                        ${s.roll ? `<button class="roll-btn-inline" onclick="event.stopPropagation(); rollCustomSpell(${s.id})">🎲 ${escHtml(s.roll)}</button>` : ''}
+                        ${s.roll ? `<button class="roll-btn-inline" onclick="event.stopPropagation(); rollCustomSpell(${s.id})">${escHtml(s.roll)}</button>` : ''}
                     </div>
                 </div>
                 <div class="action-details">

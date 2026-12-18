@@ -7,6 +7,7 @@ import './styles/style-journal.css';
 import './styles/style-stats.css';
 import './styles/style-mobile.css';
 import './styles/style-redesign.css';
+import './styles/style-unslop.css';
 
 // The Rules Catalogs load first (top-level await in active-catalogs.js), so the feature modules
 // are evaluated late: DOMContentLoaded may already have fired by the time they register their
