@@ -67,12 +67,12 @@ describe('known levels', () => {
     it('2014 Wizard level 2 asks for the arcane tradition', async () => {
         const p = await preview('2014', 'wizard', 2);
         expect(p.features.map(f => [f.id, f.kind])).toContainEqual(['arcane-tradition', 'subclass']);
-        expect(p.choices).toEqual([{ type: 'subclass' }]);
+        expect(p.choices).toEqual([{ type: 'subclass' }, { type: 'spells' }]); // a wizard also copies two spells every level
     });
 
     it('2014 Wizard level 4: an ability score improvement and a fourth cantrip', async () => {
         const p = await preview('2014', 'wizard', 4);
-        expect(p.choices).toEqual([{ type: 'asi' }]);
+        expect(p.choices).toEqual([{ type: 'asi' }, { type: 'spells' }]);
         expect(p.cantrips).toEqual({ from: 3, to: 4 });
     });
 
@@ -95,7 +95,7 @@ describe('known levels', () => {
     });
 
     it('2024 level 19 offers an epic boon', async () => {
-        expect((await preview('2024', 'cleric', 19)).choices).toEqual([{ type: 'epic-boon' }]);
+        expect((await preview('2024', 'cleric', 19)).choices).toEqual([{ type: 'epic-boon' }, { type: 'spells' }]);
     });
 
     it('2024 later subclass features are placeholders, not new choices', async () => {
@@ -108,6 +108,12 @@ describe('known levels', () => {
         const p = await preview('2014', 'warlock', 3);
         expect(maxSpellLevel(p.slots.to)).toBe(2);
         expect(p.newSpellLevel).toBe(2);
+    });
+
+    it('a Fighter level-up owes no spells, a 2014 Cleric only at new cantrips', async () => {
+        expect((await preview('2014', 'fighter', 4)).choices).toEqual([{ type: 'asi' }]);
+        expect((await preview('2014', 'cleric', 2)).choices.map(c => c.type)).not.toContain('spells');
+        expect((await preview('2014', 'cleric', 4)).choices.map(c => c.type)).toContain('spells');
     });
 
     it('a non-caster has no slots, cantrips or spells', async () => {

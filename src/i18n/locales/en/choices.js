@@ -1,0 +1,26 @@
+// choices strings for the en Locale. Keys are 'choices.<name>'.
+export default {
+    "choices.title": "Level-up choices",
+    "choices.later": "Decide later",
+    "choices.apply": "Apply",
+    "choices.asi.title": "Ability score improvement (level {level})",
+    "choices.asi.two": "+1 to two abilities",
+    "choices.asi.one": "+2 to one ability",
+    "choices.asi.feat": "Take a feat",
+    "choices.asi.noFeats": "This edition has no SRD feats — enter your own.",
+    "choices.asi.customFeat": "Custom feat (name)",
+    "choices.asi.differ": "Pick two different abilities.",
+    "choices.subclass.title": "Subclass (level {level})",
+    "choices.subclass.custom": "Custom subclass (name)",
+    "choices.boon.title": "Epic boon",
+    "choices.boon.custom": "Custom boon (name)",
+    "choices.spells.title": "Spells",
+    "choices.spells.cantrips": "Cantrips: {have} of {max}",
+    "choices.spells.known": "Known: {have} of {max}",
+    "choices.spells.prepared": "Prepared: {have} of {max}",
+    "choices.spells.spellbook": "Spellbook: {have} of {max}",
+    "choices.spells.maxLevel": "up to level {level}",
+    "choices.spells.custom": "Other spells, one per line (for example \"2: Name\")",
+    "choices.spells.none": "This class has no spells.",
+    "choices.applied": "Choices saved."
+};

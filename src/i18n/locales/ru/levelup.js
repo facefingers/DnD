@@ -33,5 +33,6 @@ export default {
     "levelUp.choice.epic-boon": "эпический дар",
     "levelUp.pending": "Выбор: {choices}",
     "levelUp.skippedPinned": "У этого персонажа умения и ячейки ведутся вручную, поэтому они не добавлены автоматически.",
-    "levelUp.source": "Класс {name}, уровень {level}"
+    "levelUp.source": "Класс {name}, уровень {level}",
+    "levelUp.choice.spells": "заклинания"
 };
