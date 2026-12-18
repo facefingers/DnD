@@ -5,6 +5,7 @@ import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
+import { clearPanel, showBackgroundDetails, showClassDetails, showSpeciesDetails, spellCard } from '../cards/detail-panels.js';
 
 // Конструктор персонажа
 // === МАСТЕР СОЗДАНИЯ ПЕРСОНАЖА ===
@@ -85,7 +86,26 @@ function renderStartingSpellOptions() {
         button.setAttribute('role', 'option');
         button.textContent = `${spell.name}  +`;
         button.addEventListener('click', () => addStartingSpell(spell.name, spell.level));
-        results.appendChild(button);
+        const row = document.createElement('div');
+        row.className = 'spell-option-row';
+        const info = document.createElement('button');
+        info.type = 'button';
+        info.className = 'spell-option-info';
+        info.textContent = 'ⓘ';
+        info.title = t('cards.details');
+        info.setAttribute('aria-label', `${t('cards.details')}: ${spell.name}`);
+        info.setAttribute('aria-expanded', 'false');
+        const detail = document.createElement('div');
+        detail.className = 'spell-option-detail';
+        detail.hidden = true;
+        info.addEventListener('click', async () => {
+            const open = detail.hidden;
+            detail.hidden = !open;
+            info.setAttribute('aria-expanded', String(open));
+            if (open && !detail.innerHTML) detail.innerHTML = await spellCard(wizardEdition, spell.index) || `<p class="detail-card-note">${t('cards.unavailable')}</p>`;
+        });
+        row.append(button, info, detail);
+        results.appendChild(row);
     });
     if (!choices.length) results.textContent = query ? t('creator.spells.notFound') : t('creator.spells.noneForClass');
     else if (choices.length > 10) {
@@ -434,6 +454,7 @@ function selectClass(classKey) {
     renderClassSkillOptions();
     wizardManualCombatStats = false;
     updateWizardCombatStats();
+    showClassDetails('class-detail', wizardEdition, classKey);
 }
 
 // === РАСЫ, ПРОИСХОЖДЕНИЯ, МИРОВОЗЗРЕНИЯ ===
@@ -466,6 +487,7 @@ function updateSubraceOptions() {
     if (!raceKey || !wizardRaces[raceKey]) {
         subraceContainer.style.display = 'none';
         raceInfo.innerHTML = '';
+        clearPanel('race-detail');
         return;
     }
 
@@ -505,6 +527,7 @@ function updateSubraceOptions() {
     `;
 
     raceInfo.innerHTML = info;
+    showSpeciesDetails('race-detail', wizardEdition, raceKey);
 }
 
 function updateSubraceInfo() {
@@ -586,6 +609,7 @@ function updateBackgroundInfo() {
     const wizardBackgrounds = getWizardBackgrounds();
     if (!bgKey || !wizardBackgrounds[bgKey]) {
         bgInfo.innerHTML = '';
+        clearPanel('background-detail');
         document.getElementById('background-ability-choice').innerHTML = '';
         return;
     }
@@ -611,6 +635,7 @@ function updateBackgroundInfo() {
     `;
 
     bgInfo.innerHTML = info;
+    showBackgroundDetails('background-detail', wizardEdition, bgKey);
 }
 
 function loadAlignments() {

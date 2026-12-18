@@ -155,6 +155,30 @@ async function buildClassStructure2014(getJson = fetchJson) {
     return Object.fromEntries(classes.map(cls => [cls.index, normalizeClass2014(cls)]));
 }
 
+// Level-1 features of every class and the description of its subclasses, in a shape shared by both
+// Rules Editions: { [class index]: { features: [{ index, name, description[] }], subclasses: [{ index, name, summary|null, description[] }] } }.
+// Deeper subclass features are not copied.
+async function buildClassFeatures(edition, getJson = fetchJson) {
+    const { results } = await getJson(`/api/${edition}/classes`);
+    const result = {};
+    for (const entry of results) {
+        const cls = await getJson(entry.url);
+        const level = await getJson(`/api/${edition}/classes/${cls.index}/levels/1`);
+        const features = await fetchAll(level.features, getJson);
+        const subclasses = await fetchAll(cls.subclasses, getJson);
+        result[cls.index] = {
+            features: features.map(feature => ({ index: feature.index, name: feature.name, description: paragraphs(feature.description ?? feature.desc) })),
+            subclasses: subclasses.map(sub => ({
+                index: sub.index,
+                name: sub.name,
+                summary: sub.summary || null,
+                description: paragraphs(sub.description ?? sub.desc)
+            }))
+        };
+    }
+    return result;
+}
+
 const spellsFile = spells => `export const SPELLS = ${JSON.stringify(spells, null, 4)};\n`;
 
 // Spell details and equipment for both editions, as files next to the English catalogs.
@@ -164,6 +188,7 @@ async function buildReferenceFiles(getJson = fetchJson) {
     };
     for (const edition of ['2014', '2024']) {
         files[`${edition}/en/spell-details.js`] = `export const SPELL_DETAILS = ${JSON.stringify(await buildSpellDetails(edition, getJson), null, 4)};\n`;
+        files[`${edition}/en/class-features.js`] = `export const CLASS_FEATURES = ${JSON.stringify(await buildClassFeatures(edition, getJson), null, 4)};\n`;
         files[`${edition}/en/equipment.js`] = `export const EQUIPMENT = ${JSON.stringify(await buildEquipment(edition, getJson), null, 4)};\n`;
     }
     return files;
@@ -199,6 +224,6 @@ async function main(args) {
     }
 }
 
-export { SPELLCASTING_CLASSES, buildClassStructure2014, buildEquipment, buildReferenceFiles, normalizeClass2014, buildRules2024, buildSpellDetails, buildSpells, formatFiles, normalizeEquipment, normalizeSpell };
+export { SPELLCASTING_CLASSES, buildClassFeatures, buildClassStructure2014, buildEquipment, buildReferenceFiles, normalizeClass2014, buildRules2024, buildSpellDetails, buildSpells, formatFiles, normalizeEquipment, normalizeSpell };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main(process.argv.slice(2));
