@@ -1,5 +1,6 @@
 import { getDefaultInventory } from '../seed/seeds.js';
 import { t } from '../i18n/i18n.js';
+import { migrateExport } from './export-migrations.js';
 
 // Единственное место, которое обращается к браузерному хранилищу (localStorage). См. ADR-0001.
 //
@@ -16,10 +17,10 @@ const DOC_SCHEMA_VERSION = 1;
 const LEGACY_TOP_LEVEL_KEYS = ['characters', 'activeCharacterId', 'appSettings', 'activeTab', 'skillsOnlyProficient'];
 
 // Глобальные строковые значения, которые живут в документе приложения.
-const APP_GLOBAL_KEYS = ['activeTab', 'skillsOnlyProficient'];
+const APP_GLOBAL_KEYS = ['activeTab', 'skillsOnlyProficient', 'offeredSeeds'];
 
 const CHARACTER_EXPORT_FORMAT = 'dnd-character-sheet';
-const CHARACTER_EXPORT_SCHEMA_VERSION = 1;
+const CHARACTER_EXPORT_SCHEMA_VERSION = 2;
 
 // Какие данные персонажа мы знаем и как проверяем значение, которое мастер персонажа положил в
 // временные ключи нового персонажа. Неизвестные и повреждённые значения пропускаются.
@@ -306,13 +307,16 @@ function parseCharacterImport(text) {
     if (!payload || typeof payload !== 'object' || payload.format !== CHARACTER_EXPORT_FORMAT) {
         return { ok: false, error: t('characters.import.notCharacter') };
     }
-    if (payload.schemaVersion !== CHARACTER_EXPORT_SCHEMA_VERSION) {
-        return { ok: false, error: t('characters.import.unsupportedVersion', { version: payload.schemaVersion, supported: CHARACTER_EXPORT_SCHEMA_VERSION }) };
-    }
     const c = payload.character;
     if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !c.id || typeof c.name !== 'string') {
         return { ok: false, error: t('characters.import.noCharacter') };
     }
+    // Файлы старых версий переводятся на текущую; новее текущей — отказ.
+    const migrated = migrateExport(payload, CHARACTER_EXPORT_SCHEMA_VERSION);
+    if (!migrated.ok) {
+        return { ok: false, error: t('characters.import.unsupportedVersion', { version: payload.schemaVersion, supported: CHARACTER_EXPORT_SCHEMA_VERSION }) };
+    }
+    payload = migrated.payload;
     const d = payload.data;
     if (!d || typeof d !== 'object' || Array.isArray(d) || Object.values(d).some(v => typeof v !== 'string')) {
         return { ok: false, error: t('characters.import.corruptData') };

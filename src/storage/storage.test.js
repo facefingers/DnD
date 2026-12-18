@@ -288,14 +288,32 @@ describe('parseCharacterImport', () => {
     it.each([
         ['not json', '{oops'],
         ['wrong format', JSON.stringify({ ...valid, format: 'other' })],
-        ['wrong version', JSON.stringify({ ...valid, schemaVersion: 2 })],
+        ['newer version', JSON.stringify({ ...valid, schemaVersion: 99 })],
+        ['version zero', JSON.stringify({ ...valid, schemaVersion: 0 })],
+        ['version not a number', JSON.stringify({ ...valid, schemaVersion: '1' })],
         ['no character id', JSON.stringify({ ...valid, character: { name: 'x' } })],
         ['non-string data', JSON.stringify({ ...valid, data: { hp: 1 } })]
     ])('rejects %s', (_, text) => {
         expect(parseCharacterImport(text).ok).toBe(false);
     });
 
-    it('accepts a valid file', () => {
-        expect(parseCharacterImport(JSON.stringify(valid)).ok).toBe(true);
+    it('accepts a valid file and migrates an older version to the current one', () => {
+        const result = parseCharacterImport(JSON.stringify(valid));
+        expect(result.ok).toBe(true);
+        expect(result.payload.schemaVersion).toBe(2);
+        expect(result.payload.character).toMatchObject({ ...rix, edition: '2014', feats: [], pendingChoices: [] });
+        expect(result.payload.data).toEqual({ hp: '1' });
+    });
+
+    it('keeps what a version 1 file already holds', () => {
+        const old = { ...valid, character: { ...rix, edition: '2024', feats: [{ id: 'tough', name: 'Tough' }] } };
+        const { payload } = parseCharacterImport(JSON.stringify(old));
+        expect(payload.character.edition).toBe('2024');
+        expect(payload.character.feats).toEqual([{ id: 'tough', name: 'Tough' }]);
+    });
+
+    it('accepts a file already in the current version unchanged', () => {
+        const current = { ...valid, schemaVersion: 2 };
+        expect(parseCharacterImport(JSON.stringify(current)).payload).toEqual(current);
     });
 });

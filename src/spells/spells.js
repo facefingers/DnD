@@ -18,6 +18,8 @@ const CLASS_SPELLCASTING_ABILITY = {
 function getSpellcastingAbility() {
     const pinned = getPinned();
     if (pinned?.spellcastingAbility) return pinned.spellcastingAbility;
+    // A Character can name its own ability: a subclass that casts (Arcane Trickster, Eldritch Knight) on a class that does not.
+    if (character.spellcastingAbility) return character.spellcastingAbility;
     return CLASS_SPELLCASTING_ABILITY[character.class] || null;
 }
 

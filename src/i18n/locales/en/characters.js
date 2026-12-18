@@ -19,7 +19,7 @@ export default {
     'characters.class.bard': 'Bard',
     'characters.import.notJson': 'The file is not valid JSON.',
     'characters.import.notCharacter': 'This is not a character file of this app.',
-    'characters.import.unsupportedVersion': 'Unsupported file version ({version}). Version {supported} is supported.',
+    'characters.import.unsupportedVersion': 'Unsupported file version ({version}). Versions up to {supported} are supported.',
     'characters.import.noCharacter': 'The file has no character data (id and name).',
     'characters.import.corruptData': 'The saved character data in the file is corrupt.'
 };
