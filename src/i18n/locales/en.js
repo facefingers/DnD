@@ -9,6 +9,7 @@ import journal from './en/journal.js';
 import characters from './en/characters.js';
 import cards from './en/cards.js';
 import receipt from './en/receipt.js';
+import levelup from './en/levelup.js';
 
 export const en = {
     ...common,
@@ -22,4 +23,5 @@ export const en = {
     ...characters,
     ...cards,
     ...receipt,
+    ...levelup,
 };

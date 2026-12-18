@@ -10,6 +10,7 @@ import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
 import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { storage } from '../storage/storage.js';
+import { openLevelUpDialog } from '../level-up/level-up.js';
 
 // Навыки (отсортированы по алфавиту)
 const skills = [
@@ -828,37 +829,23 @@ function changeHitDice(delta) {
 }
 
 
-// Level Up
+// Level Up: the dialog (src/level-up) picks the hit points; this applies them.
 function levelUp() {
-    const confirmMsg = t('sheet.hp.levelUpConfirm', { level: character.level + 1 });
+    openLevelUpDialog({ character, die: classRules[character.class]?.hitDie, onApply: applyLevelUp });
+}
 
-    if (!confirm(confirmMsg)) return;
-
-    character.level += 1;
-
-    // Пересчитываем хиты
-    const conMod = calculateModifier(character.con);
-    const calculatedHP = 8 + conMod + (character.level - 1) * (5 + conMod);
-
-    const hpMsg = t('sheet.hp.recalcConfirm', { hp: calculatedHP, current: character.hpMax });
-
-    if (confirm(hpMsg)) {
-        character.hpMax = calculatedHP;
-        const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
-        storage.setItem(`${activeCharacterId}-hp`, calculatedHP);
-        document.getElementById('hp-current-display').textContent = calculatedHP;
-    }
-
-    // Обновляем персонажа в массиве
+function applyLevelUp({ gain, level }) {
+    character.level = level;
+    character.hpMax += gain;
+    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || 0;
+    storage.setItem(`${activeCharacterId}-hp`, currentHP + gain);
+    const hitDice = parseInt(storage.getItem(`${activeCharacterId}-hit-dice`));
+    storage.setItem(`${activeCharacterId}-hit-dice`, Math.min(level, (Number.isNaN(hitDice) ? level - 1 : hitDice) + 1));
     const index = characters.findIndex(c => c.id === activeCharacterId);
-    if (index !== -1) {
-        characters[index] = { ...character };
-    }
-
+    if (index !== -1) characters[index] = { ...character };
     saveCharacters();
     updateAllCalculations();
-
-    showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level: character.level }), t('sheet.hp.levelUpResultDetail'));
+    showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level }), t('levelUp.applied', { gain }));
 }
 
 

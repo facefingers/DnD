@@ -70,8 +70,6 @@ export default {
     'sheet.hp.healResultValue': '+{amount} Hit Points',
     'sheet.hp.damageResultTitle': '💔 Damage',
     'sheet.hp.currentResult': 'Current: {current}/{max}',
-    'sheet.hp.levelUpConfirm': 'Level up to {level}?',
-    'sheet.hp.recalcConfirm': 'Recalculate HP to {hp}? (or keep current {current})',
     'sheet.hp.levelUpResultTitle': 'Level {level}!',
     'sheet.hp.levelUpResultDetail': 'Congratulations!',
     'sheet.stats.abilityLabel.str': 'Strength (STR):',
