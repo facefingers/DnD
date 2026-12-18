@@ -31,8 +31,18 @@ window.addEventListener('DOMContentLoaded', event => {
     if (event.isTrusted && !featuresReady) missedEvent = true;
 }, true);
 
+// Optional look, chosen by localStorage "dnd-theme". Unset or unknown keeps the default look.
+// The theme sheet loads after the base styles and every rule in it is scoped to html[data-theme].
+const theme = (() => { try { return localStorage.getItem('dnd-theme'); } catch { return null; } })();
+if (theme === 'terminal') {
+    document.documentElement.dataset.theme = theme;
+    await import('./styles/theme-terminal.css');
+}
+
 await import('./data/catalog/active-catalogs.js');
 await import('./features.js');
 featuresReady = true;
 
 if (missedEvent) document.dispatchEvent(new Event('DOMContentLoaded'));
+
+if (theme === 'terminal') await import('./theme/terminal.js');
