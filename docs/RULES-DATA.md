@@ -104,3 +104,12 @@ Comparing it with the English one (generated from the SRD API) found real errors
 - Classes: hit die, two saving throws, skills to choose and from which, spellcasting ability, proficiencies, subclass names. There is no level table, so level-up gives hit points only; add features by hand.
 - Two merge points: `mergeRuleSet` (RuleSet shape: the creation engine, receipt, level-up choices) and `applyToLegacyCatalogs` (the creator's `classData`, `races`, and the sheet's `classRules`, refreshed whenever the catalogs load or an entry changes). `buildRuleSet2014` skips entries marked `custom` in those legacy catalogs.
 - Known gaps: custom rules are not part of a Character export. A Character whose class or species is custom needs the same entries on the device that imports it. Custom classes do not take part in spell-choice rules.
+
+## Import from longstoryshort
+
+`src/import/lss-import.js` (pure) behind the existing "import" button: a file whose `jsonType` is `character` is treated as a longstoryshort character, anything else as this app's own export. It reads their public JSON Schema (https://longstoryshort.app/schema/v1/character.json), accepts both the wrapper export (`data` is a JSON string, with `edition` and the `spells` lists) and the bare character object, and always creates a new Character (it never replaces one).
+
+- Mapped: name, class, subclass name, level, race, background, ability scores, hit points (current, maximum, temporary, hit dice), armor class (their `10+[DEX]` style formulas are evaluated, shield added), skill proficiency and expertise (`isProf` 1 and 2), coins (electrum counts as 5 silver), spell slots, spellcasting ability, weapons as inventory records, resources as learned abilities with uses and recharge, rich-text blocks as plain-text notes, exhaustion, inspiration.
+- SRD spells are matched by slug against the imported edition's spell details (book, prepared, granted). Spells that are not found are counted in a warning, not guessed. An unknown class keeps a default class and says so.
+- Not imported: bonuses and effects, attunement, the avatar, saving throw overrides (the app derives saves from the class), subraces other than the id, equipment text blocks beyond notes. Only structure is read; none of their text is bundled. The schema page carries no licence note, so keep to the structure.
+- Export to their format is out of scope.
