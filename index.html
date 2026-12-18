@@ -696,6 +696,14 @@
         </div>
 
         <!-- Модальное окно создания персонажа -->
+        <div id="receipt-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header"><h2 data-i18n="receipt.title">Что дал ваш выбор</h2></div>
+                <div class="modal-body" id="receipt-body"></div>
+                <div class="modal-footer"><button class="btn-save" onclick="closeReceipt()" data-i18n="receipt.close">Готово</button></div>
+            </div>
+        </div>
+
         <div id="character-creator-modal" class="modal">
             <div class="modal-content wizard-modal">
                 <div class="modal-header">
@@ -870,9 +878,7 @@
                             </label>
                         </div>
                         <div id="equipment-rule-choices" class="equipment-rule-choices"></div>
-                        <label for="starting-equipment-text" data-i18n="creator.s5.itemsLabel">Стартовые предметы (по одному на строку)</label>
-                        <textarea id="starting-equipment-text" class="form-input" rows="6" placeholder="Оружие, броня, набор путешественника…" data-i18n-placeholder="creator.s5.itemsPlaceholder" oninput="setWizardEquipmentTouched(true)"></textarea>
-                        <p class="wizard-hint" id="background-equipment-preview"></p>
+                        <p class="wizard-hint" id="equipment-preview" aria-live="polite"></p>
                     </div>
 
                     <!-- Шаг 6: Заклинания -->

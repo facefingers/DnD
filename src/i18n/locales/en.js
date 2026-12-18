@@ -8,6 +8,7 @@ import spells from './en/spells.js';
 import journal from './en/journal.js';
 import characters from './en/characters.js';
 import cards from './en/cards.js';
+import receipt from './en/receipt.js';
 
 export const en = {
     ...common,
@@ -20,4 +21,5 @@ export const en = {
     ...journal,
     ...characters,
     ...cards,
+    ...receipt,
 };

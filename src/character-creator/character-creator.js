@@ -5,6 +5,8 @@ import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
+import { decisionField, inventoryFromResult, receiptHtml, runCreation } from './creation.js';
+import { SKILL_NAMES_RU } from '../rules-engine/engine.js';
 import { clearPanel, showBackgroundDetails, showClassDetails, showSpeciesDetails, spellCard } from '../cards/detail-panels.js';
 
 // Конструктор персонажа
@@ -12,10 +14,11 @@ import { clearPanel, showBackgroundDetails, showClassDetails, showSpeciesDetails
 let currentWizardStep = 1;
 let selectedClass = null;
 let wizardSelectedClassSkills = new Set();
-let wizardEquipmentTouched = false;
+let wizardEquipmentAnswers = {};
+let latestEquipmentRun = 0;
+let latestCombatRun = 0;
 let wizardManualCombatStats = false;
 let wizardEdition = '2014';
-let wizardRuleEquipmentSelections = [];
 
 const RULES_2024_RU = { barbarian: 'Варвар', bard: 'Бард', cleric: 'Жрец', druid: 'Друид', fighter: 'Воин', monk: 'Монах', paladin: 'Паладин', ranger: 'Следопыт', rogue: 'Плут', sorcerer: 'Чародей', warlock: 'Колдун', wizard: 'Волшебник', dwarf: 'Дварф', elf: 'Эльф', halfling: 'Полурослик', human: 'Человек', dragonborn: 'Драконорождённый', gnome: 'Гном', goliath: 'Голиаф', orc: 'Орк', tiefling: 'Тифлинг', acolyte: 'Послушник', criminal: 'Преступник', sage: 'Мудрец', soldier: 'Солдат' };
 const RULES_2024_SKILLS_RU = Object.fromEntries(Object.entries({ 'Акробатика':'Acrobatics','Атлетика':'Athletics','Внимательность':'Perception','Выживание':'Survival','Выступление':'Performance','Запугивание':'Intimidation','История':'History','Ловкость рук':'Sleight of Hand','Магия':'Arcana','Медицина':'Medicine','Обман':'Deception','Природа':'Nature','Проницательность':'Insight','Расследование':'Investigation','Религия':'Religion','Скрытность':'Stealth','Убеждение':'Persuasion','Уход за животными':'Animal Handling' }).map(([ru,en]) => [en,ru]));
@@ -128,94 +131,78 @@ function addStartingSpell(name, level) {
     textarea.value = lines.join('\n');
     renderStartingSpellOptions();
 }
-function describeEquipmentOption(option) {
-    if (!option) return '';
-    if (option.option_type === 'multiple') return (option.items || []).map(describeEquipmentOption).filter(Boolean).join(', ');
-    if (option.option_type === 'counted_reference') return `${option.count || 1} ${option.of?.name || t('creator.equipment.item')}`;
-    if (option.option_type === 'reference') return option.item?.name || t('creator.equipment.item');
-    if (option.option_type === 'money') return `${option.count} ${(option.unit || t('creator.equipment.goldUnit')).toUpperCase()}`;
-    if (option.option_type === 'choice') return t('creator.equipment.choice', { desc: option.choice?.desc || t('creator.equipment.choiceFallback') });
-    if (option.of?.name) return `${option.count || 1} ${option.of.name}`;
-    return option.item?.name || '';
-}
-function flattenEquipmentOption(option) {
-    if (!option) return [];
-    if (option.option_type === 'multiple') return (option.items || []).flatMap(flattenEquipmentOption);
-    if (option.option_type === 'counted_reference') return [`${option.count || 1} ${option.of?.name || 'Предмет'}`];
-    if (option.option_type === 'reference') return [option.item?.name || 'Предмет'];
-    if (option.option_type === 'money') return [`${option.count} ${option.unit || 'ЗМ'}`];
-    if (option.option_type === 'choice') return flattenEquipmentOption(option.choice?.from?.options?.[0]);
-    if (option.of?.name) return [`${option.count || 1} ${option.of.name}`];
-    if (option.item?.name) return [option.item.name];
-    return [];
-}
-function getWizardEquipmentGroups() {
-    if (wizardEdition !== '2024') return [];
-    const cls = RULES_2024.classes.find(c => c.index === selectedClass);
-    const bg = RULES_2024.backgrounds.find(x => x.index === document.getElementById('new-char-background').value);
-    return [
-        ...(cls?.starting_equipment_options || []).map((group, index) => ({ label: t('creator.equipment.classChoice', { className: classData[selectedClass]?.name || '', n: index + 1 }), group })),
-        ...(bg?.equipment_options || []).map((group, index) => ({ label: t('creator.equipment.backgroundChoice', { n: index + 1 }), group }))
-    ];
-}
-function updateRuleEquipmentText() {
-    const groups = getWizardEquipmentGroups();
-    const lines = groups.flatMap((entry, index) => flattenEquipmentOption(entry.group.from?.options?.[wizardRuleEquipmentSelections[index] || 0]));
-    const textarea = document.getElementById('starting-equipment-text');
-    if (textarea) textarea.value = lines.join('\n');
-    wizardEquipmentTouched = false;
-}
-function renderRuleEquipmentChoices() {
-    const container = document.getElementById('equipment-rule-choices');
-    if (!container) return;
-    const groups = getWizardEquipmentGroups();
-    container.innerHTML = '';
-    wizardRuleEquipmentSelections = groups.map(() => 0);
-    groups.forEach((entry, groupIndex) => {
-        const options = entry.group.from?.options || [];
-        const field = document.createElement('label');
-        field.className = 'equipment-rule-choice';
-        field.innerHTML = `<span>${entry.label}</span><select class="form-input" aria-label="${entry.label}">${options.map((option, index) => `<option value="${index}">${String.fromCharCode(65 + index)}. ${describeEquipmentOption(option)}</option>`).join('')}</select>`;
-        field.querySelector('select').addEventListener('change', event => {
-            wizardRuleEquipmentSelections[groupIndex] = Number(event.target.value);
-            updateRuleEquipmentText();
-            wizardEquipmentTouched = true;
-            updateWizardCombatStats();
-        });
-        container.appendChild(field);
-    });
-    container.style.display = groups.length ? 'grid' : 'none';
-    updateRuleEquipmentText();
-}
-const STARTING_WEAPON_DAMAGE = [
-    [/greatsword|двуручн\w* меч|двуруч\w* меч/, '2к6 рубящий'], [/greataxe|секир\w*|двуручн\w* топор/, '1к12 рубящий'],
-    [/heavy crossbow|тяж[её]л\w* арбалет/, '1к10 колющий'], [/longbow|длинн\w* лук/, '1к8 колющий'], [/shortbow|коротк\w* лук/, '1к6 колющий'],
-    [/hand crossbow|ручн\w* арбалет/, '1к6 колющий'], [/light crossbow|л[её]гк\w* арбалет|арбалет/, '1к8 колющий'],
-    [/longsword|длинн\w* меч/, '1к8 рубящий'], [/shortsword|коротк\w* меч/, '1к6 колющий'], [/rapier|рапир\w*/, '1к8 колющий'],
-    [/scimitar|скимитар/, '1к6 рубящий'], [/battleaxe|боев\w* топор/, '1к8 рубящий'], [/handaxe|ручн\w* топор/, '1к6 рубящий'],
-    [/warhammer|боев\w* молот|молот/, '1к8 дробящий'], [/maul|молот\w* двуруч|кувалд/, '2к6 дробящий'], [/mace|булав\w*/, '1к6 дробящий'],
-    [/quarterstaff|боев\w* посох|посох/, '1к6 дробящий'], [/spear|коп[ьё]?[её]|метательн\w* коп/, '1к6 колющий'], [/javelin/, '1к6 колющий'],
-    [/dagger|кинжал/, '1к4 колющий'], [/greatclub|тяж[её]л\w* дубин/, '1к8 дробящий'], [/club|дубинк/, '1к4 дробящий'],
-    [/light hammer|л[её]гк\w* молот/, '1к4 дробящий'], [/sickle|серп/, '1к4 рубящий'], [/dart|дротик/, '1к4 колющий'],
-    [/sling|пращ/, '1к4 дробящий'], [/flail|цеп\w*|кистен/, '1к8 дробящий'], [/glaive|глеф/, '1к10 рубящий'],
-    [/halberd|алебард/, '1к10 рубящий'], [/pike|пик\w*/, '1к10 колющий'], [/trident|трезуб/, '1к6 колющий'],
-    [/morningstar|моргенштерн/, '1к8 колющий'], [/war pick|боев\w* кирк/, '1к8 колющий'], [/whip|кнут/, '1к4 рубящий'],
-    [/unarmed|безоружн/, '1 + модификатор Силы дробящий']
-];
-function getStartingWeaponDamage(itemName) {
-    const rule = STARTING_WEAPON_DAMAGE.find(([pattern]) => pattern.test(itemName.toLocaleLowerCase('ru')));
-    return rule ? `Урон: ${rule[1]}` : '';
-}
 function renderEditionHint() {
     const hint = document.getElementById('edition-rules-hint');
     if (hint) hint.textContent = wizardEdition === '2024' ? t('creator.edition.hint2024') : t('creator.edition.hint2014');
 }
-function renderEquipmentPreview() {
-    const preview = document.getElementById('background-equipment-preview');
-    if (!preview) return;
-    if (wizardEdition === '2024') { preview.textContent = t('creator.equipment.previewRules'); return; }
-    const bg = getWizardBackgrounds()[document.getElementById('new-char-background').value];
-    preview.textContent = bg ? t('creator.equipment.previewWithBackground', { name: bg.name }) : t('creator.equipment.preview');
+// The scores a new Character will have: the form's base scores plus species, subspecies and (2024) background bonuses.
+function finalAbilityScores() {
+    const read = id => parseInt(document.getElementById(id)?.value) || 8;
+    const scores = { str: read('new-str'), dex: read('new-dex'), con: read('new-con'), int: read('new-int'), wis: read('new-wis'), cha: read('new-cha') };
+    const race = getWizardRaces()[document.getElementById('new-char-race')?.value];
+    const subrace = race?.subraces?.[document.getElementById('new-char-subrace')?.value];
+    for (const bonus of [race?.abilityBonus, subrace?.abilityBonus]) for (const key in bonus || {}) if (key in scores) scores[key] += bonus[key];
+    if (wizardEdition === '2024') {
+        const bg = getWizardBackgrounds()[document.getElementById('new-char-background')?.value];
+        const ability2 = document.getElementById('background-ability-2')?.value || bg?.abilityScores?.[0];
+        const ability1 = document.getElementById('background-ability-1')?.value || bg?.abilityScores?.[1];
+        if (ability2) scores[ability2] += 2;
+        if (ability1 && ability1 !== ability2) scores[ability1] += 1;
+    }
+    return scores;
+}
+
+// What the rules engine needs, or null until a class, species and background are chosen.
+function creationInput() {
+    const speciesId = document.getElementById('new-char-race')?.value;
+    const backgroundId = document.getElementById('new-char-background')?.value;
+    if (!selectedClass || !speciesId || !backgroundId) return null;
+    return {
+        edition: wizardEdition,
+        classId: selectedClass,
+        speciesId,
+        subspeciesId: document.getElementById('new-char-subrace')?.value || null,
+        backgroundId,
+        abilityScores: finalAbilityScores(),
+        classSkills: wizardSelectedClassSkills,
+        equipment: document.querySelector('input[name="starting-equipment"]:checked')?.value === 'empty' ? 'none' : 'rules',
+        answers: wizardEquipmentAnswers
+    };
+}
+
+// Step 5: the engine's decisions as selects, and what the current choices give.
+async function renderEquipmentStep() {
+    const container = document.getElementById('equipment-rule-choices');
+    const preview = document.getElementById('equipment-preview');
+    if (!container || !preview) return;
+    const input = creationInput();
+    const ticket = ++latestEquipmentRun;
+    if (!input) { container.innerHTML = ''; preview.textContent = t('creator.equipment.needChoices'); return; }
+    const { result, namesById } = await runCreation(input);
+    if (ticket !== latestEquipmentRun) return;
+    container.innerHTML = '';
+    for (const decision of result.decisions) {
+        const field = decisionField(decision, namesById);
+        const label = document.createElement('label');
+        label.className = 'equipment-rule-choice';
+        label.innerHTML = '<span></span><select class="form-input"></select>';
+        label.querySelector('span').textContent = field.label;
+        const select = label.querySelector('select');
+        select.setAttribute('aria-label', field.label);
+        for (const option of field.options) select.add(new Option(option.label, option.value, false, String(option.value) === String(field.value)));
+        select.addEventListener('change', () => {
+            wizardEquipmentAnswers[field.id] = field.kind === 'option' ? Number(select.value) : select.value;
+            renderEquipmentStep();
+            updateWizardCombatStats();
+        });
+        container.appendChild(label);
+    }
+    container.style.display = result.decisions.length ? 'grid' : 'none';
+    const inventory = inventoryFromResult(result);
+    const lines = Object.values(inventory).flat().map(item => item.count > 1 ? `${item.count} × ${item.name}` : item.name);
+    const { gold, silver, copper } = result.wallet;
+    const coins = [gold && `${gold} ${t('receipt.coin.gp')}`, silver && `${silver} ${t('receipt.coin.sp')}`, copper && `${copper} ${t('receipt.coin.cp')}`].filter(Boolean);
+    preview.textContent = [...lines, ...coins].join(', ') || t('receipt.nothing');
 }
 function renderSpellcastingNote() {
     const caster = ['bard','cleric','druid','paladin','ranger','sorcerer','warlock','wizard'].includes(selectedClass);
@@ -232,6 +219,7 @@ function changeWizardEdition() {
     document.getElementById('new-char-race').value = '';
     document.getElementById('new-char-background').value = '';
     wizardSelectedClassSkills = new Set();
+    wizardEquipmentAnswers = {};
     loadRaces(); loadBackgrounds(); renderClassCards();
     if (selectedClass) selectClass(selectedClass);
     document.getElementById('background-ability-choice').innerHTML = '';
@@ -251,20 +239,6 @@ const CLASS_SKILL_OPTIONS = {
     sorcerer: ['Arcana', 'Deception', 'Insight', 'Intimidation', 'Persuasion', 'Religion'],
     warlock: ['Arcana', 'Deception', 'History', 'Intimidation', 'Investigation', 'Nature', 'Religion'],
     wizard: ['Arcana', 'History', 'Insight', 'Investigation', 'Medicine', 'Religion']
-};
-const CLASS_STARTING_GEAR = {
-    barbarian: ['Секира', '2 ручных топора', 'Набор исследователя подземелий', '4 дротика'],
-    bard: ['Рапира', 'Набор дипломата', 'Музыкальный инструмент', 'Кожаная броня', 'Кинжал'],
-    cleric: ['Булава', 'Чешуйчатый доспех', 'Лёгкий арбалет и 20 болтов', 'Набор священника', 'Щит', 'Священный символ'],
-    druid: ['Деревянный щит', 'Скимитар', 'Набор исследователя подземелий', 'Кожаная броня', 'Друидический фокус'],
-    fighter: ['Кольчуга', 'Воинское оружие', 'Щит', 'Лёгкий арбалет и 20 болтов', 'Набор исследователя подземелий'],
-    monk: ['Короткий меч', 'Набор исследователя подземелий', '10 дротиков'],
-    paladin: ['Воинское оружие', 'Щит', '5 копий', 'Набор священника', 'Кольчуга', 'Священный символ'],
-    ranger: ['Чешуйчатый доспех', '2 коротких меча', 'Набор исследователя подземелий', 'Длинный лук и 20 стрел'],
-    rogue: ['Рапира', 'Короткий лук и 20 стрел', 'Набор взломщика', 'Кожаная броня', '2 кинжала', 'Воровские инструменты'],
-    sorcerer: ['Лёгкий арбалет и 20 болтов', 'Мешочек с компонентами', 'Набор исследователя подземелий', '2 кинжала'],
-    warlock: ['Лёгкий арбалет и 20 болтов', 'Мешочек с компонентами', 'Набор учёного', 'Кожаная броня', 'Простое оружие', '2 кинжала'],
-    wizard: ['Боевой посох', 'Мешочек с компонентами', 'Набор учёного', 'Книга заклинаний']
 };
 const SKILL_LABELS_EN = {
     'Акробатика':'Acrobatics','Атлетика':'Athletics','Внимательность':'Perception','Выживание':'Survival','Выступление':'Performance',
@@ -302,42 +276,29 @@ function toggleClassSkill(input) {
     } else wizardSelectedClassSkills.delete(input.value);
 }
 
+// Hit points and armor class come from the rules engine (real armor from the equipment catalog, no
+// guessing from item names). Until a species and background are chosen, a plain estimate is shown.
 function updateWizardCombatStats() {
     if (wizardManualCombatStats || !selectedClass || !classData[selectedClass]) return;
-    const con = parseInt(document.getElementById('new-con').value) || 8;
-    const dex = parseInt(document.getElementById('new-dex').value) || 8;
-    const wizardRaces = getWizardRaces();
-    let conBonus = (wizardRaces[document.getElementById('new-char-race').value]?.abilityBonus?.con || 0) + (wizardRaces[document.getElementById('new-char-race').value]?.subraces?.[document.getElementById('new-char-subrace').value]?.abilityBonus?.con || 0);
-    let dexBonus = (wizardRaces[document.getElementById('new-char-race').value]?.abilityBonus?.dex || 0) + (wizardRaces[document.getElementById('new-char-race').value]?.subraces?.[document.getElementById('new-char-subrace').value]?.abilityBonus?.dex || 0);
-    if (wizardEdition === '2024') {
-        const bg = getWizardBackgrounds()[document.getElementById('new-char-background').value];
-        const ability2 = document.getElementById('background-ability-2')?.value || bg?.abilityScores?.[0];
-        const ability1 = document.getElementById('background-ability-1')?.value || bg?.abilityScores?.[1];
-        if (ability2 === 'con') conBonus += 2; if (ability1 === 'con' && ability1 !== ability2) conBonus++;
-        if (ability2 === 'dex') dexBonus += 2; if (ability1 === 'dex' && ability1 !== ability2) dexBonus++;
+    const input = creationInput();
+    const ticket = ++latestCombatRun;
+    const show = (hp, ac) => {
+        if (ticket !== latestCombatRun || wizardManualCombatStats) return;
+        document.getElementById('new-hp-max').value = hp;
+        document.getElementById('new-ac').value = ac;
+    };
+    if (!input) {
+        const scores = finalAbilityScores();
+        const die = parseInt(classData[selectedClass].hitDie?.replace(/\D/g, '')) || 8;
+        show(Math.max(1, die + calculateModifier(scores.con)), 10 + calculateModifier(scores.dex));
+        return;
     }
-    const die = parseInt(classData[selectedClass].hitDie?.replace(/\D/g, '')) || 8;
-    document.getElementById('new-hp-max').value = Math.max(1, die + calculateModifier(con + conBonus));
-    const dexMod = calculateModifier(dex + dexBonus);
-    const emptyInventory = document.querySelector('input[name="starting-equipment"]:checked')?.value === 'empty';
-    const gear = emptyInventory ? '' : (document.getElementById('starting-equipment-text')?.value.toLowerCase() || '');
-    let ac = 10 + dexMod;
-    if (/кольчуг/.test(gear)) ac = 16;
-    else if (/чешуйчат/.test(gear)) ac = 14 + Math.max(0, Math.min(2, dexMod));
-    else if (/панцир|кирас/.test(gear)) ac = 14;
-    else if (/кольчужн.*рубах|клепан.*кожан/.test(gear)) ac = 12 + dexMod;
-    else if (/кожан.*брон/.test(gear)) ac = 11 + dexMod;
-    else if (/шкурн.*брон/.test(gear)) ac = 12 + Math.max(0, Math.min(2, dexMod));
-    else if (/стеган.*брон/.test(gear)) ac = 11 + dexMod;
-    if (/щит/.test(gear)) ac += 2;
-    document.getElementById('new-ac').value = Math.max(10, ac);
+    runCreation(input).then(({ result }) => show(result.hitPoints, result.armorClass)).catch(error => console.error(error));
 }
 
 function toggleStartingEquipment() {
-    const empty = document.querySelector('input[name="starting-equipment"]:checked')?.value === 'empty';
-    const input = document.getElementById('starting-equipment-text');
-    input.disabled = empty;
-    document.querySelectorAll('#equipment-rule-choices select').forEach(select => { select.disabled = empty; });
+    renderEquipmentStep();
+    updateWizardCombatStats();
 }
 
 function openCharacterCreator() {
@@ -350,12 +311,11 @@ function openCharacterCreator() {
     document.getElementById('new-char-race').value = '';
     document.getElementById('new-char-class').value = '';
     document.getElementById('new-char-level').value = '1';
-    document.getElementById('starting-equipment-text').value = '';
     document.getElementById('starting-spells').value = '';
     document.querySelector('input[name="starting-equipment"][value="selected"]').checked = true;
     wizardSelectedClassSkills = new Set();
     loadRaces(); loadBackgrounds();
-    wizardEquipmentTouched = false;
+    wizardEquipmentAnswers = {};
     wizardManualCombatStats = false;
     toggleStartingEquipment();
 
@@ -451,6 +411,7 @@ function selectClass(classKey) {
     if (selectedCard) {
         selectedCard.classList.add('selected');
     }
+    wizardEquipmentAnswers = {};
     renderClassSkillOptions();
     wizardManualCombatStats = false;
     updateWizardCombatStats();
@@ -603,7 +564,7 @@ function loadBackgrounds() {
 function updateBackgroundInfo() {
     const bgKey = document.getElementById('new-char-background').value;
     const bgInfo = document.getElementById('background-info');
-    wizardEquipmentTouched = false;
+    wizardEquipmentAnswers = {};
     renderClassSkillOptions();
 
     const wizardBackgrounds = getWizardBackgrounds();
@@ -718,18 +679,7 @@ function goToWizardStep(step) {
     // Если шаг 5 - заполнить сводку
     if (step === 3) renderClassSkillOptions();
     if (step === 4) updateWizardCombatStats();
-    if (step === 5 && !wizardEquipmentTouched) {
-        const bg = getWizardBackgrounds()[document.getElementById('new-char-background').value];
-        if (wizardEdition === '2024') {
-            renderRuleEquipmentChoices();
-            renderEquipmentPreview();
-        } else {
-            document.getElementById('equipment-rule-choices').style.display = 'none';
-            const classGear = CLASS_STARTING_GEAR[selectedClass] || [];
-            document.getElementById('starting-equipment-text').value = [...classGear, ...(bg?.equipment || [])].join('\n');
-            renderEquipmentPreview();
-        }
-    }
+    if (step === 5) renderEquipmentStep();
     if (step === 6) {
         renderSpellcastingNote();
         renderStartingSpellOptions();
@@ -1157,7 +1107,7 @@ function renderCharacterSummary() {
     const abilitiesText = [['str', finalStr, str], ['dex', finalDex, dex], ['con', finalCon, con], ['int', finalInt, int], ['wis', finalWis, wis], ['cha', finalCha, cha]]
         .map(([key, final, base]) => `${abilityShortName(key)} ${final} (${base})`).join(', ');
     const skillsText = [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []), ...wizardSelectedClassSkills])].map(skillLabel).join(', ') || '—';
-    const equipmentText = document.querySelector('input[name="starting-equipment"]:checked')?.value === 'empty' ? t('creator.summary.emptyInventory') : document.getElementById('starting-equipment-text').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(', ') || '—';
+    const equipmentText = document.getElementById('equipment-preview')?.textContent || '—';
     const spellsText = parseStartingSpellEntries().map(spell => `${spell.level === 0 ? t('creator.spells.cantripPrefix') : ''}${spell.name}`).join(', ') || '—';
     summary.innerHTML = `
         <div class="summary-row">
@@ -1204,7 +1154,7 @@ function renderCharacterSummary() {
     `;
 }
 
-function createNewCharacter() {
+async function createNewCharacter() {
     const name = document.getElementById('new-char-name').value.trim();
     const raceKey = document.getElementById('new-char-race').value;
     const subraceKey = document.getElementById('new-char-subrace').value;
@@ -1264,6 +1214,11 @@ function createNewCharacter() {
         ({ str: baseStr, dex: baseDex, con: baseCon, int: baseInt, wis: baseWis, cha: baseCha } = scores);
     }
 
+    const creationRequest = { ...creationInput(), abilityScores: { str: baseStr, dex: baseDex, con: baseCon, int: baseInt, wis: baseWis, cha: baseCha } };
+    let created;
+    try { created = await runCreation(creationRequest); } catch (error) { console.error(error); alert(t('creator.alert.creationFailed')); return; }
+    const creation = created.result;
+
     const newChar = {
         id: generateCharacterId(),
         edition: wizardEdition,
@@ -1276,7 +1231,7 @@ function createNewCharacter() {
         alignment: alignmentKey || '',
         class: document.getElementById('new-char-class').value,
         level: parseInt(document.getElementById('new-char-level').value),
-        skillProficiencies: [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []).map(toSheetSkill), ...wizardSelectedClassSkills])],
+        skillProficiencies: creation.skills.map(id => SKILL_NAMES_RU[id] || id),
         startingSpells: document.getElementById('starting-spells').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
         str: baseStr,
         dex: baseDex,
@@ -1284,57 +1239,16 @@ function createNewCharacter() {
         int: baseInt,
         wis: baseWis,
         cha: baseCha,
-        ac: parseInt(document.getElementById('new-ac').value),
-        hpMax: parseInt(document.getElementById('new-hp-max').value),
+        // A value the player typed by hand wins; otherwise the engine's.
+        ac: wizardManualCombatStats ? parseInt(document.getElementById('new-ac').value) : creation.armorClass,
+        hpMax: wizardManualCombatStats ? parseInt(document.getElementById('new-hp-max').value) : creation.hitPoints,
         money: { gold: 0, silver: 0, copper: 0 }
     };
 
-    // Инициализируем инвентарь с снаряжением от происхождения
     const background = getWizardBackgrounds()[backgroundKey];
-    const inventory = {
-        weapon: [],
-        armor: [],
-        tool: [],
-        consumable: [],
-        ingredient: [],
-        misc: []
-    };
-
-    // Добавляем снаряжение от происхождения
-    // Кошель с деньгами превращаем в золото, а не в предмет
-    const startMoney = { gold: 0, silver: 0, copper: 0 };
-    const equipmentMode = document.querySelector('input[name="starting-equipment"]:checked')?.value;
-    const equipmentItems = equipmentMode === 'empty' ? [] : document.getElementById('starting-equipment-text').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-    equipmentItems.forEach(item => {
-        // Суммы в стартовом списке переносим в кошелёк персонажа.
-        const coinPattern = /(\d+)\s*(зм|см|мм|gp|sp|cp|gold(?:\s+pieces?)?|silver(?:\s+pieces?)?|copper(?:\s+pieces?)?)/gi;
-        let coinMatch;
-        while ((coinMatch = coinPattern.exec(item)) !== null) {
-            const unit = coinMatch[2].toLocaleLowerCase('ru');
-            const key = /^(?:зм|gp|gold)/.test(unit) ? 'gold' : /^(?:см|sp|silver)/.test(unit) ? 'silver' : 'copper';
-            startMoney[key] += parseInt(coinMatch[1], 10);
-        }
-        const itemWithoutCoins = item.replace(coinPattern, '').replace(/[()\[\],;:]/g, ' ').replace(/\s+/g, ' ').trim();
-        if (!itemWithoutCoins || /^кошел[её]к?\s+с?$/i.test(itemWithoutCoins)) return;
-        const quantityMatch = itemWithoutCoins.match(/^(\d+)\s+/);
-        const count = quantityMatch ? parseInt(quantityMatch[1], 10) : 1;
-        const name = quantityMatch ? itemWithoutCoins.slice(quantityMatch[0].length) : itemWithoutCoins;
-        const detail = background.equipment.includes(item) ? t('creator.inventory.fromBackground') : t('creator.inventory.startingGear');
-        if (/^(?:простое|воинское) оружие(?:\s+.*)?$/i.test(name)) {
-            inventory.misc.push({ name, detail: t('creator.inventory.chooseWeapon'), count: 1, equipped: false });
-            return;
-        }
-        const damage = getStartingWeaponDamage(name);
-        if (damage || /меч|секир|топор|лук|арбалет|булав|копь|посох|кинжал|дротик|рапир|скимитар|оружие|sword|axe|bow|crossbow|mace|spear|staff|dagger|dart|rapier|scimitar|javelin|weapon/i.test(name)) {
-            inventory.weapon.push({ name, detail: damage || t('creator.inventory.weaponDetail', { detail }), description: damage || '', count, equipped: true });
-        } else if (/брон|доспех|кольчуг|щит/i.test(name)) {
-            inventory.armor.push({ name, detail, count, equipped: true });
-        } else if (/инструмент|набор|фокус|символ/i.test(name)) {
-            inventory.tool.push({ name, detail, count, equipped: false });
-        } else {
-            inventory.misc.push({ name, detail, count, equipped: false });
-        }
-    });
+    // Gear and gold from the class and background, resolved by the rules engine from the SRD equipment catalog.
+    const inventory = inventoryFromResult(creation);
+    const startMoney = creation.wallet;
 
     storage.setItem(`${newChar.id}-inventory`, JSON.stringify(inventory));
     const spellEntries = newChar.startingSpells.map((line, index) => {
@@ -1489,13 +1403,22 @@ function createNewCharacter() {
     const alignText = alignmentKey && alignments[alignmentKey] ? alignments[alignmentKey].short : '';
     showRollResult(t('creator.created.title'), t('creator.created.body', { name }),
         `${race.name}${subrace ? ' (' + subrace.name + ')' : ''} ${alignText ? '• ' + alignText : ''} • ${background.name}`);
+    showReceipt(creation, created.namesById);
 }
 
+// After creation: what each choice gave, so a missing item or gold is easy to spot.
+function showReceipt(creation, namesById) {
+    const body = document.getElementById('receipt-body');
+    if (!body) return;
+    body.innerHTML = receiptHtml(creation, { skillLabel, abilityName, namesById });
+    document.getElementById('receipt-modal').classList.add('active');
+}
+function closeReceipt() { document.getElementById('receipt-modal')?.classList.remove('active'); }
+
 // Inline handlers in index.html cannot assign module-scoped variables, so they call these.
-function setWizardEquipmentTouched(value) { wizardEquipmentTouched = value; }
 function setWizardManualCombatStats(value) { wizardManualCombatStats = value; }
 
-export { RULES_2024_RU, applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, rules2024Species, setStatsMode, setWizardEquipmentTouched, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep };
+export { closeReceipt, RULES_2024_RU, applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, rules2024Species, setStatsMode, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep };
 
 // The Creator's class cards, species, backgrounds and alignments come from the catalogs, so when the
 // catalogs or the Locale change while it is open, redraw them and keep what the player already chose.
@@ -1516,7 +1439,7 @@ function redrawCharacterCreator() {
     if (selectedClass) renderClassSkillOptions();
     renderStartingSpellOptions();
     renderEditionHint(); updateStatsHint();
-    if (currentWizardStep === 5) renderEquipmentPreview();
+    if (currentWizardStep === 5) renderEquipmentStep();
     if (currentWizardStep === 6) renderSpellcastingNote();
     if (currentWizardStep === 7) renderCharacterSummary();
 }

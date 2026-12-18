@@ -1,5 +1,7 @@
 // creator strings for the en Locale. Keys are 'creator.<area>.<name>'.
 export default {
+    'creator.equipment.needChoices': "Choose a class, species and background to see the equipment.",
+    'creator.alert.creationFailed': "Couldn't apply your choices. Check the class, species and background.",
     'creator.title': 'Character Creation',
     'creator.step.basics': 'Basics',
     'creator.step.abilities': 'Ability Scores',
