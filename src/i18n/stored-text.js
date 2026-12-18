@@ -60,6 +60,14 @@ function buildTextIndex(sources) {
             addFeatures(`race:${id}:${subId}`, locale => at(locale)?.subraces?.[subId]?.features);
         }
     });
+    // spells (full details of one edition): the fields a saved spell copies from the details
+    each(s => s.spells, (index, at) => {
+        const field = (name, get) => add(`spell:${index}:${name}`, texts(locale => get(at(locale))));
+        field('name', d => d?.name); field('time', d => d?.castingTime); field('range', d => d?.range);
+        field('duration', d => d?.duration); field('material', d => d?.material);
+        field('desc', d => (d?.description || []).join('\n'));
+        field('descHigher', d => [...(d?.description || []), ...(d?.higherLevel || [])].join('\n'));
+    });
     // 2024 species traits
     const traitMaps = Object.fromEntries(locales.map(locale => [locale, new Map((sources[locale].traits || []).map(trait => [trait.index, trait]))]));
     for (const index of traitMaps[locales[0]].keys()) {
@@ -99,7 +107,14 @@ function buildTextIndex(sources) {
         return own && names[target]?.get(itemId) ? names[target].get(itemId) : storedName;
     };
 
-    return { translate, source, item };
+    // A saved spell in the target Locale: each field is translated only when it equals the catalog text of that spell.
+    const spell = (saved, target) => {
+        const result = { ...saved };
+        for (const field of ['name', 'time', 'range', 'duration', 'material', 'description']) result[field] = translate(saved[field], target);
+        return result;
+    };
+
+    return { translate, source, item, spell };
 }
 
 export { buildTextIndex };

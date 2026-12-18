@@ -1,7 +1,7 @@
 // Loads the catalogs of every Locale once, builds the text index (stored-text.js) and tells the screens that show
 // saved text to draw again. Until it is ready the saved text is shown as it is.
 import { loadCatalogSet } from '../data/catalog/catalog-set.js';
-import { loadEquipment, loadFeatureText } from '../data/catalog/reference.js';
+import { loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { getSeed, getConvertedSeeds } from '../seed/seeds.js';
 import { buildTextIndex } from './stored-text.js';
 import { getLocale } from './i18n.js';
@@ -46,6 +46,21 @@ function ensureTextIndex() {
 
 const onTextIndexReady = listener => { listeners.push(listener); };
 
+// Spell details are large, so a spell index (one edition, both Locales) is built only when a Character shows spells.
+const spellIndexes = {};
+const spellLoading = {};
+function ensureSpellIndex(edition) {
+    if (spellIndexes[edition]) return Promise.resolve(spellIndexes[edition]);
+    if (!spellLoading[edition]) {
+        spellLoading[edition] = Promise.all(LOCALES.map(locale => loadSpellDetails(edition, locale))).then(sets => {
+            spellIndexes[edition] = buildTextIndex(Object.fromEntries(LOCALES.map((locale, i) => [locale, { spells: sets[i].data }])));
+            listeners.forEach(listener => listener());
+            return spellIndexes[edition];
+        }).catch(error => { console.error(error); spellLoading[edition] = null; });
+    }
+    return spellLoading[edition];
+}
+
 // Each returns the saved text unchanged until the index is ready, for kept characters, and for text it does not know.
 function localized(character, fn, fallback) {
     if (!index) { ensureTextIndex(); return fallback; }
@@ -55,4 +70,11 @@ const localizedItemName = (character, item) => localized(character, (ix, locale)
 const localizedText = (character, text) => localized(character, (ix, locale) => ix.translate(text, locale), text);
 const localizedSource = (character, text) => localized(character, (ix, locale) => ix.source(text, locale), text);
 
-export { ensureTextIndex, keepsOriginalText, localizedItemName, localizedSource, localizedText, onTextIndexReady };
+// A saved spell (name, casting time, range, duration, material, description) in the current Locale.
+function localizedSpell(character, spell) {
+    const edition = character?.edition || '2014';
+    if (!spellIndexes[edition]) { ensureSpellIndex(edition); return spell; }
+    return keepsOriginalText(character) ? spell : spellIndexes[edition].spell(spell, getLocale());
+}
+
+export { ensureSpellIndex, localizedSpell, ensureTextIndex, keepsOriginalText, localizedItemName, localizedSource, localizedText, onTextIndexReady };

@@ -121,6 +121,8 @@ Names and texts saved for a Character in the language it was created in are show
 - A stored string is translated only if it equals a catalog string, so anything the player typed or edited is shown as saved. An item is translated only by its own `itemId`.
 - Sources such as "Эльф (расовая черта)" or "Класс Плут, уровень 3" are matched against the saved templates of every Locale and rebuilt in the current one.
 - The seed Rix and his converted copy keep their text in every Locale (`keepsOriginalText`).
-- Not covered: spells and notes saved with text, weapon damage text ("1к4 колющий"), 2024 species names.
+- Saved spells: the spell index (`ensureSpellIndex`) is built per edition only when a Character shows spells, since the spell details are large. Name, casting time, range, duration, material and description are each translated only when they equal the catalog text of that spell; a spell the player edited or invented keeps its own text. The spell component letters V/S/M and В/С/М both show as labels.
+- Notes written by the creator (`${id}-notes`) are never displayed anywhere in the app, so nothing translates them.
+- Not covered: weapon damage text ("1к4 колющий"), 2024 species names.
 
 The Combat Cheat Sheet ("Памятка боя") is its own tab, `guide`, after Combat; it can be hidden in Settings like the other tabs. A Character whose saved tab order has no `guide` gets it at the end.
