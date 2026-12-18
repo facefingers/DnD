@@ -1,7 +1,7 @@
 // The single place where module code is exposed on `window`, for the inline
 // onclick/onchange handlers in index.html and in generated HTML strings.
 // Shrinks as handlers are converted to event listeners.
-import { applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, setStatsMode, setWizardEquipmentTouched, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep } from './character-creator/character-creator.js';
+import { applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, closeReceipt, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, setStatsMode, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep } from './character-creator/character-creator.js';
 import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } from './characters/character-transfer.js';
 import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
@@ -36,6 +36,7 @@ Object.assign(window, {
   changeItemCount,
   changeWizardEdition,
   closeCharacterCreator,
+  closeReceipt,
   closeCharacterList,
   closeConditionsModal,
   closeConvertModal,
@@ -91,7 +92,6 @@ Object.assign(window, {
   updateTabVisibility,
   updateWizardCombatStats,
   useAbility,
-  setWizardEquipmentTouched,
   setWizardManualCombatStats,
   wizardNextStep,
   wizardPrevStep,

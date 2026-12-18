@@ -1,5 +1,7 @@
 // creator strings for the ru Locale. Keys are 'creator.<area>.<name>'.
 export default {
+    'creator.equipment.needChoices': "Подберите класс, вид и происхождение, чтобы увидеть снаряжение.",
+    'creator.alert.creationFailed': "Не удалось применить выбор. Проверьте класс, вид и происхождение.",
     'creator.title': 'Создание персонажа',
     'creator.step.basics': 'Основы',
     'creator.step.abilities': 'Характеристики',
