@@ -4,7 +4,7 @@ import { loadCatalogSet } from '../data/catalog/catalog-set.js';
 import { loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { getSeed, getConvertedSeeds } from '../seed/seeds.js';
 import { buildTextIndex } from './stored-text.js';
-import { getLocale } from './i18n.js';
+import { dictionaries, getLocale, t } from './i18n.js';
 
 const LOCALES = ['ru', 'en'];
 const EDITIONS = ['2014', '2024'];
@@ -15,6 +15,16 @@ const listeners = [];
 
 // Characters that carry hand-written text (the seed Rix and his copy) keep it in every Locale.
 const keepsOriginalText = character => !!character && (!!character.keepOriginalText || !!getSeed(character.id) || getConvertedSeeds().some(seed => seed.character.id === character.id));
+
+// Names that are not in the 2014 catalogs: 2024 species, backgrounds and classes, the words for damage types and the
+// fixed phrases the app wrote into saved items.
+function namesOf(locale, rules2024) {
+    const names = {};
+    for (const kind of ['species', 'backgrounds', 'classes']) for (const entry of rules2024?.[kind] || []) names[`${kind}2024:${entry.index}`] = entry.name;
+    Object.keys(dictionaries.ru).filter(key => key.startsWith('receipt.damage.')).forEach(key => { names[key] = t(key, {}, locale); });
+    ['creator.inventory.startingGear', 'creator.inventory.fromBackground'].forEach(key => { names[key] = t(key, {}, locale); });
+    return names;
+}
 
 async function sourceFor(locale) {
     const [equipment, features, catalogs] = await Promise.all([
@@ -28,7 +38,8 @@ async function sourceFor(locale) {
         races: catalogs.races,
         backgrounds: catalogs.backgrounds,
         classes: catalogs.classData,
-        traits: catalogs.RULES_2024?.traits || []
+        traits: catalogs.RULES_2024?.traits || [],
+        names: namesOf(locale, catalogs.RULES_2024)
     };
 }
 
@@ -68,6 +79,7 @@ function localized(character, fn, fallback) {
 }
 const localizedItemName = (character, item) => localized(character, (ix, locale) => (item.itemId ? ix.item(item.itemId, item.name, locale) : item.name), item.name);
 const localizedText = (character, text) => localized(character, (ix, locale) => ix.translate(text, locale), text);
+const localizedDetail = (character, text) => localized(character, (ix, locale) => ix.detail(text, locale), text);
 const localizedSource = (character, text) => localized(character, (ix, locale) => ix.source(text, locale), text);
 
 // A saved spell (name, casting time, range, duration, material, description) in the current Locale.
@@ -77,4 +89,4 @@ function localizedSpell(character, spell) {
     return keepsOriginalText(character) ? spell : spellIndexes[edition].spell(spell, getLocale());
 }
 
-export { ensureSpellIndex, localizedSpell, ensureTextIndex, keepsOriginalText, localizedItemName, localizedSource, localizedText, onTextIndexReady };
+export { localizedDetail, ensureSpellIndex, localizedSpell, ensureTextIndex, keepsOriginalText, localizedItemName, localizedSource, localizedText, onTextIndexReady };

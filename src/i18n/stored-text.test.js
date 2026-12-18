@@ -92,3 +92,22 @@ describe('saved spells', () => {
         expect(spells.spell({ id: 3, name: 'Гомебрю', level: 1, time: 'Две минуты ритуала', description: 'Текст' }, 'en')).toMatchObject({ name: 'Гомебрю', time: 'Две минуты ритуала' });
     });
 });
+
+describe('damage text and 2024 names', () => {
+    it('translates "1к4 колющий" both ways', () => {
+        expect(index.detail('1к4 колющий', 'en')).toBe('1d4 piercing');
+        expect(index.detail('1d8 slashing', 'ru')).toBe('1к8 рубящий');
+        expect(index.detail('Мой клинок 2к6', 'en')).toBe('Мой клинок 2к6');
+    });
+    it('translates the fixed gear phrases and leaves typed details alone', () => {
+        expect(index.detail(t('creator.inventory.startingGear', {}, 'ru'), 'en')).toBe(t('creator.inventory.startingGear', {}, 'en'));
+        expect(index.detail('Подарок деда', 'en')).toBe('Подарок деда');
+    });
+    it('translates 2024 species and background names, also inside sources', async () => {
+        const [ru, en] = await Promise.all([loadCatalog('2024', 'ru'), loadCatalog('2024', 'en')]);
+        const ruName = ru.rules.species.find(s => s.index === 'dwarf').name; const enName = en.rules.species.find(s => s.index === 'dwarf').name;
+        expect(ruName).not.toBe(enName);
+        expect(index.translate(ruName, 'en')).toBe(enName);
+        expect(index.source(t('creator.ability.sourceRace', { name: ruName }, 'ru'), 'en')).toBe(t('creator.ability.sourceRace', { name: enName }, 'en'));
+    });
+});

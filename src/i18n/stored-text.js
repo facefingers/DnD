@@ -60,6 +60,8 @@ function buildTextIndex(sources) {
             addFeatures(`race:${id}:${subId}`, locale => at(locale)?.subraces?.[subId]?.features);
         }
     });
+    // plain names: 2024 species, backgrounds and classes, damage words, fixed phrases the app saved
+    each(s => s.names, (key, at) => add(`name:${key}`, texts(at)));
     // spells (full details of one edition): the fields a saved spell copies from the details
     each(s => s.spells, (index, at) => {
         const field = (name, get) => add(`spell:${index}:${name}`, texts(locale => get(at(locale))));
@@ -107,6 +109,13 @@ function buildTextIndex(sources) {
         return own && names[target]?.get(itemId) ? names[target].get(itemId) : storedName;
     };
 
+    // "1к4 колющий" / "1d4 piercing": the dice letter follows the Locale, the damage word comes from the catalog words.
+    const detail = (text, target) => {
+        const match = typeof text === 'string' ? /^(\d+)[dк](\d+)\s+(.+)$/.exec(text.trim()) : null;
+        if (!match) return translate(text, target);
+        return `${match[1]}${target === 'ru' ? 'к' : 'd'}${match[2]} ${translate(match[3], target)}`;
+    };
+
     // A saved spell in the target Locale: each field is translated only when it equals the catalog text of that spell.
     const spell = (saved, target) => {
         const result = { ...saved };
@@ -114,7 +123,7 @@ function buildTextIndex(sources) {
         return result;
     };
 
-    return { translate, source, item, spell };
+    return { translate, source, item, spell, detail };
 }
 
 export { buildTextIndex };

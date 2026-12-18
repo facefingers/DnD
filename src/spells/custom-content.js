@@ -7,7 +7,7 @@ import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { storage } from '../storage/storage.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
-import { localizedItemName, localizedSpell, onTextIndexReady } from '../i18n/stored-text-loader.js';
+import { localizedDetail, localizedItemName, localizedSpell, onTextIndexReady } from '../i18n/stored-text-loader.js';
 
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
 // Для всех персонажей, кроме Рикса. Подключать ПОСЛЕ script.js
@@ -74,7 +74,7 @@ function getWeaponInfo(item) {
         hit: mod + prof,
         dice: m ? parseInt(m[1]) : 0,
         sides: m ? parseInt(m[2]) : 0,
-        dmgType: m ? detail.replace(m[0], '').replace(/^[\s,.;:—-]+/, '').trim() : ''
+        dmgType: m ? localizedDetail(character, detail.replace(m[0], '').replace(/^[\s,.;:—-]+/, '').trim()) : ''
     };
 }
 
@@ -182,7 +182,7 @@ function rollInventoryAttack(index) {
 
     const info = getWeaponInfo(w);
     const roll = rollDice(20);
-    showRollResult(t('combat.weapon.attackTitle', { name: w.name }), roll + info.hit, `${t('spells.roll.dice', { dice: 1, sides: 20 })}(${roll})${modText(info.hit)}${critText(roll)}`);
+    showRollResult(t('combat.weapon.attackTitle', { name: localizedItemName(character, w) }), roll + info.hit, `${t('spells.roll.dice', { dice: 1, sides: 20 })}(${roll})${modText(info.hit)}${critText(roll)}`);
 }
 
 function rollInventoryDamage(index) {
@@ -196,7 +196,7 @@ function rollInventoryDamage(index) {
     const sum = rolls.reduce((a, b) => a + b, 0);
     const total = Math.max(0, sum + info.mod);
     const typeStr = info.dmgType ? ` ${info.dmgType}` : '';
-    showRollResult(t('combat.weapon.damageTitle', { name: w.name }), total, `${t('spells.roll.dice', { dice: info.dice, sides: info.sides })}(${rolls.join(', ')})${modText(info.mod)}${typeStr}`);
+    showRollResult(t('combat.weapon.damageTitle', { name: localizedItemName(character, w) }), total, `${t('spells.roll.dice', { dice: info.dice, sides: info.sides })}(${rolls.join(', ')})${modText(info.mod)}${typeStr}`);
 }
 
 // ================= ЗАКЛИНАНИЯ ВРУЧНУЮ =================
