@@ -7,13 +7,13 @@ import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { storage } from '../storage/storage.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
-import { localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
+import { localizedItemName, localizedSpell, onTextIndexReady } from '../i18n/stored-text-loader.js';
 
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
 // Для всех персонажей, кроме Рикса. Подключать ПОСЛЕ script.js
 
 // Spell components are stored on spells as the Russian letters В / С / М; the keys give their display labels.
-const COMPONENT_KEYS = { 'В': 'spells.component.v', 'С': 'spells.component.s', 'М': 'spells.component.m' };
+const COMPONENT_KEYS = { 'В': 'spells.component.v', 'С': 'spells.component.s', 'М': 'spells.component.m', V: 'spells.component.v', S: 'spells.component.s', M: 'spells.component.m' };
 
 function componentLabel(c) {
     return COMPONENT_KEYS[c] ? t(COMPONENT_KEYS[c]) : c;
@@ -228,7 +228,8 @@ function renderCustomSpells() {
 
     renderCustomSlots();
 
-    const spells = getSpells();
+    // Spells saved in another language are shown in the current one (the saved data is not changed).
+    const spells = getSpells().map(spell => ({ ...localizedSpell(character, spell), id: spell.id }));
     if (spells.length === 0) {
         box.innerHTML = `<div class="empty-state"><p>${t('spells.custom.empty')}</p></div>`;
         return;
@@ -246,7 +247,7 @@ function renderCustomSpells() {
         group.forEach(s => {
             const meta = [s.time, s.range, s.duration].filter(Boolean).join(' • ');
             const comps = (s.components || []).map(c =>
-                c === 'М' && s.material ? `${componentLabel(c)} (${escHtml(s.material)})` : componentLabel(c)).join(', ');
+                (c === 'М' || c === 'M') && s.material ? `${componentLabel(c)} (${escHtml(s.material)})` : componentLabel(c)).join(', ');
 
             html += `
             <div class="action-card ${spellLevelClass(level)} expandable">

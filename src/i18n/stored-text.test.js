@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadFeatureText, loadEquipment } from '../data/catalog/reference.js';
 import { loadCatalog } from '../data/catalog/catalog.js';
-import { ensureTextIndex, keepsOriginalText } from './stored-text-loader.js';
+import { ensureSpellIndex, ensureTextIndex, keepsOriginalText } from './stored-text-loader.js';
+import { loadSpellDetails } from '../data/catalog/reference.js';
 import { t } from './i18n.js';
 
 let index;
@@ -62,5 +63,32 @@ describe('Characters that keep their own text', () => {
         expect(keepsOriginalText({ id: 'rix-tabaxi-v2' })).toBe(true);
         expect(keepsOriginalText({ id: 'x', keepOriginalText: true })).toBe(true);
         expect(keepsOriginalText({ id: 'char-123' })).toBe(false);
+    });
+});
+
+describe('saved spells', () => {
+    const saved = detail => ({ id: 1, name: detail.name, level: detail.level, time: detail.castingTime, range: detail.range, duration: detail.duration, components: detail.components, material: detail.material, roll: '', description: [...detail.description, ...detail.higherLevel].join('\n') });
+
+    it.each(['2014', '2024'])('%s: a spell saved with its details in one language shows in the other', async edition => {
+        const [ru, en] = await Promise.all([loadSpellDetails(edition, 'ru'), loadSpellDetails(edition, 'en')]);
+        const spells = await ensureSpellIndex(edition);
+        const slug = Object.keys(en.data).find(key => ru.data[key] && en.data[key].material && en.data[key].higherLevel.length && ru.data[key].name !== en.data[key].name);
+        const shown = spells.spell(saved(ru.data[slug]), 'en');
+        const expected = saved(en.data[slug]);
+        for (const field of ['name', 'time', 'range', 'duration', 'material', 'description']) expect(shown[field]).toBe(expected[field]);
+        expect(shown.id).toBe(1);
+        expect(spells.spell(saved(en.data[slug]), 'ru').name).toBe(ru.data[slug].name);
+    });
+
+    it('translates a name typed in the creator, and leaves edited fields and custom spells alone', async () => {
+        const [ru, en] = await Promise.all([loadSpellDetails('2014', 'ru'), loadSpellDetails('2014', 'en')]);
+        const spells = await ensureSpellIndex('2014');
+        const typed = spells.spell({ id: 2, name: ru.data['mage-hand'].name, level: 0, time: '', range: '', duration: '', description: '' }, 'en');
+        expect(typed.name).toBe(en.data['mage-hand'].name);
+        expect(typed.time).toBe('');
+        const edited = spells.spell({ ...saved(ru.data['mage-hand']), description: 'Моя версия.' }, 'en');
+        expect(edited.description).toBe('Моя версия.');
+        expect(edited.name).toBe(en.data['mage-hand'].name);
+        expect(spells.spell({ id: 3, name: 'Гомебрю', level: 1, time: 'Две минуты ритуала', description: 'Текст' }, 'en')).toMatchObject({ name: 'Гомебрю', time: 'Две минуты ритуала' });
     });
 });
