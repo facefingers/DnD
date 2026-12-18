@@ -458,6 +458,10 @@ function addInventoryItem() {
     if (!inventory[type]) inventory[type] = [];
 
     const item = { name, detail, count, equipped };
+    // Editing keeps what the creator stored: the catalog id (so the name can follow the language) and the damage text.
+    const edited = editingItem ? inventory[editingItem.type]?.[editingItem.index] : null;
+    if (edited?.itemId) item.itemId = edited.itemId;
+    if (edited?.description) item.description = edited.description;
 
     // Если можно изучать - добавляем параметры
     if (learnable) {
