@@ -123,6 +123,7 @@ Names and texts saved for a Character in the language it was created in are show
 - The seed Rix and his converted copy keep their text in every Locale (`keepsOriginalText`).
 - Saved spells: the spell index (`ensureSpellIndex`) is built per edition only when a Character shows spells, since the spell details are large. Name, casting time, range, duration, material and description are each translated only when they equal the catalog text of that spell; a spell the player edited or invented keeps its own text. The spell component letters V/S/M and В/С/М both show as labels.
 - Notes written by the creator (`${id}-notes`) are never displayed anywhere in the app, so nothing translates them.
-- Not covered: weapon damage text ("1к4 колющий"), 2024 species names.
+- Item detail text (`localizedDetail`): the dice letter follows the Locale (1к4 / 1d4), the damage word (колющий / piercing) and the fixed phrases the app wrote into items ("Стартовое снаряжение") come from the catalog words; attack cards and roll messages use the same words. 2024 species, background and class names translate too, also inside sources.
+- Not covered: the attack, finesse and ranged rules still read the Russian words of an item's name and detail, so an item whose name was typed in English does not get finesse or ranged handling.
 
 The Combat Cheat Sheet ("Памятка боя") is its own tab, `guide`, after Combat; it can be hidden in Settings like the other tabs. A Character whose saved tab order has no `guide` gets it at the end.

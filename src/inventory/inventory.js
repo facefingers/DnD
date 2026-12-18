@@ -1,6 +1,6 @@
 import { getDefaultInventory } from '../seed/seeds.js';
 import { activeCharacterId, character } from '../characters/characters.js';
-import { localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
+import { localizedDetail, localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
@@ -207,7 +207,7 @@ function renderInventory() {
             if (item.learnable && Number(item.progress) >= Number(item.target)) div.classList.add('learnable-ready');
 
             // Формируем описание
-            let detailText = item.detail || '';
+            let detailText = localizedDetail(character, item.detail || '');
             if (type === 'weapon' && detailText) {
                 const typeInfo = getWeaponTypeAndProperties(item);
                 const extraInfo = [];

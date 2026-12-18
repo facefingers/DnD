@@ -716,7 +716,7 @@ function getWeaponRollData(item) {
     const finesse = /кинжал|короткий меч|рапир|скимитар|кнут/.test(name);
     const attackAbility = item.attackAbility || (name.includes('кошачьи когти') || ranged || finesse ? 'dex' : 'str');
     const damageAbility = item.damageAbility || (name.includes('кошачьи когти') ? 'str' : attackAbility);
-    const damageType = (detail.match(/колющ(?:ий|его|им)?|рубящ(?:ий|его|им)?|дробящ(?:ий|его|им)?/i) || [''])[0];
+    const damageType = getWeaponTypeAndProperties(item).damageType; // in the current Locale
     return {
         dice: damage ? Number(damage[1]) : 0,
         sides: damage ? Number(damage[2]) : 0,
