@@ -74,7 +74,7 @@ function getWeaponInfo(item) {
         hit: mod + prof,
         dice: m ? parseInt(m[1]) : 0,
         sides: m ? parseInt(m[2]) : 0,
-        dmgType: m ? localizedDetail(character, detail.replace(m[0], '').replace(/^[\s,.;:—-]+/, '').trim()) : ''
+        dmgType: m ? localizedDetail(character, detail.replace(m[0], '').replace(/(?:Урон|Damage):/i, '').replace(/^[\s,.;:—-]+/, '').trim()) : ''
     };
 }
 

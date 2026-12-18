@@ -121,6 +121,7 @@ Names and texts saved for a Character in the language it was created in are show
 - A stored string is translated only if it equals a catalog string, so anything the player typed or edited is shown as saved. An item is translated only by its own `itemId`.
 - 2024 feats are in the index too (a 2024 background's feat is saved as a learned ability with the feat's name and text).
 - Matching tries the exact text first, then the text with whitespace squashed, because older versions saved the same text with other line breaks or spacing.
+- Items saved by older versions have no `itemId`: the item is found by its catalog name (an item with an id that is not in the catalog, or a name the player typed, stays as saved). The older detail shapes ("Урон: 1к4 колющий", "<detail>. Укажите точные свойства оружия.") are recognised too.
 - Sources such as "Эльф (расовая черта)" or "Класс Плут, уровень 3" are matched against the saved templates of every Locale and rebuilt in the current one.
 - The seed Rix and his converted copy keep their text in every Locale (`keepsOriginalText`).
 - Saved spells: the spell index (`ensureSpellIndex`) is built per edition only when a Character shows spells, since the spell details are large. Name, casting time, range, duration, material and description are each translated only when they equal the catalog text of that spell; a spell the player edited or invented keeps its own text. The spell component letters V/S/M and В/С/М both show as labels.
