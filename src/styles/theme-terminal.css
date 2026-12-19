@@ -427,9 +427,6 @@ html[data-theme="terminal"] .hp-value { font-size: 40px; font-weight: 600; color
     html[data-theme="terminal"] #terminal-hint { display: none; }
 }
 
-/* The theme is dark only: the light/dark toggle has nothing to do here. */
-html[data-theme="terminal"] #theme-btn, html[data-theme="terminal"] #setting-theme { display: none !important; }
-
 /* ---------- Overrides for the base sheet's !important rules ---------- */
 html[data-theme="terminal"] { --type-small: 14px; --type-body: 16px; --type-heading: 18px; --type-display: 28px; }
 html[data-theme="terminal"]:has(body.dark-theme), html[data-theme="terminal"] body.dark-theme { background-color: var(--bg) !important; }
