@@ -41,10 +41,3 @@ function addHint() {
 }
 addHint();
 new MutationObserver(addHint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-
-// Amber on black only: keep the base app's dark class on, even if the saved setting is light.
-function forceDark() {
-    if (!document.body.classList.contains('dark-theme')) document.body.classList.add('dark-theme');
-}
-forceDark();
-new MutationObserver(forceDark).observe(document.body, { attributes: true, attributeFilter: ['class'] });

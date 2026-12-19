@@ -11,12 +11,12 @@
 <body data-active-tab="stats">
     <script>
         // Set the colour mode before the first paint, so the page never flashes the other mode while the app loads.
-        // Same rule as applyAppSettings in src/settings/settings.js: dark unless the saved setting says otherwise.
+        // Same rule as isDark in src/settings/settings.js: the saved choice, else light for Dossier and dark for Terminal.
         (function () {
-            var dark = true;
+            var dark = '%VITE_LOOK%' === 'terminal';
             try {
                 var doc = JSON.parse(localStorage.getItem('dnd:app') || 'null');
-                if (doc && doc.appSettings && doc.appSettings.darkTheme === false) dark = false;
+                if (doc && doc.appSettings && typeof doc.appSettings.darkTheme === 'boolean') dark = doc.appSettings.darkTheme;
             } catch (e) { /* keep the default */ }
             if (dark) document.body.classList.add('dark-theme');
         })();

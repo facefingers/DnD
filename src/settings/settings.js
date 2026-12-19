@@ -6,13 +6,17 @@ import { reloadCatalogs } from '../data/catalog/active-catalogs.js';
 // Настройки приложения
 let appSettings = {
     onlineMode: false,
-    darkTheme: true,
+    // undefined until the player picks a mode; then the saved choice wins in both versions (they share storage).
+    darkTheme: undefined,
     language: 'ru',
     tabReorderEnabled: false,
     hiddenTabs: []
 };
 
 
+
+// First-visit default: light for Dossier, dark for Terminal. Same rule as the inline script in index.html.
+const isDark = () => appSettings.darkTheme ?? import.meta.env.VITE_LOOK === 'terminal';
 
 // Управление настройками приложения
 function loadAppSettings() {
@@ -43,23 +47,19 @@ function applyAppSettings() {
     }
 
     // Применяем тему
-    if (appSettings.darkTheme) {
-        document.body.classList.add('dark-theme');
-    } else {
-        document.body.classList.remove('dark-theme');
-    }
+    document.body.classList.toggle('dark-theme', isDark());
     const themeBtn = document.getElementById('theme-btn');
     if (themeBtn) {
-        themeBtn.innerHTML = appSettings.darkTheme
+        themeBtn.innerHTML = isDark()
             ? '<svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
             : '<svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>';
-        themeBtn.classList.toggle('active', appSettings.darkTheme);
+        themeBtn.classList.toggle('active', isDark());
     }
     const themeSelect = document.getElementById('setting-theme');
     const languageSelect = document.getElementById('setting-language');
     const diceModeSelect = document.getElementById('setting-dice-mode');
     const tabReorderToggle = document.getElementById('setting-tab-reorder');
-    if (themeSelect) themeSelect.value = appSettings.darkTheme ? 'dark' : 'light';
+    if (themeSelect) themeSelect.value = isDark() ? 'dark' : 'light';
     if (languageSelect) languageSelect.value = appSettings.language || 'ru';
     if (diceModeSelect) diceModeSelect.value = appSettings.onlineMode ? 'online' : 'offline';
     if (tabReorderToggle) tabReorderToggle.checked = Boolean(appSettings.tabReorderEnabled);
@@ -77,7 +77,7 @@ function toggleOnlineMode() {
 
 
 function toggleTheme() {
-    appSettings.darkTheme = !appSettings.darkTheme;
+    appSettings.darkTheme = !isDark();
     saveAppSettings();
     applyAppSettings();
 }
