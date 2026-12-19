@@ -20,6 +20,8 @@
 // Multiclass later: every grant records its `source` ({ kind, id }), and class grants are produced per
 // class entry, so a second class adds another source instead of changing this shape.
 
+import { speciesHpPerLevel } from '../level-up/hp.js';
+
 // The sheet stores skills by Russian name; these are the SRD skill ids.
 const SKILL_NAMES_RU = {
     acrobatics: 'Акробатика', 'animal-handling': 'Уход за животными', arcana: 'Магия', athletics: 'Атлетика',
@@ -158,7 +160,10 @@ function resolveCreation({ ruleSet, equipment, selection }) {
     });
 
     const decisions = parts.flatMap(part => part.decisions);
-    const hitPoints = Math.max(1, cls.hitDie + modifier(scores.con));
+    // Level 1: the die at its maximum, the Constitution modifier, 2 for the Tough origin feat (2024), 1 for a Dwarf's toughness.
+    const toughBonus = background.feat?.id === 'tough' ? 2 : 0;
+    const speciesBonus = speciesHpPerLevel({ edition: selection.edition, race: species.id, subrace: subspecies?.id });
+    const hitPoints = Math.max(1, cls.hitDie + modifier(scores.con) + toughBonus + speciesBonus);
 
     const receipt = [
         {

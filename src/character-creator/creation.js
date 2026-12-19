@@ -19,6 +19,7 @@ async function runCreation(input, locale = getLocale()) {
         equipment: equipment.data,
         selection: {
             level: 1,
+            edition: input.edition,
             classId: input.classId,
             speciesId: input.speciesId,
             subspeciesId: input.subspeciesId || null,

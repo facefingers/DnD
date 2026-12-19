@@ -132,3 +132,43 @@ describe('money', () => {
         expect(foldMoney({ pp: 1, gp: 5, ep: 2, sp: 1, cp: 3 })).toEqual({ gold: 15, silver: 11, copper: 3 });
     });
 });
+
+describe('level-1 hit points', () => {
+    const classes = { barbarian: 12, fighter: 10, paladin: 10, ranger: 10, bard: 8, cleric: 8, druid: 8, monk: 8, rogue: 8, warlock: 8, sorcerer: 6, wizard: 6 };
+    const base = { speciesId: 'human', classSkills: [] };
+
+    for (const edition of ['2014', '2024']) {
+        it(`every class starts with its die plus Constitution, ${edition}`, async () => {
+            const ruleSet = await loadRuleSet(edition, 'en');
+            const background = ruleSet.backgrounds.find(entry => entry.feat?.id !== 'tough').id;
+            for (const [classId, die] of Object.entries(classes)) {
+                const result = await create(edition, 'en', { ...base, edition, classId, backgroundId: background, equipment: 'none' });
+                expect(result.hitPoints, classId).toBe(die + 2); // Con 14
+            }
+        });
+    }
+
+    // No SRD 2024 background grants Tough, but a custom one can: the rule still has to hold.
+    it('the Tough origin feat adds 2 at level 1 (2024)', async () => {
+        const ruleSet = await loadRuleSet('2024', 'en');
+        const sample = ruleSet.backgrounds[0];
+        const withTough = { ...ruleSet, backgrounds: [{ ...sample, feat: { id: 'tough', name: 'Tough' } }] };
+        const { data: equipment } = await loadEquipment('2024', 'en');
+        const result = resolveCreation({ ruleSet: withTough, equipment, selection: { level: 1, edition: '2024', abilityScores: scores, ...base, classId: 'fighter', backgroundId: sample.id, equipment: 'none' } });
+        expect(result.hitPoints).toBe(10 + 2 + 2);
+    });
+
+    it('a Hill Dwarf adds 1 (2014), a Mountain Dwarf does not', async () => {
+        const hill = await create('2014', 'en', { ...base, edition: '2014', classId: 'fighter', speciesId: 'dwarf', subspeciesId: 'hill-dwarf', backgroundId: 'acolyte', equipment: 'none' });
+        const mountain = await create('2014', 'en', { ...base, edition: '2014', classId: 'fighter', speciesId: 'dwarf', subspeciesId: 'mountain-dwarf', backgroundId: 'acolyte', equipment: 'none' });
+        expect(hill.hitPoints).toBe(10 + 2 + 1);
+        expect(mountain.hitPoints).toBe(10 + 2);
+    });
+
+    it('a 2024 Dwarf adds 1 (Dwarven Toughness)', async () => {
+        const ruleSet = await loadRuleSet('2024', 'en');
+        const background = ruleSet.backgrounds.find(entry => entry.feat?.id !== 'tough').id;
+        const result = await create('2024', 'en', { ...base, edition: '2024', classId: 'fighter', speciesId: 'dwarf', backgroundId: background, equipment: 'none' });
+        expect(result.hitPoints).toBe(10 + 2 + 1);
+    });
+});
