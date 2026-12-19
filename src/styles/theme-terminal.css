@@ -22,7 +22,37 @@ html[data-theme="terminal"] {
     --font-main: var(--tf);
     --font-figure: var(--tf);
     --side-w: 340px;
+    --hover: rgba(255,176,0,.08);
+    --hover2: rgba(255,176,0,.12);
+    --veil: rgba(0,0,0,.78);
+    --scan: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+    --acc: #ffb000;
     background: var(--bg);
+}
+
+/* Light mode: a printout. Warm off-white paper, brown-black type, one orange-red accent (4.5:1 or better on the paper). */
+html[data-theme="terminal"]:has(body:not(.dark-theme)),
+html[data-theme="terminal"]:has(body:not(.dark-theme)) body {
+    --bg: #f3ecdc;
+    --a: #2a1c0d;
+    --a2: #55402a;
+    --a3: #6e5b45;
+    --hover: rgba(42,28,13,.07);
+    --hover2: rgba(42,28,13,.11);
+    --veil: rgba(42,28,13,.6);
+    --scan: none;
+    --acc: #b3400d;
+    --color-primary: #b3400d;
+    --color-highlight: #b3400d;
+    --color-bg: #f3ecdc;
+    --color-card: #f3ecdc;
+    --color-text: #2a1c0d;
+    --color-text-secondary: #55402a;
+    --color-text-muted: #6e5b45;
+    --color-border: #6e5b45;
+    --color-red: #b3400d;
+    --color-green: #2a1c0d;
+    color-scheme: light;
 }
 html[data-theme="terminal"] body,
 html[data-theme="terminal"] body.dark-theme {
@@ -35,7 +65,7 @@ html[data-theme="terminal"] body.dark-theme {
     --color-text-muted: #c58800;
     --color-border: #6d4c00;
     --font-main: var(--tf);
-    background: var(--bg) repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+    background: var(--bg) var(--scan);
     color: var(--a);
     font: 400 16px/1.5 var(--tf);
     border: 0;
@@ -255,7 +285,7 @@ html[data-theme="terminal"] body *:is(#ac-display, #init-display, #speed-display
 }
 html[data-theme="terminal"] .main-stat:first-child .main-stat-value { font-size: 40px !important; }
 html[data-theme="terminal"] .hp-max { font-size: 16px; color: var(--a2); font-weight: 400; }
-html[data-theme="terminal"] .main-stat.clickable:hover, html[data-theme="terminal"] .stat-card.clickable:hover { background: rgba(255,176,0,.08) !important; }
+html[data-theme="terminal"] .main-stat.clickable:hover, html[data-theme="terminal"] .stat-card.clickable:hover { background: var(--hover) !important; }
 html[data-theme="terminal"] .stat-card-value { font-size: 22px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
 html[data-theme="terminal"] .inspiration-btn { min-height: 36px; min-width: 36px; padding: 0 !important; border: 1px solid var(--a3) !important; background: transparent !important; color: var(--a2) !important; display: inline-grid; place-items: center; }
 html[data-theme="terminal"] .inspiration-btn.active, html[data-theme="terminal"] .inspiration-btn.on { background: var(--a) !important; color: var(--bg) !important; }
@@ -352,7 +382,7 @@ html[data-theme="terminal"] .inventory-category-title { color: var(--a); font-si
 html[data-theme="terminal"] .inventory-category-title::before { content: "# "; }
 html[data-theme="terminal"] .item-name { font-size: 16px; }
 html[data-theme="terminal"] .item-detail, html[data-theme="terminal"] .item-desc, html[data-theme="terminal"] .item-meta { font-size: 14px; }
-html[data-theme="terminal"] .inventory-item:hover, html[data-theme="terminal"] .spell-item:hover { background: rgba(255,176,0,.08) !important; }
+html[data-theme="terminal"] .inventory-item:hover, html[data-theme="terminal"] .spell-item:hover { background: var(--hover) !important; }
 html[data-theme="terminal"] :is(.tag, .badge, .item-badge, .spell-badge, .edition-tag) { border: 1px solid var(--a2); background: transparent !important; color: var(--a2); font-size: 13px; padding: 0 6px; }
 
 /* Dice result toast */
@@ -371,7 +401,7 @@ html[data-theme="terminal"] .roll-result-value { font-family: var(--tf) !importa
 html[data-theme="terminal"] .roll-result-title, html[data-theme="terminal"] .roll-result-detail { color: var(--a2); font-size: 14px; }
 
 /* ---------- Dialogs: character picker, conditions, level-up, wizard ---------- */
-html[data-theme="terminal"] .modal { background: rgba(0,0,0,.78); }
+html[data-theme="terminal"] .modal { background: var(--veil); }
 html[data-theme="terminal"] .modal-content {
     background: var(--bg) !important;
     border: 1px solid var(--a) !important;
@@ -403,7 +433,7 @@ html[data-theme="terminal"] .condition-item::before { content: "[ ]"; color: var
 html[data-theme="terminal"] .condition-item:has(.condition-check:checked)::before { content: "[x]"; color: var(--bg); }
 html[data-theme="terminal"] .condition-item:has(.condition-check:checked) { background: var(--a) !important; color: var(--bg); }
 html[data-theme="terminal"] .condition-item:has(.condition-check:checked) * { color: var(--bg) !important; }
-html[data-theme="terminal"] .condition-item:hover { background: rgba(255,176,0,.1) !important; }
+html[data-theme="terminal"] .condition-item:hover { background: var(--hover2) !important; }
 html[data-theme="terminal"] .condition-name { grid-column: 2; font-weight: 600; font-size: 16px; }
 html[data-theme="terminal"] .condition-effect { grid-column: 3; font-size: 14px; color: var(--a2); }
 html[data-theme="terminal"] .condition-item:has(.condition-check:focus-visible) { outline: 2px dashed var(--a); outline-offset: -2px; }
@@ -411,8 +441,8 @@ html[data-theme="terminal"] .condition-item:has(.condition-check:focus-visible) 
 /* Character picker */
 html[data-theme="terminal"] #character-list-modal .modal-content { width: min(520px, calc(100vw - 24px)); }
 html[data-theme="terminal"] :is(.character-item, .character-card) { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border: 0 !important; border-bottom: 1px dotted var(--a3) !important; cursor: pointer; }
-html[data-theme="terminal"] :is(.character-item, .character-card):hover { background: rgba(255,176,0,.1) !important; }
-html[data-theme="terminal"] :is(.character-item, .character-card).active, html[data-theme="terminal"] :is(.character-item, .character-card).current { background: rgba(255,176,0,.12) !important; }
+html[data-theme="terminal"] :is(.character-item, .character-card):hover { background: var(--hover2) !important; }
+html[data-theme="terminal"] :is(.character-item, .character-card).active, html[data-theme="terminal"] :is(.character-item, .character-card).current { background: var(--hover2) !important; }
 
 /* HP modal figures */
 html[data-theme="terminal"] .hp-value { font-size: 40px; font-weight: 600; color: var(--a); letter-spacing: -.03em; }
@@ -429,13 +459,13 @@ html[data-theme="terminal"] .hp-value { font-size: 40px; font-weight: 600; color
 
 /* ---------- Overrides for the base sheet's !important rules ---------- */
 html[data-theme="terminal"] { --type-small: 14px; --type-body: 16px; --type-heading: 18px; --type-display: 28px; }
-html[data-theme="terminal"]:has(body.dark-theme), html[data-theme="terminal"] body.dark-theme { background-color: var(--bg) !important; }
-html[data-theme="terminal"] body.dark-theme {
-    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px) !important;
+html[data-theme="terminal"], html[data-theme="terminal"] body { background-color: var(--bg) !important; }
+html[data-theme="terminal"] body {
+    background-image: var(--scan) !important;
     color: var(--a) !important;
 }
-html[data-theme="terminal"] body.dark-theme :is(.tabs, .header) { background: transparent !important; }
-html[data-theme="terminal"] body.dark-theme .content { background: var(--bg) !important; }
+html[data-theme="terminal"] body :is(.tabs, .header) { background: transparent !important; }
+html[data-theme="terminal"] body .content { background: var(--bg) !important; }
 html[data-theme="terminal"] body :is(h1, h2, h3, h4, h5, h6, strong, b, .skill-value, .info-box-value, .roll-result-value, .btn-save) { font-weight: 600 !important; }
 html[data-theme="terminal"] body .header .character-name,
 html[data-theme="terminal"] body .header .character-name span {
@@ -488,7 +518,7 @@ html[data-theme="terminal"] .character-card { grid-template-columns: minmax(0, 1
 html[data-theme="terminal"] .character-card h4::before { content: "> "; color: var(--a2); }
 html[data-theme="terminal"] .character-card h4 { margin: 0; font-size: 17px; }
 html[data-theme="terminal"] .character-card p { margin: 2px 0 0; font-size: 14px; }
-html[data-theme="terminal"] .character-card.active { background: rgba(255,176,0,.12) !important; }
+html[data-theme="terminal"] .character-card.active { background: var(--hover2) !important; }
 html[data-theme="terminal"] :is(.character-export, .character-delete) { min-width: 44px; min-height: 44px; padding: 0 !important; display: grid; place-items: center; border: 1px solid var(--a3) !important; background: transparent !important; color: var(--a) !important; font-size: 18px !important; }
 html[data-theme="terminal"] :is(.character-export, .character-delete):hover { background: var(--a) !important; color: var(--bg) !important; }
 html[data-theme="terminal"] .btn-save.full-width { width: 100%; margin-top: 10px; }
@@ -556,7 +586,7 @@ html[data-theme="terminal"] .class-name-en, html[data-theme="terminal"] .class-s
 html[data-theme="terminal"] .class-grid-label { color: var(--a2); }
 html[data-theme="terminal"] .radio-option { border: 1px solid var(--a3) !important; background: transparent !important; }
 html[data-theme="terminal"] .radio-option:has(input:checked), html[data-theme="terminal"] .radio-option input[type="radio"]:checked ~ span { color: var(--a) !important; font-weight: 600; }
-html[data-theme="terminal"] .radio-option:has(input:checked) { background: rgba(255,176,0,.12) !important; border-color: var(--a) !important; }
+html[data-theme="terminal"] .radio-option:has(input:checked) { background: var(--hover2) !important; border-color: var(--a) !important; }
 html[data-theme="terminal"] label { color: var(--a2); }
 html[data-theme="terminal"] body :is(.combat-action-type, .components-info, .skill-source-list > *) { background: transparent !important; border-color: var(--a3) !important; }
 
@@ -616,7 +646,7 @@ html[data-theme="terminal"] body .mobile-skill-row .mobile-skill-state { color: 
 html[data-theme="terminal"] body :is(.mobile-saves, .mobile-saves *) { color: var(--a) !important; }
 html[data-theme="terminal"] body :is(.mobile-saves i, .mobile-saves .dot, .mobile-saves [class*=prof])::before { color: var(--a) !important; }
 @media (max-width: 680px) {
-    html[data-theme="terminal"] body.dark-theme .app > .tabs { background: var(--bg) !important; }
+    html[data-theme="terminal"] body .app > .tabs { background: var(--bg) !important; }
 }
 @media (max-width: 680px) {
     html[data-theme="terminal"] body[data-active-tab="stats"] .app > .content { display: none !important; }
@@ -659,3 +689,18 @@ html[data-theme="terminal"] .d20-roll { border-color: var(--a); }
     html[data-theme="terminal"] .d20-block { flex-wrap: nowrap; gap: 6px; }
     html[data-theme="terminal"] .d20-btn { flex: 1 1 auto; padding: 4px 6px; font-size: 13px; }
 }
+
+/* Light mode: the base sheet paints white surfaces with !important; the printout is one paper colour. */
+html[data-theme="terminal"] body:not(.dark-theme) :is(.app, .main-stat, .stat-card, .info-box) { background: transparent !important; }
+html[data-theme="terminal"] body:not(.dark-theme) :is(input, select, textarea) { background: var(--bg) !important; color: var(--a) !important; }
+html[data-theme="terminal"] body:not(.dark-theme) :is(.modal-content, .modal-header, .condition-item, .exhaustion-item, .action-card, .combat-phase, .spell-stat, .inventory-item, .note-card, .journal-events, .section-header, .mobile-status-chip, .item-control-btn, .modal-note, .skill-bonus-modal-content) { background: transparent !important; }
+html[data-theme="terminal"] body:not(.dark-theme) .modal-content { background: var(--bg) !important; border: 1px solid var(--a) !important; }
+html[data-theme="terminal"] body:not(.dark-theme) :is(.item-category, .section-title, .mobile-status-divider, .money-modal-icon, .equipped-badge) { color: var(--a2) !important; background: transparent !important; }
+html[data-theme="terminal"] body:not(.dark-theme) :is(.add-btn, .item-control-btn) { color: var(--a) !important; border: 1px solid var(--a2) !important; }
+html[data-theme="terminal"] body:not(.dark-theme) :is(.money-modal-btn, .btn-heal, .btn-damage) { background: var(--a) !important; color: var(--bg) !important; border: 0 !important; }
+html[data-theme="terminal"] body .mobile-label { font-size: 12px !important; }
+/* The phone summary (mobile-hud) hard-codes light-on-dark text in the base sheet. */
+html[data-theme="terminal"] body:not(.dark-theme) .mobile-hud :is(p, span, strong, small, summary, label, button, div, i) { color: var(--a) !important; }
+html[data-theme="terminal"] body:not(.dark-theme) .mobile-hud :is(.mobile-label, .mobile-status-divider) { color: var(--a2) !important; }
+html[data-theme="terminal"] body:not(.dark-theme) :is(.mobile-status-icons, .mobile-status-icons *) { color: var(--a) !important; }
+html[data-theme="terminal"] body:not(.dark-theme) #inventory-container .category-header .item-category.item-category[class*="category-"] { color: var(--a2) !important; background: transparent !important; }
