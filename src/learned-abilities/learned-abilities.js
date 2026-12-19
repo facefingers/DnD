@@ -139,7 +139,7 @@ function renderTraining() {
                         <div class="manual-progress-controls">
                             <input type="number" class="progress-input" value="${item.progress}" min="0" max="${item.target}" id="progress-${type}-${index}">
                             <span class="progress-max">/ ${item.target}</span>
-                            <button class="btn-save-progress" onclick="saveProgress('${type}', ${index})">OK</button>
+                            <button class="btn-save-progress" onclick="saveProgress('${type}', ${index})">${t('learned.training.save')}</button>
                         </div>
                     </div>
                     ${!isMastered

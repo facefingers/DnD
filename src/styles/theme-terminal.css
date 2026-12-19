@@ -632,3 +632,33 @@ html[data-theme="terminal"] body :is([class*="category-"] .inventory-category-ti
     html[data-theme="terminal"] body:not([data-active-tab="stats"]) .header .character-name span { font-size: 22px !important; }
     html[data-theme="terminal"] body:not([data-active-tab="stats"]) .header .mobile-character-name-line { display: inline; }
 }
+
+/* d20 block: [dis] [adv] [roll] sit on the keyboard-hint row, beside the R / A / D shortcuts. */
+html[data-theme="terminal"] .d20-block {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+html[data-theme="terminal"] .d20-btn {
+    min-height: 40px;
+    padding: 4px 14px;
+    border: 1px solid var(--a2);
+    border-radius: 0;
+    background: transparent;
+    color: var(--a);
+    font: 500 14px var(--tf);
+    cursor: pointer;
+}
+html[data-theme="terminal"] .d20-btn:hover { border-color: var(--a); }
+html[data-theme="terminal"] .d20-btn[aria-pressed="true"] { background: var(--a); color: var(--bg); border-color: var(--a); }
+html[data-theme="terminal"] .d20-roll { border-color: var(--a); }
+@media (min-width: 1001px) {
+    html[data-theme="terminal"] .app > #terminal-hint { grid-row: 2; }
+    html[data-theme="terminal"] .app > .tabs { grid-row: 3; }
+    html[data-theme="terminal"] .app > .d20-block { grid-column: 1 / -1; grid-row: 2; justify-self: end; align-self: center; margin: 0; }
+}
+@media (max-width: 680px) {
+    html[data-theme="terminal"] .d20-block { flex-wrap: nowrap; gap: 6px; }
+    html[data-theme="terminal"] .d20-btn { flex: 1 1 auto; padding: 4px 6px; font-size: 13px; }
+}

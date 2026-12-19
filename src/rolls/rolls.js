@@ -2,6 +2,7 @@ import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
 import { getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { character } from '../characters/characters.js';
 import { t } from '../i18n/i18n.js';
+import { rollD20 } from './d20.js';
 
 // Функция для броска кости
 function rollDice(sides) {
@@ -27,16 +28,48 @@ function updateSneakAttack() {
 }
 
 
+// Advantage / disadvantage for the next d20 roll. It applies to one roll and then resets
+// (the situation that grants it, such as a flanking ally, rarely lasts past the attack).
+let d20Mode = null;
+
+function syncD20Controls() {
+    document.querySelectorAll('[data-d20-mode]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.d20Mode === d20Mode));
+    });
+}
+
+function toggleD20Mode(mode) {
+    d20Mode = d20Mode === mode ? null : mode;
+    syncD20Controls();
+}
+
+// One d20 for any roll: honours and then clears the pending mode.
+// Returns the kept die and its text for the result: "1к20(13)" or "к20 (10, 17), большее".
+function rollTheD20() {
+    const result = rollD20(d20Mode);
+    d20Mode = null;
+    syncD20Controls();
+    const text = result.mode
+        ? t(result.mode === 'adv' ? 'sheet.rolls.d20adv' : 'sheet.rolls.d20dis', { rolls: result.rolls.join(', ') })
+        : t('sheet.rolls.d20', { roll: result.kept });
+    return { roll: result.kept, text };
+}
+
+function rollPlainD20() {
+    const { roll, text } = rollTheD20();
+    showRollResult(t('sheet.rolls.d20Title'), roll, text);
+}
+
 // Броски
 function rollAttack(weaponName, abilityKey, proficient = true) {
     const prof = getProficiencyBonus(character.level);
     const mod = getMod(abilityKey);
     const bonus = mod + (proficient ? prof : 0);
 
-    const roll = rollDice(20);
+    const { roll, text } = rollTheD20();
     const total = roll + bonus;
     const crit = roll === 20 ? t('sheet.rolls.crit') : roll === 1 ? t('sheet.rolls.fail') : '';
-    showRollResult(t('sheet.rolls.attackHit', { name: weaponName }), total, `${t('sheet.rolls.d20', { roll })} + ${mod}${proficient ? ` + ${prof}` : ''}${crit}`);
+    showRollResult(t('sheet.rolls.attackHit', { name: weaponName }), total, `${text} + ${mod}${proficient ? ` + ${prof}` : ''}${crit}`);
 }
 
 
@@ -79,4 +112,4 @@ function showRollResult(title, total, detail = '') {
     }, 4000);
 }
 
-export { rollDice, rollMultipleDice, rollSneakAttack, showRollResult, updateSneakAttack };
+export { rollDice, rollPlainD20, rollTheD20, syncD20Controls, toggleD20Mode, rollMultipleDice, rollSneakAttack, showRollResult, updateSneakAttack };

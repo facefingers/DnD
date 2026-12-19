@@ -5,6 +5,7 @@ export default {
     'learned.modal.title': 'Item Training',
     'learned.modal.description': 'Long Rest complete! You can train with the items you are learning.',
     'learned.modal.trainAll': 'Train All',
+    'learned.training.save': 'Save',
     'learned.training.train': 'Train',
     'learned.training.notStarted': 'Not started',
     'learned.training.progress': 'Progress: {progress}/{target}',

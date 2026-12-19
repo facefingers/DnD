@@ -54,6 +54,13 @@
             </div>
         </header>
 
+        <!-- Бросок к20: помеха / преимущество -->
+        <div class="d20-block" role="group" data-i18n-aria-label="sheet.d20.group">
+            <button type="button" class="d20-btn" data-d20-mode="dis" aria-pressed="false" onclick="toggleD20Mode('dis')" data-i18n="sheet.d20.dis">Помеха</button>
+            <button type="button" class="d20-btn" data-d20-mode="adv" aria-pressed="false" onclick="toggleD20Mode('adv')" data-i18n="sheet.d20.adv">Преимущество</button>
+            <button type="button" class="d20-btn d20-roll" onclick="rollPlainD20()" data-i18n="sheet.d20.roll">Бросить к20</button>
+        </div>
+
         <section class="mobile-hud" id="mobile-hud" aria-label="Обзор персонажа" data-i18n-aria-label="sheet.header.overview">
             <button class="mobile-card mobile-hp-card" type="button" onclick="openHPModal()">
                 <span class="mobile-hp-top"><span class="mobile-label" id="mobile-hp-label" data-i18n="sheet.mobile.hp">ХП</span><strong class="mobile-mono"><span id="mobile-hp-current">13</span> / <span id="mobile-hp-max">13</span></strong></span>
