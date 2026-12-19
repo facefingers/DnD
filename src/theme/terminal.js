@@ -1,5 +1,5 @@
 // Terminal theme behaviour: number keys 1-7 switch tabs, R rolls a d20.
-// Only loaded when localStorage "dnd-theme" is "terminal" (see main.js).
+// Only loaded in the terminal build (see main.js).
 import { rollDice, showRollResult } from '../rolls/rolls.js';
 
 const TYPING = /^(INPUT|TEXTAREA|SELECT)$/;

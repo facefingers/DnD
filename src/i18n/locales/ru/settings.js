@@ -3,7 +3,7 @@ export default {
     'settings.title': 'Настройки',
     'settings.close': 'Закрыть',
     'settings.look': 'Оформление',
-    'settings.look.default': 'По умолчанию',
+    'settings.look.choose': 'Выбор версии',
     'settings.theme': 'Тема',
     'settings.theme.dark': 'Тёмная',
     'settings.theme.light': 'Светлая',

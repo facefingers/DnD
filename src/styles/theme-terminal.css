@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 /* Theme "terminal": amber phosphor. One colour at three brightnesses, boxed panels, command-style tabs.
-   Active only with <html data-theme="terminal"> (localStorage "dnd-theme"). Loaded after the base styles. */
+   Active only with <html data-theme="terminal">. Loaded after the base styles. */
 
 html[data-theme="terminal"] {
     --bg: #0b0905;
