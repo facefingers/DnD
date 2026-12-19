@@ -6,10 +6,10 @@ html[data-theme="dossier"]:root {
     --paper: #d5d7d1;
     --sheet: #e4e5df;
     --ink: #121311;
-    --mute: #5b5e57;
-    --red: #d2301b;
+    --mute: #50534c;
+    --red: #b02510;
     --rule: #121311;
-    --soft-red: rgba(210, 48, 27, 0.1);
+    --soft-red: rgba(176, 37, 16, 0.1);
     --ink2: #2c2e2a;
     --green: #2f6b45;
     --on-red: #fff;
@@ -828,6 +828,21 @@ html[data-theme="dossier"]:root body .mobile-skill-row .mobile-skill-state { col
 html[data-theme="dossier"]:root body .money-modal-btn { color: var(--on-red); }
 
 html[data-theme="dossier"]:root body #character-creator-modal .point-buy-info :is(strong, span, p) { color: var(--sheet) !important; }
+
+html[data-theme="dossier"]:root body .money-modal-icon { color: var(--ink2) !important; }
+
+/* Touch targets: at least 44 px wherever the layout is a phone or tablet one. */
+@media (max-width: 1099px) {
+    html[data-theme="dossier"]:root body :is(.back-btn, .header-icon-btn, .add-btn, .skills-manage-btn, .money-bar-btn, .item-edit, .item-delete, .btn-train-small, .btn-add-progress, .item-counter-btn, .mobile-settings-btn, .mobile-status-chip, .close-btn, .item-control-btn, .money-modal-btn, .character-export, .character-delete, .mobile-hud button, .mobile-skill-guide summary) {
+        min-width: 44px; min-height: 44px;
+    }
+    html[data-theme="dossier"]:root body label:has(> input[type="checkbox"]) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+}
+
+html[data-theme="dossier"]:root body #character-list-modal :is(.character-export, .character-delete) { min-width: 44px; min-height: 44px; }
+
+/* The base sheet paints these headings on a dark band; in Dossier they sit on the paper. */
+html[data-theme="dossier"]:root body :is(.section-header, .journal-events-heading, .journal-events) { background: transparent !important; }
 
 /* ---------- dark mode: the same file inverted. Near-black paper, light grey ink, brighter red (4.5:1 on the paper). ---------- */
 html[data-theme="dossier"]:root:has(body.dark-theme) {
