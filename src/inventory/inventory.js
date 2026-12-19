@@ -20,6 +20,12 @@ const INVENTORY_CATEGORIES = {
 };
 
 
+// Every inventory write goes through here so the sheet can react (armor class follows the worn armor).
+function saveInventory(inventory, key = `${activeCharacterId}-inventory`) {
+    storage.setItem(key, JSON.stringify(inventory));
+    document.dispatchEvent(new CustomEvent('inventory-saved'));
+}
+
 function getCharacterInventory(characterId = activeCharacterId) {
     const saved = storage.getItem(`${characterId}-inventory`);
     const inventory = saved ? JSON.parse(saved) : getDefaultInventory(activeCharacterId);
@@ -151,7 +157,7 @@ function moveInventoryItem(fromType, fromIndex, toType, toIndex = null, after = 
         destination.splice(Math.max(0, Math.min(insertAt, destination.length)), 0, item);
     }
 
-    storage.setItem(`${activeCharacterId}-inventory`, JSON.stringify(inventory));
+    saveInventory(inventory);
     renderInventory();
 }
 
@@ -502,7 +508,7 @@ function addInventoryItem() {
         inventory[type].push(item);
     }
 
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
+    saveInventory(inventory, inventoryKey);
 
     renderInventory();
     toggleAddItemForm();
@@ -530,7 +536,7 @@ function changeItemCount(type, index, delta) {
         inventory[type][index].count = newCount;
     }
 
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
+    saveInventory(inventory, inventoryKey);
     renderInventory();
 }
 
@@ -543,7 +549,7 @@ function deleteItem(type, index) {
     const inventoryKey = `${activeCharacterId}-inventory`;
     const inventory = getCharacterInventory();
     inventory[type].splice(index, 1);
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
+    saveInventory(inventory, inventoryKey);
     renderInventory();
 }
 
