@@ -1,5 +1,5 @@
 /* Theme "dossier": a case file on grey paper. Black rules, red stamp, Oswald figures, Plex Mono captions.
-   Active only under <html data-theme="dossier"> (localStorage key dnd-theme). Everything is nested under that attribute,
+   Active only under <html data-theme="dossier"> . Everything is nested under that attribute,
    so with the theme off this file changes nothing. The dark/light switch is ignored here: the paper is always light. */
 
 html[data-theme="dossier"]:root {

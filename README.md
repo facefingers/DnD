@@ -24,12 +24,15 @@
 git clone https://github.com/facefingers/DnD.git
 cd DnD
 npm install
-npm run dev       # dev-сервер на http://localhost:5173
-npm run build     # production-сборка в dist/
-npm run preview   # локальный просмотр собранной версии
+npm run dev            # версия Dossier на http://localhost:5173
+npm run dev:terminal   # версия Terminal
+npm run build          # обе версии в dist/dossier и dist/terminal, страница выбора в dist/
+npm run preview        # локальный просмотр собранной версии
 ```
 
-Публикация: каждый push в `main` собирает сайт и выкладывает его на GitHub Pages (`.github/workflows/deploy.yml`).
+Две версии (Dossier и Terminal) собираются из одного кода: режим сборки (`--mode`, файлы `.env.dossier` и `.env.terminal`) задаёт оформление. Старые оформления Classic и Swiss сохранены тегами `archive/classic` и `archive/swiss`.
+
+Публикация: каждый push в `main` прогоняет тесты, собирает сайт и выкладывает его на GitHub Pages (`.github/workflows/deploy.yml`).
 В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
 
 ## 📋 Разделы

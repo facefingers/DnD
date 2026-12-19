@@ -3,7 +3,7 @@ export default {
     'settings.title': 'Settings',
     'settings.close': 'Close',
     'settings.look': 'Look',
-    'settings.look.default': 'Default',
+    'settings.look.choose': 'Choose version',
     'settings.theme': 'Theme',
     'settings.theme.dark': 'Dark',
     'settings.theme.light': 'Light',

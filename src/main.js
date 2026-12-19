@@ -8,11 +8,8 @@ import './styles/style-stats.css';
 import './styles/style-mobile.css';
 import './styles/style-redesign.css';
 import './styles/style-unslop.css';
-// Optional looks. Every rule in these sheets is scoped to html[data-theme="..."], so they stay inert unless chosen.
-import './styles/theme-dossier.css';
-import './styles/theme-swiss.css';
-import './theme-swiss.js';
-import './themes/switcher.js';
+import './styles/style-look.css';
+import './themes/look-links.js';
 
 // The Rules Catalogs load first (top-level await in active-catalogs.js), so the feature modules
 // are evaluated late: DOMContentLoaded may already have fired by the time they register their
@@ -23,13 +20,12 @@ window.addEventListener('DOMContentLoaded', event => {
     if (event.isTrusted && !featuresReady) missedEvent = true;
 }, true);
 
-// Optional look, chosen in Settings and stored in localStorage "dnd-theme" (dossier, swiss, terminal).
-// Unset or unknown keeps the default look. Keep this block after the listener above: the terminal
-// theme awaits its stylesheet here, and doing that earlier leaves the sheet uninitialised.
-const theme = (() => { try { return localStorage.getItem('dnd-theme'); } catch { return null; } })();
-if (theme === 'dossier' || theme === 'swiss' || theme === 'terminal') document.documentElement.dataset.theme = theme;
-if (theme === 'dossier') import('./themes/dossier.js');
-if (theme === 'terminal') await import('./styles/theme-terminal.css');
+// Which version this build is: "dossier" or "terminal" (set by --mode, see .env.<mode> and vite.config.js).
+// It is a build-time constant, so the other version's styles and scripts never reach this bundle.
+const LOOK = import.meta.env.VITE_LOOK;
+try { localStorage.setItem('dnd-look', LOOK); } catch { /* storage blocked */ }
+// The look's stylesheet is a <link> in index.html (theme-<look>.css), so it is render-blocking and never flashes unthemed.
+if (LOOK === 'dossier') import('./themes/dossier.js');
 
 await import('./data/catalog/active-catalogs.js');
 await import('./features.js');
@@ -37,4 +33,4 @@ featuresReady = true;
 
 if (missedEvent) document.dispatchEvent(new Event('DOMContentLoaded'));
 
-if (theme === 'terminal') await import('./theme/terminal.js');
+if (LOOK === 'terminal') await import('./theme/terminal.js');

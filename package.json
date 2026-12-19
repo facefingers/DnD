@@ -4,8 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --mode dossier",
+    "dev:terminal": "vite --mode terminal",
+    "build": "npm run build:dossier && npm run build:terminal && node scripts/build-landing.mjs",
+    "build:dossier": "vite build --mode dossier",
+    "build:terminal": "vite build --mode terminal",
     "preview": "vite preview",
     "test": "vitest run"
   },

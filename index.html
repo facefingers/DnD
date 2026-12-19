@@ -1,15 +1,26 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="%VITE_LOOK%">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="app.title">Интерактивный лист персонажа</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <script>try{var t=localStorage.getItem("dnd-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500&display=swap" rel="stylesheet">
 </head>
 <body data-active-tab="stats">
+    <script>
+        // Set the colour mode before the first paint, so the page never flashes the other mode while the app loads.
+        // Same rule as applyAppSettings in src/settings/settings.js: dark unless the saved setting says otherwise.
+        (function () {
+            var dark = true;
+            try {
+                var doc = JSON.parse(localStorage.getItem('dnd:app') || 'null');
+                if (doc && doc.appSettings && doc.appSettings.darkTheme === false) dark = false;
+            } catch (e) { /* keep the default */ }
+            if (dark) document.body.classList.add('dark-theme');
+        })();
+    </script>
     <div class="app">
         <!-- Шапка персонажа -->
         <header class="header">
@@ -367,7 +378,7 @@
                         <p class="combat-desc" data-i18n="combat.guide.death.intro">При 0 ХП начинаете умирать:</p>
                         <ul class="action-list">
                             <li data-i18n-html="combat.guide.death.success"><strong>Успех:</strong> к20 ≥ 10 (3 успеха = стабилизация на 0 ХП)</li>
-                            <li data-i18n-html="combat.guide.death.failure"><strong>Провал:</strong> к20 < 10 (3 провала = смерть)</li>
+                            <li data-i18n-html="combat.guide.death.failure"><strong>Провал:</strong> к20 &lt; 10 (3 провала = смерть)</li>
                             <li data-i18n-html="combat.guide.death.nat1"><strong>1 на к20</strong> = 2 провала</li>
                             <li data-i18n-html="combat.guide.death.nat20"><strong>20 на к20</strong> = восстанавливаете 1 ХП</li>
                             <li data-i18n-html="combat.guide.death.damage"><strong>Получение урона при 0 ХП</strong> = 1 провал (критический = 2 провала)</li>
@@ -1079,15 +1090,14 @@
                             <option value="light" data-i18n="settings.theme.light">Светлая</option>
                         </select>
                     </label>
-                    <label class="settings-field" for="setting-look">
+                    <div class="settings-field" id="setting-look">
                         <span data-i18n="settings.look">Оформление</span>
-                        <select id="setting-look" class="form-input">
-                            <option value="" data-i18n="settings.look.default">По умолчанию</option>
-                            <option value="dossier">Dossier</option>
-                            <option value="swiss">Swiss</option>
-                            <option value="terminal">Terminal</option>
-                        </select>
-                    </label>
+                        <span class="look-links">
+                            <a data-look="dossier" href="../dossier/">Dossier</a>
+                            <a data-look="terminal" href="../terminal/">Terminal</a>
+                            <a class="look-choose" href="../?choose" data-i18n="settings.look.choose">Выбор версии</a>
+                        </span>
+                    </div>
                     <label class="settings-field" for="setting-language">
                         <span data-i18n="settings.language">Язык</span>
                         <select id="setting-language" class="form-input" onchange="updateAppSetting('language', this.value)">
