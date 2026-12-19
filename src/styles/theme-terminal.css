@@ -697,10 +697,26 @@ html[data-theme="terminal"] body:not(.dark-theme) :is(.modal-content, .modal-hea
 html[data-theme="terminal"] body:not(.dark-theme) .modal-content { background: var(--bg) !important; border: 1px solid var(--a) !important; }
 html[data-theme="terminal"] body:not(.dark-theme) :is(.item-category, .section-title, .mobile-status-divider, .money-modal-icon, .equipped-badge) { color: var(--a2) !important; background: transparent !important; }
 html[data-theme="terminal"] body:not(.dark-theme) :is(.add-btn, .item-control-btn) { color: var(--a) !important; border: 1px solid var(--a2) !important; }
-html[data-theme="terminal"] body:not(.dark-theme) :is(.money-modal-btn, .btn-heal, .btn-damage) { background: var(--a) !important; color: var(--bg) !important; border: 0 !important; }
+html[data-theme="terminal"] body :is(.money-modal-btn, .btn-heal, .btn-damage) { background: var(--a) !important; color: var(--bg) !important; border: 0 !important; }
 html[data-theme="terminal"] body .mobile-label { font-size: 12px !important; }
 /* The phone summary (mobile-hud) hard-codes light-on-dark text in the base sheet. */
 html[data-theme="terminal"] body:not(.dark-theme) .mobile-hud :is(p, span, strong, small, summary, label, button, div, i) { color: var(--a) !important; }
 html[data-theme="terminal"] body:not(.dark-theme) .mobile-hud :is(.mobile-label, .mobile-status-divider) { color: var(--a2) !important; }
 html[data-theme="terminal"] body:not(.dark-theme) :is(.mobile-status-icons, .mobile-status-icons *) { color: var(--a) !important; }
 html[data-theme="terminal"] body:not(.dark-theme) #inventory-container .category-header .item-category.item-category[class*="category-"] { color: var(--a2) !important; background: transparent !important; }
+
+/* Dim text still needs 4.5:1 on the screen: the hint and the expertise badge use the second brightness, not the third. */
+html[data-theme="terminal"] #terminal-hint { color: var(--a2); }
+html[data-theme="terminal"] #terminal-hint kbd { border-color: var(--a2); color: var(--a); }
+html[data-theme="terminal"] body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: var(--a2) !important; }
+html[data-theme="terminal"] body .ability-delete-btn { color: var(--a2) !important; background: transparent !important; }
+html[data-theme="terminal"] body .ability-delete-btn:is(:hover, :focus-visible) { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme="terminal"] body .mobile-status-divider { color: var(--a2) !important; }
+
+/* Touch targets: at least 44 px on the phone and tablet layouts. */
+@media (max-width: 1000px) {
+    html[data-theme="terminal"] body :is(.d20-btn, .inspiration-btn, .money-bar-btn, .item-edit, .item-delete, .item-counter-btn, .item-control-btn, .money-modal-btn, .ability-delete-btn, .add-btn, .btn-add-progress, .btn-train-small, .close-btn, .character-export, .character-delete) {
+        min-width: 44px; min-height: 44px;
+    }
+    html[data-theme="terminal"] body label:has(> input[type="checkbox"]) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+}
