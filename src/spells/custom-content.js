@@ -80,7 +80,8 @@ function getWeaponInfo(item) {
 
 function renderWeaponAttacks() {
     const box = document.getElementById('weapon-attacks-container');
-    if (!box) return;
+    // The Locale can change while settings load, before the Character exists; the load renders this again.
+    if (!box || !character) return;
 
     const prof = getProficiencyBonus(character.level);
     const strMod = getMod('str');
