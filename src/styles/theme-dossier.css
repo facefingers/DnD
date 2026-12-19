@@ -782,3 +782,34 @@ html[data-theme="dossier"]:root body .modal {
     & .condition-desc, & .exhaustion-desc { color: #2c2e2a !important; }
     & .toggle, & .switch { accent-color: var(--red); }
 }
+
+/* ---------- d20 block: dis / adv / roll, a labelled strip under the vitals ---------- */
+html[data-theme="dossier"]:root {
+    & .d20-block {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+        border-bottom: 2px solid var(--rule);
+    }
+    & .d20-btn {
+        min-height: 48px;
+        padding: 8px 12px;
+        border: 0;
+        border-right: 2px solid var(--rule);
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink);
+        font: 700 16px var(--f-disp);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+    & .d20-btn:last-child { border-right: 0; }
+    & .d20-btn:hover { background: rgba(18, 19, 17, 0.08); }
+    & .d20-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+    & .d20-roll { background: var(--red); color: var(--sheet); }
+    & .d20-roll:hover { background: var(--ink); }
+}
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root .d20-btn { font-size: 14px; padding: 8px 4px; }
+}

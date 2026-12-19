@@ -1,6 +1,6 @@
-// Terminal theme behaviour: number keys 1-7 switch tabs, R rolls a d20.
+// Terminal theme behaviour: number keys 1-7 switch tabs, R rolls a d20, A / D toggle advantage / disadvantage.
 // Only loaded in the terminal build (see main.js).
-import { rollDice, showRollResult } from '../rolls/rolls.js';
+import { rollPlainD20, toggleD20Mode } from '../rolls/rolls.js';
 
 const TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
 
@@ -15,8 +15,13 @@ document.addEventListener('keydown', event => {
         const tab = tabs[Number(event.key) - 1];
         if (tab) { tab.click(); event.preventDefault(); }
     } else if (event.key === 'r' || event.key === 'R' || event.key === 'к' || event.key === 'К') {
-        const en = document.documentElement.lang === 'en';
-        showRollResult(en ? 'd20' : 'к20', rollDice(20), '');
+        rollPlainD20();
+        event.preventDefault();
+    } else if (event.key === 'a' || event.key === 'A' || event.key === 'ф' || event.key === 'Ф') {
+        toggleD20Mode('adv');
+        event.preventDefault();
+    } else if (event.key === 'd' || event.key === 'D' || event.key === 'в' || event.key === 'В') {
+        toggleD20Mode('dis');
         event.preventDefault();
     }
 });
@@ -30,8 +35,8 @@ function addHint() {
     hint.id = 'terminal-hint';
     const en = document.documentElement.lang === 'en';
     hint.innerHTML = en
-        ? '<kbd>1</kbd>-<kbd>7</kbd> tabs, <kbd>R</kbd> roll d20'
-        : '<kbd>1</kbd> до <kbd>7</kbd> вкладки, <kbd>R</kbd> бросок к20';
+        ? '<kbd>1</kbd>-<kbd>7</kbd> tabs, <kbd>R</kbd> roll d20, <kbd>A</kbd> adv, <kbd>D</kbd> dis'
+        : '<kbd>1</kbd> до <kbd>7</kbd> вкладки, <kbd>R</kbd> бросок к20, <kbd>A</kbd> преимущество, <kbd>D</kbd> помеха';
     header.after(hint);
 }
 addHint();

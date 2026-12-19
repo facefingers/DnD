@@ -4,7 +4,7 @@ import { hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod, getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
-import { rollDice, rollMultipleDice, showRollResult } from '../rolls/rolls.js';
+import { rollMultipleDice, rollTheD20, showRollResult } from '../rolls/rolls.js';
 import { storage } from '../storage/storage.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 import { localizedDetail, localizedItemName, localizedSpell, onTextIndexReady } from '../i18n/stored-text-loader.js';
@@ -167,8 +167,8 @@ function toggleWeaponProficiency(index, checked) {
 
 function rollUnarmedAttack() {
     const bonus = getMod('str') + getProficiencyBonus(character.level);
-    const roll = rollDice(20);
-    showRollResult(t('combat.weapon.unarmedAttackTitle'), roll + bonus, `${t('spells.roll.dice', { dice: 1, sides: 20 })}(${roll})${modText(bonus)}${critText(roll)}`);
+    const { roll, text } = rollTheD20();
+    showRollResult(t('combat.weapon.unarmedAttackTitle'), roll + bonus, `${text}${modText(bonus)}${critText(roll)}`);
 }
 
 function rollUnarmedDamage() {
@@ -181,8 +181,8 @@ function rollInventoryAttack(index) {
     if (!w) return;
 
     const info = getWeaponInfo(w);
-    const roll = rollDice(20);
-    showRollResult(t('combat.weapon.attackTitle', { name: localizedItemName(character, w) }), roll + info.hit, `${t('spells.roll.dice', { dice: 1, sides: 20 })}(${roll})${modText(info.hit)}${critText(roll)}`);
+    const { roll, text } = rollTheD20();
+    showRollResult(t('combat.weapon.attackTitle', { name: localizedItemName(character, w) }), roll + info.hit, `${text}${modText(info.hit)}${critText(roll)}`);
 }
 
 function rollInventoryDamage(index) {
