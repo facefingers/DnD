@@ -1,4 +1,5 @@
 import { defineConfig, loadEnv } from 'vite';
+import { pwa } from './scripts/pwa-plugin.mjs';
 
 // Two full versions share one codebase: `--mode dossier` and `--mode terminal` (see .env.<mode>).
 // Each build lands in dist/<mode>, and the landing page in landing/ is copied to dist/ by scripts/build-landing.mjs.
@@ -11,7 +12,7 @@ export default defineConfig(({ mode }) => {
       outDir: mode === 'dossier' || mode === 'terminal' ? `dist/${mode}` : 'dist/default',
       emptyOutDir: true,
     },
-    plugins: [{
+    plugins: [pwa(look), {
       // The look's stylesheet goes into <head> as a plain stylesheet link: render-blocking, so the page never
       // flashes unthemed, and only the chosen look's CSS reaches each build.
       name: 'look-stylesheet',
