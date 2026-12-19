@@ -10,6 +10,7 @@ import './styles/style-redesign.css';
 import './styles/style-unslop.css';
 import './styles/style-look.css';
 import './themes/look-links.js';
+import './pwa-register.js';
 
 // The Rules Catalogs load first (top-level await in active-catalogs.js), so the feature modules
 // are evaluated late: DOMContentLoaded may already have fired by the time they register their
