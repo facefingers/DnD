@@ -3,7 +3,7 @@ import { t } from '../i18n/i18n.js';
 import { PALETTES, backgroundOf, checkCustom, effectiveInk, inkOf, isHex, paletteOf, terminalColorVars } from './terminal-colors.js';
 
 const ENABLED = import.meta.env.VITE_LOOK === 'terminal';
-const VARIABLES = ['--bg', '--color-bg', '--color-card', '--a', '--a2', '--a3', '--acc', '--color-primary', '--color-highlight', '--color-text', '--color-text-secondary',
+const VARIABLES = ['--bg', '--color-bg', '--color-card', '--scan', '--a', '--a2', '--a3', '--acc', '--color-primary', '--color-highlight', '--color-text', '--color-text-secondary',
     '--color-text-muted', '--color-border', '--color-green', '--hover', '--hover2'];
 
 const modeName = dark => (dark ? 'dark' : 'light');
