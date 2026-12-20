@@ -38,12 +38,6 @@
                 <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
                     <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span id="mobile-status-condition-count">0</span>
                 </button>
-                <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
-                    <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3c0 4 3 4 3 9s-3 5-3 9m6-18c0 4-3 4-3 9s3 5 3 9"/><path d="M12 9v4m0 3h.01"/></svg><span id="mobile-status-exhaustion-level">0</span>
-                </button>
-                <span class="mobile-status-divider" aria-hidden="true">//</span>
-                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-player" type="button" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" data-i18n-title="sheet.inspiration.player" aria-label="Вдохновение игрока" data-i18n-aria-label="sheet.inspiration.player"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></button>
-                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-status-inspiration-dm" type="button" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm" aria-label="Вдохновение мастера" data-i18n-aria-label="sheet.inspiration.dm"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></button>
             </div>
             <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
             <span id="character-edition-display" class="edition-tag">5e · 2014</span>
@@ -52,14 +46,36 @@
                 <button class="header-icon-btn" id="online-btn" onclick="toggleOnlineMode()" title="Онлайн режим" data-i18n-title="sheet.header.online" aria-label="Онлайн режим" data-i18n-aria-label="sheet.header.online"><span class="icon8 icon8-dice" aria-hidden="true"></span></button>
                 <button class="header-icon-btn" id="theme-btn" onclick="toggleTheme()" title="Тема" data-i18n-title="sheet.header.theme" aria-label="Тема" data-i18n-aria-label="sheet.header.theme"><span class="icon8 icon8-moon" aria-hidden="true"></span></button>
             </div>
+            <div class="header-roll" id="header-roll">
+                <button class="roll-panel-btn" id="roll-panel-btn" type="button" onclick="toggleRollPanel(event)" aria-expanded="false" aria-controls="roll-panel" title="Броски" data-i18n-title="sheet.rollPanel.title" aria-label="Броски" data-i18n-aria-label="sheet.rollPanel.title"><span class="icon8 icon8-dice" aria-hidden="true"></span></button>
+                <div class="roll-panel" id="roll-panel">
+                    <div class="d20-block" role="group" data-i18n-aria-label="sheet.d20.group">
+                    <button type="button" class="d20-btn" data-d20-mode="dis" aria-pressed="false" onclick="toggleD20Mode('dis')" data-i18n="sheet.d20.dis">Помеха</button>
+                    <button type="button" class="d20-btn" data-d20-mode="adv" aria-pressed="false" onclick="toggleD20Mode('adv')" data-i18n="sheet.d20.adv">Преимущество</button>
+                    <button type="button" class="d20-btn d20-roll" onclick="rollPlainD20()" data-i18n="sheet.d20.roll">Бросить к20</button>
+                    </div>
+                    <div class="header-inspiration" role="group" aria-label="Вдохновение" data-i18n-aria-label="sheet.inspiration.label">
+                        <button class="inspiration-btn" id="inspiration-player" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" data-i18n-title="sheet.inspiration.player">
+                        <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
+                    </button>
+                    <button class="inspiration-btn" id="inspiration-dm" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm">
+                        <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></span>
+                    </button>
+                    </div>
+                </div>
+            </div>
         </header>
 
-        <!-- Бросок к20: помеха / преимущество -->
-        <div class="d20-block" role="group" data-i18n-aria-label="sheet.d20.group">
-            <button type="button" class="d20-btn" data-d20-mode="dis" aria-pressed="false" onclick="toggleD20Mode('dis')" data-i18n="sheet.d20.dis">Помеха</button>
-            <button type="button" class="d20-btn" data-d20-mode="adv" aria-pressed="false" onclick="toggleD20Mode('adv')" data-i18n="sheet.d20.adv">Преимущество</button>
-            <button type="button" class="d20-btn d20-roll" onclick="rollPlainD20()" data-i18n="sheet.d20.roll">Бросить к20</button>
-        </div>
+        <!-- Вкладки навигации -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="stats" data-i18n="sheet.tabs.stats">Статы</button>
+            <button class="tab" data-tab="combat" data-i18n="sheet.tabs.combat">Бой</button>
+            <button class="tab" data-tab="guide" data-i18n="sheet.tabs.guide">Памятка</button>
+            <button class="tab" data-tab="spells" data-i18n="sheet.tabs.spells">Магия</button>
+            <button class="tab" data-tab="inventory" data-i18n="sheet.tabs.inventory">Инвентарь</button>
+            <button class="tab" data-tab="notes" data-i18n="sheet.tabs.notes">Заметки и черты</button>
+            <button class="tab" data-tab="journal" data-i18n="sheet.tabs.journal">Дневник</button>
+        </nav>
 
         <section class="mobile-hud" id="mobile-hud" aria-label="Обзор персонажа" data-i18n-aria-label="sheet.header.overview">
             <button class="mobile-card mobile-hp-card" type="button" onclick="openHPModal()">
@@ -128,19 +144,6 @@
 
         <!-- Дополнительные показатели и отдых -->
         <div class="secondary-stats">
-            <!-- Вдохновение -->
-            <div class="stat-card">
-                <div class="stat-card-label" data-i18n="sheet.inspiration.label">Вдохновение</div>
-                <div class="stat-card-value">
-                    <button class="inspiration-btn" id="inspiration-player" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" data-i18n-title="sheet.inspiration.player">
-                        <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
-                    </button>
-                    <button class="inspiration-btn" id="inspiration-dm" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm">
-                        <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></span>
-                    </button>
-                </div>
-            </div>
-
             <!-- Истощение -->
             <div class="stat-card clickable" onclick="openExhaustionModal()">
                 <div class="stat-card-label" data-i18n="sheet.exhaustion.title">Истощение</div>
@@ -165,17 +168,6 @@
                 <span class="rest-bar-label" data-i18n="sheet.rest.long">Длительный отдых</span>
             </button>
         </div>
-
-        <!-- Вкладки навигации -->
-        <nav class="tabs">
-            <button class="tab active" data-tab="stats" data-i18n="sheet.tabs.stats">Статы</button>
-            <button class="tab" data-tab="combat" data-i18n="sheet.tabs.combat">Бой</button>
-            <button class="tab" data-tab="guide" data-i18n="sheet.tabs.guide">Памятка</button>
-            <button class="tab" data-tab="spells" data-i18n="sheet.tabs.spells">Магия</button>
-            <button class="tab" data-tab="inventory" data-i18n="sheet.tabs.inventory">Инвентарь</button>
-            <button class="tab" data-tab="notes" data-i18n="sheet.tabs.notes">Заметки и черты</button>
-            <button class="tab" data-tab="journal" data-i18n="sheet.tabs.journal">Дневник</button>
-        </nav>
 
         <!-- Контент вкладок -->
         <main class="content">

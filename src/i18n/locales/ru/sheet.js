@@ -179,6 +179,7 @@ export default {
     'sheet.rolls.d20dis': 'к20 ({rolls}), меньшее',
     'sheet.rolls.d20Title': 'к20',
     'sheet.d20.group': 'Бросок к20',
+    'sheet.rollPanel.title': 'Броски',
     'sheet.d20.dis': 'Помеха',
     'sheet.d20.adv': 'Преимущество',
     'sheet.d20.roll': 'Бросить к20',
