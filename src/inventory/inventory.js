@@ -20,6 +20,12 @@ const INVENTORY_CATEGORIES = {
 };
 
 
+// Every inventory write goes through here so the sheet can react (armor class follows the worn armor).
+function saveInventory(inventory, key = `${activeCharacterId}-inventory`) {
+    storage.setItem(key, JSON.stringify(inventory));
+    document.dispatchEvent(new CustomEvent('inventory-saved'));
+}
+
 function getCharacterInventory(characterId = activeCharacterId) {
     const saved = storage.getItem(`${characterId}-inventory`);
     const inventory = saved ? JSON.parse(saved) : getDefaultInventory(activeCharacterId);
@@ -151,7 +157,7 @@ function moveInventoryItem(fromType, fromIndex, toType, toIndex = null, after = 
         destination.splice(Math.max(0, Math.min(insertAt, destination.length)), 0, item);
     }
 
-    storage.setItem(`${activeCharacterId}-inventory`, JSON.stringify(inventory));
+    saveInventory(inventory);
     renderInventory();
 }
 
@@ -266,7 +272,7 @@ function renderInventory() {
                         <div class="learn-buttons">
                             ${!isCompleted ? `
                                 <button class="btn-train-small" onclick='trainItem("${type}", ${index})' title="${t('inventory.item.trainTitle', { dice: item.dice })}">${t('inventory.item.train')}</button>
-                                <button class="btn-add-progress" onclick='addProgressManual("${type}", ${index})' title="${t('inventory.item.addPointsTitle')}">✏️ +</button>
+                                <button class="btn-add-progress" onclick='addProgressManual("${type}", ${index})' title="${t('inventory.item.addPointsTitle')}">+</button>
                             ` : `
                                 <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><svg class="flat-icon ability-ready-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg> ${t('inventory.item.convert')}</button>
                             `}
@@ -502,7 +508,7 @@ function addInventoryItem() {
         inventory[type].push(item);
     }
 
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
+    saveInventory(inventory, inventoryKey);
 
     renderInventory();
     toggleAddItemForm();
@@ -530,7 +536,7 @@ function changeItemCount(type, index, delta) {
         inventory[type][index].count = newCount;
     }
 
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
+    saveInventory(inventory, inventoryKey);
     renderInventory();
 }
 
@@ -543,7 +549,7 @@ function deleteItem(type, index) {
     const inventoryKey = `${activeCharacterId}-inventory`;
     const inventory = getCharacterInventory();
     inventory[type].splice(index, 1);
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
+    saveInventory(inventory, inventoryKey);
     renderInventory();
 }
 

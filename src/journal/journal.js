@@ -57,7 +57,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
             return `
             <div class="action-card journal-entry expandable">
                 <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                    <h4>📖 ${esc(e.title)}</h4>
+                    <h4>${esc(e.title)}</h4>
                     <span class="spell-level-badge badge-cantrip">${formatDate(e.date)}</span>
                 </div>
                 <p class="action-desc journal-preview">${esc(preview)}</p>

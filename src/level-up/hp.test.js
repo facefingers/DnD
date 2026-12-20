@@ -69,3 +69,26 @@ describe('Constitution and Tough', () => {
         expect(retroactiveConHp(12, 8, 4)).toBe(-8);
     });
 });
+
+describe('fixed per-level hit points from species and subclass', async () => {
+    const { extraHpPerLevel, speciesHpPerLevel } = await import('./hp.js');
+
+    it('Hill Dwarf (2014) and any Dwarf (2024) get 1; nobody else does', () => {
+        expect(speciesHpPerLevel({ edition: '2014', race: 'dwarf', subrace: 'hill-dwarf' })).toBe(1);
+        expect(speciesHpPerLevel({ edition: '2014', race: 'dwarf', subrace: 'mountain-dwarf' })).toBe(0);
+        expect(speciesHpPerLevel({ edition: '2024', race: 'dwarf' })).toBe(1);
+        expect(speciesHpPerLevel({ edition: '2014', race: 'elf', subrace: 'high-elf' })).toBe(0);
+    });
+
+    it('Draconic counts only for the Sorcerer levels', () => {
+        const character = { class: 'sorcerer', subclass: 'draconic', race: 'human' };
+        expect(extraHpPerLevel(character, 'sorcerer')).toBe(1);
+        expect(extraHpPerLevel(character, 'fighter')).toBe(0);
+        expect(extraHpPerLevel({ class: 'fighter', subclasses: { sorcerer: 'draconic-sorcery' } }, 'sorcerer')).toBe(1);
+        expect(extraHpPerLevel({ class: 'sorcerer', subclass: 'wild-magic' }, 'sorcerer')).toBe(0);
+    });
+
+    it('the extra adds to a level-up and shows in the breakdown', () => {
+        expect(levelUpHp({ die: 10, method: 'average', con: 14, extra: 1 })).toMatchObject({ gain: 9, breakdown: { extra: 1 } });
+    });
+});

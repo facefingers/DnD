@@ -13,6 +13,7 @@ export default {
     "levelUp.sum.base": "кость {value}",
     "levelUp.sum.con": "Телосложение {value}",
     "levelUp.sum.tough": "Крепкий +2",
+    "levelUp.sum.extra": "Вид или подкласс +{value}",
     "levelUp.sum.minimum": "не меньше 1",
     "levelUp.needRoll": "Бросьте d{die} или введите результат.",
     "levelUp.total": "Хиты +{gain}: максимум {from} → {to}",

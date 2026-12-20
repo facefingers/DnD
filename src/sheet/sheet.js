@@ -13,12 +13,14 @@ import { storage } from '../storage/storage.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
 import { featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
+import { DRACONIC_SUBCLASSES, retroactiveConHp } from '../level-up/hp.js';
+import { sheetArmorClass } from '../rules-engine/armor-class.js';
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { levelUpPreview } from '../level-up/progression.js';
 import { isCustomId } from '../custom-rules/custom-rules.js';
 import { classLevels, isMulticlassed, multiclassCheck, multiclassPreview, storedSlots } from '../level-up/multiclass.js';
 import { previewHtml } from '../level-up/preview-view.js';
-import { loadClassFeatures, loadClassProgression, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
+import { loadClassFeatures, loadClassProgression, loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 
 // Навыки (отсортированы по алфавиту)
@@ -879,6 +881,37 @@ async function levelUp() {
     });
 }
 
+// Max hit points change by `delta` (never below 1); the hit points the Character has now move with it.
+function changeMaxHp(delta) {
+    if (!delta) return;
+    const before = character.hpMax;
+    character.hpMax = Math.max(1, before + delta);
+    const applied = character.hpMax - before;
+    const key = `${activeCharacterId}-hp`;
+    const current = parseInt(storage.getItem(key));
+    storage.setItem(key, Math.min(character.hpMax, Math.max(0, (Number.isNaN(current) ? before : current) + applied)));
+}
+
+// The armor class follows the worn armor and the ability scores, unless the player typed one in (acAuto false)
+// or the Character predates this (acAuto missing): those keep the number they have.
+async function refreshArmorClass() {
+    if (character?.acAuto !== true || hasPinnedContent()) return;
+    const equipment = (await loadEquipment(character.edition || '2014', getLocale())).data;
+    const value = sheetArmorClass({
+        scores: character,
+        classIds: Object.keys(classLevels(character)),
+        inventory: getCharacterInventory(),
+        equipment
+    });
+    if (value === null || value === character.ac) return;
+    character.ac = value;
+    const index = characters.findIndex(c => c.id === activeCharacterId);
+    if (index !== -1) characters[index] = { ...character };
+    saveCharacters();
+    updateAllCalculations();
+}
+document.addEventListener('inventory-saved', () => { refreshArmorClass(); });
+
 const FEATURE_KINDS_FROM_CHOICES = new Set(['asi', 'epic-boon', 'subclass', 'subclassFeature']);
 
 async function applyLevelUp({ gain, level, classId = character.class, classLevel = level, preview, edition }) {
@@ -918,7 +951,7 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
     updateAllCalculations();
     import('../learned-abilities/learned-abilities.js').then(module => module.renderLearnedAbilities());
     import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
-    showRollResult('🎉', t('sheet.hp.levelUpResultTitle', { level }), note);
+    showRollResult('', t('sheet.hp.levelUpResultTitle', { level }), note);
     if (character.pendingChoices?.length) openPendingChoices();
 }
 
@@ -945,19 +978,24 @@ async function openPendingChoices() {
 }
 
 async function applyChoicesResult(result, edition, locale, classId, shown) {
-    if (result.scores) Object.assign(character, result.scores);
+    if (result.scores) {
+        const oldCon = character.con;
+        Object.assign(character, result.scores);
+        // A new Constitution modifier counts for every level already taken.
+        changeMaxHp(retroactiveConHp(oldCon, character.con, character.level));
+    }
     for (const feat of result.feats) {
         character.feats = [...(character.feats || []), feat];
         // Tough is retroactive: 2 hit points for every level already taken.
-        const bonus = featHitPoints(feat.id, character.level);
-        if (bonus) {
-            character.hpMax += bonus;
-            storage.setItem(`${activeCharacterId}-hp`, (parseInt(storage.getItem(`${activeCharacterId}-hp`)) || 0) + bonus);
-        }
+        changeMaxHp(featHitPoints(feat.id, character.level));
     }
     if (result.subclass) {
         if (classId === character.class) character.subclass = result.subclass;
         else character.subclasses = { ...(character.subclasses || {}), [classId]: result.subclass };
+        // Draconic Sorcerers get 1 hit point for every Sorcerer level taken so far (later levels add it as they come).
+        if (classId === 'sorcerer' && DRACONIC_SUBCLASSES.includes(result.subclass)) {
+            changeMaxHp(shown.find(choice => choice.type === 'subclass')?.classLevel ?? classLevels(character).sorcerer ?? character.level);
+        }
     }
     if (result.spells.length) {
         const details = (await loadSpellDetails(edition, locale)).data;
@@ -979,8 +1017,9 @@ async function applyChoicesResult(result, edition, locale, classId, shown) {
     if (index !== -1) characters[index] = { ...character };
     saveCharacters();
     updateAllCalculations();
+    refreshArmorClass();
     import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
-    showRollResult('✔', t('choices.title'), t('choices.applied'));
+    showRollResult('', t('choices.title'), t('choices.applied'));
 }
 
 
@@ -1013,6 +1052,10 @@ function saveCharacterStats() {
     const newAC = parseInt(document.getElementById('ac-input').value);
     const newHPMax = parseInt(document.getElementById('hp-max-input').value);
 
+    const oldCon = character.con;
+    const hpTypedIn = newHPMax !== character.hpMax;
+    const acTypedIn = newAC !== character.ac;
+
     // Применяем изменения
     character.str = newStr;
     character.dex = newDex;
@@ -1021,7 +1064,11 @@ function saveCharacterStats() {
     character.wis = newWis;
     character.cha = newCha;
     character.ac = newAC;
-    character.hpMax = newHPMax;
+    // A Constitution change with the hit points left alone moves them for every level; a typed-in number wins.
+    if (!hpTypedIn) changeMaxHp(retroactiveConHp(oldCon, newCon, character.level));
+    else character.hpMax = newHPMax;
+    // Typing an armor class in takes it over from the sheet.
+    if (acTypedIn) character.acAuto = false;
 
     // Обновляем персонажа в массиве
     const index = characters.findIndex(c => c.id === activeCharacterId);
@@ -1031,6 +1078,7 @@ function saveCharacterStats() {
 
     saveCharacters();
     updateAllCalculations();
+    refreshArmorClass();
     closeStatsModal();
 
     showRollResult('✓', t('sheet.stats.updated'), '');

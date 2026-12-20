@@ -75,7 +75,7 @@
     background: var(--color-red);
     border-color: var(--color-red);
     color: white;
-    animation: pulse 1.5s ease-in-out infinite;
+    animation: none;
 }
 
 .journal-voice-hint {

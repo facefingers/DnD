@@ -4,7 +4,7 @@
 .abilities-table td.save-proficient {
     position: relative;
     color: var(--color-primary);
-    font-weight: 700;
+    font-weight: 600;
     background: rgba(255, 159, 64, 0.14);
 }
 
@@ -133,7 +133,7 @@
 
 .skill-source-multiplier {
     color: var(--color-primary);
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
 }
 
@@ -269,7 +269,7 @@ body.dark-theme .skills-manage-btn {
 .skill-row.proficient .skill-value,
 .skill-row.expert .skill-value {
     color: var(--color-primary);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 

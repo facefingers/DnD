@@ -1,7 +1,7 @@
 // The level-up dialog: the player picks the average or a rolled hit die, sees how the hit points add up
 // (die, Constitution modifier, Tough) and confirms. The rules are in hp.js; the sheet passes in what it
 // knows and applies the result (`onApply`), so this file needs nothing from the sheet.
-import { MAX_LEVEL, hasTough, levelUpHp, parseHitDie, rollHitDie } from './hp.js';
+import { MAX_LEVEL, extraHpPerLevel, hasTough, levelUpHp, parseHitDie, rollHitDie } from './hp.js';
 import { t } from '../i18n/i18n.js';
 
 let state = null; // { die, con, tough, level, hpMax, onApply, method, roll, classId, onSelectClass }
@@ -9,9 +9,9 @@ let state = null; // { die, con, tough, level, hpMax, onApply, method, roll, cla
 const el = id => document.getElementById(id);
 
 function current() {
-    const { die, method, roll, con, tough } = state;
+    const { die, method, roll, con, tough, character, classId } = state;
     if (method === 'rolled' && !(Number.isInteger(roll) && roll >= 1 && roll <= die)) return null;
-    return levelUpHp({ die, method, roll, con, tough });
+    return levelUpHp({ die, method, roll, con, tough, extra: extraHpPerLevel(character, classId || character.class) });
 }
 
 function render() {
@@ -29,6 +29,7 @@ function render() {
             t('levelUp.sum.base', { value: result.breakdown.base }),
             t('levelUp.sum.con', { value: result.breakdown.conMod >= 0 ? `+${result.breakdown.conMod}` : result.breakdown.conMod }),
             tough ? t('levelUp.sum.tough') : '',
+            result.breakdown.extra ? t('levelUp.sum.extra', { value: result.breakdown.extra }) : '',
             result.breakdown.raised ? t('levelUp.sum.minimum') : ''
         ].filter(Boolean).join(' · ')
         : t('levelUp.needRoll', { die });
@@ -41,7 +42,7 @@ function render() {
 function openLevelUpDialog({ character, die, newHtml = '', onApply, classes = [], classId = null, onSelectClass = null }) {
     const sides = parseHitDie(die) || 8;
     if (character.level >= MAX_LEVEL) { alert(t('levelUp.maxLevel')); return; }
-    state = { die: sides, con: character.con, tough: hasTough(character), level: character.level, hpMax: character.hpMax, onApply, method: 'average', roll: null, classId, onSelectClass };
+    state = { character, die: sides, con: character.con, tough: hasTough(character), level: character.level, hpMax: character.hpMax, onApply, method: 'average', roll: null, classId, onSelectClass };
     renderClassSelector(classes, classId);
     el('level-up-class-warning').textContent = '';
     el('level-up-method-average').checked = true;

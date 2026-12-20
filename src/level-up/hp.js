@@ -2,7 +2,8 @@
 //
 // Rules (same in both Rules Editions): each level after the first adds either the average of the class
 // hit die (die / 2 + 1) or a roll of it, plus the Constitution modifier, plus 2 more with the Tough feat;
-// a level always adds at least 1 hit point.
+// a level always adds at least 1 hit point. Some species and subclasses add a fixed amount per level too
+// (Hill Dwarf, 2024 Dwarven Toughness, Draconic Bloodline); that is `extra` below.
 
 const MAX_LEVEL = 20;
 
@@ -22,10 +23,28 @@ function hasTough(character) {
     return character?.originFeat === 'tough' || (character?.feats || []).some(feat => (feat?.id ?? feat) === 'tough');
 }
 
+// +1 hit point per level from the species: Hill Dwarf (2014) and Dwarven Toughness (2024 Dwarf).
+function speciesHpPerLevel({ edition, race, subrace } = {}) {
+    if (race !== 'dwarf') return 0;
+    return edition === '2024' || subrace === 'hill-dwarf' ? 1 : 0;
+}
+
+// +1 hit point per Sorcerer level from the Draconic subclass (Draconic Bloodline 2014, Draconic Sorcery 2024).
+const DRACONIC_SUBCLASSES = ['draconic', 'draconic-sorcery'];
+function subclassOf(character, classId) {
+    return classId === character?.class ? character.subclass : character?.subclasses?.[classId];
+}
+function subclassHpPerLevel(character, classId) {
+    return classId === 'sorcerer' && DRACONIC_SUBCLASSES.includes(subclassOf(character, classId)) ? 1 : 0;
+}
+
+// The fixed per-level bonus, other than Tough, for a level gained in `classId`.
+const extraHpPerLevel = (character, classId = character?.class) => speciesHpPerLevel(character) + subclassHpPerLevel(character, classId);
+
 const rollHitDie = (die, random = Math.random) => 1 + Math.floor(random() * die);
 
 // { gain, breakdown } for one level. `method` is 'average' or 'rolled' (then `roll` is required, 1..die).
-function levelUpHp({ die, method, roll, con, tough = false }) {
+function levelUpHp({ die, method, roll, con, tough = false, extra = 0 }) {
     if (!parseHitDie(die)) throw new Error(`Unknown hit die: ${die}`);
     let base;
     if (method === 'average') base = averageRoll(die);
@@ -35,11 +54,11 @@ function levelUpHp({ die, method, roll, con, tough = false }) {
     } else throw new Error(`Unknown method: ${method}`);
     const conMod = modifier(con);
     const toughBonus = tough ? 2 : 0;
-    const total = base + conMod + toughBonus;
-    return { gain: Math.max(1, total), breakdown: { base, conMod, toughBonus, raised: total < 1 } };
+    const total = base + conMod + toughBonus + extra;
+    return { gain: Math.max(1, total), breakdown: { base, conMod, toughBonus, extra, raised: total < 1 } };
 }
 
 // When a Constitution change moves the modifier, every level already taken gains or loses the difference.
 const retroactiveConHp = (oldCon, newCon, level) => (modifier(newCon) - modifier(oldCon)) * level;
 
-export { MAX_LEVEL, averageRoll, hasTough, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie };
+export { DRACONIC_SUBCLASSES, MAX_LEVEL, averageRoll, extraHpPerLevel, hasTough, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie, speciesHpPerLevel };

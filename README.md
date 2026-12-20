@@ -24,12 +24,15 @@
 git clone https://github.com/facefingers/DnD.git
 cd DnD
 npm install
-npm run dev       # dev-сервер на http://localhost:5173
-npm run build     # production-сборка в dist/
-npm run preview   # локальный просмотр собранной версии
+npm run dev            # версия Dossier на http://localhost:5173
+npm run dev:terminal   # версия Terminal
+npm run build          # обе версии в dist/dossier и dist/terminal, страница выбора в dist/
+npm run preview        # локальный просмотр собранной версии
 ```
 
-Публикация: каждый push в `main` собирает сайт и выкладывает его на GitHub Pages (`.github/workflows/deploy.yml`).
+Две версии (Dossier и Terminal) собираются из одного кода: режим сборки (`--mode`, файлы `.env.dossier` и `.env.terminal`) задаёт оформление. Старые оформления Classic и Swiss сохранены тегами `archive/classic` и `archive/swiss`.
+
+Публикация: каждый push в `main` прогоняет тесты, собирает сайт и выкладывает его на GitHub Pages (`.github/workflows/deploy.yml`).
 В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
 
 ## 📋 Разделы
@@ -86,6 +89,10 @@ customRoll(2, 6, 3, "Моя атака")
 - Оптимизированные размеры кнопок
 - Адаптивная сетка
 - Удобное расположение результатов бросков
+
+### Установка и офлайн
+
+Каждая версия (`/dossier/`, `/terminal/`) ставится как отдельное приложение («Установить» в браузере или «На экран Домой») и после первого открытия работает без сети: сервис-воркер хранит всю сборку, а персонажи лежат в браузере. Шрифты Google Fonts кэшируются при первом показе. Новая версия приложения подхватывается, когда закрыты все вкладки с ним. Иконки рисует `node scripts/make-icons.mjs`, манифест и воркер собирает `scripts/pwa-plugin.mjs`.
 
 ## 🎨 Кастомизация
 

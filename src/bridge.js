@@ -9,7 +9,7 @@ import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journ
 import { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal } from './money/money.js';
 import { longRest, shortRest } from './rest/rest.js';
-import { rollSneakAttack } from './rolls/rolls.js';
+import { rollPlainD20, rollSneakAttack, toggleD20Mode } from './rolls/rolls.js';
 import { closeSettingsModal, deleteLegacyStorage, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility } from './settings/settings.js';
 import { applyChoices, closeChoicesDialog } from './level-up/choices-dialog.js';
 import { closeCustomRulesDialog, openCustomRulesDialog } from './custom-rules/custom-rules-dialog.js';
@@ -80,6 +80,8 @@ Object.assign(window, {
   renderStartingSpellOptions,
   renderTrainingModal,
   rollSneakAttack,
+  rollPlainD20,
+  toggleD20Mode,
   rollSpell,
   rollStats,
   saveAbility,

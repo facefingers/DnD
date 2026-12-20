@@ -386,7 +386,7 @@ function renderClassCards() {
             <div class="class-hit-die">${classInfo.hitDie}</div>
             <div class="class-description">${classInfo.description}</div>
             <div class="class-stat">
-                <span class="class-stat-icon">⭐</span>
+                <span class="class-stat-icon"></span>
                 <span class="class-stat-label">${t('creator.classes.primaryStat')}</span>
             </div>
             <div class="class-stat-value">${classInfo.primaryStat}</div>
@@ -1245,6 +1245,8 @@ async function createNewCharacter() {
         // A value the player typed by hand wins; otherwise the engine's.
         ac: wizardManualCombatStats ? parseInt(document.getElementById('new-ac').value) : creation.armorClass,
         hpMax: wizardManualCombatStats ? parseInt(document.getElementById('new-hp-max').value) : creation.hitPoints,
+        // The sheet keeps the armor class current from armor and ability scores until the player types one in.
+        acAuto: !wizardManualCombatStats,
         money: { gold: 0, silver: 0, copper: 0 }
     };
 

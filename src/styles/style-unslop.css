@@ -1,0 +1,83 @@
+/* Unslop pass. Loaded last. Direction: exact, table-ready, a little worn.
+   Graphite neutrals, one vermilion accent, Golos Text for text, mono for figures, Oswald for the big numbers. */
+:root, body, body.dark-theme {
+    --color-primary: #d2301b;
+    --color-highlight: #d2301b;
+    --color-bg: #121212;
+    --color-card: #1a1a1a;
+    --color-text: #ecece8;
+    --color-text-secondary: #a3a39f;
+    --color-text-muted: #8a8a86;
+    --color-border: #2c2c2c;
+    --color-red: #e5534b;
+    --color-green: #5fae7e;
+    --font-main: "Golos Text", system-ui, sans-serif;
+    --font-figure: "Oswald", "Golos Text", sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+}
+html, body { background: var(--color-bg); }
+
+/* Labels: sentence case, no tracking. */
+body * { text-transform: none !important; letter-spacing: normal !important; font-style: normal; }
+body strong, body b, body h1, body h2, body h3, body h4, body h5, body h6 { font-weight: 500; }
+
+/* Quiet chrome: no glow, no tinted shadow, hairline borders. */
+body * { text-shadow: none !important; }
+.header, .main-stats > *, .secondary-stats > *, .tabs, .content, .modal-content, .roll-result {
+    box-shadow: none !important;
+}
+
+/* Muted text stays readable (was dim blue-grey on near black). */
+.category-count, .item-detail, .item-desc, .modal-note, .combat-desc-small, .muted, small,
+.inventory-hint, .inventory-category small, .item-meta { color: var(--color-text-secondary) !important; opacity: 1 !important; }
+.inventory-item, .item-name, .inventory-category-title { opacity: 1 !important; }
+
+/* Moment one: the big figures of the header strip. */
+#ac-display, #init-display, #speed-display, .main-stat-value {
+    font-family: var(--font-figure) !important;
+    font-weight: 500 !important;
+    font-size: clamp(2.25rem, 3.4vw, 3rem);
+    line-height: 1;
+}
+
+/* Moment two: the dice result is the biggest thing on screen when it appears. */
+.roll-result { border: 1px solid var(--color-border); background: var(--color-card); border-radius: 12px; }
+.roll-result-title { color: var(--color-text-secondary); font-size: .9rem; }
+.roll-result-title:empty { display: none; }
+.roll-result-value { font-family: var(--font-figure) !important; font-weight: 500 !important; font-size: 3.5rem; line-height: 1; color: var(--color-text); }
+.roll-result-detail { color: var(--color-text-secondary); font-size: .875rem; }
+
+/* Semantic green only means "good". */
+.hp-heal, .positive, .change-up { color: var(--color-green); }
+
+/* Motion: nothing loops, nothing floats. */
+*, *::before, *::after { animation-iteration-count: 1 !important; }
+button, .tab, .skill-row, .roll-btn-inline { transition-duration: .15s; transition-timing-function: var(--ease); }
+.tab:hover, button:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Big figures: the header strip (selector matches the specificity of the mono rule in style-redesign.css). */
+body *:is(#ac-display, #init-display, #speed-display, .main-stat-value) {
+    font-family: var(--font-figure) !important;
+    font-weight: 500 !important;
+    font-size: clamp(2.25rem, 3.4vw, 3rem) !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums;
+}
+body *:is(.roll-result-value) {
+    font-family: var(--font-figure) !important;
+    font-weight: 500 !important;
+    font-size: 3.5rem !important;
+    line-height: 1 !important;
+}
+
+/* Inventory: categories are told apart by a small dot, not by a rainbow of text colors. */
+body .item-category, body .item-category[class*="category-"],
+body .inventory-item[class*="category-"] .item-name { color: var(--color-text) !important; font-weight: 500 !important; }
+body .item-category::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--dot, var(--color-text-secondary)); }
+body .item-category.category-weapon { --dot: #c9574b; }
+body .item-category.category-armor { --dot: #7f95a8; }
+body .item-category.category-tool { --dot: #b59a5c; }
+body .item-category.category-consumable { --dot: #6f9f86; }
+body .item-category.category-ingredient { --dot: #8d82a8; }
+body .item-category.category-misc { --dot: #7a7a76; }
