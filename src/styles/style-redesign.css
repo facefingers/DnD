@@ -1365,3 +1365,36 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
     body .mobile-skill-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 5px; }
     body .mobile-skill-row .mobile-skill-state { color: #56616d !important; font-size: 13px !important; font-weight: 400 !important; text-align: right; }
 }
+
+/* Icons8 icons (Windows 11 outline, free PNG): the PNG is only a shape, the mask lets it take the text colour. */
+.icon8 {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    background-color: currentColor;
+    -webkit-mask: var(--icon8) center / contain no-repeat;
+    mask: var(--icon8) center / contain no-repeat;
+}
+.icon8-settings { --icon8: url('../assets/icons8/settings.png'); }
+.icon8-moon { --icon8: url('../assets/icons8/moon.png'); }
+.icon8-sun { --icon8: url('../assets/icons8/sun.png'); }
+.icon8-dice { --icon8: url('../assets/icons8/dice.png'); }
+.mobile-settings-btn .icon8 { width: 22px; height: 22px; flex-basis: 22px; }
+/* An active button is filled with the accent colour in the dark theme: the icon turns dark so it stays visible. */
+body.dark-theme .header-icon-btn.active .icon8 { background-color: #0b1220; }
+/* The dice button also shows its state with a dot, not only with colour. */
+#online-btn { position: relative; }
+#online-btn.active::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-card, transparent);
+}
+.settings-credit { margin: 4px 0 0; font-size: 12px; text-align: center; }
+.settings-credit a { color: var(--color-text-secondary); }

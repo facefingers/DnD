@@ -9,6 +9,7 @@ export default {
     'settings.diceMode': 'Режим бросков',
     'settings.diceMode.offline': 'Офлайн — без кнопок бросков',
     'settings.diceMode.online': 'Онлайн — показывать кнопки бросков',
+    'settings.iconsCredit': 'Иконки: Icons8',
     'settings.tabReorder': 'Разрешить перемещать вкладки перетаскиванием',
     'settings.visibleTabs': 'Видимые вкладки',
     'settings.tab.stats': 'Статы',

@@ -17,7 +17,7 @@
                 <span id="character-name-display" class="desktop-character-name">Рикс (Крик Солнца)</span>
                 <span id="mobile-character-name" class="mobile-character-name">Рикс <i>//</i> Крик Солнца</span>
             </h1>
-            <button class="mobile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings" title="Настройки" data-i18n-title="sheet.header.settings"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
+            <button class="mobile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings" title="Настройки" data-i18n-title="sheet.header.settings"><span class="icon8 icon8-settings" aria-hidden="true"></span></button>
             <div class="mobile-status-icons" aria-label="Состояние персонажа" data-i18n-aria-label="sheet.header.status">
                 <button class="mobile-status-chip mobile-status-hp" type="button" onclick="openHPModal()" title="Хиты" data-i18n-title="sheet.hp.title">
                     <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.3 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span id="mobile-status-hp-value">13/13</span>
@@ -36,9 +36,9 @@
             <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
             <span id="character-edition-display" class="edition-tag">5e · 2014</span>
             <div class="header-controls">
-                <button class="header-icon-btn" type="button" onclick="openSettingsModal()" title="Настройки" data-i18n-title="sheet.header.settings" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.5 7.5 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-1.6l-1.4-1.1 1.4-2.4 1.7.7a7.5 7.5 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 1.6Z"/></svg></button>
-                <button class="header-icon-btn" id="online-btn" onclick="toggleOnlineMode()" title="Онлайн режим" data-i18n-title="sheet.header.online" aria-label="Онлайн режим" data-i18n-aria-label="sheet.header.online"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1" fill="currentColor" stroke="none"/></svg></button>
-                <button class="header-icon-btn" id="theme-btn" onclick="toggleTheme()" title="Тема" data-i18n-title="sheet.header.theme" aria-label="Тема" data-i18n-aria-label="sheet.header.theme"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
+                <button class="header-icon-btn" type="button" onclick="openSettingsModal()" title="Настройки" data-i18n-title="sheet.header.settings" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings"><span class="icon8 icon8-settings" aria-hidden="true"></span></button>
+                <button class="header-icon-btn" id="online-btn" onclick="toggleOnlineMode()" title="Онлайн режим" data-i18n-title="sheet.header.online" aria-label="Онлайн режим" data-i18n-aria-label="sheet.header.online"><span class="icon8 icon8-dice" aria-hidden="true"></span></button>
+                <button class="header-icon-btn" id="theme-btn" onclick="toggleTheme()" title="Тема" data-i18n-title="sheet.header.theme" aria-label="Тема" data-i18n-aria-label="sheet.header.theme"><span class="icon8 icon8-moon" aria-hidden="true"></span></button>
             </div>
         </header>
 
@@ -1112,6 +1112,7 @@
                     <div class="settings-option">
                         <button class="btn-cancel" type="button" onclick="deleteLegacyStorage()" data-i18n="settings.legacy.button">Удалить старые ключи хранилища</button>
                     </div>
+                    <p class="settings-credit"><a href="https://icons8.com" target="_blank" rel="noopener" data-i18n="settings.iconsCredit">Иконки: Icons8</a></p>
                 </div>
             </div>
         </div>
