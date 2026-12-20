@@ -692,6 +692,9 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
             border: 2px solid var(--rule) !important; border-radius: 0 !important; background: transparent !important; color: var(--ink) !important; font: 500 14px var(--f-mono) !important; min-height: 36px;
         }
         & .mobile-status-hp, & .mobile-status-hp span { color: var(--red) !important; }
+        /* given inspiration: same red fill as the desktop buttons (the chip rule above would hide it otherwise) */
+        & .mobile-status-inspiration.active { background: var(--red) !important; border-color: var(--red) !important; color: var(--on-red) !important; }
+        & .mobile-status-inspiration.active .flat-icon, & .mobile-status-inspiration.active .flat-icon path { stroke: currentColor !important; }
         & .mobile-status-divider { color: var(--mute) !important; }
 
         /* bottom tab bar */
