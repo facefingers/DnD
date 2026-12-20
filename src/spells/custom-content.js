@@ -462,6 +462,8 @@ function restoreCustomSlots(restType) {
 
 // The weapon attacks are built in JS, so redraw them when the Locale changes (the spell list is redrawn by spells.js).
 onLocaleChange(() => { if (character) renderWeaponAttacks(); });
-onTextIndexReady(() => { if (character) renderWeaponAttacks(); });
+// A saved spell is shown as it is until the catalog texts are loaded (the spell index loads when the spells are first drawn),
+// so the spell list is drawn again when they are ready, or a sheet opened in English would keep its Russian spells (#109).
+onTextIndexReady(() => { if (character) { renderWeaponAttacks(); renderCustomSpells(); } });
 
 export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency };
