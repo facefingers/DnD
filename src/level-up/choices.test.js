@@ -3,7 +3,7 @@ import { loadRuleSet } from '../data/catalog/ruleset.js';
 import { loadClassProgression } from '../data/catalog/reference.js';
 import { SPELLS as SPELLS_2014 } from '../data/catalog/2014/en/spells.js';
 import { SPELLS as SPELLS_2024 } from '../data/catalog/2024/en/spells.js';
-import { abilitiesWithRoom, applyAbilityImprovement, eligibleFeats, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
+import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
 import { CLASS_FEATURES } from '../data/catalog/2014/en/class-features.js';
 
 const scores = { str: 10, dex: 14, con: 14, int: 12, wis: 19, cha: 8 };
@@ -117,5 +117,20 @@ describe('spell rules at each level', () => {
         const row = (await loadClassProgression('2014')).fighter[4];
         expect(spellRules({ edition: '2014', classId: 'fighter', level: 5, abilityScores: scores, row })).toBeNull();
         expect(spellChoiceState({ rules: null, classSpells: [], chosen: [] })).toBeNull();
+    });
+});
+
+describe('a typed feat that raises an ability', () => {
+    const scores = { str: 10, dex: 16, con: 19, int: 12, wis: 13, cha: 20 };
+
+    it('adds 1 to the chosen ability', () => {
+        expect(applyFeatAbility(scores, 'dex')).toEqual({ ...scores, dex: 17 });
+        expect(applyFeatAbility(scores, 'con').con).toBe(20);
+    });
+
+    it('stops at 20 and changes nothing when no ability is chosen', () => {
+        expect(applyFeatAbility(scores, 'cha').cha).toBe(20);
+        expect(applyFeatAbility(scores, '')).toBe(scores);
+        expect(() => applyFeatAbility(scores, 'luck')).toThrow();
     });
 });

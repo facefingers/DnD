@@ -41,6 +41,14 @@ function eligibleFeats(ruleSet, { category, level, taken = [] }) {
 // Tough is retroactive: +2 hit points for every level the Character already has.
 const featHitPoints = (featId, level) => featId === 'tough' ? 2 * level : 0;
 
+// A feat the player typed can carry two numbers: +1 to one ability and extra hit points per level (both optional).
+// Returns the new scores (an ability already at the cap stays where it is) or the same scores when no ability was chosen.
+function applyFeatAbility(scores, ability) {
+    if (!ability) return scores;
+    if (!ABILITIES.includes(ability)) throw new Error(`Unknown ability: ${ability}`);
+    return { ...scores, [ability]: Math.min(ABILITY_CAP, scores[ability] + 1) };
+}
+
 // ---- subclass ----
 
 // Subclasses of a class from CLASS_FEATURES[classId] ({ subclasses: [{ index, name, summary, description }] }).
@@ -92,4 +100,4 @@ function spellChoiceState({ rules, classSpells, chosen }) {
     };
 }
 
-export { ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
+export { ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
