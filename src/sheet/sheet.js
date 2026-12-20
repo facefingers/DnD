@@ -12,7 +12,7 @@ import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../d
 import { storage } from '../storage/storage.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
-import { featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
+import { applyFeatAbility, featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
 import { DRACONIC_SUBCLASSES, retroactiveConHp } from '../level-up/hp.js';
 import { sheetArmorClass } from '../rules-engine/armor-class.js';
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
@@ -1026,6 +1026,13 @@ async function applyChoicesResult(result, edition, locale, classId, shown) {
         character.feats = [...(character.feats || []), feat];
         // Tough is retroactive: 2 hit points for every level already taken.
         changeMaxHp(featHitPoints(feat.id, character.level));
+        // A typed feat can carry +1 to an ability and extra hit points per level (they are kept on the feat for later levels).
+        if (feat.ability) {
+            const oldCon = character.con;
+            Object.assign(character, applyFeatAbility(Object.fromEntries(['str', 'dex', 'con', 'int', 'wis', 'cha'].map(key => [key, character[key]])), feat.ability));
+            changeMaxHp(retroactiveConHp(oldCon, character.con, character.level));
+        }
+        if (feat.hpPerLevel) changeMaxHp(feat.hpPerLevel * character.level);
     }
     if (result.subclass) {
         if (classId === character.class) character.subclass = result.subclass;

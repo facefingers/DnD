@@ -13,7 +13,7 @@ export default {
     "levelUp.sum.base": "die {value}",
     "levelUp.sum.con": "Constitution {value}",
     "levelUp.sum.tough": "Tough +2",
-    "levelUp.sum.extra": "Species or subclass +{value}",
+    "levelUp.sum.extra": "Species, subclass or feat +{value}",
     "levelUp.sum.minimum": "at least 1",
     "levelUp.needRoll": "Roll a d{die} or enter the result.",
     "levelUp.total": "Hit points +{gain}: maximum {from} → {to}",

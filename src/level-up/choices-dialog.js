@@ -34,6 +34,8 @@ function asiSection(choice, index) {
         <div class="choice-row" data-for="feat" hidden>
             ${feats.length ? `<select class="form-input" data-role="feat">${options(feats.map(feat => [feat.id, feat.name]))}</select><div class="choice-card" data-role="feat-card"></div>` : `<p class="detail-card-note">${escapeHtml(t('choices.asi.noFeats'))}</p>`}
             <input type="text" class="form-input" data-role="custom-feat" placeholder="${escapeHtml(t('choices.asi.customFeat'))}">
+            <label class="choice-extra"><span>${escapeHtml(t('choices.asi.featAbility'))}</span><select class="form-input" data-role="feat-ability"><option value="">—</option>${abilityOptions(1)}</select></label>
+            <label class="choice-extra"><span>${escapeHtml(t('choices.asi.featHp'))}</span><input type="number" class="form-input" data-role="feat-hp" min="0" max="10" step="1" value="0"></label>
         </div>
         <label class="radio-option"><input type="radio" name="asi-mode-${index}" value="later"><span>${escapeHtml(t('choices.later'))}</span></label>
     </section>`;
@@ -135,7 +137,11 @@ function readAsi(section) {
     if (mode === 'one') return { scores: applyAbilityImprovement(scores, { [row('one').querySelector('select').value]: 2 }) };
     const custom = row('feat').querySelector('[data-role="custom-feat"]').value.trim();
     const select = row('feat').querySelector('[data-role="feat"]');
-    if (custom) return { feat: { id: null, name: custom } };
+    if (custom) {
+        const ability = row('feat').querySelector('[data-role="feat-ability"]').value;
+        const hpPerLevel = Math.max(0, Math.min(10, parseInt(row('feat').querySelector('[data-role="feat-hp"]').value, 10) || 0));
+        return { feat: { id: null, name: custom, ...(ability ? { ability } : {}), ...(hpPerLevel ? { hpPerLevel } : {}) } };
+    }
     const feat = select && ctx.ruleSet.feats.find(entry => entry.id === select.value);
     return feat ? { feat: { id: feat.id, name: feat.name } } : null;
 }

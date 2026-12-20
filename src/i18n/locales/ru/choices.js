@@ -10,6 +10,8 @@ export default {
     "choices.asi.noFeats": "В SRD этой редакции нет черт — введите свою.",
     "choices.asi.customFeat": "Своя черта (название)",
     "choices.asi.differ": "Выберите две разные характеристики.",
+    "choices.asi.featAbility": "+1 к характеристике от черты",
+    "choices.asi.featHp": "Доп. хиты за уровень",
     "choices.subclass.title": "Подкласс (уровень {level})",
     "choices.subclass.custom": "Свой подкласс (название)",
     "choices.boon.title": "Эпический дар",

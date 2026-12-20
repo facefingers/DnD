@@ -10,6 +10,8 @@ export default {
     "choices.asi.noFeats": "This edition has no SRD feats — enter your own.",
     "choices.asi.customFeat": "Custom feat (name)",
     "choices.asi.differ": "Pick two different abilities.",
+    "choices.asi.featAbility": "Feat: +1 to an ability",
+    "choices.asi.featHp": "Extra hit points per level",
     "choices.subclass.title": "Subclass (level {level})",
     "choices.subclass.custom": "Custom subclass (name)",
     "choices.boon.title": "Epic boon",

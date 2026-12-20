@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadRuleSet } from '../data/catalog/ruleset.js';
 import { classData } from '../data/catalog/2014/ru/class-data.js';
-import { averageRoll, hasTough, levelUpHp, parseHitDie, retroactiveConHp, rollHitDie } from './hp.js';
+import { averageRoll, extraHpPerLevel, featHpPerLevel, hasTough, levelUpHp, parseHitDie, retroactiveConHp, rollHitDie } from './hp.js';
 
 const DICE = { barbarian: 12, fighter: 10, paladin: 10, ranger: 10, bard: 8, cleric: 8, druid: 8, monk: 8, rogue: 8, warlock: 8, sorcerer: 6, wizard: 6 };
 
@@ -90,5 +90,19 @@ describe('fixed per-level hit points from species and subclass', async () => {
 
     it('the extra adds to a level-up and shows in the breakdown', () => {
         expect(levelUpHp({ die: 10, method: 'average', con: 14, extra: 1 })).toMatchObject({ gain: 9, breakdown: { extra: 1 } });
+    });
+});
+
+describe('hit points per level from a typed feat', () => {
+    it('adds the numbers the player entered and ignores anything else', () => {
+        expect(featHpPerLevel({ feats: [{ id: null, name: 'Hardy', hpPerLevel: 2 }, { id: null, name: 'Lucky' }, { id: 'tough' }, { name: 'x', hpPerLevel: -3 }, { name: 'y', hpPerLevel: '4' }] })).toBe(2);
+        expect(featHpPerLevel({})).toBe(0);
+        expect(featHpPerLevel(null)).toBe(0);
+    });
+
+    it('counts toward the per-level extra, together with species and subclass', () => {
+        const character = { edition: '2014', race: 'dwarf', subrace: 'hill-dwarf', class: 'fighter', feats: [{ name: 'Hardy', hpPerLevel: 2 }] };
+        expect(extraHpPerLevel(character, 'fighter')).toBe(3);
+        expect(levelUpHp({ die: 10, method: 'average', con: 12, extra: extraHpPerLevel(character, 'fighter') })).toMatchObject({ gain: 6 + 1 + 3 });
     });
 });

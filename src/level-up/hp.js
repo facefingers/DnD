@@ -38,8 +38,11 @@ function subclassHpPerLevel(character, classId) {
     return classId === 'sorcerer' && DRACONIC_SUBCLASSES.includes(subclassOf(character, classId)) ? 1 : 0;
 }
 
+// Hit points per level a typed feat adds (the player enters the number when taking it; Tough has its own rule above).
+const featHpPerLevel = character => (character?.feats || []).reduce((sum, feat) => sum + (Number.isInteger(feat?.hpPerLevel) && feat.hpPerLevel > 0 ? feat.hpPerLevel : 0), 0);
+
 // The fixed per-level bonus, other than Tough, for a level gained in `classId`.
-const extraHpPerLevel = (character, classId = character?.class) => speciesHpPerLevel(character) + subclassHpPerLevel(character, classId);
+const extraHpPerLevel = (character, classId = character?.class) => speciesHpPerLevel(character) + subclassHpPerLevel(character, classId) + featHpPerLevel(character);
 
 const rollHitDie = (die, random = Math.random) => 1 + Math.floor(random() * die);
 
@@ -61,4 +64,4 @@ function levelUpHp({ die, method, roll, con, tough = false, extra = 0 }) {
 // When a Constitution change moves the modifier, every level already taken gains or loses the difference.
 const retroactiveConHp = (oldCon, newCon, level) => (modifier(newCon) - modifier(oldCon)) * level;
 
-export { DRACONIC_SUBCLASSES, MAX_LEVEL, averageRoll, extraHpPerLevel, hasTough, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie, speciesHpPerLevel };
+export { DRACONIC_SUBCLASSES, MAX_LEVEL, averageRoll, extraHpPerLevel, featHpPerLevel, hasTough, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie, speciesHpPerLevel };
