@@ -128,7 +128,7 @@ html[data-theme="dossier"]:root {
         box-shadow: none !important;
     }
     & .main-stats { grid-template-columns: 2.2fr 1fr 1fr 1fr; }
-    & .secondary-stats { grid-template-columns: repeat(3, 1fr); }
+    & .secondary-stats { grid-template-columns: repeat(2, 1fr); }
     & .main-stat, & .stat-card {
         padding: 12px 20px;
         border: 0 !important;
@@ -674,7 +674,7 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
 /* ===================== phone (<= 680px) ===================== */
 @media (max-width: 680px) {
     html[data-theme="dossier"]:root body {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
 
         & .app { max-width: none !important; width: 100% !important; border: 0 !important; background: var(--sheet) !important; padding-bottom: 0 !important; }
         & .header {
@@ -692,9 +692,6 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
             border: 2px solid var(--rule) !important; border-radius: 0 !important; background: transparent !important; color: var(--ink) !important; font: 500 14px var(--f-mono) !important; min-height: 36px;
         }
         & .mobile-status-hp, & .mobile-status-hp span { color: var(--red) !important; }
-        /* given inspiration: same red fill as the desktop buttons (the chip rule above would hide it otherwise) */
-        & .mobile-status-inspiration.active { background: var(--red) !important; border-color: var(--red) !important; color: var(--on-red) !important; }
-        & .mobile-status-inspiration.active .flat-icon, & .mobile-status-inspiration.active .flat-icon path { stroke: currentColor !important; }
         & .mobile-status-divider { color: var(--mute) !important; }
 
         /* bottom tab bar */
@@ -751,7 +748,7 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
         & .mobile-skill-guide summary { font: 400 13px var(--f-mono); cursor: pointer; }
 
         /* roll toast clears the tab bar */
-        & .roll-result { bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
+        & .roll-result { bottom: calc(16px + env(safe-area-inset-bottom)) !important; }
     }
 }
 @media (max-width: 680px) {
@@ -863,4 +860,40 @@ html[data-theme="dossier"]:root:has(body.dark-theme) {
     --wash: rgba(228, 229, 223, 0.1);
     --bar-fg: #484a44;
     color-scheme: dark;
+}
+
+/* ===================== header layout (#102): tabs under the masthead, rolls in the masthead ===================== */
+html[data-theme="dossier"]:root {
+    & .header-roll { grid-area: roll; justify-self: start; display: flex; align-items: center; gap: 10px; position: relative; }
+    & .roll-panel { display: flex; align-items: stretch; gap: 10px; }
+    & .roll-panel .d20-block { width: min(100%, 400px); border: 2px solid var(--rule); }
+    & .header-inspiration { display: flex; gap: 8px; align-items: center; }
+    & .roll-panel-btn { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 2px solid var(--rule) !important; border-radius: 0 !important; background: transparent !important; color: var(--ink) !important; cursor: pointer; }
+    & .header-roll.open .roll-panel-btn { background: var(--ink) !important; color: var(--sheet) !important; }
+}
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root .header { grid-template-areas: "back file ctrl stamp" "name name name stamp" "roll roll roll stamp"; }
+}
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body {
+        & .mobile-status-icons { grid-column: 1 !important; grid-row: 2 !important; }
+        & .header-roll { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; }
+        & .roll-panel-btn { display: inline-flex; }
+        & .header { position: relative !important; z-index: 100 !important; }
+        & .roll-panel {
+            display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 95; flex-direction: column; gap: 10px;
+            width: min(88vw, 340px); padding: 12px; background: var(--sheet); border: 2px solid var(--rule); box-shadow: 6px 6px 0 var(--rule);
+        }
+        & .header-roll.open .roll-panel { display: flex; }
+        & .roll-panel .d20-block { width: 100%; grid-template-columns: 1fr 1fr; }
+        & .roll-panel .d20-roll { grid-column: 1 / -1; border-top: 2px solid var(--rule); }
+        & .roll-panel .d20-btn:nth-child(2) { border-right: 0; }
+        /* the tab row sits right under the masthead and stays on screen */
+        & .tabs {
+            position: sticky !important; top: 0 !important; bottom: auto !important; padding: 0 !important;
+            border-bottom: 2px solid var(--rule) !important;
+        }
+        & .tabs .tab { min-width: 78px; min-height: 52px; padding: 10px 8px !important; border-top: 0 !important; border-bottom: 4px solid transparent !important; font-size: 15px !important; }
+        & .tabs .tab.active { border-top-color: transparent !important; border-bottom-color: var(--red) !important; }
+    }
 }

@@ -179,6 +179,7 @@ export default {
     'sheet.rolls.d20dis': 'd20 ({rolls}), lower',
     'sheet.rolls.d20Title': 'd20',
     'sheet.d20.group': 'd20 roll',
+    'sheet.rollPanel.title': 'Rolls',
     'sheet.d20.dis': 'Disadvantage',
     'sheet.d20.adv': 'Advantage',
     'sheet.d20.roll': 'Roll d20',

@@ -225,9 +225,9 @@ html[data-theme="terminal"] .tab-drag-handle { display: none; }
         z-index: 2;
         margin-bottom: 0;
     }
-    html[data-theme="terminal"] .app > .main-stats { top: 12px; height: 258px; margin-top: 0; }
-    html[data-theme="terminal"] .app > .secondary-stats { top: 270px; height: 176px; margin-top: 258px; }
-    html[data-theme="terminal"] .app > .rest-bar { top: 472px; height: 142px; margin-top: 460px; }
+    html[data-theme="terminal"] .app > .main-stats { top: calc(12px + var(--tabs-h)); height: 258px; margin-top: 0; }
+    html[data-theme="terminal"] .app > .secondary-stats { top: calc(270px + var(--tabs-h)); height: 176px; margin-top: 258px; }
+    html[data-theme="terminal"] .app > .rest-bar { top: calc(472px + var(--tabs-h)); height: 142px; margin-top: 460px; }
 }
 @media (min-width: 1001px) and (max-height: 760px) {
     html[data-theme="terminal"] .app > :is(.main-stats, .secondary-stats, .rest-bar) { position: static; margin-top: 0; }
@@ -489,7 +489,7 @@ html[data-theme="terminal"] :is(.main-stats, .rest-bar)::before { line-height: 1
 html[data-theme="terminal"] .abilities-table :is(td.save-proficient, td.save-proficient::after, td.save-proficient::before, .legend-dot, .table-legend *) { color: var(--a) !important; }
 @media (min-width: 1001px) {
     html[data-theme="terminal"] .app > .secondary-stats { height: 160px; }
-    html[data-theme="terminal"] .app > .rest-bar { top: 456px; margin-top: 444px; }
+    html[data-theme="terminal"] .app > .rest-bar { top: calc(456px + var(--tabs-h)); margin-top: 444px; }
 }
 html[data-theme="terminal"] body :is(.skill-badge, .component-badge, .combat-step-number, .tag, .badge, .item-badge, .spell-badge, .edition-tag, .equipped-badge) { font-size: 14px !important; }
 
@@ -593,7 +593,7 @@ html[data-theme="terminal"] body :is(.combat-action-type, .components-info, .ski
 /* ---------- Phone: command bar pinned to the bottom, boxed HUD above ---------- */
 html[data-theme="terminal"] .header .character-name, html[data-theme="terminal"] .header .character-name span { overflow-wrap: anywhere; }
 @media (max-width: 680px) {
-    html[data-theme="terminal"] .app { display: block; width: 100%; max-width: none; padding: 12px 12px calc(84px + env(safe-area-inset-bottom)); background: transparent !important; }
+    html[data-theme="terminal"] .app { display: block; width: 100%; max-width: none; padding: 12px 12px calc(16px + env(safe-area-inset-bottom)); background: transparent !important; }
     html[data-theme="terminal"] .app > .header { display: flex !important; flex-wrap: wrap; position: static; padding: 0 0 10px; gap: 8px; background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--a3) !important; }
     html[data-theme="terminal"] body .header .character-name { margin: 2px 0 4px; line-height: 1.05; }
     html[data-theme="terminal"] body .header .character-name, html[data-theme="terminal"] body .header .character-name span { font-size: clamp(30px, 10vw, 44px) !important; }
@@ -632,7 +632,7 @@ html[data-theme="terminal"] .header .character-name, html[data-theme="terminal"]
     }
     html[data-theme="terminal"] .app > .tabs .tab { flex: 0 0 auto; min-width: 92px; min-height: 56px; padding: 12px 8px; border: 0 !important; border-right: 1px solid var(--a3) !important; justify-content: center; font-size: 14px !important; }
     html[data-theme="terminal"] .app > .tabs .tab::before { content: ""; }
-    html[data-theme="terminal"] .roll-result { left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom)); }
+    html[data-theme="terminal"] .roll-result { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
     html[data-theme="terminal"] .skills-section, html[data-theme="terminal"] .info-boxes { grid-template-columns: 1fr; }
 
     html[data-theme="terminal"] .modal { padding: 8px; }
@@ -660,7 +660,7 @@ html[data-theme="terminal"] body :is([class*="category-"] .inventory-category-ti
     html[data-theme="terminal"] body:not([data-active-tab="stats"]) .header .mobile-character-name-line { display: inline; }
 }
 
-/* d20 block: [dis] [adv] [roll] sit on the keyboard-hint row, beside the R / A / D shortcuts. */
+/* d20 block: [dis] [adv] [roll], in the header's roll group (see the header layout block at the end). */
 html[data-theme="terminal"] .d20-block {
     display: flex;
     flex-wrap: wrap;
@@ -681,9 +681,8 @@ html[data-theme="terminal"] .d20-btn:hover { border-color: var(--a); }
 html[data-theme="terminal"] .d20-btn[aria-pressed="true"] { background: var(--a); color: var(--bg); border-color: var(--a); }
 html[data-theme="terminal"] .d20-roll { border-color: var(--a); }
 @media (min-width: 1001px) {
-    html[data-theme="terminal"] .app > #terminal-hint { grid-row: 2; }
-    html[data-theme="terminal"] .app > .tabs { grid-row: 3; }
-    html[data-theme="terminal"] .app > .d20-block { grid-column: 1 / -1; grid-row: 2; justify-self: end; align-self: center; margin: 0; }
+    html[data-theme="terminal"] .app > .tabs { grid-row: 2; }
+    html[data-theme="terminal"] .app > #terminal-hint { grid-row: 3; margin: 8px 0 22px; }
 }
 @media (max-width: 680px) {
     html[data-theme="terminal"] .d20-block { flex-wrap: nowrap; gap: 6px; }
@@ -719,4 +718,40 @@ html[data-theme="terminal"] body .mobile-status-divider { color: var(--a2) !impo
         min-width: 44px; min-height: 44px;
     }
     html[data-theme="terminal"] body label:has(> input[type="checkbox"]) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+}
+
+/* ===================== header layout (#102): tabs under the header, rolls in the header ===================== */
+html[data-theme="terminal"] { --tabs-h: 66px; }
+/* d20, advantage, disadvantage and both inspirations sit in the header; on a phone they hide behind the dice button. */
+html[data-theme="terminal"] .header .header-roll { order: 2; margin-left: auto; display: flex; align-items: center; gap: 10px; position: relative; }
+html[data-theme="terminal"] .header .header-controls { margin-left: 0; }
+html[data-theme="terminal"] .roll-panel { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+html[data-theme="terminal"] .header-inspiration { display: flex; gap: 8px; }
+html[data-theme="terminal"] .roll-panel .d20-block { margin: 0; }
+html[data-theme="terminal"] .roll-panel-btn { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--a3) !important; background: transparent !important; color: var(--a) !important; border-radius: 0; cursor: pointer; }
+html[data-theme="terminal"] .header-roll.open .roll-panel-btn { background: var(--a) !important; color: var(--bg) !important; border-color: var(--a) !important; }
+/* the tab row: right under the header, and it stays on screen */
+html[data-theme="terminal"] body .app > .tabs {
+    position: sticky !important; top: 0 !important; bottom: auto !important; z-index: 50 !important;
+    display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 !important; padding: 10px 0 !important; background: var(--bg) !important;
+    border: 0 !important; border-bottom: 1px solid var(--a3) !important;
+}
+html[data-theme="terminal"] .app > .tabs::-webkit-scrollbar { display: none; }
+html[data-theme="terminal"] body .app > .tabs .tab { flex: 0 0 auto; min-width: 0; min-height: 44px; padding: 9px 12px; border: 1px solid var(--a3) !important; }
+html[data-theme="terminal"] body .app > .tabs .tab.active { border-color: var(--a) !important; }
+@media (max-width: 680px) {
+    html[data-theme="terminal"] .header .header-roll { order: 3; margin-left: 0; }
+    html[data-theme="terminal"] .roll-panel-btn { display: inline-flex; }
+    html[data-theme="terminal"] .roll-panel {
+        display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; flex-direction: column; align-items: stretch; gap: 10px;
+        width: min(86vw, 340px); padding: 12px; background: var(--bg); border: 1px solid var(--a);
+    }
+    html[data-theme="terminal"] .header-roll.open .roll-panel { display: flex; }
+    html[data-theme="terminal"] .header-inspiration { justify-content: flex-start; }
+    html[data-theme="terminal"] .roll-panel .d20-block { flex-wrap: wrap; }
+    html[data-theme="terminal"] .roll-panel .d20-btn:not(.d20-roll) { flex: 1 1 40%; white-space: nowrap; }
+    html[data-theme="terminal"] .roll-panel .d20-roll { flex: 1 1 100%; }
+    html[data-theme="terminal"] body .app > .tabs { margin: 0 -12px !important; padding: 8px 12px !important; }
+    html[data-theme="terminal"] body .app > .tabs .tab { min-width: 92px; padding: 9px 8px; }
 }
