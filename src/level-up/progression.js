@@ -37,11 +37,30 @@ function firstSubclassLevel(rows, classId, edition) {
     return row ? row.level : null;
 }
 
+// Third casters: a Rogue (Arcane Trickster) or Fighter (Eldritch Knight) casts through the subclass from level 3, so the
+// class table has no spellcasting for them. Same numbers in both Rules Editions (Player's Handbook subclass tables).
+const THIRD_CASTER_SLOTS = {
+    3: [2], 4: [3], 5: [3], 6: [3], 7: [4, 2], 8: [4, 2], 9: [4, 2], 10: [4, 3], 11: [4, 3], 12: [4, 3],
+    13: [4, 3, 2], 14: [4, 3, 2], 15: [4, 3, 2], 16: [4, 3, 3], 17: [4, 3, 3], 18: [4, 3, 3], 19: [4, 3, 3, 1], 20: [4, 3, 3, 1]
+};
+const THIRD_CASTER_KNOWN = { 3: 3, 4: 4, 5: 4, 6: 4, 7: 5, 8: 6, 9: 6, 10: 7, 11: 8, 12: 8, 13: 9, 14: 10, 15: 10, 16: 11, 17: 11, 18: 11, 19: 12, 20: 13 };
+const THIRD_CASTER_CANTRIPS = { 'arcane-trickster': [3, 4], 'eldritch-knight': [2, 3] }; // [levels 3-9, level 10 and up]
+const THIRD_CASTER_CLASS = { 'arcane-trickster': 'rogue', 'eldritch-knight': 'fighter' };
+
+// The spellcasting row of a third caster at `level` (shape of a class progression row), or null.
+function thirdCasterRow(classId, subclassId, level) {
+    const cantrips = THIRD_CASTER_CANTRIPS[subclassId];
+    if (!cantrips || THIRD_CASTER_CLASS[subclassId] !== classId || level < 3) return null;
+    const slots = Array(9).fill(0);
+    THIRD_CASTER_SLOTS[level].forEach((count, index) => { slots[index] = count; });
+    return { cantrips: level >= 10 ? cantrips[1] : cantrips[0], known: THIRD_CASTER_KNOWN[level], prepared: null, slots };
+}
+
 const maxSpellLevel = slots => slots ? slots.reduce((max, count, index) => (count > 0 ? index + 1 : max), 0) : 0;
 
 // What happens when a Character of `classId` goes to `level`. `progression` is CLASS_PROGRESSION and
 // `featureText` is FEATURE_TEXT (one Locale). A feature with no text in the Locale keeps only its id.
-function levelUpPreview({ edition, classId, level, progression, featureText }) {
+function levelUpPreview({ edition, classId, level, progression, featureText, subclassId = null }) {
     const rows = progression[classId];
     const row = rows && levelOf(rows, level);
     if (!row) throw new Error(`No progression for ${classId} at level ${level}`);
@@ -55,11 +74,14 @@ function levelUpPreview({ edition, classId, level, progression, featureText }) {
         kind: featureKind(id, { classId, edition, firstSubclassLevel: subclassLevel, level })
     }));
 
-    const slotsBefore = before?.spellcasting?.slots || Array(9).fill(0);
-    const slotsAfter = row.spellcasting?.slots || Array(9).fill(0);
-    const key = row.spellcasting?.prepared != null || before?.spellcasting?.prepared != null ? 'prepared' : 'known';
+    // The class's own spellcasting, or the subclass's for a third caster.
+    const casting = row.spellcasting || thirdCasterRow(classId, subclassId, level);
+    const castingBefore = before?.spellcasting || thirdCasterRow(classId, subclassId, level - 1);
+    const slotsBefore = castingBefore?.slots || Array(9).fill(0);
+    const slotsAfter = casting?.slots || Array(9).fill(0);
+    const key = casting?.prepared != null || castingBefore?.prepared != null ? 'prepared' : 'known';
     const newMax = maxSpellLevel(slotsAfter);
-    const spells = row.spellcasting ? { kind: key, from: before?.spellcasting?.[key] ?? 0, to: row.spellcasting[key] ?? 0 } : null;
+    const spells = casting ? { kind: key, from: castingBefore?.[key] ?? 0, to: casting[key] ?? 0 } : null;
 
     const choices = [];
     if (features.some(f => f.kind === 'subclass')) choices.push({ type: 'subclass' });
@@ -67,9 +89,10 @@ function levelUpPreview({ edition, classId, level, progression, featureText }) {
     if (features.some(f => f.kind === 'epic-boon')) choices.push({ type: 'epic-boon' });
     // Spells to learn or prepare: new cantrips, a bigger known/prepared list (2014 prepared casters choose daily, so only
     // the table's own numbers count), a bigger spellbook, or the first slots of a half-caster.
+    // (A third caster's new spells are shown in the preview only: the picker has no class list for a subclass.)
     if (row.spellcasting) {
-        const prev = before?.spellcasting;
-        const up = field => (row.spellcasting[field] ?? 0) > (prev?.[field] ?? 0);
+        const prev = castingBefore;
+        const up = field => (casting[field] ?? 0) > (prev?.[field] ?? 0);
         if (classId === 'wizard' || up('cantrips') || up('known') || up('prepared') || newMax > maxSpellLevel(slotsBefore)) choices.push({ type: 'spells' });
     }
 
@@ -79,7 +102,7 @@ function levelUpPreview({ edition, classId, level, progression, featureText }) {
         profBonus: { from: before?.profBonus ?? row.profBonus, to: row.profBonus, changed: !!before && before.profBonus !== row.profBonus },
         features,
         slots: { from: slotsBefore, to: slotsAfter, changed: slotsBefore.some((n, i) => n !== slotsAfter[i]) },
-        cantrips: row.spellcasting ? { from: before?.spellcasting?.cantrips ?? 0, to: row.spellcasting.cantrips } : null,
+        cantrips: casting ? { from: castingBefore?.cantrips ?? 0, to: casting.cantrips } : null,
         spells,
         newSpellLevel: newMax > maxSpellLevel(slotsBefore) ? newMax : null,
         choices
@@ -97,4 +120,4 @@ function slotsForLevel(progression, classId, level, existing = {}) {
     return result;
 }
 
-export { SUBCLASS_CHOICE_2014, featureKind, levelUpPreview, maxSpellLevel, slotsForLevel };
+export { SUBCLASS_CHOICE_2014, featureKind, levelUpPreview, maxSpellLevel, slotsForLevel, thirdCasterRow };

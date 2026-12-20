@@ -156,3 +156,75 @@ describe('Russian feature text', () => {
         expect(p.features.map(f => f.name)).toContain('Дополнительная атака');
     });
 });
+
+// The Player's Handbook level 4 rows, per Rules Edition: proficiency bonus, features, cantrips, spells and slots.
+// [class, cantrips, spells known (2014) / prepared (2024), slots by spell level]
+const LEVEL_4 = {
+    '2014': {
+        barbarian: [null], bard: [3, 7, [4, 3]], cleric: [4, null, [4, 3]], druid: [3, null, [4, 3]], fighter: [null], monk: [null],
+        paladin: [0, null, [3]], ranger: [0, 3, [3]], rogue: [null], sorcerer: [5, 5, [4, 3]], warlock: [3, 5, [0, 2]], wizard: [4, null, [4, 3]]
+    },
+    '2024': {
+        barbarian: [null], bard: [3, 7, [4, 3]], cleric: [4, 7, [4, 3]], druid: [3, 7, [4, 3]], fighter: [null], monk: [null],
+        paladin: [0, 5, [3]], ranger: [0, 5, [3]], rogue: [null], sorcerer: [5, 7, [4, 3]], warlock: [3, 5, [0, 2]], wizard: [4, 7, [4, 3]]
+    }
+};
+
+describe('level 4 matches the Player\'s Handbook for every class', () => {
+    for (const edition of ['2014', '2024']) {
+        for (const classId of CLASSES) {
+            it(`${edition} ${classId}`, async () => {
+                const p = await preview(edition, classId, 4);
+                const [cantrips, spells, slots] = LEVEL_4[edition][classId];
+                expect(p.profBonus.to).toBe(2);
+                expect(p.profBonus.changed).toBe(false);
+                // every class gets an ability score improvement (or feat) at level 4
+                expect(p.choices.map(c => c.type)).toContain('asi');
+                if (cantrips === null) {
+                    expect(p.cantrips).toBeNull();
+                    expect(p.slots.to.every(n => n === 0)).toBe(true);
+                    return;
+                }
+                expect(p.cantrips.to).toBe(cantrips);
+                if (spells !== null) expect(p.spells.to).toBe(spells);
+                expect(p.slots.to.slice(0, slots.length)).toEqual(slots);
+                expect(p.slots.to.slice(slots.length).every(n => n === 0)).toBe(true);
+            });
+        }
+    }
+});
+
+describe('third casters get their slots from the subclass', () => {
+    const subclassPreview = async (edition, classId, subclassId, level) => levelUpPreview({ edition, classId, level, subclassId, ...await load(edition) });
+
+    for (const edition of ['2014', '2024']) {
+        it(`${edition} Arcane Trickster: 2 first-level slots at 3, 3 at 4, second-level slots at 7`, async () => {
+            const at3 = await subclassPreview(edition, 'rogue', 'arcane-trickster', 3);
+            expect(at3.slots.to[0]).toBe(2);
+            expect(at3.cantrips.to).toBe(3);
+            expect(at3.spells.to).toBe(3);
+            const at4 = await subclassPreview(edition, 'rogue', 'arcane-trickster', 4);
+            expect(at4.slots.from[0]).toBe(2);
+            expect(at4.slots.to[0]).toBe(3);
+            expect(at4.slots.changed).toBe(true);
+            expect(at4.spells).toEqual({ kind: 'known', from: 3, to: 4 });
+            expect(at4.choices.map(c => c.type)).toEqual(['asi']);
+            const at7 = await subclassPreview(edition, 'rogue', 'arcane-trickster', 7);
+            expect(at7.slots.to.slice(0, 2)).toEqual([4, 2]);
+            expect(at7.newSpellLevel).toBe(2);
+        });
+    }
+
+    it('an Eldritch Knight has 2 cantrips (3 from level 10) and the same slots', async () => {
+        expect((await subclassPreview('2014', 'fighter', 'eldritch-knight', 4)).cantrips.to).toBe(2);
+        expect((await subclassPreview('2014', 'fighter', 'eldritch-knight', 10)).cantrips.to).toBe(3);
+        expect((await subclassPreview('2014', 'fighter', 'eldritch-knight', 4)).slots.to[0]).toBe(3);
+    });
+
+    it('no subclass, another subclass or the wrong class adds no spellcasting', async () => {
+        expect((await subclassPreview('2014', 'rogue', null, 4)).slots.changed).toBe(false);
+        expect((await subclassPreview('2014', 'rogue', 'thief', 4)).slots.changed).toBe(false);
+        expect((await subclassPreview('2014', 'fighter', 'arcane-trickster', 4)).slots.changed).toBe(false);
+        expect((await subclassPreview('2014', 'rogue', 'arcane-trickster', 2)).slots.changed).toBe(false);
+    });
+});

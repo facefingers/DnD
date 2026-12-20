@@ -859,7 +859,8 @@ async function levelUp() {
         const after = { ...levels, [classId]: classLevel };
         let preview = null;
         if (progression?.[classId] && classLevel <= 20) {
-            preview = levelUpPreview({ edition, classId, level: classLevel, progression, featureText: text.data });
+            const subclass = classId === character.class ? character.subclass : character.subclasses?.[classId];
+            preview = levelUpPreview({ edition, classId, level: classLevel, progression, featureText: text.data, subclassId: typeof subclass === 'string' ? subclass : subclass?.id || null });
             if (Object.keys(after).length > 1) preview = multiclassPreview(preview, { edition, levelsBefore: levels, levelsAfter: after, progression });
         }
         const check = multiclassCheck(character, classId);
@@ -881,6 +882,13 @@ async function levelUp() {
     });
 }
 
+// The current hit points on the sheet follow what is stored (the stored value changes without the sheet redrawing).
+function showCurrentHp() {
+    const value = parseInt(storage.getItem(`${activeCharacterId}-hp`), 10);
+    const element = document.getElementById('hp-current-display');
+    if (element && !Number.isNaN(value)) element.textContent = value;
+}
+
 // Max hit points change by `delta` (never below 1); the hit points the Character has now move with it.
 function changeMaxHp(delta) {
     if (!delta) return;
@@ -890,6 +898,7 @@ function changeMaxHp(delta) {
     const key = `${activeCharacterId}-hp`;
     const current = parseInt(storage.getItem(key));
     storage.setItem(key, Math.min(character.hpMax, Math.max(0, (Number.isNaN(current) ? before : current) + applied)));
+    showCurrentHp();
 }
 
 // The armor class follows the worn armor and the ability scores, unless the player typed one in (acAuto false)
@@ -919,8 +928,11 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
     character.level = level;
     if (Object.keys(classesNow).length > 1) character.classLevels = classesNow;
     character.hpMax += gain;
-    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || 0;
+    // A Character never hurt has no stored hit points yet: they are at the old maximum, not at zero.
+    const storedHP = parseInt(storage.getItem(`${activeCharacterId}-hp`), 10);
+    const currentHP = Number.isNaN(storedHP) ? character.hpMax - gain : storedHP;
     storage.setItem(`${activeCharacterId}-hp`, currentHP + gain);
+    showCurrentHp();
     const hitDice = parseInt(storage.getItem(`${activeCharacterId}-hit-dice`));
     storage.setItem(`${activeCharacterId}-hit-dice`, Math.min(level, (Number.isNaN(hitDice) ? level - 1 : hitDice) + 1));
 
