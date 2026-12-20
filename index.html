@@ -1097,6 +1097,15 @@
                             <option value="light" data-i18n="settings.theme.light">Светлая</option>
                         </select>
                     </label>
+                    <div class="settings-field" id="setting-terminal-color" hidden>
+                        <label for="setting-terminal-palette" data-i18n="settings.textColor">Цвет текста</label>
+                        <select id="setting-terminal-palette" class="form-input" onchange="updateTerminalColor(this.value)"></select>
+                        <div class="terminal-color-custom" id="terminal-color-custom" hidden>
+                            <input type="color" id="setting-terminal-custom" aria-label="Свой цвет текста" data-i18n-aria-label="settings.textColor.customLabel" oninput="updateTerminalColor(this.value)">
+                        </div>
+                        <p class="terminal-color-hint" id="terminal-color-hint" role="status"></p>
+                        <button class="btn-cancel" type="button" onclick="resetTerminalColors()" data-i18n="settings.textColor.reset">Сбросить цвет</button>
+                    </div>
                     <div class="settings-field" id="setting-look">
                         <span data-i18n="settings.look">Оформление</span>
                         <span class="look-links">

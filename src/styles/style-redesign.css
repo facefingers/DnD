@@ -1394,5 +1394,8 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
     background: var(--color-primary);
     box-shadow: 0 0 0 2px var(--color-card, transparent);
 }
+.terminal-color-custom input[type="color"] { width: 64px; height: 36px; padding: 2px; background: transparent; border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; }
+.terminal-color-hint:empty { display: none; }
+.terminal-color-hint { margin: 0; font-size: 12px; color: var(--color-red, #ff6b5a); }
 .settings-credit { margin: 4px 0 0; font-size: 12px; text-align: center; }
 .settings-credit a { color: var(--color-text-secondary); }
