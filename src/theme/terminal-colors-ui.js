@@ -1,9 +1,9 @@
 // Terminal version: applies the chosen text colour to the page and drives the picker in Settings (see terminal-colors.js).
 import { t } from '../i18n/i18n.js';
-import { BACKGROUND, PALETTES, checkCustom, inkOf, isHex, paletteOf, terminalColorVars } from './terminal-colors.js';
+import { PALETTES, backgroundOf, checkCustom, effectiveInk, inkOf, isHex, paletteOf, terminalColorVars } from './terminal-colors.js';
 
 const ENABLED = import.meta.env.VITE_LOOK === 'terminal';
-const VARIABLES = ['--a', '--a2', '--a3', '--acc', '--color-primary', '--color-highlight', '--color-text', '--color-text-secondary',
+const VARIABLES = ['--bg', '--color-bg', '--color-card', '--a', '--a2', '--a3', '--acc', '--color-primary', '--color-highlight', '--color-text', '--color-text-secondary',
     '--color-text-muted', '--color-border', '--color-green', '--hover', '--hover2'];
 
 const modeName = dark => (dark ? 'dark' : 'light');
@@ -27,16 +27,16 @@ function renderField(settings, dark) {
     select.innerHTML = [...PALETTES[mode].map(palette => `<option value="${palette.id}">${t(`settings.textColor.palette.${palette.id}`)}</option>`),
         `<option value="custom">${t('settings.textColor.custom')}</option>`].join('');
     select.value = paletteOf(mode, choice);
-    const custom = document.getElementById('terminal-color-custom');
-    const input = document.getElementById('setting-terminal-custom');
-    custom.hidden = select.value !== 'custom';
-    input.value = isHex(choice) ? choice : (inkOf(mode, choice) || (dark ? '#ffb000' : '#2a1c0d'));
+    // Both colour inputs always show the colours in use.
+    document.getElementById('setting-terminal-custom').value = effectiveInk(mode, choice);
+    document.getElementById('setting-terminal-bg').value = backgroundOf(mode, settings.terminalBackgrounds?.[mode]);
     document.getElementById('terminal-color-hint').textContent = '';
 }
 
 function applyTerminalColors(settings, dark) {
     if (!ENABLED) return;
-    paint(terminalColorVars(modeName(dark), settings.terminalColors?.[modeName(dark)]));
+    const mode = modeName(dark);
+    paint(terminalColorVars(mode, settings.terminalColors?.[mode], settings.terminalBackgrounds?.[mode]));
     renderField(settings, dark);
 }
 
@@ -46,20 +46,34 @@ function chooseTerminalColor(settings, dark, value) {
     const hint = document.getElementById('terminal-color-hint');
     let next = value;
     if (value === 'custom') next = document.getElementById('setting-terminal-custom').value;
-    if (isHex(next)) {
-        const problem = checkCustom(mode, next);
-        if (problem) {
-            hint.textContent = t('settings.textColor.hint.contrast', { ratio: '4,5' });
-            return false;
-        }
+    // A choice must stay readable on the background in use.
+    const ink = inkOf(mode, next) || effectiveInk(mode, next);
+    if (checkCustom(mode, ink, backgroundOf(mode, settings.terminalBackgrounds?.[mode]))) {
+        hint.textContent = t('settings.textColor.hint.contrast', { ratio: '4,5' });
+        return false;
     }
     settings.terminalColors = { ...settings.terminalColors, [mode]: next };
     return true;
 }
 
-function resetTerminalColor(settings, dark) {
-    const { [modeName(dark)]: removed, ...rest } = settings.terminalColors || {};
-    settings.terminalColors = rest;
+// `hex` is a '#rrggbb' from the background colour input. Returns true when the background changed.
+function chooseTerminalBackground(settings, dark, hex) {
+    const mode = modeName(dark);
+    const hint = document.getElementById('terminal-color-hint');
+    if (checkCustom(mode, effectiveInk(mode, settings.terminalColors?.[mode]), hex)) {
+        hint.textContent = t('settings.background.hint.contrast', { ratio: '4,5' });
+        return false;
+    }
+    settings.terminalBackgrounds = { ...settings.terminalBackgrounds, [mode]: hex.toLowerCase() };
+    return true;
 }
 
-export { BACKGROUND, applyTerminalColors, chooseTerminalColor, resetTerminalColor };
+function resetTerminalColor(settings, dark) {
+    const mode = modeName(dark);
+    const { [mode]: removedInk, ...colors } = settings.terminalColors || {};
+    const { [mode]: removedBackground, ...backgrounds } = settings.terminalBackgrounds || {};
+    settings.terminalColors = colors;
+    settings.terminalBackgrounds = backgrounds;
+}
+
+export { applyTerminalColors, chooseTerminalBackground, chooseTerminalColor, resetTerminalColor };

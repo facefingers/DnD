@@ -2,7 +2,7 @@ import { applyTabPreferences } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
 import { applyLocale, normalizeLocale, setLocale, t } from '../i18n/i18n.js';
 import { reloadCatalogs } from '../data/catalog/active-catalogs.js';
-import { applyTerminalColors, chooseTerminalColor, resetTerminalColor } from '../theme/terminal-colors-ui.js';
+import { applyTerminalColors, chooseTerminalBackground, chooseTerminalColor, resetTerminalColor } from '../theme/terminal-colors-ui.js';
 
 // Настройки приложения
 let appSettings = {
@@ -13,7 +13,8 @@ let appSettings = {
     tabReorderEnabled: false,
     hiddenTabs: [],
     // Terminal version only: the text colour per mode, a palette id or '#rrggbb'. Missing = the stylesheet's colours.
-    terminalColors: {}
+    terminalColors: {},
+    terminalBackgrounds: {}
 };
 
 
@@ -120,6 +121,12 @@ function updateTerminalColor(value) {
     applyAppSettings();
 }
 
+function updateTerminalBackground(hex) {
+    if (!chooseTerminalBackground(appSettings, isDark(), hex)) return;
+    saveAppSettings();
+    applyAppSettings();
+}
+
 function resetTerminalColors() {
     resetTerminalColor(appSettings, isDark());
     saveAppSettings();
@@ -149,4 +156,4 @@ function deleteLegacyStorage() {
 }
 
 
-export { appSettings, closeSettingsModal, deleteLegacyStorage, loadAppSettings, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility, updateTerminalColor, resetTerminalColors };
+export { appSettings, closeSettingsModal, deleteLegacyStorage, loadAppSettings, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility, updateTerminalColor, updateTerminalBackground, resetTerminalColors };

@@ -1099,9 +1099,13 @@
                     </label>
                     <div class="settings-field" id="setting-terminal-color" hidden>
                         <label for="setting-terminal-palette" data-i18n="settings.textColor">Цвет текста</label>
-                        <select id="setting-terminal-palette" class="form-input" onchange="updateTerminalColor(this.value)"></select>
-                        <div class="terminal-color-custom" id="terminal-color-custom" hidden>
-                            <input type="color" id="setting-terminal-custom" aria-label="Свой цвет текста" data-i18n-aria-label="settings.textColor.customLabel" oninput="updateTerminalColor(this.value)">
+                        <div class="terminal-color-row">
+                            <select id="setting-terminal-palette" class="form-input" onchange="updateTerminalColor(this.value)"></select>
+                            <input type="color" id="setting-terminal-custom" class="terminal-color-input" aria-label="Свой цвет текста" data-i18n-aria-label="settings.textColor.customLabel" title="Свой цвет текста" data-i18n-title="settings.textColor.customLabel" oninput="updateTerminalColor(this.value)">
+                        </div>
+                        <div class="terminal-color-row">
+                            <label for="setting-terminal-bg" data-i18n="settings.background">Цвет фона</label>
+                            <input type="color" id="setting-terminal-bg" class="terminal-color-input" title="Цвет фона" data-i18n-title="settings.background" oninput="updateTerminalBackground(this.value)">
                         </div>
                         <p class="terminal-color-hint" id="terminal-color-hint" role="status"></p>
                         <button class="btn-cancel" type="button" onclick="resetTerminalColors()" data-i18n="settings.textColor.reset">Сбросить цвет</button>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACKGROUND, DEFAULT_PALETTE, MIN_CONTRAST, PALETTES, checkCustom, contrast, inkOf, paletteOf, terminalColorVars } from './terminal-colors.js';
+import { BACKGROUND, DEFAULT_PALETTE, MIN_CONTRAST, PALETTES, backgroundOf, checkCustom, contrast, effectiveInk, inkOf, paletteOf, terminalColorVars } from './terminal-colors.js';
 
 describe('terminal text colour', () => {
     it('every ready palette can be read on its background', () => {
@@ -15,9 +15,9 @@ describe('terminal text colour', () => {
         expect(terminalColorVars('dark', undefined)).toEqual({});
         expect(terminalColorVars('dark', 'no-such-palette')).toEqual({});
         expect(terminalColorVars('light', 'classic')).toEqual({});
-        expect(DEFAULT_PALETTE).toEqual({ dark: 'amber', light: 'blueBlack' });
-        expect(terminalColorVars('light', undefined)['--a']).toBe('#14213d');
-        expect(paletteOf('light', 'green')).toBe('blueBlack');
+        expect(DEFAULT_PALETTE).toEqual({ dark: 'amber', light: 'amber' });
+        expect(terminalColorVars('light', undefined)['--a']).toBe('#855600');
+        expect(paletteOf('light', 'green')).toBe('amber');
         expect(paletteOf('dark', '#aabbcc')).toBe('custom');
     });
 
@@ -54,8 +54,39 @@ describe('terminal text colour', () => {
 
     it('a palette id of the other mode is not a choice', () => {
         expect(inkOf('dark', 'blueBlack')).toBeNull();
-        expect(inkOf('light', 'green')).toBe('#14213d');
+        expect(inkOf('light', 'green')).toBe('#855600');
         expect(inkOf('dark', 'ice')).toBe('#7fd4ff');
         expect(PALETTES.dark.map(entry => entry.id)).toEqual(['amber', 'green', 'ice', 'violet', 'rose', 'lime', 'orange']);
+    });
+
+    it('the background can be chosen: it is set, the shades follow it, an unreadable pair is refused', () => {
+        const vars = terminalColorVars('dark', 'green', '#102030');
+        expect(vars['--bg']).toBe('#102030');
+        expect(vars['--color-bg']).toBe('#102030');
+        expect(vars['--color-card']).toBe('#102030');
+        expect(vars['--a']).toBe('#4cf56a');
+        // only the background changed: the stylesheet's ink is used for the shades
+        expect(terminalColorVars('dark', 'amber', '#102030')['--a']).toBe('#ffb000');
+        expect(effectiveInk('light', 'classic')).toBe('#2a1c0d');
+        expect(backgroundOf('light', undefined)).toBe(BACKGROUND.light);
+        expect(backgroundOf('light', '#FFFFFF')).toBe('#ffffff');
+        // text and background of nearly the same brightness: nothing is applied
+        expect(terminalColorVars('dark', 'green', '#4cf56a')).toEqual({});
+        expect(checkCustom('dark', '#4cf56a', '#40e060')).toBe('contrast');
+        expect(checkCustom('dark', '#4cf56a', '#000000')).toBe('');
+    });
+
+    it('a light background in the dark theme (and the other way round) gets shades that read', () => {
+        const onLight = terminalColorVars('dark', '#14213d', '#ffffff');
+        for (const name of ['--a', '--a2', '--a3', '--color-text-muted']) expect(contrast(onLight[name], '#ffffff'), name).toBeGreaterThanOrEqual(MIN_CONTRAST);
+        const onDark = terminalColorVars('light', '#ffd27a', '#101820');
+        expect(contrast(onDark['--a'], '#101820')).toBeGreaterThanOrEqual(MIN_CONTRAST);
+        expect(contrast(onDark['--a2'], '#101820')).toBeLessThan(contrast(onDark['--a'], '#101820'));
+    });
+
+    it('Classic keeps its orange accent when only the background changes', () => {
+        const vars = terminalColorVars('light', 'classic', '#ffffff');
+        expect(vars['--a']).toBe('#2a1c0d');
+        expect(vars['--color-primary']).toBe('#b3400d');
     });
 });
