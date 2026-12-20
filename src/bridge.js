@@ -10,7 +10,7 @@ import { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbil
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal } from './money/money.js';
 import { longRest, shortRest } from './rest/rest.js';
 import { rollPlainD20, rollSneakAttack, toggleD20Mode } from './rolls/rolls.js';
-import { closeSettingsModal, deleteLegacyStorage, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility } from './settings/settings.js';
+import { closeSettingsModal, deleteLegacyStorage, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility, updateTerminalColor, resetTerminalColors } from './settings/settings.js';
 import { applyChoices, closeChoicesDialog } from './level-up/choices-dialog.js';
 import { closeCustomRulesDialog, openCustomRulesDialog } from './custom-rules/custom-rules-dialog.js';
 import { closeLevelUpDialog, confirmLevelUp, rollLevelUpDie, setLevelUpClass, setLevelUpMethod, setLevelUpRoll } from './level-up/level-up.js';
@@ -98,6 +98,8 @@ Object.assign(window, {
   toggleSkillsFilter,
   toggleStartingEquipment,
   toggleTheme,
+  updateTerminalColor,
+  resetTerminalColors,
   trainAll,
   trainItem,
   updateAppSetting,

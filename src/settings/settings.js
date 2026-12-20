@@ -2,6 +2,7 @@ import { applyTabPreferences } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
 import { applyLocale, normalizeLocale, setLocale, t } from '../i18n/i18n.js';
 import { reloadCatalogs } from '../data/catalog/active-catalogs.js';
+import { applyTerminalColors, chooseTerminalColor, resetTerminalColor } from '../theme/terminal-colors-ui.js';
 
 // Настройки приложения
 let appSettings = {
@@ -10,7 +11,9 @@ let appSettings = {
     darkTheme: undefined,
     language: 'ru',
     tabReorderEnabled: false,
-    hiddenTabs: []
+    hiddenTabs: [],
+    // Terminal version only: the text colour per mode, a palette id or '#rrggbb'. Missing = the stylesheet's colours.
+    terminalColors: {}
 };
 
 
@@ -55,6 +58,7 @@ function applyAppSettings() {
             : '<span class="icon8 icon8-moon" aria-hidden="true"></span>';
         themeBtn.classList.toggle('active', isDark());
     }
+    applyTerminalColors(appSettings, isDark());
     const themeSelect = document.getElementById('setting-theme');
     const languageSelect = document.getElementById('setting-language');
     const diceModeSelect = document.getElementById('setting-dice-mode');
@@ -109,6 +113,20 @@ function updateAppSetting(setting, value) {
 }
 
 
+// Picker in Settings (Terminal version): a palette id, 'custom' or a colour from the colour input.
+function updateTerminalColor(value) {
+    if (!chooseTerminalColor(appSettings, isDark(), value)) return;
+    saveAppSettings();
+    applyAppSettings();
+}
+
+function resetTerminalColors() {
+    resetTerminalColor(appSettings, isDark());
+    saveAppSettings();
+    applyAppSettings();
+}
+
+
 function updateTabVisibility(tabId, isVisible) {
     const hiddenTabs = new Set(appSettings.hiddenTabs || []);
     if (isVisible) hiddenTabs.delete(tabId);
@@ -131,4 +149,4 @@ function deleteLegacyStorage() {
 }
 
 
-export { appSettings, closeSettingsModal, deleteLegacyStorage, loadAppSettings, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility };
+export { appSettings, closeSettingsModal, deleteLegacyStorage, loadAppSettings, openSettingsModal, toggleOnlineMode, toggleTheme, updateAppSetting, updateTabVisibility, updateTerminalColor, resetTerminalColors };
