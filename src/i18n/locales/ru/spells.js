@@ -2,6 +2,11 @@
 export default {
     'combat.proficiency.heading': 'Владение оружием',
     'combat.proficiency.byClass': 'ПО КЛАССУ',
+    'combat.classActions.title': 'Действия в бою',
+    'combat.cunningAction.title': 'Хитрое действие',
+    'combat.cunningAction.bonus': 'Бонусное действие:',
+    'combat.cunningAction.list': 'Рывок, Отход или Засада (Скрыться).',
+    'combat.cunningAction.disengage': 'Отход: до конца хода ваше передвижение не провоцирует атаки по возможности.',
     'combat.attacks': 'Атаки',
     'combat.guide.title': 'Памятка боя',
     'combat.guide.initiative.title': 'Инициатива',

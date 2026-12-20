@@ -2,6 +2,11 @@
 export default {
     'combat.proficiency.heading': 'Weapon Proficiencies',
     'combat.proficiency.byClass': 'BY CLASS',
+    'combat.classActions.title': 'Actions in Combat',
+    'combat.cunningAction.title': 'Cunning Action',
+    'combat.cunningAction.bonus': 'Bonus action:',
+    'combat.cunningAction.list': 'Dash, Disengage or Hide.',
+    'combat.cunningAction.disengage': 'Disengage: for the rest of the turn your movement does not provoke opportunity attacks.',
     'combat.attacks': 'Attacks',
     'combat.guide.title': 'Combat Cheat Sheet',
     'combat.guide.initiative.title': 'Initiative',

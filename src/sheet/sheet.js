@@ -22,6 +22,7 @@ import { classLevels, isMulticlassed, multiclassCheck, multiclassPreview, stored
 import { previewHtml } from '../level-up/preview-view.js';
 import { loadClassFeatures, loadClassProgression, loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
+import { classActionIds } from '../combat/class-actions.js';
 
 // Навыки (отсортированы по алфавиту)
 const skills = [
@@ -257,9 +258,40 @@ function renderWeaponProficiencySummary() {
 }
 
 
+// Cards for what the Character's classes let them do in combat (a hand-written Seed Character has its own). Today: the
+// Rogue's Cunning Action from level 2, in both Rules Editions; no toggle, the sheet has no rounds to reset it.
+function renderClassActions() {
+    const container = document.getElementById('class-actions');
+    if (!container) return;
+    container.replaceChildren();
+    if (hasPinnedContent() || !classActionIds(classLevels(character)).includes('cunning-action')) return;
+    const heading = document.createElement('h2');
+    heading.className = 'section-title';
+    heading.textContent = t('combat.classActions.title');
+    const card = document.createElement('div');
+    card.className = 'action-card';
+    const header = document.createElement('div');
+    header.className = 'action-header';
+    const title = document.createElement('h4');
+    title.textContent = t('combat.cunningAction.title');
+    header.appendChild(title);
+    const bonus = document.createElement('p');
+    bonus.className = 'action-desc';
+    const label = document.createElement('strong');
+    label.textContent = t('combat.cunningAction.bonus');
+    bonus.append(label, ' ', t('combat.cunningAction.list'));
+    const disengage = document.createElement('p');
+    disengage.className = 'action-desc';
+    disengage.textContent = t('combat.cunningAction.disengage');
+    card.append(header, bonus, disengage);
+    container.append(heading, card);
+}
+
+
 function updateAllCalculations() {
     updateCharacterSpecificContent();
     renderWeaponProficiencySummary();
+    renderClassActions();
     const prof = getProficiencyBonus(character.level);
 
     // Модификаторы

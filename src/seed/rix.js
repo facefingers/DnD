@@ -94,7 +94,8 @@ export const RIX_SEED = {
                     <div class="action-header">
                         <h4>Хитрое действие</h4>
                     </div>
-                    <p class="action-desc"><strong>Бонусное действие:</strong> Рывок, Отход или Засада (Скрыться)</p>
+                    <p class="action-desc"><strong>Бонусное действие:</strong> Рывок, Отход или Засада (Скрыться).</p>
+                    <p class="action-desc">Отход: до конца хода ваше передвижение не провоцирует атаки по возможности.</p>
                 </div>
 
                 <div class="action-card">
