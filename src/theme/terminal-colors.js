@@ -22,7 +22,10 @@ const PALETTES = {
         { id: 'amber', ink: null },
         { id: 'green', ink: '#4cf56a' },
         { id: 'ice', ink: '#7fd4ff' },
-        { id: 'white', ink: '#e8e6df' }
+        { id: 'violet', ink: '#c4a0ff' },
+        { id: 'rose', ink: '#ff7a90' },
+        { id: 'lime', ink: '#c8f542' },
+        { id: 'orange', ink: '#ff8a3d' }
     ],
     light: [
         { id: 'blueBlack', ink: '#14213d' },

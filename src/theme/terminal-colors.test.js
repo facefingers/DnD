@@ -56,5 +56,6 @@ describe('terminal text colour', () => {
         expect(inkOf('dark', 'blueBlack')).toBeNull();
         expect(inkOf('light', 'green')).toBe('#14213d');
         expect(inkOf('dark', 'ice')).toBe('#7fd4ff');
+        expect(PALETTES.dark.map(entry => entry.id)).toEqual(['amber', 'green', 'ice', 'violet', 'rose', 'lime', 'orange']);
     });
 });
