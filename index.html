@@ -38,6 +38,9 @@
                 <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
                     <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span id="mobile-status-condition-count">0</span>
                 </button>
+                <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
+                    <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3c0 4 3 4 3 9s-3 5-3 9m6-18c0 4-3 4-3 9s3 5 3 9"/><path d="M12 9v4m0 3h.01"/></svg><span id="mobile-status-exhaustion-level">0</span>
+                </button>
             </div>
             <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
             <span id="character-edition-display" class="edition-tag">5e · 2014</span>
@@ -60,6 +63,12 @@
                     </button>
                     <button class="inspiration-btn" id="inspiration-dm" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm">
                         <span class="inspiration-icon"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/><path d="M19 2v4M17 4h4"/></svg></span>
+                    </button>
+                    <button class="header-status-btn" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title" aria-label="Состояния" data-i18n-aria-label="sheet.conditions.title">
+                        <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span id="conditions-count">0</span>
+                    </button>
+                    <button class="header-status-btn" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
+                        <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3c0 4 3 4 3 9s-3 5-3 9m6-18c0 4-3 4-3 9s3 5 3 9"/><path d="M12 9v4m0 3h.01"/></svg><span id="exhaustion-display">0</span>
                     </button>
                     </div>
                 </div>
@@ -139,21 +148,6 @@
             <div class="main-stat">
                 <div class="main-stat-label" data-i18n="sheet.stats.speed">Скор</div>
                 <div class="main-stat-value" id="speed-display">30</div>
-            </div>
-        </div>
-
-        <!-- Дополнительные показатели и отдых -->
-        <div class="secondary-stats">
-            <!-- Истощение -->
-            <div class="stat-card clickable" onclick="openExhaustionModal()">
-                <div class="stat-card-label" data-i18n="sheet.exhaustion.title">Истощение</div>
-                <div class="stat-card-value" id="exhaustion-display">0</div>
-            </div>
-
-            <!-- Состояния -->
-            <div class="stat-card clickable" onclick="openConditionsModal()">
-                <div class="stat-card-label" data-i18n="sheet.conditions.title">Состояния</div>
-                <div class="stat-card-value" id="conditions-count">0</div>
             </div>
         </div>
 

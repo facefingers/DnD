@@ -217,7 +217,7 @@ html[data-theme="terminal"] .tab-drag-handle { display: none; }
     html[data-theme="terminal"] .app > :is(.header, #terminal-hint, .tabs) { grid-column: 1 / -1; }
     html[data-theme="terminal"] .app > .mobile-hud { display: none !important; }
     html[data-theme="terminal"] .app > .content { grid-column: 2; grid-row: 4; align-self: start; min-width: 0; }
-    html[data-theme="terminal"] .app > :is(.main-stats, .secondary-stats, .rest-bar) {
+    html[data-theme="terminal"] .app > :is(.main-stats, .rest-bar) {
         grid-column: 1;
         grid-row: 4;
         align-self: start;
@@ -226,16 +226,15 @@ html[data-theme="terminal"] .tab-drag-handle { display: none; }
         margin-bottom: 0;
     }
     html[data-theme="terminal"] .app > .main-stats { top: calc(12px + var(--tabs-h)); height: 258px; margin-top: 0; }
-    html[data-theme="terminal"] .app > .secondary-stats { top: calc(270px + var(--tabs-h)); height: 176px; margin-top: 258px; }
-    html[data-theme="terminal"] .app > .rest-bar { top: calc(472px + var(--tabs-h)); height: 142px; margin-top: 460px; }
+    html[data-theme="terminal"] .app > .rest-bar { top: calc(296px + var(--tabs-h)); height: 142px; margin-top: 284px; }
 }
 @media (min-width: 1001px) and (max-height: 760px) {
-    html[data-theme="terminal"] .app > :is(.main-stats, .secondary-stats, .rest-bar) { position: static; margin-top: 0; }
+    html[data-theme="terminal"] .app > :is(.main-stats, .rest-bar) { position: static; margin-top: 0; }
     html[data-theme="terminal"] .app > .main-stats { margin-bottom: 0; }
 }
 
 /* Boxed panels with a title cut into the top border. */
-html[data-theme="terminal"] :is(.main-stats, .secondary-stats, .rest-bar, .content) {
+html[data-theme="terminal"] :is(.main-stats, .rest-bar, .content) {
     position: relative;
     border: 1px solid var(--a2) !important;
     background: var(--bg) !important;
@@ -256,8 +255,7 @@ html[data-theme="terminal"] .main-stats::before { content: "Состояние";
 html[data-theme="terminal"] .rest-bar::before { content: "Отдых"; }
 html[data-theme="terminal"]:lang(en) .main-stats::before { content: "Status"; }
 html[data-theme="terminal"]:lang(en) .rest-bar::before { content: "Rest"; }
-html[data-theme="terminal"] .main-stats { display: grid; grid-template-columns: 1fr; gap: 0; border-bottom: 0 !important; padding-bottom: 0; }
-html[data-theme="terminal"] .secondary-stats { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 0 !important; padding-top: 0; }
+html[data-theme="terminal"] .main-stats { display: grid; grid-template-columns: 1fr; gap: 0; }
 
 /* Vitals: label left, figure right, dotted rules. */
 html[data-theme="terminal"] .main-stat,
@@ -449,9 +447,9 @@ html[data-theme="terminal"] .hp-value { font-size: 40px; font-weight: 600; color
 
 /* ---------- Medium widths: one column ---------- */
 @media (max-width: 1000px) {
-    html[data-theme="terminal"] .app > :is(.main-stats, .secondary-stats, .rest-bar) { position: static; height: auto; margin-top: 0; }
+    html[data-theme="terminal"] .app > :is(.main-stats, .rest-bar) { position: static; height: auto; margin-top: 0; }
     html[data-theme="terminal"] .app > .main-stats { margin-top: 12px; }
-    html[data-theme="terminal"] .app > .secondary-stats { margin-bottom: 26px; }
+    html[data-theme="terminal"] .app > .main-stats { margin-bottom: 26px; }
     html[data-theme="terminal"] .app > .rest-bar { margin-bottom: 8px; }
     html[data-theme="terminal"] .skills-section { grid-template-columns: 1fr; }
     html[data-theme="terminal"] #terminal-hint { display: none; }
@@ -488,8 +486,7 @@ html[data-theme="terminal"] body .main-stat .main-stat-value > span:not(.hp-max)
 html[data-theme="terminal"] :is(.main-stats, .rest-bar)::before { line-height: 1.2; top: -11px; z-index: 3; }
 html[data-theme="terminal"] .abilities-table :is(td.save-proficient, td.save-proficient::after, td.save-proficient::before, .legend-dot, .table-legend *) { color: var(--a) !important; }
 @media (min-width: 1001px) {
-    html[data-theme="terminal"] .app > .secondary-stats { height: 160px; }
-    html[data-theme="terminal"] .app > .rest-bar { top: calc(456px + var(--tabs-h)); margin-top: 444px; }
+    html[data-theme="terminal"] .app > .rest-bar { top: calc(296px + var(--tabs-h)); margin-top: 284px; }
 }
 html[data-theme="terminal"] body :is(.skill-badge, .component-badge, .combat-step-number, .tag, .badge, .item-badge, .spell-badge, .edition-tag, .equipped-badge) { font-size: 14px !important; }
 
@@ -754,4 +751,15 @@ html[data-theme="terminal"] body .app > .tabs .tab.active { border-color: var(--
     html[data-theme="terminal"] .roll-panel .d20-roll { flex: 1 1 100%; }
     html[data-theme="terminal"] body .app > .tabs { margin: 0 -12px !important; padding: 8px 12px !important; }
     html[data-theme="terminal"] body .app > .tabs .tab { min-width: 92px; padding: 9px 8px; }
+}
+
+/* exhaustion and conditions: icon buttons with a count, next to the inspirations (#111). On a phone the header chips show them. */
+html[data-theme="terminal"] .header-status-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px;
+    border: 1px solid var(--a3) !important; border-radius: 0; background: transparent !important; color: var(--a) !important; font: 500 15px var(--tf); cursor: pointer;
+}
+html[data-theme="terminal"] .header-status-btn:hover { border-color: var(--a) !important; }
+html[data-theme="terminal"] .header-status-btn .flat-icon { width: 18px; height: 18px; }
+@media (max-width: 680px) {
+    html[data-theme="terminal"] .header-status-btn { display: none; }
 }
