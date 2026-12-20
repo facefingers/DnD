@@ -1381,8 +1381,6 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .icon8-sun { --icon8: url('../assets/icons8/sun.png'); }
 .icon8-dice { --icon8: url('../assets/icons8/dice.png'); }
 .mobile-settings-btn .icon8 { width: 22px; height: 22px; flex-basis: 22px; }
-/* An active button is filled with the accent colour in the dark theme: the icon turns dark so it stays visible. */
-body.dark-theme .header-icon-btn.active .icon8 { background-color: #0b1220; }
 /* The dice button also shows its state with a dot, not only with colour. */
 #online-btn { position: relative; }
 #online-btn.active::after {
