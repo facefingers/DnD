@@ -94,6 +94,14 @@ function checkCustom(mode, hex, bg = BACKGROUND[mode]) {
 
 const isLight = background => luminance(background) > 0.35;
 
+// The faint horizontal stripes of the Terminal background, for a background the player chose: a slightly different
+// shade of it. Near black they are lighter (black stripes would not show), on a light colour they are very faint.
+function scanOf(background) {
+    const level = luminance(background);
+    const stripe = level < 0.002 ? 'rgba(255,255,255,.035)' : level > 0.35 ? 'rgba(0,0,0,.05)' : 'rgba(0,0,0,.28)';
+    return `repeating-linear-gradient(0deg, ${stripe} 0 1px, transparent 1px 3px)`;
+}
+
 // Shade of the ink. On a light background it is strengthened until it reads as text (on a dark one it is used for borders).
 function shade(ink, share, background) {
     if (!isLight(background)) return mix(ink, background, share);
@@ -117,7 +125,7 @@ function terminalColorVars(mode, choice, bgChoice) {
     const accent = !chosen && mode === 'light' ? CLASSIC_ACCENT : ink;
     const [r, g, b] = toRgb(ink);
     return {
-        ...(customBackground ? { '--bg': background, '--color-bg': background, '--color-card': background } : {}),
+        ...(customBackground ? { '--bg': background, '--color-bg': background, '--color-card': background, '--scan': scanOf(background) } : {}),
         '--a': ink,
         '--a2': second,
         '--a3': third,
@@ -134,4 +142,4 @@ function terminalColorVars(mode, choice, bgChoice) {
     };
 }
 
-export { BACKGROUND, DEFAULT_PALETTE, MIN_CONTRAST, PALETTES, backgroundOf, checkCustom, contrast, effectiveInk, inkOf, isHex, paletteOf, terminalColorVars };
+export { BACKGROUND, DEFAULT_PALETTE, MIN_CONTRAST, PALETTES, backgroundOf, scanOf, checkCustom, contrast, effectiveInk, inkOf, isHex, paletteOf, terminalColorVars };

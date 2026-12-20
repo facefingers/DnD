@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACKGROUND, DEFAULT_PALETTE, MIN_CONTRAST, PALETTES, backgroundOf, checkCustom, contrast, effectiveInk, inkOf, paletteOf, terminalColorVars } from './terminal-colors.js';
+import { BACKGROUND, DEFAULT_PALETTE, scanOf, MIN_CONTRAST, PALETTES, backgroundOf, checkCustom, contrast, effectiveInk, inkOf, paletteOf, terminalColorVars } from './terminal-colors.js';
 
 describe('terminal text colour', () => {
     it('every ready palette can be read on its background', () => {
@@ -88,5 +88,14 @@ describe('terminal text colour', () => {
         const vars = terminalColorVars('light', 'classic', '#ffffff');
         expect(vars['--a']).toBe('#2a1c0d');
         expect(vars['--color-primary']).toBe('#b3400d');
+    });
+
+    it('a chosen background keeps the stripes, in a shade that shows on it', () => {
+        expect(terminalColorVars('dark', 'green', '#102030')['--scan']).toContain('rgba(0,0,0,.28)');
+        expect(terminalColorVars('dark', 'green', '#000000')['--scan']).toContain('rgba(255,255,255');
+        expect(terminalColorVars('light', undefined, '#fffdf5')['--scan']).toContain('rgba(0,0,0,.05)');
+        expect(scanOf('#ffffff')).toMatch(/^repeating-linear-gradient\(0deg, /);
+        // no chosen background: the stylesheet's own stripes stay (nothing is set)
+        expect(terminalColorVars('dark', 'green')['--scan']).toBeUndefined();
     });
 });
