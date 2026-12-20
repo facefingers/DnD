@@ -897,3 +897,17 @@ html[data-theme="dossier"]:root {
         & .tabs .tab.active { border-top-color: transparent !important; border-bottom-color: var(--red) !important; }
     }
 }
+
+/* exhaustion and conditions: icon buttons with a count, next to the inspirations (#111). On a phone the header chips show them. */
+html[data-theme="dossier"]:root {
+    & .header-status-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 48px; min-height: 48px; padding: 0 10px;
+        border: 2px solid var(--rule) !important; border-radius: 0 !important; background: transparent !important; color: var(--ink) !important; cursor: pointer;
+    }
+    & .header-status-btn:hover { background: var(--ink) !important; color: var(--sheet) !important; }
+    & .header-status-btn .flat-icon { width: 18px; height: 18px; }
+    & .header-status-btn :is(#exhaustion-display, #conditions-count) { font: 700 16px var(--f-mono) !important; text-align: center !important; color: inherit !important; }
+}
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body .header-status-btn { display: none; }
+}
