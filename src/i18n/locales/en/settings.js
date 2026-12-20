@@ -11,6 +11,7 @@ export default {
     'settings.diceMode': 'Dice mode',
     'settings.diceMode.offline': 'Offline — no roll buttons',
     'settings.diceMode.online': 'Online — show roll buttons',
+    'settings.iconsCredit': 'Icons by Icons8',
     'settings.tabReorder': 'Allow reordering tabs by dragging',
     'settings.visibleTabs': 'Visible tabs',
     'settings.tab.stats': 'Stats',
