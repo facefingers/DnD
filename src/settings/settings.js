@@ -55,8 +55,8 @@ function applyAppSettings() {
     const themeBtn = document.getElementById('theme-btn');
     if (themeBtn) {
         themeBtn.innerHTML = isDark()
-            ? '<span class="icon8 icon8-sun" aria-hidden="true"></span>'
-            : '<span class="icon8 icon8-moon" aria-hidden="true"></span>';
+            ? '<span class="ui-icon ui-icon-theme-light" aria-hidden="true"></span>'
+            : '<span class="ui-icon ui-icon-theme-dark" aria-hidden="true"></span>';
         themeBtn.classList.toggle('active', isDark());
     }
     applyTerminalColors(appSettings, isDark());

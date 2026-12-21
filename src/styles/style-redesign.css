@@ -1366,21 +1366,21 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
     body .mobile-skill-row .mobile-skill-state { color: #56616d !important; font-size: 13px !important; font-weight: 400 !important; text-align: right; }
 }
 
-/* Icons8 icons (Windows 11 outline, free PNG): the PNG is only a shape, the mask lets it take the text colour. */
-.icon8 {
+/* Interface icons: the PNG is only a shape, the mask lets it take the text colour. See docs/ICONS.md. */
+.ui-icon {
     display: inline-block;
     width: 20px;
     height: 20px;
     flex: 0 0 20px;
     background-color: currentColor;
-    -webkit-mask: var(--icon8) center / contain no-repeat;
-    mask: var(--icon8) center / contain no-repeat;
+    -webkit-mask: var(--icon-src) center / contain no-repeat;
+    mask: var(--icon-src) center / contain no-repeat;
 }
-.icon8-settings { --icon8: url('../assets/icons8/settings.png'); }
-.icon8-moon { --icon8: url('../assets/icons8/moon.png'); }
-.icon8-sun { --icon8: url('../assets/icons8/sun.png'); }
-.icon8-dice { --icon8: url('../assets/icons8/dice.png'); }
-.mobile-settings-btn .icon8 { width: 22px; height: 22px; flex-basis: 22px; }
+.ui-icon-settings { --icon-src: url('../assets/icons/settings.png'); }
+.ui-icon-theme-dark { --icon-src: url('../assets/icons/theme-dark.png'); }
+.ui-icon-theme-light { --icon-src: url('../assets/icons/theme-light.png'); }
+.ui-icon-dice-online { --icon-src: url('../assets/icons/dice-online.png'); }
+.mobile-settings-btn .ui-icon { width: 22px; height: 22px; flex-basis: 22px; }
 /* The dice button also shows its state with a dot, not only with colour. */
 #online-btn { position: relative; }
 #online-btn.active::after {
@@ -1399,5 +1399,3 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .terminal-color-input { width: 64px; height: 36px; padding: 2px; background: transparent; border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; }
 .terminal-color-hint:empty { display: none; }
 .terminal-color-hint { margin: 0; font-size: 12px; color: var(--color-red, #ff6b5a); }
-.settings-credit { margin: 4px 0 0; font-size: 12px; text-align: center; }
-.settings-credit a { color: var(--color-text-secondary); }

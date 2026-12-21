@@ -1,6 +1,6 @@
 # Icons needed for the interface (detailed list)
 
-Pack: Windows 11 outline on icons8.com, free PNG 96px, named as in the File column (docs/icons-needed.html shows the sheet with the current drawings).
+All 117 icons are generated (thin black outline, PNG 96px) in `src/assets/icons/`, named as in the File column. docs/icons-needed.html shows the sheet with the current drawings.
 
 Counts: 42 new, 3 already in the app, 67 suggested, 5 optional (117 rows in total).
 
@@ -181,4 +181,4 @@ Counts: 42 new, 3 already in the app, 67 suggested, 5 optional (117 rows in tota
 | `class-ranger.png` | Ranger | bow, tree | Character creation and header | suggested |
 | `class-sorcerer.png` | Sorcerer | spark, wand | Character creation and header | suggested |
 
-Wiring (after the files exist): put them in `src/assets/icons8/`, add one `.icon8-<name>` line per icon in `src/styles/style-redesign.css`, replace each `<svg class="flat-icon">` with `<span class="icon8 icon8-<name>">`. See docs/ICONS.md.
+Wiring: add one `.ui-icon-<name>` line per icon in `src/styles/style-redesign.css` and replace each `<svg class="flat-icon">` with `<span class="ui-icon ui-icon-<name>">`. See docs/ICONS.md.

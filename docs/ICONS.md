@@ -1,10 +1,9 @@
 # Interface icons
 
-The interface icons come from Icons8, pack **Windows 11 outline**, one pack for the whole interface.
+One icon set for the whole interface: monochrome thin-outline PNGs, 96px, generated with the creative platform (Nano Banana 3), 117 files in `src/assets/icons/`. File names and meanings are listed in `docs/ICONS-NEEDED.md`.
 
-- Files: `src/assets/icons8/*.png` (96px, free tier). The PNG is only a shape: `.icon8` in `src/styles/style-redesign.css` draws it as a CSS mask filled with `currentColor`, so it follows the theme, hover and active colours.
-- Use: `<span class="icon8 icon8-<name>" aria-hidden="true"></span>`. A new icon needs a file and one `.icon8-<name>` line with its `--icon8` url.
-- SVG is a paid Icons8 format, so it is not used. If the project ever buys the plan, replace the PNGs with SVG and drop the mask.
-- The free tier requires attribution: the "Icons by Icons8" link at the bottom of the Settings dialog (`settings.iconsCredit`) must stay.
-- Done: Settings, Theme (sun/moon) and the dice (online/offline) buttons. The dice button also shows its state with a dot. Not done yet: tabs, cards, dialogs and the rest, which still use the hand-drawn `flat-icon` SVGs.
-- Ids on icons8.com (Windows 11 outline): settings 4511GGVppfIx, moon-symbol k4JPkS7fY9sy, sun JHsm5oZeWqae, dice iLgZOuB7QegK.
+- The PNG is only a shape: `.ui-icon` in `src/styles/style-redesign.css` draws it as a CSS mask filled with `currentColor`, so it follows the theme, hover and active colours.
+- Use: `<span class="ui-icon ui-icon-<name>" aria-hidden="true"></span>`. Each icon in use needs one `.ui-icon-<name>` line with its `--icon-src` url.
+- No attribution is required.
+- Done and wired: Settings, Theme (`theme-light` / `theme-dark`) and the dice button (`dice-online`; `dice-offline` exists but is not used, the button shows its state with a dot). The other icons are generated but not wired yet: tabs, cards, dialogs and the rest still use the hand-drawn `flat-icon` SVGs.
+- To add or redo an icon: generate it on a sheet in the same style (thin black outline on white), slice it, trim to the drawing, centre it in 96px with 8px padding, and save black pixels with an alpha channel.

@@ -29,7 +29,6 @@ export default {
     'settings.textColor.palette.blueBlack': 'Blue-black',
     'settings.textColor.palette.greenBlack': 'Green-black',
     'settings.textColor.palette.graphite': 'Graphite',
-    'settings.iconsCredit': 'Icons by Icons8',
     'settings.tabReorder': 'Allow reordering tabs by dragging',
     'settings.visibleTabs': 'Visible tabs',
     'settings.tab.stats': 'Stats',

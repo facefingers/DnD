@@ -29,7 +29,6 @@ export default {
     'settings.textColor.palette.blueBlack': 'Сине-чёрный',
     'settings.textColor.palette.greenBlack': 'Зелёно-чёрный',
     'settings.textColor.palette.graphite': 'Графит',
-    'settings.iconsCredit': 'Иконки: Icons8',
     'settings.tabReorder': 'Разрешить перемещать вкладки перетаскиванием',
     'settings.visibleTabs': 'Видимые вкладки',
     'settings.tab.stats': 'Статы',
