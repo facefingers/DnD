@@ -1,6 +1,7 @@
 // Terminal theme behaviour: number keys 1-7 switch tabs, R rolls a d20, A / D toggle advantage / disadvantage.
 // Only loaded in the terminal build (see main.js).
 import { rollPlainD20, toggleD20Mode } from '../rolls/rolls.js';
+import { onLocaleChange, t } from '../i18n/i18n.js';
 
 const TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
 
@@ -33,11 +34,14 @@ function addHint() {
     if (!header) return;
     const hint = document.createElement('p');
     hint.id = 'terminal-hint';
-    const en = document.documentElement.lang === 'en';
-    hint.innerHTML = en
-        ? '<kbd>1</kbd>-<kbd>7</kbd> tabs, <kbd>R</kbd> roll d20, <kbd>A</kbd> adv, <kbd>D</kbd> dis'
-        : '<kbd>1</kbd> до <kbd>7</kbd> вкладки, <kbd>R</kbd> бросок к20, <kbd>A</kbd> преимущество, <kbd>D</kbd> помеха';
+    hint.innerHTML = t('terminal.hint');
     header.after(hint);
 }
 addHint();
 new MutationObserver(addHint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+// The hint is built once, so redraw it when the Locale changes.
+onLocaleChange(() => {
+    const hint = document.getElementById('terminal-hint');
+    if (hint) hint.innerHTML = t('terminal.hint');
+});

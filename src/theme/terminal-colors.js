@@ -14,7 +14,7 @@ const MIN_CONTRAST = 4.5;
 // Share of the ink in each shade (the rest is background). Taken from the amber and paper palettes of the stylesheet.
 // 'dark' and 'light' here describe the background's brightness, not the theme: a light background gets the light shades.
 const SHADES = {
-    dark: { second: 0.77, third: 0.4 },
+    dark: { second: 0.77, third: 0.55 },
     light: { second: 0.79, third: 0.66 }
 };
 // The colours of theme-terminal.css, used when only the background is changed.

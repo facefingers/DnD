@@ -48,6 +48,11 @@ function applyAppSettings() {
     const onlineBtn = document.getElementById('online-btn');
     if (onlineBtn) {
         onlineBtn.classList.toggle('active', appSettings.onlineMode);
+        const diceIcon = onlineBtn.querySelector('.ui-icon');
+        if (diceIcon) {
+            diceIcon.classList.toggle('ui-icon-dice-online', Boolean(appSettings.onlineMode));
+            diceIcon.classList.toggle('ui-icon-dice-offline', !appSettings.onlineMode);
+        }
     }
 
     // Применяем тему

@@ -36,10 +36,10 @@
                 </button>
                 <span class="mobile-status-divider" aria-hidden="true">//</span>
                 <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
-                    <span class="flat-icon ui-glyph ui-icon-shield-check" aria-hidden="true"></span><span id="mobile-status-condition-count">0</span>
+                    <span class="flat-icon ui-glyph ui-icon-status-conditions" aria-hidden="true"></span><span id="mobile-status-condition-count">0</span>
                 </button>
                 <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
-                    <span class="flat-icon ui-glyph ui-icon-hourglass" aria-hidden="true"></span><span id="mobile-status-exhaustion-level">0</span>
+                    <span class="flat-icon ui-glyph ui-icon-status-exhaustion" aria-hidden="true"></span><span id="mobile-status-exhaustion-level">0</span>
                 </button>
             </div>
             <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
@@ -65,10 +65,10 @@
                         <span class="inspiration-icon"><span class="flat-icon ui-glyph ui-icon-inspiration-dm" aria-hidden="true"></span></span>
                     </button>
                     <button class="header-status-btn" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title" aria-label="Состояния" data-i18n-aria-label="sheet.conditions.title">
-                        <span class="flat-icon ui-glyph ui-icon-shield-check" aria-hidden="true"></span><span id="conditions-count">0</span>
+                        <span class="flat-icon ui-glyph ui-icon-status-conditions" aria-hidden="true"></span><span id="conditions-count">0</span>
                     </button>
                     <button class="header-status-btn" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
-                        <span class="flat-icon ui-glyph ui-icon-hourglass" aria-hidden="true"></span><span id="exhaustion-display">0</span>
+                        <span class="flat-icon ui-glyph ui-icon-status-exhaustion" aria-hidden="true"></span><span id="exhaustion-display">0</span>
                     </button>
                     </div>
                 </div>
@@ -176,12 +176,12 @@
                     <thead>
                         <tr>
                             <th></th>
-                            <th data-i18n="sheet.ability.short.str">СЛ</th>
-                            <th data-i18n="sheet.ability.short.dex">ЛВ</th>
-                            <th data-i18n="sheet.ability.short.con">ТЛ</th>
-                            <th data-i18n="sheet.ability.short.int">ИН</th>
-                            <th data-i18n="sheet.ability.short.wis">МД</th>
-                            <th data-i18n="sheet.ability.short.cha">ХР</th>
+                            <th><span class="ui-glyph ui-icon-ability-str ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.str">СЛ</span></th>
+                            <th><span class="ui-glyph ui-icon-ability-dex ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.dex">ЛВ</span></th>
+                            <th><span class="ui-glyph ui-icon-ability-con ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.con">ТЛ</span></th>
+                            <th><span class="ui-glyph ui-icon-ability-int ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.int">ИН</span></th>
+                            <th><span class="ui-glyph ui-icon-ability-wis ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.wis">МД</span></th>
+                            <th><span class="ui-glyph ui-icon-ability-cha ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.cha">ХР</span></th>
                         </tr>
                     </thead>
                     <tbody id="abilities-body">
@@ -1185,85 +1185,85 @@
                     <div class="conditions-list">
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="blinded" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.blinded.name">Ослеплён</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-blinded" aria-hidden="true"></span><span data-i18n="sheet.conditions.blinded.name">Ослеплён</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.blinded.effect">Автопровал проверок зрения. Помеха на атаки. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="charmed" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.charmed.name">Очарован</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-charmed" aria-hidden="true"></span><span data-i18n="sheet.conditions.charmed.name">Очарован</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.charmed.effect">Не может атаковать очаровавшего. Очаровавший получает преимущество на соц. взаимодействия</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="deafened" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.deafened.name">Оглушён</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-deafened" aria-hidden="true"></span><span data-i18n="sheet.conditions.deafened.name">Оглушён</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.deafened.effect">Автопровал проверок слуха</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="frightened" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.frightened.name">Напуган</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-frightened" aria-hidden="true"></span><span data-i18n="sheet.conditions.frightened.name">Напуган</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.frightened.effect">Помеха на проверки и атаки пока источник страха в поле зрения. Не может приблизиться к источнику</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="grappled" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.grappled.name">Схвачен</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-grappled" aria-hidden="true"></span><span data-i18n="sheet.conditions.grappled.name">Схвачен</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.grappled.effect">Скорость = 0. Не может перемещаться</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="incapacitated" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.incapacitated.name">Недееспособен</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-incapacitated" aria-hidden="true"></span><span data-i18n="sheet.conditions.incapacitated.name">Недееспособен</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.incapacitated.effect">Не может совершать действия и реакции</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="invisible" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.invisible.name">Невидим</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-invisible" aria-hidden="true"></span><span data-i18n="sheet.conditions.invisible.name">Невидим</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.invisible.effect">Преимущество на атаки. Атаки по вам с помехой</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="paralyzed" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.paralyzed.name">Парализован</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-paralyzed" aria-hidden="true"></span><span data-i18n="sheet.conditions.paralyzed.name">Парализован</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.paralyzed.effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="petrified" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.petrified.name">Окаменел</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-petrified" aria-hidden="true"></span><span data-i18n="sheet.conditions.petrified.name">Окаменел</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.petrified.effect">Превращён в камень. Недееспособен. Автопровал Силы и Ловкости. Сопротивление ко всему урону. Иммунитет к яду и болезням</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="poisoned" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.poisoned.name">Отравлен</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-poisoned" aria-hidden="true"></span><span data-i18n="sheet.conditions.poisoned.name">Отравлен</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.poisoned.effect">Помеха на атаки и проверки характеристик</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="prone" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.prone.name">Сбит с ног</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-prone" aria-hidden="true"></span><span data-i18n="sheet.conditions.prone.name">Сбит с ног</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.prone.effect">Помеха на атаки. Атаки ближнего боя по вам с преимуществом. Дальние атаки по вам с помехой. Половина скорости для подъёма</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="restrained" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.restrained.name">Опутан</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-restrained" aria-hidden="true"></span><span data-i18n="sheet.conditions.restrained.name">Опутан</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.restrained.effect">Скорость = 0. Помеха на атаки и спасброски Ловкости. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="stunned" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.stunned.name">Ошеломлён</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-stunned" aria-hidden="true"></span><span data-i18n="sheet.conditions.stunned.name">Ошеломлён</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.stunned.effect">Недееспособен. Автопровал Силы и Ловкости. Атаки по вам с преимуществом</span>
                         </label>
 
                         <label class="condition-item">
                             <input type="checkbox" class="condition-check" data-condition="unconscious" onchange="updateConditions()">
-                            <span class="condition-name"><span data-i18n="sheet.conditions.unconscious.name">Без сознания</span></span>
+                            <span class="condition-name"><span class="ui-glyph ui-inline ui-icon-condition-unconscious" aria-hidden="true"></span><span data-i18n="sheet.conditions.unconscious.name">Без сознания</span></span>
                             <span class="condition-effect" data-i18n="sheet.conditions.unconscious.effect">Недееспособен. Роняете всё. Автопровал Силы и Ловкости. Атаки по вам с преимуществом. Попадания с 5 фт = автокрит</span>
                         </label>
                     </div>

@@ -135,5 +135,9 @@ export default {
     'spells.custom.slotsEmpty': 'Ячейки не настроены. Отметьте использованные ячейки галочками, они вернутся после отдыха.',
     'spells.custom.addSlotLevel': '+ Уровень ячеек',
     'spells.custom.slotLevelPrompt': 'Уровень ячеек (1–9):',
-    'spells.custom.slotCountPrompt': 'Сколько ячеек этого уровня?'
+    'spells.custom.slotCountPrompt': 'Сколько ячеек этого уровня?',
+    'combat.sneak.rollAria': 'Бросок скрытой атаки',
+    'spells.cantrips.unlimited': 'Заговоры (неограниченно)',
+    'sheet.proficiency.has': 'Есть владение',
+    'terminal.hint': '<kbd>1</kbd> до <kbd>7</kbd> вкладки, <kbd>R</kbd> бросок к20, <kbd>A</kbd> преимущество, <kbd>D</kbd> помеха'
 };

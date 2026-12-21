@@ -7,7 +7,7 @@ html[data-theme="terminal"] {
     --bg: #0b0905;
     --a: #ffb000;
     --a2: #c58800;
-    --a3: #6d4c00;
+    --a3: #8f6400;
     --tf: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     --color-primary: #ffb000;
     --color-highlight: #ffb000;
@@ -16,7 +16,7 @@ html[data-theme="terminal"] {
     --color-text: #ffb000;
     --color-text-secondary: #c58800;
     --color-text-muted: #c58800;
-    --color-border: #6d4c00;
+    --color-border: #8f6400;
     --color-red: #ff6b5a;
     --color-green: #ffb000;
     --font-main: var(--tf);
@@ -63,7 +63,7 @@ html[data-theme="terminal"] body.dark-theme {
     --color-text: #ffb000;
     --color-text-secondary: #c58800;
     --color-text-muted: #c58800;
-    --color-border: #6d4c00;
+    --color-border: #8f6400;
     --font-main: var(--tf);
     background: var(--bg) var(--scan);
     color: var(--a);
@@ -763,3 +763,23 @@ html[data-theme="terminal"] .header-status-btn .flat-icon { width: 18px; height:
 @media (max-width: 680px) {
     html[data-theme="terminal"] .header-status-btn { display: none; }
 }
+
+/* Icons: the terminal look uses text symbols, not the PNG icon set. Every icon is hidden unless it has a symbol below.
+   The four status icons (conditions, exhaustion, both inspirations) must read by their picture, so they stay as masks. */
+html[data-theme="terminal"] :is(.ui-icon, .ui-glyph):not(.ui-icon-status-conditions, .ui-icon-status-exhaustion, .ui-icon-inspiration-player, .ui-icon-inspiration-dm) { display: none !important; }
+html[data-theme="terminal"] :is(.ui-icon, .ui-glyph):is(.ui-icon-settings, .ui-icon-theme-dark, .ui-icon-theme-light, .ui-icon-dice-online, .ui-icon-dice-offline, .ui-icon-heart, .ui-icon-arrow-up, .ui-icon-die, .ui-icon-book, .ui-icon-sparkle) {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    width: auto !important; height: auto !important; flex: 0 0 auto !important;
+    background: none !important; -webkit-mask: none !important; mask: none !important;
+    font-family: var(--tf); font-variant-emoji: text; font-size: 15px; line-height: 1; color: currentColor;
+}
+html[data-theme="terminal"] .ui-icon-settings::before { content: "⚙"; }
+html[data-theme="terminal"] .ui-icon-theme-dark::before { content: "☾"; }
+html[data-theme="terminal"] .ui-icon-theme-light::before { content: "☀"; }
+html[data-theme="terminal"] .ui-icon-dice-online::before { content: "⚄"; }
+html[data-theme="terminal"] .ui-icon-dice-offline::before { content: "⚀"; }
+html[data-theme="terminal"] .ui-icon-heart::before { content: "♥"; }
+html[data-theme="terminal"] .ui-icon-arrow-up::before { content: "↑"; }
+html[data-theme="terminal"] .ui-icon-die::before { content: "⚄"; }
+html[data-theme="terminal"] .ui-icon-book::before { content: "※"; }
+html[data-theme="terminal"] .ui-icon-sparkle::before { content: "✦"; }

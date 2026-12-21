@@ -6,6 +6,7 @@ import { customSkillOptions, isCustomId, loadCustomRules } from '../custom-rules
 import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
+import { classIcon, iconHtml } from '../icons/icons.js';
 import { decisionField, inventoryFromResult, receiptHtml, runCreation } from './creation.js';
 import { SKILL_NAMES_RU } from '../rules-engine/engine.js';
 import { clearPanel, showBackgroundDetails, showClassDetails, showSpeciesDetails, spellCard } from '../cards/detail-panels.js';
@@ -380,7 +381,7 @@ function renderClassCards() {
 
         card.innerHTML = `
             <div class="class-card-header">
-                <div class="class-name">${className}</div>
+                <div class="class-name">${iconHtml(classIcon(classKey))}${className}</div>
                 <div class="class-name-en">${classInfo.nameEn}</div>
             </div>
             <div class="class-hit-die">${classInfo.hitDie}</div>

@@ -20,10 +20,10 @@ Counts: 42 new, 3 already in the app, 67 suggested, 5 optional (117 rows in tota
 | File | Meaning | Search | Used in | Status |
 |---|---|---|---|---|
 | `heart.png` | Hit points | heart | Status bar, HP | new |
-| `shield-check.png` | Conditions | shield check, protection | Status bar, conditions | new |
-| `hourglass.png` | Exhaustion | hourglass | Status bar, exhaustion | new |
-| `inspiration-player.png` | Player inspiration | star, person star, medal | Inspiration chip (status bar) and the inspiration button | new |
-| `inspiration-dm.png` | Dungeon Master inspiration | crown, wizard hat, book, castle | The same two places, DM side | new |
+| `status-conditions.png` | Conditions (afflictions) | head with a warning sign | Status bar, conditions chip | new |
+| `status-exhaustion.png` | Exhaustion | tired face, sweat drop, Z | Status bar, exhaustion chip | new |
+| `inspiration-player.png` | Player inspiration | light bulb with a star | Inspiration chip (status bar) and the inspiration button | new |
+| `inspiration-dm.png` | Dungeon Master inspiration | hand offering a star | The same two places, DM side | new |
 | `inspiration-player-on.png` | Player inspiration, given (optional) | filled star, star | Only if you want a different picture when it is on; otherwise the colour shows it | optional |
 | `inspiration-dm-on.png` | DM inspiration, given (optional) | filled crown | Same, DM side | optional |
 

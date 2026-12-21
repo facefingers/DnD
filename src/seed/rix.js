@@ -79,12 +79,12 @@ export const RIX_SEED = {
         slots: {
             'combat-actions': `                <div>
                 <div class="sortable-card-group" data-sortable-group="combat-actions">
-                <h2 class="section-title">Действия в бою</h2>
+                <h2 class="section-title" data-i18n="combat.classActions.title">Действия в бою</h2>
 
                 <div class="action-card">
                     <div class="action-header">
                         <h4>Скрытая атака <span class="level-badge" id="sneak-level">3 ур</span></h4>
-                        <button class="roll-btn-inline" onclick="rollSneakAttack()" aria-label="Бросок скрытой атаки"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span></button>
+                        <button class="roll-btn-inline" onclick="rollSneakAttack()" aria-label="Бросок скрытой атаки" data-i18n-aria-label="combat.sneak.rollAria"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span></button>
                     </div>
                     <p class="action-desc" id="sneak-calc"></p>
                     <p class="action-desc">Раз в ход при преимуществе на атаку ИЛИ если рядом с целью (в 5 фт) союзник, который не недееспособен (без помехи на атаку).</p>
@@ -92,7 +92,7 @@ export const RIX_SEED = {
 
                 <div class="action-card">
                     <div class="action-header">
-                        <h4>Хитрое действие</h4>
+                        <h4 data-i18n="combat.cunningAction.title">Хитрое действие</h4>
                     </div>
                     <p class="action-desc"><strong>Бонусное действие:</strong> Рывок, Отход или Засада (Скрыться).</p>
                     <p class="action-desc">Отход: до конца хода ваше передвижение не провоцирует атаки по возможности.</p>
@@ -114,7 +114,7 @@ export const RIX_SEED = {
             'combat-advantage-note': `                        <p class="combat-desc-small"><em>Преимущество нужно для Скрытой атаки!</em></p>`,
 
             'spells': `                <div>
-                <h3 class="subsection-title">Заговоры (неограниченно)</h3>
+                <h3 class="subsection-title" data-i18n="spells.cantrips.unlimited">Заговоры (неограниченно)</h3>
 
                 <div class="action-card spell-cantrip expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
@@ -123,7 +123,7 @@ export const RIX_SEED = {
                     </div>
                     <div class="action-details">
                     <p><strong>Действие/Бонусное • 30 фт • 1 мин</strong></p>
-                    <p><strong>Компоненты:</strong> В, С</p>
+                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С</p>
                     <p>Создаёте невидимую призрачную руку на расстоянии 30 фт. <strong>Особенность плута:</strong> можно использовать воровские инструменты, красть предметы, открывать замки и обезвреживать ловушки дистанционно. Можно управлять как бонусное действие. Обычная версия создаёт только видимую руку без этих возможностей.</p>
                     </div>
                 </div>
@@ -135,7 +135,7 @@ export const RIX_SEED = {
                     </div>
                     <div class="action-details">
                     <p><strong>Действие • 30 фт • 1 мин</strong></p>
-                    <p><strong>Компоненты:</strong> С, М (кусочек овечьей шерсти)</p>
+                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> С, М (кусочек овечьей шерсти)</p>
                     <p>Создаёте звук или неподвижное изображение предмета в кубе 5 фт. <strong>Звук:</strong> может быть громким как крик или тихим как шёпот, продолжается всю длительность. <strong>Изображение:</strong> чисто визуальное, не может излучать свет/звук/запах. Физическое взаимодействие раскрывает иллюзию. Проверка Интеллекта (Расследование) СЛ <span id="spell-dc-inline">11</span> разоблачает иллюзию.</p>
                     </div>
                 </div>
@@ -147,7 +147,7 @@ export const RIX_SEED = {
                     </div>
                     <div class="action-details">
                     <p><strong>Действие • 10 фт • до 1 ч</strong></p>
-                    <p><strong>Компоненты:</strong> В, С</p>
+                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С</p>
                     <p>Создаёте безобидный магический эффект (один за раз): <strong>•</strong> сенсорный эффект (искры, ветер, музыка); <strong>•</strong> зажечь/погасить свечу/факел; <strong>•</strong> очистить/испачкать предмет (1 куб. фут); <strong>•</strong> согреть/охладить/ароматизировать еду (1 куб. фут); <strong>•</strong> создать цвет, метку или символ на поверхности (до 1 часа); <strong>•</strong> создать безвредную иллюзию размером с руку (до 1 раунда). Можно поддерживать до 3 эффектов одновременно.</p>
                     </div>
                 </div>
@@ -170,7 +170,7 @@ export const RIX_SEED = {
                     </div>
                     <div class="action-details">
                         <p><strong>Действие • 90 фт • 1 мин</strong></p>
-                        <p><strong>Компоненты:</strong> В, С, М (щепотка песка, лепестки роз или сверчок)</p>
+                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С, М (щепотка песка, лепестки роз или сверчок)</p>
                         <p>Бросьте 5к8. Существа в радиусе 20 фт от точки засыпают, начиная с тех, у кого меньше всего текущих хитов. Вычитайте хиты каждого существа из суммы, пока хиты не закончатся. <strong>Не действует на:</strong> существ с 0 хитами, нежить, конструктов и существ с иммунитетом к очарованию. Существо просыпается при получении урона или если его потрясут действием. <strong>На более высоких уровнях:</strong> +2к8 за каждый уровень ячейки выше 1-го.</p>
                     </div>
                 </div>
@@ -182,7 +182,7 @@ export const RIX_SEED = {
                     </div>
                     <div class="action-details">
                         <p><strong>Действие • на себя • 1 ч</strong></p>
-                        <p><strong>Компоненты:</strong> В, С</p>
+                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С</p>
                         <p>Вы меняете свой внешний вид, включая одежду, доспехи, оружие и снаряжение. Можете казаться на 1 фут выше или ниже, худее, толще или средним. Тип тела остаётся прежним (двуногое существо с двумя руками). <strong>Иллюзия:</strong> это чисто визуальный эффект — при физическом осмотре правда раскрывается. Если существо действием совершит проверку Интеллекта (Расследование) СЛ <span id="spell-dc-inline2">11</span> и преуспеет, оно поймёт, что вы замаскированы.</p>
                     </div>
                 </div>
@@ -197,14 +197,14 @@ export const RIX_SEED = {
                     </div>
                     <div class="action-details">
                         <p><strong>Действие • конус 15 фт • момент</strong></p>
-                        <p><strong>Компоненты:</strong> В, С, М (щепотка красного, желтого и синего песка)</p>
+                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С, М (щепотка красного, желтого и синего песка)</p>
                         <p>Ослепляющие цвета вспыхивают из вашей руки конусом 15 футов. Бросьте 6к10. Каждое существо в области, чьи текущие хиты ≤ результату, становится <strong>ослеплённым</strong> до конца вашего следующего хода. Игнорирует существ с 0 хитов. Вычитайте хиты ослеплённых существ из общей суммы, обрабатывая по порядку возрастания хитов. <strong>На более высоких уровнях:</strong> +2к10 за каждый уровень ячейки выше 1-го.</p>
                     </div>
                 </div>
             </div>`,
 
             'notes-racial': `                <div class="notes-module" data-notes-module="racial">
-                <h2 class="section-title title-racial"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="racial" title="Перетащите блок">⠿</span>Расовые черты (Табакси)</h2>
+                <h2 class="section-title title-racial"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="racial" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Расовые черты (Табакси)</h2>
 
                 <div class="feature-card feature-racial">
                     <h4>Тёмное зрение (60 фт)</h4>
@@ -224,7 +224,7 @@ export const RIX_SEED = {
                 </div>`,
 
             'notes-class': `                <div class="notes-module" data-notes-module="class">
-                <h2 class="section-title title-class"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="class" title="Перетащите блок">⠿</span>Классовые черты (Разбойник)</h2>
+                <h2 class="section-title title-class"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="class" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Классовые черты (Разбойник)</h2>
 
                 <div class="feature-card feature-class">
                     <h4>Компетентность (Экспертиза)</h4>
@@ -237,7 +237,7 @@ export const RIX_SEED = {
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>Хитрое действие</h4>
+                    <h4 data-i18n="combat.cunningAction.title">Хитрое действие</h4>
                     <p>Бонусное действие: Рывок, Отход, Засада.</p>
                 </div>
 
@@ -253,7 +253,7 @@ export const RIX_SEED = {
                 </div>`,
 
             'notes-personality': `                <div class="notes-module" data-notes-module="personality">
-                <h2 class="section-title title-personality"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="personality" title="Перетащите блок">⠿</span>Личность</h2>
+                <h2 class="section-title title-personality"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="personality" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Личность</h2>
 
                 <div class="feature-card feature-personality">
                     <h4>Черты</h4>
@@ -273,9 +273,9 @@ export const RIX_SEED = {
                 </div>`,
 
             'notes-info': `                <div class="notes-module" data-notes-module="info">
-                <h2 class="section-title title-info"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="info" title="Перетащите блок">⠿</span>Общая информация</h2>
+                <h2 class="section-title title-info"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="info" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Общая информация</h2>
                 <div class="note-card note-info">
-                    <h4>Владение оружием <span class="proficiency-state-indicator" title="Есть владение" aria-label="Есть владение"></span></h4>
+                    <h4><span data-i18n="combat.proficiency.heading">Владение оружием</span> <span class="proficiency-state-indicator" title="Есть владение" aria-label="Есть владение" data-i18n-title="sheet.proficiency.has" data-i18n-aria-label="sheet.proficiency.has"></span></h4>
                     <p>Простое оружие, ручные арбалеты, длинный меч, рапира и короткий меч.</p>
                 </div>
 

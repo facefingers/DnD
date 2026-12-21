@@ -2,6 +2,7 @@ import { activeCharacterId, character } from '../characters/characters.js';
 import { getDefaultInventory } from '../seed/seeds.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod, getWeaponTypeAndProperties } from '../sheet/sheet.js';
+import { damageType, iconHtml, weaponKind } from '../icons/icons.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollMultipleDice, rollTheD20, showRollResult } from '../rolls/rolls.js';
@@ -91,7 +92,7 @@ function renderWeaponAttacks() {
     let html = `
         <div class="action-card weapon" data-layout-id="unarmed">
             <div class="action-header">
-                <h4>${t('combat.weapon.unarmed')}</h4>
+                <h4>${iconHtml('weapon-unarmed')}${t('combat.weapon.unarmed')}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollUnarmedAttack()">${t('combat.hitShort')}</button>
                     <button class="roll-btn-inline" onclick="rollUnarmedDamage()">${t('combat.dmgShort')}</button>
@@ -130,16 +131,16 @@ function renderWeaponAttacks() {
         html += `
         <div class="action-card weapon" data-layout-id="weapon-${i}">
             <div class="action-header">
-                <h4>${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
+                <h4>${iconHtml(weaponKind(w.name))}${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">${t('combat.hitShort')}</button>
                     ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">${t('combat.dmgShort')}</button>` : ''}
                 </div>
             </div>
-            ${weaponDetailsText ? `<p class="combat-weapon-detail">${escHtml(weaponDetailsText)}</p>` : ''}
+            ${weaponDetailsText ? `<p class="combat-weapon-detail">${iconHtml(damageType(`${w.detail || ''} ${typeInfo.damageType}`))}${escHtml(weaponDetailsText)}</p>` : ''}
             <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityLabel, mod: info.mod, prof: profPart, total: signed(info.hit) })}</p>
             ${hasDamage
-                ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: escHtml(info.dmgType) })}</p>`
+                ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: iconHtml(damageType(info.dmgType)) + escHtml(info.dmgType) })}</p>`
                 : `<p class="action-desc">${t('combat.weapon.damageUnknown')}</p>`}
             <label class="checkbox-label">
                 <input type="checkbox" ${w.proficient === false ? '' : 'checked'} onchange="toggleWeaponProficiency(${i}, this.checked)">
@@ -196,7 +197,7 @@ function rollInventoryDamage(index) {
     const rolls = rollMultipleDice(info.dice, info.sides);
     const sum = rolls.reduce((a, b) => a + b, 0);
     const total = Math.max(0, sum + info.mod);
-    const typeStr = info.dmgType ? ` ${info.dmgType}` : '';
+    const typeStr = info.dmgType ? ` ${iconHtml(damageType(info.dmgType))}${info.dmgType}` : '';
     showRollResult(t('combat.weapon.damageTitle', { name: localizedItemName(character, w) }), total, `${t('spells.roll.dice', { dice: info.dice, sides: info.sides })}(${rolls.join(', ')})${modText(info.mod)}${typeStr}`);
 }
 

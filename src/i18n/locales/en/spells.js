@@ -136,5 +136,9 @@ export default {
     'spells.custom.slotsEmpty': 'Spell Slots are not set up. Check off used slots, they come back after a rest.',
     'spells.custom.addSlotLevel': '+ Slot Level',
     'spells.custom.slotLevelPrompt': 'Spell Slot level (1–9):',
-    'spells.custom.slotCountPrompt': 'How many Spell Slots of this level?'
+    'spells.custom.slotCountPrompt': 'How many Spell Slots of this level?',
+    'combat.sneak.rollAria': 'Sneak Attack roll',
+    'spells.cantrips.unlimited': 'Cantrips (unlimited)',
+    'sheet.proficiency.has': 'Proficient',
+    'terminal.hint': '<kbd>1</kbd>-<kbd>7</kbd> tabs, <kbd>R</kbd> roll d20, <kbd>A</kbd> adv, <kbd>D</kbd> dis'
 };
