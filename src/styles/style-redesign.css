@@ -1388,6 +1388,25 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-tab-notes { --icon-src: url('../assets/icons/tab-notes.png'); }
 .ui-icon-tab-journal { --icon-src: url('../assets/icons/tab-journal.png'); }
 .tabs .tab .ui-icon { width: 18px; height: 18px; flex-basis: 18px; }
+/* Same masks for icons that keep the size and colour rules of .flat-icon (ui-glyph adds only the mask). */
+.ui-glyph { background-color: currentColor; -webkit-mask: var(--icon-src) center / contain no-repeat; mask: var(--icon-src) center / contain no-repeat; }
+.ui-icon-characters { --icon-src: url('../assets/icons/characters.png'); }
+.ui-icon-heart { --icon-src: url('../assets/icons/heart.png'); }
+.ui-icon-shield-check { --icon-src: url('../assets/icons/shield-check.png'); }
+.ui-icon-hourglass { --icon-src: url('../assets/icons/hourglass.png'); }
+.ui-icon-inspiration-player { --icon-src: url('../assets/icons/inspiration-player.png'); }
+.ui-icon-inspiration-dm { --icon-src: url('../assets/icons/inspiration-dm.png'); }
+.ui-icon-cup { --icon-src: url('../assets/icons/cup.png'); }
+.ui-icon-bed { --icon-src: url('../assets/icons/bed.png'); }
+.ui-icon-weapon-sword { --icon-src: url('../assets/icons/weapon-sword.png'); }
+.ui-icon-arrow-up { --icon-src: url('../assets/icons/arrow-up.png'); }
+.ui-icon-die { --icon-src: url('../assets/icons/die.png'); }
+.ui-icon-book { --icon-src: url('../assets/icons/book.png'); }
+.ui-icon-sparkle { --icon-src: url('../assets/icons/sparkle.png'); }
+.ui-icon-coin-platinum { --icon-src: url('../assets/icons/coin-platinum.png'); }
+.ui-icon-coin-gold { --icon-src: url('../assets/icons/coin-gold.png'); }
+.ui-icon-coin-silver { --icon-src: url('../assets/icons/coin-silver.png'); }
+.ui-icon-coin-copper { --icon-src: url('../assets/icons/coin-copper.png'); }
 .mobile-settings-btn .ui-icon { width: 22px; height: 22px; flex-basis: 22px; }
 /* The dice button also shows its state with a dot, not only with colour. */
 #online-btn { position: relative; }

@@ -235,7 +235,7 @@ function renderInventory() {
                 <div class="item-name-wrapper">
                     <span class="item-name">${localizedItemName(character, item)}`;
             if (item.equipped) content += ` <span class="equipped-badge">●</span>`;
-            if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span>`;
+            if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span></span>`;
             content += `</span>`;
 
             if (detailText) {
@@ -274,7 +274,7 @@ function renderInventory() {
                                 <button class="btn-train-small" onclick='trainItem("${type}", ${index})' title="${t('inventory.item.trainTitle', { dice: item.dice })}">${t('inventory.item.train')}</button>
                                 <button class="btn-add-progress" onclick='addProgressManual("${type}", ${index})' title="${t('inventory.item.addPointsTitle')}">+</button>
                             ` : `
-                                <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><svg class="flat-icon ability-ready-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg> ${t('inventory.item.convert')}</button>
+                                <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><span class="flat-icon ability-ready-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span> ${t('inventory.item.convert')}</button>
                             `}
                         </div>
                     </div>

@@ -551,7 +551,7 @@ function renderLearnedAbilities() {
         return `
             <div class="feature-card feature-learned ${!isAvailable && !isPassive ? 'depleted' : ''}" data-layout-id="ability-${escapeSkillBonusText(ability.id)}">
                 <div class="ability-header">
-                    <h4><svg class="flat-icon ability-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg>${localizedText(character, ability.name)}</h4>
+                    <h4><span class="flat-icon ability-title-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span>${localizedText(character, ability.name)}</h4>
                     ${usesSection}
                 </div>
                 <p>${localizedText(character, ability.description)}</p>

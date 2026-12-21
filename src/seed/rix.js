@@ -84,7 +84,7 @@ export const RIX_SEED = {
                 <div class="action-card">
                     <div class="action-header">
                         <h4>Скрытая атака <span class="level-badge" id="sneak-level">3 ур</span></h4>
-                        <button class="roll-btn-inline" onclick="rollSneakAttack()" aria-label="Бросок скрытой атаки"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg></button>
+                        <button class="roll-btn-inline" onclick="rollSneakAttack()" aria-label="Бросок скрытой атаки"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span></button>
                     </div>
                     <p class="action-desc" id="sneak-calc"></p>
                     <p class="action-desc">Раз в ход при преимуществе на атаку ИЛИ если рядом с целью (в 5 фт) союзник, который не недееспособен (без помехи на атаку).</p>
@@ -165,7 +165,7 @@ export const RIX_SEED = {
                         <h4>Усыпление</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="spell-level-badge badge-spell-1">1 ур</span>
-                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Усыпление', 5, 8)"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg> 5к8</button>
+                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Усыпление', 5, 8)"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span> 5к8</button>
                         </div>
                     </div>
                     <div class="action-details">
@@ -192,7 +192,7 @@ export const RIX_SEED = {
                         <h4>Сверкающие брызги</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="spell-level-badge badge-spell-1">1 ур</span>
-                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Сверкающие брызги', 6, 10)"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 11 2 2 11-8 5-10-6 1-9 4-3Z"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="13" cy="15" r="1"/></svg> 6к10</button>
+                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Сверкающие брызги', 6, 10)"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span> 6к10</button>
                         </div>
                     </div>
                     <div class="action-details">
