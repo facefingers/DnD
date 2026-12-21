@@ -1380,6 +1380,14 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-theme-dark { --icon-src: url('../assets/icons/theme-dark.png'); }
 .ui-icon-theme-light { --icon-src: url('../assets/icons/theme-light.png'); }
 .ui-icon-dice-online { --icon-src: url('../assets/icons/dice-online.png'); }
+.ui-icon-tab-stats { --icon-src: url('../assets/icons/tab-stats.png'); }
+.ui-icon-tab-combat { --icon-src: url('../assets/icons/tab-combat.png'); }
+.ui-icon-tab-guide { --icon-src: url('../assets/icons/tab-guide.png'); }
+.ui-icon-tab-spells { --icon-src: url('../assets/icons/tab-spells.png'); }
+.ui-icon-tab-inventory { --icon-src: url('../assets/icons/tab-inventory.png'); }
+.ui-icon-tab-notes { --icon-src: url('../assets/icons/tab-notes.png'); }
+.ui-icon-tab-journal { --icon-src: url('../assets/icons/tab-journal.png'); }
+.tabs .tab .ui-icon { width: 18px; height: 18px; flex-basis: 18px; }
 .mobile-settings-btn .ui-icon { width: 22px; height: 22px; flex-basis: 22px; }
 /* The dice button also shows its state with a dot, not only with colour. */
 #online-btn { position: relative; }
