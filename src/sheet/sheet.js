@@ -411,6 +411,12 @@ function syncMobileHUD() {
         exhaustionChip.hidden = false;
         exhaustionChip.classList.toggle('active', exhaustionLevel > 0);
     }
+    ['player', 'dm'].forEach(who => {
+        const active = Boolean(document.getElementById(`inspiration-${who}`)?.classList.contains('active'));
+        const chip = document.getElementById(`mobile-inspiration-${who}`);
+        chip?.classList.toggle('active', active);
+        chip?.setAttribute('aria-pressed', String(active));
+    });
     setText('mobile-ac', document.getElementById('ac-display')?.textContent || character.ac);
     setText('mobile-initiative', document.getElementById('init-display')?.textContent || '+0');
     setText('mobile-speed', document.getElementById('speed-display')?.textContent || '30');

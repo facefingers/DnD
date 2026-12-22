@@ -1,31 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { armorKind, categoryIcon, damageType, iconHtml, weaponKind } from './icons.js';
-
-describe('weaponKind', () => {
-    it('matches Russian and English names, the specific one first', () => {
-        expect(weaponKind('Кинжал')).toBe('weapon-dagger');
-        expect(weaponKind('Dagger')).toBe('weapon-dagger');
-        expect(weaponKind('Короткий меч')).toBe('weapon-sword');
-        expect(weaponKind('Greatsword')).toBe('weapon-greatsword');
-        expect(weaponKind('Heavy Crossbow')).toBe('weapon-crossbow');
-        expect(weaponKind('Longbow')).toBe('weapon-bow');
-        expect(weaponKind('Кошачьи когти')).toBe('weapon-unarmed');
-    });
-    it('is null for an unknown name', () => {
-        expect(weaponKind('Веревка с металлическим наболдашником')).toBeNull();
-        expect(weaponKind('')).toBeNull();
-    });
-});
-
-describe('armorKind', () => {
-    it('sorts armor into light, medium, heavy and shield', () => {
-        expect(armorKind('Кожаная броня')).toBe('armor-light');
-        expect(armorKind('Studded Leather')).toBe('armor-light');
-        expect(armorKind('Chain Shirt')).toBe('armor-medium');
-        expect(armorKind('Plate')).toBe('armor-heavy');
-        expect(armorKind('Щит')).toBe('shield');
-    });
-});
+import { categoryIcon, damageType, iconHtml, spellDamageType } from './icons.js';
 
 describe('damageType', () => {
     it('reads the damage word from stored text', () => {
@@ -44,5 +18,16 @@ describe('iconHtml and categoryIcon', () => {
     it('has an icon for the main inventory categories', () => {
         expect(categoryIcon('tool')).toBe('cat-tool');
         expect(categoryIcon('consumable')).toBeNull();
+    });
+});
+
+describe('spellDamageType', () => {
+    it('reads the type from the words around "damage"', () => {
+        expect(spellDamageType('A creature takes 3d6 fire damage.')).toBe('damage-fire');
+        expect(spellDamageType('Цель получает урон холодом 2к8.')).toBe('damage-cold');
+    });
+    it('ignores a type word away from any damage', () => {
+        expect(spellDamageType('You light a small fire. It sheds light.')).toBeNull();
+        expect(spellDamageType('')).toBeNull();
     });
 });

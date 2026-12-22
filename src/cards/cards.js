@@ -6,7 +6,7 @@
 // `textLocale` is the language the data is actually in (it differs from the player's Locale while a
 // translation is missing); a card says so instead of passing English off as Russian.
 import { t } from '../i18n/i18n.js';
-import { iconHtml, schoolIcon } from '../icons/icons.js';
+import { iconHtml, spellDamageType } from '../icons/icons.js';
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const inline = text => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -54,7 +54,7 @@ function spellCardHtml(spell, { locale = 'ru', textLocale = locale } = {}) {
     const level = spell.level === 0 ? t('cards.spell.cantrip', undefined, locale) : t('cards.spell.level', { level: spell.level }, locale);
     const school = spell.school ? t(`cards.school.${spell.school}`, undefined, locale) : '';
     const tags = [spell.ritual && t('cards.spell.ritual', undefined, locale), spell.concentration && t('cards.spell.concentration', undefined, locale)].filter(Boolean);
-    const subtitle = iconHtml(schoolIcon(spell.school)) + escapeHtml([level, school, ...tags].filter(Boolean).join(' · '));
+    const subtitle = iconHtml(spellDamageType((spell.description || []).toString())) + escapeHtml([level, school, ...tags].filter(Boolean).join(' · '));
     const components = [...(spell.components || [])].join(', ') + (spell.material ? ` (${spell.material})` : '');
     const higher = paragraphsOf(spell.higherLevel);
     const inner = `<dl class="detail-facts">

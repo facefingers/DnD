@@ -34,12 +34,17 @@
                 <button class="mobile-status-chip mobile-status-hp" type="button" onclick="openHPModal()" title="Хиты" data-i18n-title="sheet.hp.title">
                     <span class="flat-icon ui-glyph ui-icon-heart" aria-hidden="true"></span><span id="mobile-status-hp-value">13/13</span>
                 </button>
-                <span class="mobile-status-divider" aria-hidden="true">//</span>
                 <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
                     <span class="flat-icon ui-glyph ui-icon-status-conditions" aria-hidden="true"></span><span id="mobile-status-condition-count">0</span>
                 </button>
                 <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
                     <span class="flat-icon ui-glyph ui-icon-status-exhaustion" aria-hidden="true"></span><span id="mobile-status-exhaustion-level">0</span>
+                </button>
+                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-inspiration-player" type="button" onclick="toggleInspirationPlayer(event)" title="Вдохновение игрока" data-i18n-title="sheet.inspiration.player" aria-label="Вдохновение игрока" data-i18n-aria-label="sheet.inspiration.player" aria-pressed="false">
+                    <span class="flat-icon ui-glyph ui-icon-inspiration-player" aria-hidden="true"></span>
+                </button>
+                <button class="mobile-status-chip mobile-status-inspiration" id="mobile-inspiration-dm" type="button" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm" aria-label="Вдохновение мастера" data-i18n-aria-label="sheet.inspiration.dm" aria-pressed="false">
+                    <span class="flat-icon ui-glyph ui-icon-inspiration-dm" aria-hidden="true"></span>
                 </button>
             </div>
             <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
@@ -131,7 +136,7 @@
         <!-- Основные показатели -->
         <div class="main-stats">
             <div class="main-stat clickable" onclick="openHPModal()">
-                <div class="main-stat-label" data-i18n="sheet.hp.title">Хиты</div>
+                <div class="main-stat-label"><span class="ui-glyph ui-inline ui-icon-heart" aria-hidden="true"></span><span data-i18n="sheet.hp.title">Хиты</span></div>
                 <div class="main-stat-value">
                     <span id="hp-current-display">13</span>
                     <span class="hp-max">/<span id="hp-max-display">13</span></span>
@@ -176,12 +181,12 @@
                     <thead>
                         <tr>
                             <th></th>
-                            <th><span class="ui-glyph ui-icon-ability-str ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.str">СЛ</span></th>
-                            <th><span class="ui-glyph ui-icon-ability-dex ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.dex">ЛВ</span></th>
-                            <th><span class="ui-glyph ui-icon-ability-con ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.con">ТЛ</span></th>
-                            <th><span class="ui-glyph ui-icon-ability-int ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.int">ИН</span></th>
-                            <th><span class="ui-glyph ui-icon-ability-wis ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.wis">МД</span></th>
-                            <th><span class="ui-glyph ui-icon-ability-cha ability-th-icon" aria-hidden="true"></span><span data-i18n="sheet.ability.short.cha">ХР</span></th>
+                            <th data-i18n="sheet.ability.short.str">СЛ</th>
+                            <th data-i18n="sheet.ability.short.dex">ЛВ</th>
+                            <th data-i18n="sheet.ability.short.con">ТЛ</th>
+                            <th data-i18n="sheet.ability.short.int">ИН</th>
+                            <th data-i18n="sheet.ability.short.wis">МД</th>
+                            <th data-i18n="sheet.ability.short.cha">ХР</th>
                         </tr>
                     </thead>
                     <tbody id="abilities-body">

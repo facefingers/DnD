@@ -2,7 +2,7 @@ import { getDefaultInventory } from '../seed/seeds.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedDetail, localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
-import { armorKind, categoryIcon, iconHtml, weaponKind } from '../icons/icons.js';
+import { categoryIcon, iconHtml } from '../icons/icons.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
@@ -234,7 +234,7 @@ function renderInventory() {
             let content = `<div class="item-main-row">
                 <span class="inventory-item-drag-handle" aria-hidden="true" title="${t('inventory.item.handleTitle')}">⠿</span>
                 <div class="item-name-wrapper">
-                    <span class="item-name">${iconHtml(type === 'weapon' ? weaponKind(item.name) : type === 'armor' ? armorKind(item.name) : null)}${localizedItemName(character, item)}`;
+                    <span class="item-name">${localizedItemName(character, item)}`;
             if (item.equipped) content += ` <span class="equipped-badge">●</span>`;
             if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span></span>`;
             content += `</span>`;

@@ -2,7 +2,7 @@ import { activeCharacterId, character } from '../characters/characters.js';
 import { getDefaultInventory } from '../seed/seeds.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod, getWeaponTypeAndProperties } from '../sheet/sheet.js';
-import { damageType, iconHtml, weaponKind } from '../icons/icons.js';
+import { damageType, iconHtml, spellDamageType } from '../icons/icons.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollMultipleDice, rollTheD20, showRollResult } from '../rolls/rolls.js';
@@ -92,7 +92,7 @@ function renderWeaponAttacks() {
     let html = `
         <div class="action-card weapon" data-layout-id="unarmed">
             <div class="action-header">
-                <h4>${iconHtml('weapon-unarmed')}${t('combat.weapon.unarmed')}</h4>
+                <h4>${t('combat.weapon.unarmed')}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollUnarmedAttack()">${t('combat.hitShort')}</button>
                     <button class="roll-btn-inline" onclick="rollUnarmedDamage()">${t('combat.dmgShort')}</button>
@@ -131,7 +131,7 @@ function renderWeaponAttacks() {
         html += `
         <div class="action-card weapon" data-layout-id="weapon-${i}">
             <div class="action-header">
-                <h4>${iconHtml(weaponKind(w.name))}${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
+                <h4>${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">${t('combat.hitShort')}</button>
                     ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">${t('combat.dmgShort')}</button>` : ''}
@@ -254,7 +254,7 @@ function renderCustomSpells() {
             html += `
             <div class="action-card ${spellLevelClass(level)} expandable">
                 <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                    <h4>${escHtml(s.name)}</h4>
+                    <h4>${iconHtml(s.roll ? spellDamageType(s.description) : null)}${escHtml(s.name)}</h4>
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
                         <span class="spell-level-badge ${spellBadgeClass(level)}">${level === 0 ? t('spells.custom.cantripBadge') : t('spells.custom.levelBadge', { level })}</span>
                         ${s.roll ? `<button class="roll-btn-inline" onclick="event.stopPropagation(); rollCustomSpell(${s.id})">${escHtml(s.roll)}</button>` : ''}

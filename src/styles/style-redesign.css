@@ -1497,7 +1497,6 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-weapon-trident { --icon-src: url('../assets/icons/weapon-trident.png'); }
 .ui-icon-weapon-unarmed { --icon-src: url('../assets/icons/weapon-unarmed.png'); }
 .ui-icon-weapon-whip { --icon-src: url('../assets/icons/weapon-whip.png'); }
-.ability-th-icon { display: block; width: 16px; height: 16px; margin: 0 auto 2px; }
 .ui-inline { display: inline-block; width: 1.15em; height: 1.15em; margin-right: .3em; vertical-align: -0.2em; flex: 0 0 auto; }
 .mobile-settings-btn .ui-icon { width: 22px; height: 22px; flex-basis: 22px; }
 /* The dice button also shows its state with a dot, not only with colour. */
@@ -1518,3 +1517,31 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .terminal-color-input { width: 64px; height: 36px; padding: 2px; background: transparent; border: 1px solid var(--color-border); border-radius: 6px; cursor: pointer; }
 .terminal-color-hint:empty { display: none; }
 .terminal-color-hint { margin: 0; font-size: 12px; color: var(--color-red, #ff6b5a); }
+
+/* Phone: both inspirations are squares beside conditions and exhaustion, so the roll panel drops them. */
+@media (max-width: 680px) {
+    body .header-inspiration { display: none !important; }
+    html:root body .header .mobile-status-icons { gap: 4px !important; }
+    html:root body .header .mobile-status-chip { min-width: 40px; min-height: 40px; padding: 0 5px !important; gap: 3px !important; }
+    body .header .mobile-status-inspiration { width: 40px; }
+    html:root body .header .mobile-status-chip .flat-icon { width: 22px; height: 22px; flex-basis: 22px; }
+    html:root body .header button.mobile-status-chip.mobile-status-inspiration.active { background: var(--color-primary) !important; color: var(--color-card) !important; }
+}
+/* Spell slots are round circles: empty while free, filled once spent. */
+body input[type="checkbox"].spell-slot-check {
+    appearance: none;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px;
+    padding: 0 !important;
+    margin: 0;
+    flex: 0 0 22px;
+    border: 2px solid currentColor !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    cursor: pointer;
+}
+body input[type="checkbox"].spell-slot-check:checked { background: var(--color-primary) !important; border-color: var(--color-primary) !important; }
+body input[type="checkbox"].spell-slot-check::before, body input[type="checkbox"].spell-slot-check::after { content: none !important; }
