@@ -19,10 +19,17 @@ function getSneakAttackDice(level) {
 
 
 // Количество слотов заклинаний для мистического плута
+// Arcane Trickster table (PHB): slots of spell levels 1 to 4, as [levels where the count changes, count].
+const TRICKSTER_SLOTS = [
+    [[3, 2], [4, 3], [7, 4]],
+    [[7, 2], [10, 3]],
+    [[13, 2], [16, 3]],
+    [[19, 1]]
+];
+
+// The number of slots of each spell level: index 0 is 1st level. Levels without slots yet are 0.
 function getSpellSlots(level) {
-    if (level >= 19) return 4;
-    if (level >= 3) return 3;
-    return 2;
+    return TRICKSTER_SLOTS.map(steps => steps.reduce((count, [from, slots]) => (level >= from ? slots : count), 0));
 }
 
 export { calculateModifier, getProficiencyBonus, getSneakAttackDice, getSpellSlots };

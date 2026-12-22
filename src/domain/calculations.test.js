@@ -27,10 +27,11 @@ describe('getSneakAttackDice', () => {
     });
 });
 
-describe('getSpellSlots', () => {
+describe('getSpellSlots (Arcane Trickster table)', () => {
     it.each([
-        [1, 2], [2, 2], [3, 3], [10, 3], [18, 3], [19, 4], [20, 4]
-    ])('level %i -> %i slots', (level, expected) => {
-        expect(getSpellSlots(level)).toBe(expected);
+        [1, [0, 0, 0, 0]], [2, [0, 0, 0, 0]], [3, [2, 0, 0, 0]], [4, [3, 0, 0, 0]], [6, [3, 0, 0, 0]],
+        [7, [4, 2, 0, 0]], [10, [4, 3, 0, 0]], [13, [4, 3, 2, 0]], [16, [4, 3, 3, 0]], [19, [4, 3, 3, 1]], [20, [4, 3, 3, 1]]
+    ])('level %i -> %j', (level, expected) => {
+        expect(getSpellSlots(level)).toEqual(expected);
     });
 });

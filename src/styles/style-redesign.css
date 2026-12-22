@@ -1529,7 +1529,9 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 }
 /* Spell slots are round circles: empty while free; a used one gets a second circle inside.
    Covers Rix's slots and the slots of custom spells. */
-.slot-tracker { display: flex; flex-wrap: wrap; gap: 14px; }
+.slot-tracker { display: flex; flex-direction: column; gap: 8px; }
+.slot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.slot-row-label { flex-basis: 100%; }
 .slot-tracker .slot-checkbox { display: inline-flex; align-items: center; gap: 6px; }
 html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check) {
     appearance: none;
