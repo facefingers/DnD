@@ -18,11 +18,6 @@ function shortRest() {
         return;
     }
 
-    document.querySelectorAll('.spell-slot-check').forEach((slot, index) => {
-        slot.checked = false;
-        storage.setItem(`${activeCharacterId}-spell-slot-${index}`, 'unchecked');
-    });
-
     // Восстанавливаем способности
     if (typeof restoreAbilities === 'function') {
         restoreAbilities('short');
@@ -30,7 +25,7 @@ function shortRest() {
     if (typeof restoreCustomSlots === 'function') restoreCustomSlots('short');
 
     if (typeof showRollResult === 'function') {
-        showRollResult(t('sheet.rest.short'), '✓', t('sheet.rest.shortDone'));
+        showRollResult(t('sheet.rest.short'), '✓', t(character.class === 'warlock' ? 'sheet.rest.shortDone' : 'sheet.rest.shortDoneAbilities'));
     }
 }
 

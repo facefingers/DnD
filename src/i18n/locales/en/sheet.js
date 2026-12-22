@@ -188,6 +188,7 @@ export default {
     'sheet.rolls.sneakDetail': '{dice}d6({rolls}) extra damage',
     'sheet.rest.noCharacter': 'Error: character not found. Create or select a character.',
     'sheet.rest.shortDone': 'Spell slots and abilities restored',
+    'sheet.rest.shortDoneAbilities': 'Abilities restored',
     'sheet.rest.longTitle': 'Long Rest',
     'sheet.rest.longDone': 'Hit Points, spell slots and abilities fully restored',
     'sheet.rest.exhaustionLevel': 'Exhaustion level: {from} → {to}',

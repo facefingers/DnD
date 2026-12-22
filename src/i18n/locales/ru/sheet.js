@@ -188,6 +188,7 @@ export default {
     'sheet.rolls.sneakDetail': '{dice}к6({rolls}) доп. урон',
     'sheet.rest.noCharacter': 'Ошибка: персонаж не найден. Создайте или выберите персонажа.',
     'sheet.rest.shortDone': 'Слоты заклинаний и способности восстановлены',
+    'sheet.rest.shortDoneAbilities': 'Способности восстановлены',
     'sheet.rest.longTitle': 'Длинный отдых',
     'sheet.rest.longDone': 'Хиты, слоты и способности полностью восстановлены',
     'sheet.rest.exhaustionLevel': 'Уровень истощения: {from} → {to}',
