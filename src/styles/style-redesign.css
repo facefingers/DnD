@@ -1527,8 +1527,11 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
     html:root body .header .mobile-status-chip .flat-icon { width: 22px; height: 22px; flex-basis: 22px; }
     html:root body .header button.mobile-status-chip.mobile-status-inspiration.active { background: var(--color-primary) !important; color: var(--color-card) !important; }
 }
-/* Spell slots are round circles: empty while free, filled once spent. */
-body input[type="checkbox"].spell-slot-check {
+/* Spell slots are round circles: empty while free; a used one gets a second circle inside.
+   Covers Rix's slots and the slots of custom spells. */
+.slot-tracker { display: flex; flex-wrap: wrap; gap: 14px; }
+.slot-tracker .slot-checkbox { display: inline-flex; align-items: center; gap: 6px; }
+html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check) {
     appearance: none;
     width: 22px !important;
     height: 22px !important;
@@ -1543,5 +1546,5 @@ body input[type="checkbox"].spell-slot-check {
     background: transparent !important;
     cursor: pointer;
 }
-body input[type="checkbox"].spell-slot-check:checked { background: var(--color-primary) !important; border-color: var(--color-primary) !important; }
-body input[type="checkbox"].spell-slot-check::before, body input[type="checkbox"].spell-slot-check::after { content: none !important; }
+html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked { border-color: var(--color-primary) !important; background: radial-gradient(circle closest-side, var(--color-primary) 0 50%, transparent 56%) !important; }
+html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::before, html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::after { content: none !important; }

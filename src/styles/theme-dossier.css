@@ -524,8 +524,6 @@ html[data-theme="dossier"]:root body #spells {
     & .action-card.expandable { border-left: 0 !important; background: transparent !important; }
     & .spell-slots { border: 2px solid var(--rule) !important; border-radius: 0 !important; background: transparent !important; padding: 8px 10px !important; }
     & .slot { color: var(--ink) !important; }
-    & .spell-slot-check { appearance: none; width: 22px; height: 22px; border: 2px solid var(--rule) !important; border-radius: 50% !important; background: transparent !important; }
-    & .spell-slot-check:checked { background: var(--ink) !important; }
     & .spell-level-badge { border-color: var(--red) !important; color: var(--red) !important; background: transparent !important; }
     & .action-details { color: var(--ink2); }
     & .spell-stats { flex-wrap: nowrap; }

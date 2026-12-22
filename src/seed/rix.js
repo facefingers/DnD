@@ -156,8 +156,7 @@ export const RIX_SEED = {
 
                 <div class="spell-slots">
                     <strong><span>Ячейки</span> (<span>всего</span> <span id="spell-slots-total">2</span>):</strong>
-                    <label class="slot"><input type="checkbox" class="spell-slot-check"> <span>1</span></label>
-                    <label class="slot"><input type="checkbox" class="spell-slot-check"> <span>2</span></label>
+                    <div class="slot-tracker"></div>
                 </div>
 
                 <div class="action-card spell-level-1 expandable">
