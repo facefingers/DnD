@@ -349,6 +349,9 @@ html[data-theme="terminal"] .skill-ability { font-size: 14px; }
 html[data-theme="terminal"] .skill-value { font-weight: 600; min-width: 3ch; text-align: right; font-size: 17px; color: var(--a); }
 html[data-theme="terminal"] .skill-row.proficient .skill-value, html[data-theme="terminal"] .skill-row.expert .skill-value { text-decoration: none; }
 html[data-theme="terminal"] .skill-row.expert .skill-name { font-weight: 600; }
+/* Proficient and expert rows: a faint tint of the ink over the screen (expert a step stronger), not the Dossier red. */
+html[data-theme="terminal"] body .skill-row.proficient:not(:hover) { background: var(--hover) !important; }
+html[data-theme="terminal"] body .skill-row.expert:not(:hover) { background: var(--hover2) !important; }
 html[data-theme="terminal"] .skill-badge, html[data-theme="terminal"] .component-badge { border: 1px solid var(--a2) !important; background: transparent !important; color: var(--a2) !important; font-size: 13px; padding: 0 6px; }
 html[data-theme="terminal"] .skill-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 
