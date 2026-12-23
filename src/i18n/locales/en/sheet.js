@@ -32,6 +32,8 @@ export default {
     'sheet.skills.addSourceAria': 'Add a bonus source',
     'sheet.skills.guideSummary': 'How bonuses and sources are calculated',
     'sheet.skills.guideText': 'Proficiency adds your Proficiency Bonus ×1, Expertise ×2. Items and abilities can set their own multiplier. Only the highest multiplier applies to a single roll.',
+    'sheet.rolls.skillCheck': '{name} check',
+    'sheet.skills.rollHint': 'Roll {name}',
     'sheet.rest.short': 'Short Rest',
     'sheet.rest.long': 'Long Rest',
     'sheet.tabs.stats': 'Stats',

@@ -1640,3 +1640,7 @@ html[data-theme]:root body #character-creator-modal .class-skill-option input[ty
 html[data-theme="terminal"]:root body #character-creator-modal .class-skill-option input[type="checkbox"]:checked { border-color: var(--bg) !important; background: var(--bg) !important; }
 html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"]::before,
 html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"]::after { content: none !important; }
+
+/* Online mode: a skill row is a button that rolls it. */
+[data-roll-skill][role="button"] { cursor: pointer; }
+[data-roll-skill][role="button"]:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }

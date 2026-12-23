@@ -5,7 +5,9 @@ import { SPELLS_CATALOG, classData, classRules } from '../data/catalog/active-ca
 import { rules2024Species } from '../character-creator/character-creator.js';
 import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
-import { showRollResult, updateSneakAttack } from '../rolls/rolls.js';
+import { rollTheD20, showRollResult, updateSneakAttack } from '../rolls/rolls.js';
+import { skillBonusParts } from '../domain/skill-check.js';
+import { isCrit, isFumble } from '../rolls/d20.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
@@ -87,9 +89,74 @@ function getSkillBonusState(skill) {
 }
 
 
-function getSkillTotalBonus(skill) {
+function getSkillParts(skill) {
     const state = getSkillBonusState(skill);
-    return getMod(skill.ability) + Math.floor(getProficiencyBonus(character.level) * state.multiplier);
+    return skillBonusParts({
+        mod: getMod(skill.ability),
+        proficiencyBonus: getProficiencyBonus(character.level),
+        hasProficiency: state.hasProficiency,
+        hasExpertise: state.hasExpertise,
+        sources: state.activeSources
+    });
+}
+
+
+function getSkillTotalBonus(skill) {
+    return getSkillParts(skill).total;
+}
+
+
+// === Online mode: a click on a skill rolls it ===
+const rollsOn = () => document.body.classList.contains('online-mode');
+const plusPart = (value, label) => `${value < 0 ? '−' : '+'} ${Math.abs(value)} (${label})`;
+
+function rollSkill(name) {
+    const skill = skills.find(item => item.name === name);
+    if (!skill || !character) return;
+    const parts = getSkillParts(skill);
+    const { roll, text } = rollTheD20();
+    const detail = [text, plusPart(parts.mod, abilityShort[skill.ability])];
+    if (parts.multiplier) {
+        const label = parts.source === 'expertise' ? t('sheet.skills.stateExpertise')
+            : parts.source === 'proficiency' ? t('sheet.skills.stateProficiency')
+                : parts.source.name || t('sheet.skills.sourceOther');
+        detail.push(plusPart(parts.proficiency, `${label} ×${formatSkillMultiplier(parts.multiplier)}`));
+    }
+    const mark = isCrit(roll) ? t('sheet.rolls.crit') : isFumble(roll) ? t('sheet.rolls.fail') : '';
+    showRollResult(t('sheet.rolls.skillCheck', { name: skillLabel(name) }), roll + parts.total, detail.join(' ') + mark);
+}
+
+
+// Rows are buttons only while roll buttons are on; call after a render and after the mode changes.
+function syncRollableSkills() {
+    const on = rollsOn();
+    document.querySelectorAll('[data-roll-skill]').forEach(row => {
+        if (on) {
+            row.setAttribute('role', 'button');
+            row.tabIndex = 0;
+            row.title = t('sheet.skills.rollHint', { name: skillLabel(row.dataset.rollSkill) });
+        } else {
+            row.removeAttribute('role');
+            row.removeAttribute('tabindex');
+            row.removeAttribute('title');
+        }
+    });
+}
+
+
+function onSkillActivate(event) {
+    const row = event.target.closest?.('[data-roll-skill]');
+    if (!row || !rollsOn()) return;
+    if (event.type === 'keydown') {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+    }
+    rollSkill(row.dataset.rollSkill);
+}
+
+if (typeof document !== 'undefined') {
+    document.addEventListener('click', onSkillActivate);
+    document.addEventListener('keydown', onSkillActivate);
 }
 
 
@@ -475,8 +542,10 @@ function syncMobileHUD() {
         const value = getSkillTotalBonus(skill);
         bonus.textContent = `${value >= 0 ? '+' : ''}${value}`;
         row.append(label, stateLabel, bonus);
+        row.dataset.rollSkill = skill.name;
         skillList.appendChild(row);
     });
+    syncRollableSkills();
 }
 
 
@@ -559,7 +628,6 @@ const abilityShort = {
 
 // Обновить список навыков
 function updateSkillsList() {
-    const prof = getProficiencyBonus(character.level);
     const skillsList = document.getElementById('skills-list');
     const onlyProf = storage.getItem('skillsOnlyProficient') === 'true';
     const filterBox = document.getElementById('skills-only-prof');
@@ -571,8 +639,7 @@ function updateSkillsList() {
         const state = getSkillBonusState(skill);
         if (onlyProf && state.multiplier <= 0) return;
 
-        const mod = getMod(skill.ability);
-        const bonus = mod + Math.floor(prof * state.multiplier);
+        const bonus = getSkillTotalBonus(skill);
         let marker = '○';
         const badges = [];
 
@@ -594,6 +661,7 @@ function updateSkillsList() {
 
         const div = document.createElement('div');
         div.className = 'skill-row';
+        div.dataset.rollSkill = skill.name;
         if (state.multiplier > 1) div.classList.add('expert');
         else if (state.multiplier > 0) div.classList.add('proficient');
 
@@ -608,6 +676,7 @@ function updateSkillsList() {
         `;
         skillsList.appendChild(div);
     });
+    syncRollableSkills();
 }
 
 
@@ -1135,7 +1204,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { syncRollableSkills, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());

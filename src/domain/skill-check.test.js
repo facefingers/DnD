@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { skillBonusParts } from './skill-check.js';
+
+const parts = extra => skillBonusParts({ mod: 3, proficiencyBonus: 2, ...extra });
+
+describe('skillBonusParts', () => {
+    it('is the ability modifier alone without proficiency', () => {
+        expect(parts()).toEqual({ mod: 3, multiplier: 0, source: null, proficiency: 0, total: 3 });
+    });
+    it('adds the Proficiency Bonus once for proficiency and twice for expertise', () => {
+        expect(parts({ hasProficiency: true })).toMatchObject({ source: 'proficiency', proficiency: 2, total: 5 });
+        expect(parts({ hasProficiency: true, hasExpertise: true })).toMatchObject({ source: 'expertise', proficiency: 4, total: 7 });
+    });
+    it('takes a custom source only when it beats the multiplier already there', () => {
+        const tools = { name: 'Gloves', multiplier: 2 };
+        expect(parts({ hasProficiency: true, sources: [tools] })).toMatchObject({ source: tools, total: 7 });
+        expect(parts({ hasExpertise: true, sources: [tools] })).toMatchObject({ source: 'expertise', total: 7 });
+    });
+    it('rounds a half multiplier down and keeps negative modifiers', () => {
+        expect(skillBonusParts({ mod: -1, proficiencyBonus: 3, sources: [{ multiplier: 0.5 }] })).toMatchObject({ proficiency: 1, total: 0 });
+    });
+});
