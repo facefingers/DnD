@@ -1677,3 +1677,20 @@ html[data-theme]:root body #stats > .info-boxes .info-box { justify-content: fle
 html[data-theme]:root body #stats > .info-boxes .info-box-value { margin-top: auto; }
 /* The saving throw legend is a footnote: no larger than the table's row labels. */
 html[data-theme]:root body #stats .table-legend, html[data-theme]:root body #stats .table-legend span:not(.legend-dot) { font-size: 11px !important; }
+
+/* Cheat sheet: the character's own numbers stand out from the rules text. */
+html[data-theme]:root body .combat-guide .guide-stat { color: var(--prof) !important; font-size: 1.25em; font-weight: 700 !important; white-space: nowrap; }
+/* Steps 1, 2 and 3 run down the first column; the reference blocks start in the second. */
+@media (min-width: 681px) {
+    html[data-theme]:root body .combat-guide { display: block !important; columns: 2; column-gap: 30px; }
+    html[data-theme]:root body .combat-guide > .combat-phase { break-inside: avoid; margin: 0 0 22px !important; }
+    html[data-theme]:root body .combat-guide > .combat-phase:not(.special) + .combat-phase.special { break-before: column; }
+}
+/* "Your turn": each kind of action is its own block under a ruled heading, with room between the lines. */
+html[data-theme]:root body .combat-guide .combat-action-type { margin: 22px 0 0 !important; }
+html[data-theme]:root body #guide .combat-guide .action-type-title { margin: 0 0 4px !important; padding-bottom: 5px; border-bottom: 2px solid var(--prof) !important; color: var(--prof) !important; font-size: 16px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .04em; }
+html[data-theme]:root body .combat-guide .combat-action-type .action-list li { padding-top: 10px !important; padding-bottom: 10px !important; line-height: 1.55; }
+html[data-theme]:root body .combat-guide .combat-action-type .action-list li strong { font-size: 1.07em; font-weight: 700 !important; }
+/* Terminal hangs its "-" bullet in the line's own left padding. */
+html[data-theme="terminal"]:root body #guide .combat-guide .action-list li { padding-left: 3ch !important; text-indent: -3ch; }
+html[data-theme="terminal"]:root body #guide .combat-guide .action-list li::before { position: static !important; display: inline !important; margin: 0 !important; }
