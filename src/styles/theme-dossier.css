@@ -106,7 +106,7 @@ html[data-theme="dossier"]:root {
         border: 3px solid var(--red) !important; border-radius: 50% !important;
         background: transparent !important; color: var(--red) !important;
         display: grid; place-items: center; text-align: center !important;
-        transform: rotate(-9deg) !important;
+        transform: rotate(9deg) !important;
         font: 700 16px/1.1 var(--f-disp) !important; text-transform: uppercase !important; letter-spacing: 0.04em !important;
         position: relative;
         cursor: pointer;
