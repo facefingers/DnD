@@ -1910,3 +1910,9 @@ html[data-theme="dossier"]:root body #hp-modal :is(.hp-tap, .hp-quick button).hp
 /* The Terminal theme sets its own type size on everything; the total and the signs stay large there too. */
 html[data-theme="terminal"]:root body #hp-modal #hp-modal-current { font: 700 64px/1 var(--f-mono, monospace) !important; }
 html[data-theme="terminal"]:root body #hp-modal .hp-tap b { font: 700 36px/1 var(--f-mono, monospace) !important; }
+/* The d20 control and the four status buttons are one row: the same height and the same space between. */
+@media (min-width: 681px) {
+    html[data-theme]:root body .roll-panel { gap: 8px !important; align-items: stretch !important; }
+    html[data-theme]:root body .roll-panel .header-inspiration { gap: 8px !important; align-items: stretch !important; margin: 0 !important; }
+    html[data-theme]:root body .roll-panel .header-inspiration > button { height: auto !important; min-height: 0 !important; width: 56px; margin: 0 !important; align-self: stretch; }
+}
