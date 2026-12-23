@@ -1964,3 +1964,9 @@ html:root body:has(.modal.active) .roll-results { top: 8px !important; bottom: a
 
 /* In the feat filters a ticked box is red: the ink fill alone does not read as ticked in the dark theme. */
 html[data-theme]:root body .feat-sources input[type="checkbox"]:checked:not(:where(.custom-slot-check, .spell-slot-check)) { border-color: var(--red, var(--color-primary)) !important; background: var(--red, var(--color-primary)) !important; }
+
+/* Creator class cards: the complexity sits at the bottom, on one line across a row. */
+html[data-theme]:root body .class-card { display: flex; flex-direction: column; }
+html[data-theme]:root body .class-card > .class-complexity { margin-top: auto !important; }
+html[data-theme]:root body .class-card > .class-hit-die { align-self: center; }
+html[data-theme="dossier"]:root body .class-card > .class-hit-die { align-self: flex-start; }
