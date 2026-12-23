@@ -1,10 +1,10 @@
-/* Theme "dossier": a case file on grey paper. Black rules, red stamp, Oswald figures, Plex Mono captions.
+/* Theme "dossier": a case file on warm paper. Black rules, red stamp, Oswald figures, Plex Mono captions.
    Active only under <html data-theme="dossier"> . Everything is nested under that attribute,
    so with the theme off this file changes nothing. The dark/light switch is ignored here: the paper is always light. */
 
 html[data-theme="dossier"]:root {
-    --paper: #d5d7d1;
-    --sheet: #e4e5df;
+    --paper: #ece5d6;
+    --sheet: #f8f3e8;
     --ink: #121311;
     --mute: #50534c;
     --red: #b02510;
