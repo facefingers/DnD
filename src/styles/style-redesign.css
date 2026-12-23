@@ -1921,3 +1921,14 @@ html[data-theme]:root body :is(.header-status-btn.has-status, .mobile-status-con
 html[data-theme]:root body :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active) * {
     color: var(--red, #ff5f56) !important;
 }
+
+/* Equipped: a black square beside the red proficiency one. Terminal, with one colour, draws it hollow. */
+.equip-mark { display: inline-block; width: .55em; height: .55em; margin-left: .45em; vertical-align: .05em; background: currentColor; }
+html[data-theme="dossier"]:root body .equip-mark { background: var(--ink) !important; }
+html[data-theme="terminal"]:root body .equip-mark { background: transparent !important; border: 1px solid var(--a); }
+
+/* On the dark sheet the coins are outlined in white. */
+html:root body.dark-theme .ui-icon-coin-platinum { --icon-src: url('../assets/icons/coin-platinum-dark.svg'); }
+html:root body.dark-theme .ui-icon-coin-gold { --icon-src: url('../assets/icons/coin-gold-dark.svg'); }
+html:root body.dark-theme .ui-icon-coin-silver { --icon-src: url('../assets/icons/coin-silver-dark.svg'); }
+html:root body.dark-theme .ui-icon-coin-copper { --icon-src: url('../assets/icons/coin-copper-dark.svg'); }

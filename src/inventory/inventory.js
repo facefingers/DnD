@@ -235,6 +235,7 @@ function renderInventory() {
                     <span class="item-name">${localizedItemName(character, item)}`;
             // The square is the proficiency mark, the same as on the attack cards (unknown weapons count as proficient).
             if (type === 'weapon' && getWeaponProficiencyStatus(item) !== false) content += `<span class="prof-mark" role="img" aria-label="${t('combat.weapon.proficient')}" title="${t('combat.weapon.proficient')}"></span>`;
+            if (item.equipped) content += `<span class="equip-mark" role="img" aria-label="${t('inventory.form.equipped')}" title="${t('inventory.form.equipped')}"></span>`;
             if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span></span>`;
             content += `</span>`;
 
@@ -411,9 +412,9 @@ function editItem(type, index) {
     editingItem = { type, index };
 
     // Заполняем форму
-    document.getElementById('item-name-input').value = item.name;
+    document.getElementById('item-name-input').value = localizedItemName(character, item);
     document.getElementById('item-type-input').value = type;
-    document.getElementById('item-detail-input').value = item.detail || '';
+    document.getElementById('item-detail-input').value = localizedDetail(character, item.detail || '');
     document.getElementById('item-count-input').value = item.count || 1;
     document.getElementById('item-equipped-input').checked = item.equipped || false;
     document.getElementById('item-learnable-input').checked = item.learnable || false;
@@ -446,9 +447,9 @@ function editItem(type, index) {
 
 
 function addInventoryItem() {
-    const name = document.getElementById('item-name-input').value.trim();
+    let name = document.getElementById('item-name-input').value.trim();
     const type = document.getElementById('item-type-input').value;
-    const detail = document.getElementById('item-detail-input').value.trim();
+    let detail = document.getElementById('item-detail-input').value.trim();
     const count = parseInt(document.getElementById('item-count-input').value) || 1;
     const equipped = document.getElementById('item-equipped-input').checked;
     const learnable = document.getElementById('item-learnable-input').checked;
@@ -463,11 +464,18 @@ function addInventoryItem() {
     const inventory = getCharacterInventory();
     if (!inventory[type]) inventory[type] = [];
 
-    const item = { name, detail, count, equipped };
-    // Editing keeps what the creator stored: the catalog id (so the name can follow the language) and the damage text.
+    // The form shows translated text: a field left as shown keeps what is stored, so it goes on following the language.
     const edited = editingItem ? inventory[editingItem.type]?.[editingItem.index] : null;
-    if (edited?.itemId) item.itemId = edited.itemId;
-    if (edited?.description) item.description = edited.description;
+    const renamed = !edited || name !== localizedItemName(character, edited);
+    if (!renamed) name = edited.name;
+    if (edited && detail === localizedDetail(character, edited.detail || '')) detail = edited.detail || '';
+
+    const item = { name, detail, count, equipped };
+    // Editing keeps what the form does not show. A renamed item is no longer the catalog's.
+    if (edited?.itemId && !renamed) item.itemId = edited.itemId;
+    for (const key of ['description', 'proficient', 'attackAbility', 'damageAbility']) {
+        if (edited?.[key] !== undefined) item[key] = edited[key];
+    }
 
     // Если можно изучать - добавляем параметры
     if (learnable) {
