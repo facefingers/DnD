@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap");
 
 /* Theme "terminal": amber phosphor. One colour at three brightnesses, boxed panels, command-style tabs.
    Active only with <html data-theme="terminal">. Loaded after the base styles. */
@@ -8,7 +8,7 @@ html[data-theme="terminal"] {
     --a: #ffb000;
     --a2: #c58800;
     --a3: #8f6400;
-    --tf: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    --tf: "Ubuntu Mono", ui-monospace, Consolas, monospace;
     --color-primary: #ffb000;
     --color-highlight: #ffb000;
     --color-bg: #0b0905;
@@ -872,3 +872,5 @@ html[data-theme="terminal"]:root body #inventory :is(.inventory-drag-hint, .inve
 /* Combat guide cards and their groups: no boxes either. */
 html[data-theme="terminal"]:root body #combat-guide :is(.action-card, .guide-group, .turn-group, .info-box), html[data-theme="terminal"]:root body .tab-content .action-card, html[data-theme="terminal"]:root body .tab-content .action-card .action-card { border: 0 !important; border-top: 1px dotted var(--a3) !important; }
 html[data-theme="terminal"]:root body .tab-content :is(.combat-phase, .combat-phase.special, .combat-action-type) { border: 0 !important; border-top: 1px dotted var(--a3) !important; }
+/* Ubuntu Mono is drawn small: keep its lowercase as tall as the previous font at every size. */
+html[data-theme="terminal"] body, html[data-theme="terminal"] body * { font-size-adjust: 0.55; }
