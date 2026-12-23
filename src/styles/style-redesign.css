@@ -1919,7 +1919,7 @@ html[data-theme="terminal"]:root body #hp-modal .hp-tap b { font: 700 36px/1 var
 /* Conditions and exhaustion turn red, icon and number, while something is active. */
 html[data-theme]:root body :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active),
 html[data-theme]:root body :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active) * {
-    color: var(--red, #ff5f56) !important;
+    color: var(--red, #ff5a14) !important;
 }
 
 /* Equipped: a black square beside the red proficiency one. Terminal, with one colour, draws it hollow. */

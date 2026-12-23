@@ -930,7 +930,7 @@ html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobi
 html[data-theme="terminal"]:root body .header :is(.header-status-btn, .mobile-status-condition, .mobile-status-exhaustion) { background-color: transparent !important; }
 html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobile-status-inspiration.active) * { filter: none !important; }
 /* Conditions and exhaustion that are on: black on red. */
-html[data-theme="terminal"]:root body .header :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active) { background-color: #ff5f56 !important; }
+html[data-theme="terminal"]:root body .header :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active) { background-color: #ff5a14 !important; }
 html[data-theme="terminal"]:root body .header :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active), html[data-theme="terminal"]:root body .header :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active) *, html[data-theme="terminal"]:root body .header :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active)::before, html[data-theme="terminal"]:root body .header :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active)::after { color: var(--bg) !important; }
 html[data-theme="terminal"]:root body .header :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active) * { filter: none !important; }
 /* The items of both windows are laid out alike: [ ], a title, the effect under it. */
