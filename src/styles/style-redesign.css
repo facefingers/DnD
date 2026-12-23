@@ -1642,5 +1642,9 @@ html[data-theme]:root body #character-creator-modal .class-skill-option input[ty
 html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"]::after { content: none !important; }
 
 /* Online mode: a skill row is a button that rolls it. */
-[data-roll-skill][role="button"] { cursor: pointer; }
-[data-roll-skill][role="button"]:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+[role="button"]:is([data-roll-skill], [data-roll-check], [data-roll-save]) { cursor: pointer; }
+[role="button"]:is([data-roll-skill], [data-roll-check], [data-roll-save]):focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+/* Phone, online mode: a tap on an ability rolls it, so editing gets its own button. */
+.mobile-stats-edit { display: none; }
+body.online-mode .mobile-stats-edit { display: block; align-self: flex-end; min-height: 44px; margin: 4px 12px; padding: 0 14px; border: 1px solid var(--color-border); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+body.online-mode .mobile-saves [data-roll-save] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }

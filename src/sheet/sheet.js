@@ -127,36 +127,71 @@ function rollSkill(name) {
 }
 
 
-// Rows are buttons only while roll buttons are on; call after a render and after the mode changes.
-function syncRollableSkills() {
+// An ability check, or a saving throw (which adds the Proficiency Bonus when the class is proficient in it).
+function rollAbility(ability, isSave) {
+    if (!character) return;
+    const parts = skillBonusParts({
+        mod: getMod(ability),
+        proficiencyBonus: getProficiencyBonus(character.level),
+        hasProficiency: isSave && getSaveProficiencies().includes(ability)
+    });
+    const { roll, text } = rollTheD20();
+    const detail = [text, plusPart(parts.mod, abilityShort[ability])];
+    if (parts.multiplier) detail.push(plusPart(parts.proficiency, t('sheet.skills.stateProficiency')));
+    const mark = isCrit(roll) ? t('sheet.rolls.crit') : isFumble(roll) ? t('sheet.rolls.fail') : '';
+    showRollResult(rollTitle(isSave ? 'save' : 'check', ability), roll + parts.total, detail.join(' ') + mark);
+}
+
+
+function rollTitle(kind, key) {
+    if (kind === 'skill') return t('sheet.rolls.skillCheck', { name: skillLabel(key) });
+    return t(kind === 'save' ? 'sheet.rolls.save' : 'sheet.rolls.skillCheck', { name: t(`creator.abilityName.${key}`) });
+}
+
+
+const ROLLABLE = '[data-roll-skill], [data-roll-check], [data-roll-save]';
+const rollTarget = element => element.dataset.rollSkill ? ['skill', element.dataset.rollSkill]
+    : element.dataset.rollCheck ? ['check', element.dataset.rollCheck] : ['save', element.dataset.rollSave];
+
+
+// Stats are buttons only while roll buttons are on; call after a render and after the mode changes.
+function syncRollables() {
     const on = rollsOn();
-    document.querySelectorAll('[data-roll-skill]').forEach(row => {
+    document.querySelectorAll(ROLLABLE).forEach(element => {
         if (on) {
-            row.setAttribute('role', 'button');
-            row.tabIndex = 0;
-            row.title = t('sheet.skills.rollHint', { name: skillLabel(row.dataset.rollSkill) });
+            element.setAttribute('role', 'button');
+            element.tabIndex = 0;
+            element.title = t('sheet.skills.rollHint', { name: rollTitle(...rollTarget(element)) });
         } else {
-            row.removeAttribute('role');
-            row.removeAttribute('tabindex');
-            row.removeAttribute('title');
+            element.removeAttribute('role');
+            element.removeAttribute('tabindex');
+            element.removeAttribute('title');
         }
     });
 }
 
 
-function onSkillActivate(event) {
-    const row = event.target.closest?.('[data-roll-skill]');
-    if (!row || !rollsOn()) return;
+function onRollActivate(event) {
+    const element = event.target.closest?.(ROLLABLE);
+    if (!element || !rollsOn()) return;
     if (event.type === 'keydown') {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
     }
-    rollSkill(row.dataset.rollSkill);
+    const [kind, key] = rollTarget(element);
+    if (kind === 'skill') rollSkill(key);
+    else rollAbility(key, kind === 'save');
 }
 
 if (typeof document !== 'undefined') {
-    document.addEventListener('click', onSkillActivate);
-    document.addEventListener('keydown', onSkillActivate);
+    document.addEventListener('click', onRollActivate);
+    document.addEventListener('keydown', onRollActivate);
+}
+
+
+// The phone's ability grid opens the edit dialog only while it is not used for rolling.
+function openStatsFromGrid() {
+    if (!rollsOn()) openStatsModal();
 }
 
 
@@ -499,6 +534,7 @@ function syncMobileHUD() {
             const item = document.createElement('span');
             item.className = saves.includes(key) ? 'is-proficient' : '';
             item.textContent = `${shortName} ${save?.textContent || '+0'}${saves.includes(key) ? ' ■' : ''}`;
+            item.dataset.rollSave = key;
             savesContainer.appendChild(item);
         });
     }
@@ -545,7 +581,7 @@ function syncMobileHUD() {
         row.dataset.rollSkill = skill.name;
         skillList.appendChild(row);
     });
-    syncRollableSkills();
+    syncRollables();
 }
 
 
@@ -676,7 +712,7 @@ function updateSkillsList() {
         `;
         skillsList.appendChild(div);
     });
-    syncRollableSkills();
+    syncRollables();
 }
 
 
@@ -1204,7 +1240,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { syncRollableSkills, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());

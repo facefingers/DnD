@@ -101,13 +101,14 @@
                 <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.initiative">Иниц</span><strong class="mobile-mono" id="mobile-initiative">+3</strong></div>
                 <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.speed">Скор</span><strong class="mobile-mono" id="mobile-speed">30</strong></div>
             </div>
-            <div class="mobile-ability-grid" id="mobile-ability-grid" onclick="openStatsModal()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle">
-                <div class="mobile-card" data-mobile-ability="str"><span class="mobile-label" data-i18n="sheet.ability.short.str">СЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
-                <div class="mobile-card" data-mobile-ability="dex"><span class="mobile-label" data-i18n="sheet.ability.short.dex">ЛВ</span><strong class="mobile-mono" data-mobile-mod>+3</strong><small data-mobile-score>16</small></div>
-                <div class="mobile-card" data-mobile-ability="con"><span class="mobile-label" data-i18n="sheet.ability.short.con">ТЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
-                <div class="mobile-card" data-mobile-ability="int"><span class="mobile-label" data-i18n="sheet.ability.short.int">ИН</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>12</small></div>
-                <div class="mobile-card" data-mobile-ability="wis"><span class="mobile-label" data-i18n="sheet.ability.short.wis">МД</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>13</small></div>
-                <div class="mobile-card" data-mobile-ability="cha"><span class="mobile-label" data-i18n="sheet.ability.short.cha">ХР</span><strong class="mobile-mono" data-mobile-mod>+2</strong><small data-mobile-score>15</small></div>
+            <button type="button" class="mobile-stats-edit" onclick="openStatsModal()" data-i18n="sheet.stats.editTitle">Изменить характеристики</button>
+            <div class="mobile-ability-grid" id="mobile-ability-grid" onclick="openStatsFromGrid()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle">
+                <div class="mobile-card" data-mobile-ability="str" data-roll-check="str"><span class="mobile-label" data-i18n="sheet.ability.short.str">СЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
+                <div class="mobile-card" data-mobile-ability="dex" data-roll-check="dex"><span class="mobile-label" data-i18n="sheet.ability.short.dex">ЛВ</span><strong class="mobile-mono" data-mobile-mod>+3</strong><small data-mobile-score>16</small></div>
+                <div class="mobile-card" data-mobile-ability="con" data-roll-check="con"><span class="mobile-label" data-i18n="sheet.ability.short.con">ТЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
+                <div class="mobile-card" data-mobile-ability="int" data-roll-check="int"><span class="mobile-label" data-i18n="sheet.ability.short.int">ИН</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>12</small></div>
+                <div class="mobile-card" data-mobile-ability="wis" data-roll-check="wis"><span class="mobile-label" data-i18n="sheet.ability.short.wis">МД</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>13</small></div>
+                <div class="mobile-card" data-mobile-ability="cha" data-roll-check="cha"><span class="mobile-label" data-i18n="sheet.ability.short.cha">ХР</span><strong class="mobile-mono" data-mobile-mod>+2</strong><small data-mobile-score>15</small></div>
             </div>
             <div class="mobile-card mobile-saves-card">
                 <span class="mobile-label" data-i18n="sheet.stats.saves">Спасброски</span>
@@ -201,21 +202,21 @@
                         </tr>
                         <tr class="modifier-row">
                             <td class="row-label" data-i18n="sheet.stats.rowModifier">Модиф.</td>
-                            <td id="str-mod">0</td>
-                            <td class="highlight" id="dex-mod">+3</td>
-                            <td id="con-mod">0</td>
-                            <td id="int-mod">+1</td>
-                            <td id="wis-mod">+1</td>
-                            <td id="cha-mod">+2</td>
+                            <td id="str-mod" data-roll-check="str">0</td>
+                            <td class="highlight" id="dex-mod" data-roll-check="dex">+3</td>
+                            <td id="con-mod" data-roll-check="con">0</td>
+                            <td id="int-mod" data-roll-check="int">+1</td>
+                            <td id="wis-mod" data-roll-check="wis">+1</td>
+                            <td id="cha-mod" data-roll-check="cha">+2</td>
                         </tr>
                         <tr>
                             <td class="row-label" data-i18n="sheet.stats.rowSave">Спасбросок</td>
-                            <td id="str-save">0</td>
-                            <td class="highlight" id="dex-save">+5</td>
-                            <td id="con-save">0</td>
-                            <td class="highlight" id="int-save">+3</td>
-                            <td id="wis-save">+1</td>
-                            <td id="cha-save">+2</td>
+                            <td id="str-save" data-roll-save="str">0</td>
+                            <td class="highlight" id="dex-save" data-roll-save="dex">+5</td>
+                            <td id="con-save" data-roll-save="con">0</td>
+                            <td class="highlight" id="int-save" data-roll-save="int">+3</td>
+                            <td id="wis-save" data-roll-save="wis">+1</td>
+                            <td id="cha-save" data-roll-save="cha">+2</td>
                         </tr>
                     </tbody>
                 </table>

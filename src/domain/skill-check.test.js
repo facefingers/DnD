@@ -4,6 +4,10 @@ import { skillBonusParts } from './skill-check.js';
 const parts = extra => skillBonusParts({ mod: 3, proficiencyBonus: 2, ...extra });
 
 describe('skillBonusParts', () => {
+    it('covers ability checks and saving throws: the modifier, plus the Proficiency Bonus for a proficient save', () => {
+        expect(parts({ hasProficiency: false }).total).toBe(3);
+        expect(parts({ hasProficiency: true }).total).toBe(5);
+    });
     it('is the ability modifier alone without proficiency', () => {
         expect(parts()).toEqual({ mod: 3, multiplier: 0, source: null, proficiency: 0, total: 3 });
     });

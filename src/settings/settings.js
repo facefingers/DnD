@@ -1,4 +1,4 @@
-import { syncRollableSkills } from '../sheet/sheet.js';
+import { syncRollables } from '../sheet/sheet.js';
 import { applyTabPreferences } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
 import { applyLocale, normalizeLocale, setLocale, t } from '../i18n/i18n.js';
@@ -56,7 +56,7 @@ function applyAppSettings() {
         }
     }
 
-    syncRollableSkills();
+    syncRollables();
 
     // Применяем тему
     document.body.classList.toggle('dark-theme', isDark());

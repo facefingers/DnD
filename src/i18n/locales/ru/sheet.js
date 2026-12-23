@@ -32,6 +32,7 @@ export default {
     'sheet.skills.addSourceAria': 'Добавить источник бонуса',
     'sheet.skills.guideSummary': 'Как считаются бонусы и источники',
     'sheet.skills.guideText': 'Владение добавляет бонус мастерства ×1, экспертиза — ×2. Предметы и способности могут задавать свой множитель. Для одного броска применяется наибольший множитель.',
+    'sheet.rolls.save': 'Спасбросок: {name}',
     'sheet.rolls.skillCheck': 'Проверка: {name}',
     'sheet.skills.rollHint': 'Бросить: {name}',
     'sheet.rest.short': 'Короткий отдых',
