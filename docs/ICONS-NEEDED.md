@@ -42,10 +42,10 @@ Counts: 42 new, 3 already in the app, 67 suggested, 5 optional (117 rows in tota
 
 | File | Meaning | Search | Used in | Status |
 |---|---|---|---|---|
-| `coin-platinum.png` | Platinum coin | coin, money, platinum | Money cards | new |
-| `coin-gold.png` | Gold coin | coin, gold | Money cards | new |
-| `coin-silver.png` | Silver coin | coin, silver | Money cards | new |
-| `coin-copper.png` | Copper coin | coin, copper | Money cards | new |
+| `coin-platinum.svg` | Platinum coin | coin, money, platinum | Money cards | new |
+| `coin-gold.svg` | Gold coin | coin, gold | Money cards | new |
+| `coin-silver.svg` | Silver coin | coin, silver | Money cards | new |
+| `coin-copper.svg` | Copper coin | coin, copper | Money cards | new |
 
 ## Weapons, by kind (catalog has 36 in 2014 and 38 in 2024)
 

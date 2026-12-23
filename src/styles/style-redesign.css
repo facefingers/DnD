@@ -1403,10 +1403,10 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-die { --icon-src: url('../assets/icons/die.png'); }
 .ui-icon-book { --icon-src: url('../assets/icons/book.png'); }
 .ui-icon-sparkle { --icon-src: url('../assets/icons/sparkle.png'); }
-.ui-icon-coin-platinum { --icon-src: url('../assets/icons/coin-platinum.png'); }
-.ui-icon-coin-gold { --icon-src: url('../assets/icons/coin-gold.png'); }
-.ui-icon-coin-silver { --icon-src: url('../assets/icons/coin-silver.png'); }
-.ui-icon-coin-copper { --icon-src: url('../assets/icons/coin-copper.png'); }
+.ui-icon-coin-platinum { --icon-src: url('../assets/icons/coin-platinum.svg'); }
+.ui-icon-coin-gold { --icon-src: url('../assets/icons/coin-gold.svg'); }
+.ui-icon-coin-silver { --icon-src: url('../assets/icons/coin-silver.svg'); }
+.ui-icon-coin-copper { --icon-src: url('../assets/icons/coin-copper.svg'); }
 /* The rest of the generated set; placed in the UI by src/icons/icons.js and the markup. */
 .ui-icon-ability-cha { --icon-src: url('../assets/icons/ability-cha.png'); }
 .ui-icon-ability-con { --icon-src: url('../assets/icons/ability-con.png'); }
@@ -1865,3 +1865,11 @@ html[data-theme]:root body #money-modal .money-modal-icon { width: 22px; height:
 
 /* The inventory's "add" is the main action of the tab, so it is a size up. */
 html[data-theme]:root body #inventory .inventory-add-btn { min-height: 52px !important; padding: 10px 28px !important; font-size: 19px !important; }
+html[data-theme]:root body #inventory .inventory-add-btn:not(:hover):not(:active) { background: color-mix(in srgb, currentColor 12%, transparent) !important; }
+
+/* Coins are drawn in their metal's colours, so they are shown as pictures, not as tinted masks. */
+html[data-theme]:root body :is(.money-card-icon, .money-modal-icon).ui-glyph:is(.ui-icon-coin-platinum, .ui-icon-coin-gold, .ui-icon-coin-silver, .ui-icon-coin-copper) {
+    -webkit-mask: none;
+    mask: none;
+    background: var(--icon-src) center / contain no-repeat !important;
+}
