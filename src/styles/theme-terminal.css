@@ -839,3 +839,26 @@ html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counte
 html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn):hover::before, html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn):hover::after { color: var(--bg); }
 html[data-theme="terminal"]:root body #inventory-container .item-counter { border: 0 !important; background: transparent !important; }
 html[data-theme="terminal"]:root body #inventory-container .item-counter-value { border: 0 !important; min-width: 28px; }
+
+/* No boxes on the sheet: buttons are bracketed text, tabs are plain words, panels are a titled line. */
+html[data-theme="terminal"]:root body :is(.back-btn, .tab, kbd), html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress) { border: 0 !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress)::before { content: "[" !important; position: static !important; color: var(--a2); }
+html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress)::after { content: "]" !important; position: static !important; width: auto !important; height: auto !important; background: none !important; color: var(--a2); }
+html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress):hover::before, html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress):hover::after, html[data-theme="terminal"]:root body :is(.d20-btn, .header-level).active::before, html[data-theme="terminal"]:root body :is(.d20-btn, .header-level).active::after { color: inherit; }
+/* The brackets take the place of the online dot's ::after, so the dot is drawn as the button's background. */
+html[data-theme="terminal"]:root body #online-btn.active { background-image: radial-gradient(circle at calc(100% - 6px) 7px, var(--a) 3px, transparent 3.5px) !important; }
+/* Panels: only the line that carries their title is left. */
+html[data-theme="terminal"]:root body :is(.main-stats, .rest-bar) { border-width: 1px 0 0 !important; border-style: dashed !important; }
+html[data-theme="terminal"]:root body :is(main.content, .money-grid, .inventory-category-block, .learned-card, .feature-card, .notes-module) { border: 0 !important; }
+html[data-theme="terminal"]:root body .app .tabs .tab, html[data-theme="terminal"]:root body .tabs .tab.tab { border: 0 !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body .header-inspiration > button { display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; justify-content: center; width: auto !important; min-width: 44px; gap: 2px; }
+html[data-theme="terminal"]:root body .rest-bar .rest-bar-btn { justify-content: center !important; gap: 6px; }
+html[data-theme="terminal"]:root body :is(.mobile-settings-btn, .mobile-status-chip, .roll-panel-btn, .mobile-stats-edit, .skills-manage-btn, .mobile-skills-actions button) { border: 0 !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body :is(.mobile-settings-btn, .mobile-status-chip, .roll-panel-btn, .mobile-stats-edit, .skills-manage-btn, .mobile-skills-actions button)::before { content: "[" !important; position: static !important; color: var(--a2); }
+html[data-theme="terminal"]:root body :is(.mobile-settings-btn, .mobile-status-chip, .roll-panel-btn, .mobile-stats-edit, .skills-manage-btn, .mobile-skills-actions button)::after { content: "]" !important; position: static !important; color: var(--a2); }
+/* Tiles keep only a dotted line under them. */
+html[data-theme="terminal"]:root body :is(.mobile-card, .info-box, .mobile-card.is-primary) { border-width: 0 0 1px !important; border-style: dotted !important; }
+@media (max-width: 680px) {
+    html[data-theme="terminal"]:root body .mobile-status-icons { gap: 2px !important; }
+    html[data-theme="terminal"]:root body .mobile-status-icons .mobile-status-chip { min-width: 0 !important; width: auto !important; padding: 0 1px !important; flex: 0 0 auto !important; gap: 1px !important; }
+}
