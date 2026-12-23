@@ -846,7 +846,7 @@ html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-
 html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress)::after { content: "]" !important; position: static !important; width: auto !important; height: auto !important; background: none !important; color: var(--a2); }
 html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress):hover::before, html[data-theme="terminal"]:root body :is(.header-level, .header-icon-btn, .d20-btn, .inspiration-btn, .header-status-btn, .rest-bar-btn, .add-btn, .btn-save, .btn-cancel, .btn-add-progress):hover::after, html[data-theme="terminal"]:root body :is(.d20-btn, .header-level).active::before, html[data-theme="terminal"]:root body :is(.d20-btn, .header-level).active::after { color: inherit; }
 /* The brackets take the place of the online dot's ::after, so the dot is drawn as the button's background. */
-html[data-theme="terminal"]:root body #online-btn.active { background-image: radial-gradient(circle at calc(100% - 6px) 7px, var(--a) 3px, transparent 3.5px) !important; }
+html[data-theme="terminal"]:root body #online-btn.active { background-image: linear-gradient(var(--a), var(--a)) !important; background-size: 6px 6px !important; background-position: calc(100% - 3px) 4px !important; background-repeat: no-repeat !important; }
 /* Panels: only the line that carries their title is left. */
 html[data-theme="terminal"]:root body :is(.main-stats, .rest-bar) { border-width: 1px 0 0 !important; border-style: dashed !important; }
 html[data-theme="terminal"]:root body :is(main.content, .money-grid, .inventory-category-block, .learned-card, .feature-card, .notes-module) { border: 0 !important; }
@@ -922,3 +922,5 @@ html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-chec
 html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked::before { content: "[x]" !important; }
 html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::after { content: none !important; }
 html[data-theme="terminal"]:root body .tab-content .spell-slots { border-bottom: 0 !important; }
+/* Nothing round in the terminal. */
+html[data-theme="terminal"]:root body *, html[data-theme="terminal"]:root body *::before, html[data-theme="terminal"]:root body *::after { border-radius: 0 !important; }
