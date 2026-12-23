@@ -139,5 +139,8 @@ export default {
     'combat.sneak.rollAria': 'Бросок скрытой атаки',
     'spells.cantrips.unlimited': 'Заговоры (неограниченно)',
     'sheet.proficiency.has': 'Есть владение',
+    'terminal.hint.pick': '<kbd>S</kbd> выбрать бросок',
+    'terminal.picker.title': 'Бросок характеристики',
+    'terminal.picker.none': 'Ничего не найдено',
     'terminal.hint': '<kbd>1</kbd> до <kbd>7</kbd> вкладки, <kbd>R</kbd> бросок к20, <kbd>A</kbd> преимущество, <kbd>D</kbd> помеха'
 };

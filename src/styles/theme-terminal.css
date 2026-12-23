@@ -797,3 +797,12 @@ html[data-theme="terminal"] .ui-icon-sparkle::before { content: "✦"; }
 /* Creator skill options: room between the square, the name and the ability. */
 html[data-theme="terminal"] body .class-skill-option { display: flex !important; align-items: center; gap: 10px; }
 html[data-theme="terminal"] body .class-skill-option small { margin-left: auto; }
+
+/* Stat picker (S): a prompt over a list, the selected row inverted. */
+html[data-theme="terminal"] dialog.stat-picker { margin: auto; width: min(92vw, 420px); max-height: 70vh; padding: 12px; background: var(--bg); color: var(--a); border: 1px solid var(--a); font-family: var(--tf); }
+html[data-theme="terminal"] dialog.stat-picker::backdrop { background: var(--veil); }
+html[data-theme="terminal"] body .stat-picker input { width: 100%; box-sizing: border-box; min-height: 40px; padding: 0 10px; border: 1px solid var(--a3) !important; background: transparent !important; color: var(--a) !important; font: inherit; }
+html[data-theme="terminal"] .stat-picker-list { list-style: none; margin: 10px 0 0; padding: 0; max-height: 48vh; overflow-y: auto; }
+html[data-theme="terminal"] .stat-picker-list li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px; cursor: pointer; }
+html[data-theme="terminal"] .stat-picker-list li[aria-selected="true"] { background: var(--a); color: var(--bg); }
+html[data-theme="terminal"] .stat-picker-list li.stat-picker-none { color: var(--a2); cursor: default; }

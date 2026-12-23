@@ -140,5 +140,8 @@ export default {
     'combat.sneak.rollAria': 'Sneak Attack roll',
     'spells.cantrips.unlimited': 'Cantrips (unlimited)',
     'sheet.proficiency.has': 'Proficient',
+    'terminal.hint.pick': '<kbd>S</kbd> pick a stat',
+    'terminal.picker.title': 'Roll a stat',
+    'terminal.picker.none': 'Nothing matches',
     'terminal.hint': '<kbd>1</kbd>-<kbd>7</kbd> tabs, <kbd>R</kbd> roll d20, <kbd>A</kbd> adv, <kbd>D</kbd> dis'
 };

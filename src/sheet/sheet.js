@@ -178,14 +178,34 @@ function onRollActivate(event) {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
     }
-    const [kind, key] = rollTarget(element);
-    if (kind === 'skill') rollSkill(key);
-    else rollAbility(key, kind === 'save');
+    rollStat(...rollTarget(element));
 }
 
 if (typeof document !== 'undefined') {
     document.addEventListener('click', onRollActivate);
     document.addEventListener('keydown', onRollActivate);
+}
+
+
+const rollStat = (kind, key) => (kind === 'skill' ? rollSkill(key) : rollAbility(key, kind === 'save'));
+
+
+// Everything that can be rolled, with the bonus a roll would add and both languages' names to search by.
+function rollableStats() {
+    if (!character) return [];
+    const both = key => `${t(key, undefined, 'ru')} ${t(key, undefined, 'en')}`;
+    const prof = getProficiencyBonus(character.level);
+    const saveProficiencies = getSaveProficiencies();
+    const skillStats = skills.map(skill => ({
+        kind: 'skill', key: skill.name, label: skillLabel(skill.name), bonus: getSkillTotalBonus(skill),
+        search: SKILL_IDS[skill.name] ? both(`sheet.skill.${SKILL_IDS[skill.name]}`) : skill.name
+    }));
+    const abilityStats = ['check', 'save'].flatMap(kind => Object.keys(abilityShort).map(key => ({
+        kind, key, label: rollTitle(kind, key),
+        bonus: getMod(key) + (kind === 'save' && saveProficiencies.includes(key) ? prof : 0),
+        search: `${both(`creator.abilityName.${key}`)} ${kind === 'save' ? 'спасбросок saving throw save' : 'проверка check'}`
+    })));
+    return [...skillStats, ...abilityStats];
 }
 
 
@@ -1240,7 +1260,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());
