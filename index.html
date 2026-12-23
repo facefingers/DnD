@@ -1067,68 +1067,80 @@
                     <button class="close-btn" type="button" onclick="closeSettingsModal()" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
                 </div>
                 <div class="modal-body settings-modal-body">
-                    <label class="settings-field" for="setting-theme">
-                        <span data-i18n="settings.theme">Тема</span>
-                        <select id="setting-theme" class="form-input" onchange="updateAppSetting('theme', this.value)">
-                            <option value="dark" data-i18n="settings.theme.dark">Тёмная</option>
-                            <option value="light" data-i18n="settings.theme.light">Светлая</option>
-                        </select>
-                    </label>
-                    <div class="settings-field" id="setting-terminal-color" hidden>
-                        <label for="setting-terminal-palette" data-i18n="settings.textColor">Цвет текста</label>
-                        <div class="terminal-color-row">
-                            <select id="setting-terminal-palette" class="form-input" onchange="updateTerminalColor(this.value)"></select>
-                            <input type="color" id="setting-terminal-custom" class="terminal-color-input" aria-label="Свой цвет текста" data-i18n-aria-label="settings.textColor.customLabel" title="Свой цвет текста" data-i18n-title="settings.textColor.customLabel" oninput="updateTerminalColor(this.value)">
+                    <section class="settings-group">
+                        <h3 data-i18n="settings.group.look">Внешний вид</h3>
+                        <div class="settings-row">
+                            <span class="settings-row-label" data-i18n="settings.theme">Тема</span>
+                            <div class="settings-segment" id="setting-theme" role="radiogroup" aria-label="Тема" data-i18n-aria-label="settings.theme">
+                                <label><input type="radio" name="setting-theme" value="light" onchange="updateAppSetting('theme', this.value)"><span data-i18n="settings.theme.light">Светлая</span></label>
+                                <label><input type="radio" name="setting-theme" value="dark" onchange="updateAppSetting('theme', this.value)"><span data-i18n="settings.theme.dark">Тёмная</span></label>
+                            </div>
                         </div>
-                        <div class="terminal-color-row">
-                            <label for="setting-terminal-bg" data-i18n="settings.background">Цвет фона</label>
-                            <input type="color" id="setting-terminal-bg" class="terminal-color-input" title="Цвет фона" data-i18n-title="settings.background" oninput="updateTerminalBackground(this.value)">
+                        <div class="settings-row" id="setting-look">
+                            <span class="settings-row-label" data-i18n="settings.look">Оформление</span>
+                            <span class="look-links settings-segment">
+                                <a data-look="dossier" href="../dossier/">Dossier</a>
+                                <a data-look="terminal" href="../terminal/">Terminal</a>
+                                <a class="look-choose" href="../?choose" data-i18n="settings.look.choose">Выбор версии</a>
+                            </span>
                         </div>
-                        <p class="terminal-color-hint" id="terminal-color-hint" role="status"></p>
-                        <button class="btn-cancel" type="button" onclick="resetTerminalColors()" data-i18n="settings.textColor.reset">Сбросить цвет</button>
-                    </div>
-                    <div class="settings-field" id="setting-look">
-                        <span data-i18n="settings.look">Оформление</span>
-                        <span class="look-links">
-                            <a data-look="dossier" href="../dossier/">Dossier</a>
-                            <a data-look="terminal" href="../terminal/">Terminal</a>
-                            <a class="look-choose" href="../?choose" data-i18n="settings.look.choose">Выбор версии</a>
-                        </span>
-                    </div>
-                    <label class="settings-field" for="setting-language">
-                        <span data-i18n="settings.language">Язык</span>
-                        <select id="setting-language" class="form-input" onchange="updateAppSetting('language', this.value)">
-                            <option value="ru">Русский</option>
-                            <option value="en">English</option>
-                        </select>
-                    </label>
-                    <label class="settings-field" for="setting-dice-mode">
-                        <span data-i18n="settings.diceMode">Режим бросков</span>
-                        <select id="setting-dice-mode" class="form-input" onchange="updateAppSetting('diceMode', this.value)">
-                            <option value="offline" data-i18n="settings.diceMode.offline">Офлайн — без кнопок бросков</option>
-                            <option value="online" data-i18n="settings.diceMode.online">Онлайн — показывать кнопки бросков</option>
-                        </select>
-                    </label>
-                    <label class="settings-option" for="setting-tab-reorder">
-                        <input type="checkbox" id="setting-tab-reorder" onchange="updateAppSetting('tabReorderEnabled', this.checked)">
-                        <span data-i18n="settings.tabReorder">Разрешить перемещать вкладки перетаскиванием</span>
-                    </label>
-                    <fieldset class="settings-tabs-fieldset">
-                        <legend data-i18n="settings.visibleTabs">Видимые вкладки</legend>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="stats" onchange="updateTabVisibility('stats', this.checked)"><span data-i18n="settings.tab.stats">Статы</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="combat" onchange="updateTabVisibility('combat', this.checked)"><span data-i18n="settings.tab.combat">Бой</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="guide" onchange="updateTabVisibility('guide', this.checked)"><span data-i18n="settings.tab.guide">Памятка</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="spells" onchange="updateTabVisibility('spells', this.checked)"><span data-i18n="settings.tab.spells">Магия</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="inventory" onchange="updateTabVisibility('inventory', this.checked)"><span data-i18n="settings.tab.inventory">Инвентарь</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span data-i18n="settings.tab.notes">Заметки и черты</span></label>
-                        <label class="settings-option"><input type="checkbox" data-setting-tab="journal" onchange="updateTabVisibility('journal', this.checked)"><span data-i18n="settings.tab.journal">Дневник</span></label>
-                    </fieldset>
-                    <div class="settings-option">
+                        <div class="settings-colors" id="setting-terminal-color" hidden>
+                            <div class="settings-row">
+                                <label class="settings-row-label" for="setting-terminal-palette" data-i18n="settings.textColor">Цвет текста</label>
+                                <div class="terminal-color-row">
+                                    <select id="setting-terminal-palette" class="form-input" onchange="updateTerminalColor(this.value)"></select>
+                                    <input type="color" id="setting-terminal-custom" class="terminal-color-input" aria-label="Свой цвет текста" data-i18n-aria-label="settings.textColor.customLabel" title="Свой цвет текста" data-i18n-title="settings.textColor.customLabel" oninput="updateTerminalColor(this.value)">
+                                </div>
+                            </div>
+                            <div class="settings-row">
+                                <label class="settings-row-label" for="setting-terminal-bg" data-i18n="settings.background">Цвет фона</label>
+                                <div class="terminal-color-row">
+                                    <input type="color" id="setting-terminal-bg" class="terminal-color-input" title="Цвет фона" data-i18n-title="settings.background" oninput="updateTerminalBackground(this.value)">
+                                    <button class="btn-cancel" type="button" onclick="resetTerminalColors()" data-i18n="settings.textColor.reset">Сбросить цвет</button>
+                                </div>
+                            </div>
+                            <p class="terminal-color-hint" id="terminal-color-hint" role="status"></p>
+                        </div>
+                    </section>
+                    <section class="settings-group">
+                        <h3 data-i18n="settings.group.game">Игра</h3>
+                        <div class="settings-row">
+                            <span class="settings-row-label" data-i18n="settings.language">Язык</span>
+                            <div class="settings-segment" id="setting-language" role="radiogroup" aria-label="Язык" data-i18n-aria-label="settings.language">
+                                <label><input type="radio" name="setting-language" value="ru" onchange="updateAppSetting('language', this.value)"><span>Русский</span></label>
+                                <label><input type="radio" name="setting-language" value="en" onchange="updateAppSetting('language', this.value)"><span>English</span></label>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <span class="settings-row-label" data-i18n="settings.diceMode">Режим бросков</span>
+                            <div class="settings-segment" id="setting-dice-mode" role="radiogroup" aria-label="Режим бросков" data-i18n-aria-label="settings.diceMode">
+                                <label><input type="radio" name="setting-dice-mode" value="offline" onchange="updateAppSetting('diceMode', this.value)"><span data-i18n="settings.diceMode.offline">Офлайн</span></label>
+                                <label><input type="radio" name="setting-dice-mode" value="online" onchange="updateAppSetting('diceMode', this.value)"><span data-i18n="settings.diceMode.online">Онлайн</span></label>
+                            </div>
+                        </div>
+                        <p class="settings-hint" data-i18n="settings.diceMode.hint">В режиме «Онлайн» лист показывает кнопки бросков.</p>
+                    </section>
+                    <section class="settings-group">
+                        <h3 data-i18n="settings.visibleTabs">Видимые вкладки</h3>
+                        <div class="settings-tabs-grid">
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="stats" onchange="updateTabVisibility('stats', this.checked)"><span data-i18n="settings.tab.stats">Статы</span></label>
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="combat" onchange="updateTabVisibility('combat', this.checked)"><span data-i18n="settings.tab.combat">Бой</span></label>
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="guide" onchange="updateTabVisibility('guide', this.checked)"><span data-i18n="settings.tab.guide">Памятка</span></label>
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="spells" onchange="updateTabVisibility('spells', this.checked)"><span data-i18n="settings.tab.spells">Магия</span></label>
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="inventory" onchange="updateTabVisibility('inventory', this.checked)"><span data-i18n="settings.tab.inventory">Инвентарь</span></label>
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span data-i18n="settings.tab.notes">Заметки и черты</span></label>
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="journal" onchange="updateTabVisibility('journal', this.checked)"><span data-i18n="settings.tab.journal">Дневник</span></label>
+                        </div>
+                        <label class="settings-option settings-reorder" for="setting-tab-reorder">
+                            <input type="checkbox" id="setting-tab-reorder" onchange="updateAppSetting('tabReorderEnabled', this.checked)">
+                            <span data-i18n="settings.tabReorder">Разрешить перемещать вкладки перетаскиванием</span>
+                        </label>
+                    </section>
+                    <section class="settings-group settings-actions">
+                        <h3 data-i18n="settings.group.data">Правила и данные</h3>
                         <button class="btn-cancel" type="button" onclick="openCustomRulesDialog()" data-i18n="customRules.open">Свои классы, черты и виды</button>
-                    </div>
-                    <div class="settings-option">
                         <button class="btn-cancel" type="button" onclick="deleteLegacyStorage()" data-i18n="settings.legacy.button">Удалить старые ключи хранилища</button>
-                    </div>
+                    </section>
                 </div>
             </div>
         </div>

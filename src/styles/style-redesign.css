@@ -1761,3 +1761,38 @@ html[data-theme]:root body input[type="checkbox"]:not(:where(.custom-slot-check,
 html[data-theme]:root body input[type="checkbox"]:focus-visible:not(:where(.custom-slot-check, .spell-slot-check, .slot > input)) { outline: 2px solid var(--ink, var(--a)) !important; outline-offset: 2px; }
 html[data-theme]:root body input[type="checkbox"]:focus:not(:focus-visible):not(:where(.custom-slot-check, .spell-slot-check, .slot > input)) { outline: none !important; }
 html[data-theme]:root body .add-item-form .checkbox-label { margin-right: 24px; }
+
+/* Settings: titled groups of rows, the label on the left and its control on the right. */
+html[data-theme]:root body #settings-modal { --line: var(--ink, var(--a)); --paper: var(--sheet, var(--bg)); }
+html[data-theme]:root body #settings-modal [hidden] { display: none !important; }
+html[data-theme]:root body #settings-modal .settings-modal-content { width: min(100%, 560px); }
+html[data-theme]:root body #settings-modal .settings-modal-body { display: flex; flex-direction: column; gap: 22px; }
+html[data-theme]:root body #settings-modal .settings-group { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+html[data-theme]:root body #settings-modal .settings-group h3 { margin: 0; padding-bottom: 6px; border-bottom: 2px solid var(--line); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--line); }
+html[data-theme]:root body #settings-modal .settings-colors { display: flex; flex-direction: column; gap: 10px; }
+html[data-theme]:root body #settings-modal .settings-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 12px; }
+html[data-theme]:root body #settings-modal .settings-row-label { margin: 0; font-size: 14px; }
+html[data-theme]:root body #settings-modal .settings-segment { display: flex; flex-wrap: nowrap; gap: 0; border: 1px solid var(--line); }
+html[data-theme]:root body #settings-modal .settings-segment > :is(label, a) { position: relative; flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 38px; margin: 0; padding: 0 8px; border: 0; border-radius: 0; font-size: 14px; text-align: center; text-decoration: none; color: inherit; cursor: pointer; }
+html[data-theme]:root body #settings-modal .settings-segment > * + * { border-left: 1px solid var(--line); }
+html[data-theme]:root body #settings-modal .settings-segment input { position: absolute; opacity: 0; width: 1px !important; height: 1px !important; min-width: 0 !important; min-height: 0 !important; }
+html[data-theme]:root body #settings-modal .settings-segment > :is(label:has(input:checked), a[aria-current="true"]) { background: var(--line); color: var(--paper); }
+html[data-theme]:root body #settings-modal .settings-segment > label:has(input:checked) span { color: var(--paper) !important; }
+html[data-theme]:root body #settings-modal .settings-segment > :is(label:has(input:focus-visible), a:focus-visible) { outline: 2px solid var(--line); outline-offset: 3px; }
+html[data-theme]:root body #settings-modal .settings-hint { margin: -4px 0 0 162px; font-size: 12px; opacity: .75; }
+html[data-theme]:root body #settings-modal .settings-tabs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+html[data-theme]:root body #settings-modal .settings-option { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0; padding: 0; border: 0; font-size: 14px; cursor: pointer; }
+html[data-theme]:root body #settings-modal .settings-reorder { padding-top: 8px; border-top: 1px dotted var(--line); }
+html[data-theme]:root body #settings-modal .terminal-color-row { display: flex; align-items: center; gap: 8px; }
+html[data-theme]:root body #settings-modal .terminal-color-row select { flex: 1; min-width: 0; min-height: 38px; }
+html[data-theme]:root body #settings-modal .terminal-color-input { width: 44px; height: 38px; flex: 0 0 44px; padding: 3px; border: 1px solid var(--line); border-radius: 0; background: transparent; cursor: pointer; }
+html[data-theme]:root body #settings-modal .terminal-color-row .btn-cancel { flex: 1; min-height: 38px; margin: 0; }
+html[data-theme]:root body #settings-modal .settings-actions .btn-cancel { width: 100%; min-height: 40px; margin: 0; }
+@media (max-width: 520px) {
+    html[data-theme]:root body #settings-modal .settings-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    html[data-theme]:root body #settings-modal .settings-hint { margin-left: 0; }
+    html[data-theme]:root body #settings-modal .settings-segment > :is(label, a) { min-height: 44px; }
+}
+html[data-theme]:root body #settings-modal .settings-row { padding: 0; border: 0 !important; }
+html[data-theme]:root body #settings-modal .settings-reorder { border-radius: 0; }
+html[data-theme]:root body #settings-modal .terminal-color-row select { margin: 0; height: 38px; }

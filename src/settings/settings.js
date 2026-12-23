@@ -68,13 +68,11 @@ function applyAppSettings() {
         themeBtn.classList.toggle('active', isDark());
     }
     applyTerminalColors(appSettings, isDark());
-    const themeSelect = document.getElementById('setting-theme');
-    const languageSelect = document.getElementById('setting-language');
-    const diceModeSelect = document.getElementById('setting-dice-mode');
     const tabReorderToggle = document.getElementById('setting-tab-reorder');
-    if (themeSelect) themeSelect.value = isDark() ? 'dark' : 'light';
-    if (languageSelect) languageSelect.value = appSettings.language || 'ru';
-    if (diceModeSelect) diceModeSelect.value = appSettings.onlineMode ? 'online' : 'offline';
+    const pick = (name, value) => document.querySelectorAll(`input[name="${name}"]`).forEach(radio => { radio.checked = radio.value === value; });
+    pick('setting-theme', isDark() ? 'dark' : 'light');
+    pick('setting-language', appSettings.language || 'ru');
+    pick('setting-dice-mode', appSettings.onlineMode ? 'online' : 'offline');
     if (tabReorderToggle) tabReorderToggle.checked = Boolean(appSettings.tabReorderEnabled);
     document.querySelectorAll('[data-setting-tab]').forEach(toggle => {
         toggle.checked = !appSettings.hiddenTabs.includes(toggle.dataset.settingTab);
@@ -112,10 +110,6 @@ function updateAppSetting(setting, value) {
     else if (setting === 'language') appSettings.language = normalizeLocale(value);
     else if (setting === 'diceMode') appSettings.onlineMode = value === 'online';
     else if (setting === 'tabReorderEnabled') appSettings.tabReorderEnabled = Boolean(value);
-    const settingElement = document.getElementById({
-        theme: 'setting-theme', language: 'setting-language', diceMode: 'setting-dice-mode', tabReorderEnabled: 'setting-tab-reorder'
-    }[setting]);
-    settingElement?.closest('.settings-field, .settings-option')?.classList.add('is-changed');
     saveAppSettings();
     applyAppSettings();
     if (setting === 'language') reloadCatalogs(appSettings.language).catch(error => console.error('Не удалось загрузить каталоги правил', error));
@@ -146,7 +140,6 @@ function updateTabVisibility(tabId, isVisible) {
     const hiddenTabs = new Set(appSettings.hiddenTabs || []);
     if (isVisible) hiddenTabs.delete(tabId);
     else hiddenTabs.add(tabId);
-    document.querySelector(`[data-setting-tab="${tabId}"]`)?.closest('.settings-option')?.classList.add('is-changed');
     appSettings.hiddenTabs = [...hiddenTabs];
     saveAppSettings();
     applyAppSettings();
