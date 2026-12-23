@@ -118,86 +118,86 @@ export const RIX_SEED = {
 
                 <div class="action-card spell-cantrip expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>Улучшенная волшебная рука</h4>
-                        <span class="spell-level-badge badge-cantrip">Заговор</span>
+                        <h4 data-i18n="spells.pinned.mageHand.name">Улучшенная волшебная рука</h4>
+                        <span class="spell-level-badge badge-cantrip" data-i18n="spells.pinned.badge.cantrip">Заговор</span>
                     </div>
                     <div class="action-details">
-                    <p><strong>Действие/Бонусное • 30 фт • 1 мин</strong></p>
-                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С</p>
-                    <p>Создаёте невидимую призрачную руку на расстоянии 30 фт. <strong>Особенность плута:</strong> можно использовать воровские инструменты, красть предметы, открывать замки и обезвреживать ловушки дистанционно. Можно управлять как бонусное действие. Обычная версия создаёт только видимую руку без этих возможностей.</p>
+                    <p><strong data-i18n="spells.pinned.mageHand.meta">Действие/Бонусное • 30 фт • 1 мин</strong></p>
+                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> <span data-i18n="spells.pinned.mageHand.components">В, С</span></p>
+                    <p data-i18n-html="spells.pinned.mageHand.text">Создаёте невидимую призрачную руку на расстоянии 30 фт. <strong>Особенность плута:</strong> можно использовать воровские инструменты, красть предметы, открывать замки и обезвреживать ловушки дистанционно. Можно управлять как бонусное действие. Обычная версия создаёт только видимую руку без этих возможностей.</p>
                     </div>
                 </div>
 
                 <div class="action-card spell-cantrip expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>Малая иллюзия</h4>
-                        <span class="spell-level-badge badge-cantrip">Заговор</span>
+                        <h4 data-i18n="spells.pinned.minorIllusion.name">Малая иллюзия</h4>
+                        <span class="spell-level-badge badge-cantrip" data-i18n="spells.pinned.badge.cantrip">Заговор</span>
                     </div>
                     <div class="action-details">
-                    <p><strong>Действие • 30 фт • 1 мин</strong></p>
-                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> С, М (кусочек овечьей шерсти)</p>
-                    <p>Создаёте звук или неподвижное изображение предмета в кубе 5 фт. <strong>Звук:</strong> может быть громким как крик или тихим как шёпот, продолжается всю длительность. <strong>Изображение:</strong> чисто визуальное, не может излучать свет/звук/запах. Физическое взаимодействие раскрывает иллюзию. Проверка Интеллекта (Расследование) СЛ <span id="spell-dc-inline">11</span> разоблачает иллюзию.</p>
+                    <p><strong data-i18n="spells.pinned.minorIllusion.meta">Действие • 30 фт • 1 мин</strong></p>
+                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> <span data-i18n="spells.pinned.minorIllusion.components">С, М (кусочек овечьей шерсти)</span></p>
+                    <p><span data-i18n="spells.pinned.minorIllusion.textBeforeDc">Создаёте звук или неподвижное изображение предмета в кубе 5 фт. <strong>Звук:</strong> может быть громким как крик или тихим как шёпот, продолжается всю длительность. <strong>Изображение:</strong> чисто визуальное, не может излучать свет/звук/запах. Физическое взаимодействие раскрывает иллюзию. Проверка Интеллекта (Расследование) СЛ </span><span id="spell-dc-inline">11</span><span data-i18n="spells.pinned.minorIllusion.textAfterDc"> разоблачает иллюзию.</span></p>
                     </div>
                 </div>
 
                 <div class="action-card spell-cantrip expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>Фокусы</h4>
-                        <span class="spell-level-badge badge-cantrip">Заговор</span>
+                        <h4 data-i18n="spells.pinned.prestidigitation.name">Фокусы</h4>
+                        <span class="spell-level-badge badge-cantrip" data-i18n="spells.pinned.badge.cantrip">Заговор</span>
                     </div>
                     <div class="action-details">
-                    <p><strong>Действие • 10 фт • до 1 ч</strong></p>
-                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С</p>
-                    <p>Создаёте безобидный магический эффект (один за раз): <strong>•</strong> сенсорный эффект (искры, ветер, музыка); <strong>•</strong> зажечь/погасить свечу/факел; <strong>•</strong> очистить/испачкать предмет (1 куб. фут); <strong>•</strong> согреть/охладить/ароматизировать еду (1 куб. фут); <strong>•</strong> создать цвет, метку или символ на поверхности (до 1 часа); <strong>•</strong> создать безвредную иллюзию размером с руку (до 1 раунда). Можно поддерживать до 3 эффектов одновременно.</p>
+                    <p><strong data-i18n="spells.pinned.prestidigitation.meta">Действие • 10 фт • до 1 ч</strong></p>
+                    <p><strong data-i18n="spells.custom.components">Компоненты:</strong> <span data-i18n="spells.pinned.prestidigitation.components">В, С</span></p>
+                    <p data-i18n-html="spells.pinned.prestidigitation.text">Создаёте безобидный магический эффект (один за раз): <strong>•</strong> сенсорный эффект (искры, ветер, музыка); <strong>•</strong> зажечь/погасить свечу/факел; <strong>•</strong> очистить/испачкать предмет (1 куб. фут); <strong>•</strong> согреть/охладить/ароматизировать еду (1 куб. фут); <strong>•</strong> создать цвет, метку или символ на поверхности (до 1 часа); <strong>•</strong> создать безвредную иллюзию размером с руку (до 1 раунда). Можно поддерживать до 3 эффектов одновременно.</p>
                     </div>
                 </div>
 
-                <h3 class="subsection-title">Заклинания 1 уровня</h3>
+                <h3 class="subsection-title" data-i18n="spells.pinned.level1.title">Заклинания 1 уровня</h3>
 
                 <div class="spell-slots">
-                    <strong><span>Ячейки</span> (<span>всего</span> <span id="spell-slots-total">2</span>):</strong>
+                    <strong><span data-i18n="spells.pinned.slots">Ячейки</span> (<span data-i18n="spells.pinned.slots.total">всего</span> <span id="spell-slots-total">2</span>):</strong>
                     <div class="slot-tracker"></div>
                 </div>
 
                 <div class="action-card spell-level-1 expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>Усыпление</h4>
+                        <h4 data-i18n="spells.pinned.sleep.name">Усыпление</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <span class="spell-level-badge badge-spell-1">1 ур</span>
-                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Усыпление', 5, 8)"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span> 5к8</button>
+                            <span class="spell-level-badge badge-spell-1" data-i18n="spells.pinned.badge.level1">1 ур</span>
+                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell(this.closest('.action-card').querySelector('h4').textContent, 5, 8)"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span> <span data-i18n="spells.pinned.die.5d8">5к8</span></button>
                         </div>
                     </div>
                     <div class="action-details">
-                        <p><strong>Действие • 90 фт • 1 мин</strong></p>
-                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С, М (щепотка песка, лепестки роз или сверчок)</p>
-                        <p>Бросьте 5к8. Существа в радиусе 20 фт от точки засыпают, начиная с тех, у кого меньше всего текущих хитов. Вычитайте хиты каждого существа из суммы, пока хиты не закончатся. <strong>Не действует на:</strong> существ с 0 хитами, нежить, конструктов и существ с иммунитетом к очарованию. Существо просыпается при получении урона или если его потрясут действием. <strong>На более высоких уровнях:</strong> +2к8 за каждый уровень ячейки выше 1-го.</p>
+                        <p><strong data-i18n="spells.pinned.sleep.meta">Действие • 90 фт • 1 мин</strong></p>
+                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> <span data-i18n="spells.pinned.sleep.components">В, С, М (щепотка песка, лепестки роз или сверчок)</span></p>
+                        <p data-i18n-html="spells.pinned.sleep.text">Бросьте 5к8. Существа в радиусе 20 фт от точки засыпают, начиная с тех, у кого меньше всего текущих хитов. Вычитайте хиты каждого существа из суммы, пока хиты не закончатся. <strong>Не действует на:</strong> существ с 0 хитами, нежить, конструктов и существ с иммунитетом к очарованию. Существо просыпается при получении урона или если его потрясут действием. <strong>На более высоких уровнях:</strong> +2к8 за каждый уровень ячейки выше 1-го.</p>
                     </div>
                 </div>
 
                 <div class="action-card spell-level-1 expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>Маскировка</h4>
-                        <span class="spell-level-badge badge-spell-1">1 ур</span>
+                        <h4 data-i18n="spells.pinned.disguiseSelf.name">Маскировка</h4>
+                        <span class="spell-level-badge badge-spell-1" data-i18n="spells.pinned.badge.level1">1 ур</span>
                     </div>
                     <div class="action-details">
-                        <p><strong>Действие • на себя • 1 ч</strong></p>
-                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С</p>
-                        <p>Вы меняете свой внешний вид, включая одежду, доспехи, оружие и снаряжение. Можете казаться на 1 фут выше или ниже, худее, толще или средним. Тип тела остаётся прежним (двуногое существо с двумя руками). <strong>Иллюзия:</strong> это чисто визуальный эффект — при физическом осмотре правда раскрывается. Если существо действием совершит проверку Интеллекта (Расследование) СЛ <span id="spell-dc-inline2">11</span> и преуспеет, оно поймёт, что вы замаскированы.</p>
+                        <p><strong data-i18n="spells.pinned.disguiseSelf.meta">Действие • на себя • 1 ч</strong></p>
+                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> <span data-i18n="spells.pinned.disguiseSelf.components">В, С</span></p>
+                        <p><span data-i18n="spells.pinned.disguiseSelf.textBeforeDc">Вы меняете свой внешний вид, включая одежду, доспехи, оружие и снаряжение. Можете казаться на 1 фут выше или ниже, худее, толще или средним. Тип тела остаётся прежним (двуногое существо с двумя руками). <strong>Иллюзия:</strong> это чисто визуальный эффект — при физическом осмотре правда раскрывается. Если существо действием совершит проверку Интеллекта (Расследование) СЛ </span><span id="spell-dc-inline2">11</span><span data-i18n="spells.pinned.disguiseSelf.textAfterDc"> и преуспеет, оно поймёт, что вы замаскированы.</span></p>
                     </div>
                 </div>
 
                 <div class="action-card spell-level-1 expandable">
                     <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
-                        <h4>Сверкающие брызги</h4>
+                        <h4 data-i18n="spells.pinned.colorSpray.name">Сверкающие брызги</h4>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <span class="spell-level-badge badge-spell-1">1 ур</span>
-                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell('Сверкающие брызги', 6, 10)"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span> 6к10</button>
+                            <span class="spell-level-badge badge-spell-1" data-i18n="spells.pinned.badge.level1">1 ур</span>
+                            <button class="roll-btn-inline" onclick="event.stopPropagation(); rollSpell(this.closest('.action-card').querySelector('h4').textContent, 6, 10)"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span> <span data-i18n="spells.pinned.die.6d10">6к10</span></button>
                         </div>
                     </div>
                     <div class="action-details">
-                        <p><strong>Действие • конус 15 фт • момент</strong></p>
-                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> В, С, М (щепотка красного, желтого и синего песка)</p>
-                        <p>Ослепляющие цвета вспыхивают из вашей руки конусом 15 футов. Бросьте 6к10. Каждое существо в области, чьи текущие хиты ≤ результату, становится <strong>ослеплённым</strong> до конца вашего следующего хода. Игнорирует существ с 0 хитов. Вычитайте хиты ослеплённых существ из общей суммы, обрабатывая по порядку возрастания хитов. <strong>На более высоких уровнях:</strong> +2к10 за каждый уровень ячейки выше 1-го.</p>
+                        <p><strong data-i18n="spells.pinned.colorSpray.meta">Действие • конус 15 фт • момент</strong></p>
+                        <p><strong data-i18n="spells.custom.components">Компоненты:</strong> <span data-i18n="spells.pinned.colorSpray.components">В, С, М (щепотка красного, желтого и синего песка)</span></p>
+                        <p data-i18n-html="spells.pinned.colorSpray.text">Ослепляющие цвета вспыхивают из вашей руки конусом 15 футов. Бросьте 6к10. Каждое существо в области, чьи текущие хиты ≤ результату, становится <strong>ослеплённым</strong> до конца вашего следующего хода. Игнорирует существ с 0 хитов. Вычитайте хиты ослеплённых существ из общей суммы, обрабатывая по порядку возрастания хитов. <strong>На более высоких уровнях:</strong> +2к10 за каждый уровень ячейки выше 1-го.</p>
                     </div>
                 </div>
             </div>`,
