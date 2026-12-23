@@ -1862,3 +1862,6 @@ html[data-theme]:root body #notes > .notes-module[hidden] { display: none !impor
 /* Coins are drawn with more detail, so they get more room. */
 html[data-theme]:root body .money-bar .money-card-icon { width: 20px !important; height: 20px !important; flex-basis: 20px !important; }
 html[data-theme]:root body #money-modal .money-modal-icon { width: 22px; height: 22px; }
+
+/* The inventory's "add" is the main action of the tab, so it is a size up. */
+html[data-theme]:root body #inventory .inventory-add-btn { min-height: 52px !important; padding: 10px 28px !important; font-size: 19px !important; }
