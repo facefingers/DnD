@@ -1551,11 +1551,9 @@ html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check) 
 html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked { border-color: var(--color-primary) !important; background: radial-gradient(circle closest-side, var(--color-primary) 0 50%, transparent 56%) !important; }
 html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::before, html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::after { content: none !important; }
 
-/* Proficiency markers, the same everywhere: a square for proficiency, a square inside a square for expertise.
+/* Proficiency markers, the same everywhere: a square for proficiency, the same square in a frame for expertise.
    Dossier draws them red; Terminal draws them in its own text colour. */
 html[data-theme] { --prof: var(--red, #b02510); }
-/* The expertise mark: an outlined square with a smaller filled one in the middle. */
-html[data-theme] { --expert-inner: linear-gradient(var(--prof), var(--prof)) center / 5px 5px no-repeat transparent; }
 html[data-theme="terminal"] { --prof: var(--a); }
 
 .prof-mark,
@@ -1583,9 +1581,9 @@ html[data-theme]:root body #stats .skill-row .skill-marker {
 }
 html[data-theme]:root body #stats .skill-row .skill-marker::before { content: none !important; }
 html[data-theme]:root body #stats .skill-row:is(.proficient, .expert) .skill-marker { border-color: var(--prof) !important; background: var(--prof) !important; }
-html[data-theme]:root body #stats .skill-row.expert .skill-marker { width: 13px !important; min-width: 13px !important; height: 13px !important; margin-inline: -1px; transform: none !important; background: var(--expert-inner) !important; }
+html[data-theme]:root body #stats .skill-row.expert .skill-marker { transform: none !important; outline: 1.5px solid var(--prof); outline-offset: 2px; }
 html[data-theme]:root body #stats .skill-row:is(.proficient, .expert):hover .skill-marker { border-color: currentColor !important; background: currentColor !important; }
-html[data-theme]:root body #stats .skill-row.expert:hover .skill-marker { background: linear-gradient(currentColor, currentColor) center / 5px 5px no-repeat transparent !important; }
+html[data-theme]:root body #stats .skill-row.expert:hover .skill-marker { outline-color: currentColor; }
 
 /* Saving throws: a square in the corner of the cell, and in the legend */
 html[data-theme]:root body #stats .abilities-table td.save-proficient { position: relative; background: transparent !important; color: var(--prof) !important; }
@@ -1610,17 +1608,17 @@ html[data-theme]:root body #stats .legend-dot { display: inline-block; width: 8p
 
 /* Proficiency Bonus */
 html[data-theme]:root body :is(#prof-bonus-display, #mobile-proficiency) { color: var(--prof) !important; }
-html[data-theme]:root body :is(#prof-bonus-display, #mobile-proficiency)::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 8px; background: var(--prof); vertical-align: middle; }
+html[data-theme]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { content: ''; display: inline-block; width: .6em; height: .6em; margin-left: .45em; background: var(--prof); }
 
 /* Badges and the bonus key */
 html[data-theme]:root body :is(.skill-badge:not(.skill-source-badge), [data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"]) { color: var(--prof) !important; }
 html[data-theme]:root body :is([data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"])::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--prof); }
-html[data-theme]:root body [data-i18n="sheet.skills.badgeExpert"]::before { width: 10px; height: 10px; border: 1.5px solid var(--prof); background: var(--expert-inner); background-size: 4px 4px; }
+html[data-theme]:root body [data-i18n="sheet.skills.badgeExpert"]::before { margin: 0 9px 0 3px; outline: 1.5px solid var(--prof); outline-offset: 1.5px; }
 
 /* Phone */
 html[data-theme]:root body .mobile-skill-row > span:first-child::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border: 1.5px solid var(--color-border); }
 html[data-theme]:root body .mobile-skill-row.trained > span:first-child::before { border-color: var(--prof); background: var(--prof); }
-html[data-theme]:root body .mobile-skill-row.expert > span:first-child::before { width: 11px; height: 11px; background: var(--expert-inner); }
+html[data-theme]:root body .mobile-skill-row.expert > span:first-child::before { outline: 1.5px solid var(--prof); outline-offset: 2px; }
 html[data-theme]:root body .mobile-skill-row.trained :is(b, .mobile-skill-state),
 html[data-theme]:root body .mobile-saves .is-proficient { color: var(--prof) !important; }
 
