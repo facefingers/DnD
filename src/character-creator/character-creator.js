@@ -207,14 +207,20 @@ async function renderEquipmentStep() {
     const coins = [gold && `${gold} ${t('receipt.coin.gp')}`, silver && `${silver} ${t('receipt.coin.sp')}`, copper && `${copper} ${t('receipt.coin.cp')}`].filter(Boolean);
     preview.textContent = [...lines, ...coins].join(', ') || t('receipt.nothing');
 }
+// Step 6 speaks only about the class being built: its hint and note, and the picker only if it has spells to pick now.
 function renderSpellcastingNote() {
-    const caster = ['bard','cleric','druid','paladin','ranger','sorcerer','warlock','wizard'].includes(selectedClass);
-    const className = classData[selectedClass]?.name || selectedClass;
     const note = document.getElementById('spellcasting-step-note');
     if (!note) return;
-    note.textContent = !caster ? t('creator.spells.noteNoCaster')
-        : wizardEdition === '2014' && ['paladin','ranger'].includes(selectedClass) ? t('creator.spells.noteLevelTwo', { className })
-        : t('creator.spells.noteCatalog', { edition: wizardEdition, className });
+    const className = classData[selectedClass]?.name || selectedClass;
+    const startsLater = wizardEdition === '2014' && ['paladin', 'ranger'].includes(selectedClass);
+    const canPick = !startsLater && Boolean(SPELLS_CATALOG[wizardEdition]?.[selectedClass]?.length);
+    note.textContent = canPick ? t('creator.spells.noteCatalog', { edition: wizardEdition, className })
+        : startsLater ? t('creator.spells.noteLevelTwo', { className })
+        : t('creator.spells.noteNoCaster');
+    const hint = document.getElementById('spellcasting-hint');
+    hint.textContent = canPick ? t(selectedClass === 'wizard' ? 'creator.s6.hintWizard' : 'creator.s6.hint') : '';
+    hint.hidden = !canPick;
+    document.getElementById('spell-picker').hidden = !canPick;
 }
 function changeWizardEdition() {
     wizardEdition = document.getElementById('new-char-edition').value;
@@ -413,6 +419,8 @@ function renderClassCards() {
 }
 
 function selectClass(classKey) {
+    // Spells picked for another class do not carry over.
+    if (classKey !== selectedClass) document.getElementById('starting-spells').value = '';
     selectedClass = classKey;
     document.getElementById('new-char-class').value = classKey;
 

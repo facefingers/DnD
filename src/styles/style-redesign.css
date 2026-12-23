@@ -1846,3 +1846,6 @@ html[data-theme]:root body #money-modal .money-stepper input::placeholder { colo
 /* Damage dice buttons on the spell list: one line, set like the headings. */
 html[data-theme="dossier"]:root body #spells .action-header .roll-btn-inline { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; font: 700 18px/1 var(--f-disp) !important; }
 html[data-theme="dossier"]:root body #spells .action-header .roll-btn-inline span[data-i18n] { font: inherit !important; text-transform: uppercase; }
+
+#spell-picker { display: flex; flex-direction: column; gap: 8px; }
+#spell-picker[hidden], #spellcasting-hint[hidden] { display: none; }

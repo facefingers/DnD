@@ -879,8 +879,9 @@
                     <!-- Шаг 6: Заклинания -->
                     <div id="wizard-step-6" class="wizard-step">
                         <h3 class="wizard-step-title" data-i18n="creator.s6.title">Шаг 6: Заклинания</h3>
-                        <p class="wizard-hint" data-i18n="creator.s6.hint">Найдите заклинание по названию. Для волшебника 1-го уровня выберите 3 заговора и 6 заклинаний в книгу.</p>
+                        <p class="wizard-hint" id="spellcasting-hint"></p>
                         <div id="spellcasting-step-note" class="wizard-info-box"></div>
+                        <div id="spell-picker">
                         <label for="spell-level-filter" data-i18n="creator.s6.levelLabel">Уровень заклинания:</label>
                         <select id="spell-level-filter" class="form-input" onchange="renderStartingSpellOptions()">
                             <option value="0" data-i18n="creator.s6.cantrips">Заговоры</option>
@@ -893,6 +894,7 @@
                         <p class="wizard-hint spell-choice-count" id="spell-choice-count" aria-live="polite"></p>
                         <label for="starting-spells" data-i18n="creator.s6.chosenLabel">Выбранные заклинания (можно редактировать):</label>
                         <textarea id="starting-spells" class="form-input" rows="5" placeholder="Выбранные заклинания появятся здесь" data-i18n-placeholder="creator.s6.chosenPlaceholder" oninput="renderStartingSpellOptions()"></textarea>
+                        </div>
                     </div>
 
                     <!-- Шаг 7: Завершение -->
