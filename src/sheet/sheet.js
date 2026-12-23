@@ -6,6 +6,7 @@ import { rules2024Species } from '../character-creator/character-creator.js';
 import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
 import { applyHpChange, storedNumber } from './hit-points.js';
+import { findWeapon, weaponNameKey } from './weapon-names.js';
 import { rollTheD20, showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { skillBonusParts } from '../domain/skill-check.js';
 import { isCrit, isFumble } from '../rolls/d20.js';
@@ -753,10 +754,6 @@ function toggleSkillsFilter(checked) {
 
 
 // Обновить расчеты оружия
-const SIMPLE_WEAPONS = new Set(['дубинка', 'кинжал', 'дубина', 'ручной топор', 'дротик', 'копье', 'легкий молот', 'булава', 'боевой посох', 'серп', 'короткий лук', 'праща', 'легкий арбалет', 'дротик', 'кошачьи когти']);
-
-const MARTIAL_WEAPONS = new Set(['боевой топор', 'цеп', 'глефа', 'секира', 'двуручный меч', 'алебарда', 'длинное копье', 'длинный меч', 'кувалда', 'моргенштерн', 'пика', 'рапира', 'скимитар', 'короткий меч', 'трезубец', 'кирка', 'боевой молот', 'кнут', 'духовая трубка', 'ручной арбалет', 'тяжелый арбалет', 'длинный лук', 'сеть']);
-
 const WEAPON_PROFICIENCY_ALIASES = {
     'кинжал': ['кинжалы'], 'дротик': ['дротики'], 'праща': ['пращи'], 'боевой посох': ['боевые посохи'],
     'легкий арбалет': ['лёгкие арбалеты', 'легкие арбалеты'], 'ручной арбалет': ['ручные арбалеты'],
@@ -792,6 +789,13 @@ const WEAPON_PROPERTIES = {
     'длинное копье': ['досягаемость', 'специальное'],
     'длинный меч': ['универсальное'],
     'кувалда': ['двуручное', 'тяжелое'],
+    'палица': ['двуручное'],
+    'метательное копье': ['метательное'],
+    'копье всадника': ['досягаемость', 'специальное'],
+    'молот': ['двуручное', 'тяжелое'],
+    'боевая кирка': ['универсальное'],
+    'мушкет': ['двуручное', 'боеприпасы', 'перезарядка'],
+    'пистоль': ['боеприпасы', 'перезарядка'],
     'моргенштерн': [],
     'пика': ['двуручное', 'досягаемость', 'тяжелое'],
     'рапира': ['фехтовальное'],
@@ -824,15 +828,11 @@ function weaponPropertyLabel(property) {
 }
 
 
-function weaponNameKey(name) {
-    return String(name || '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
-}
-
-
 function getWeaponTypeAndProperties(item) {
     const name = weaponNameKey(item.name);
-    const simpleName = [...SIMPLE_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
-    const martialName = [...MARTIAL_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
+    const found = findWeapon(item.name);
+    const simpleName = found?.group === 'simple' ? found.name : undefined;
+    const martialName = found?.group === 'martial' ? found.name : undefined;
 
     let category = '';
     let properties = [];
@@ -860,8 +860,9 @@ function getWeaponProficiencyStatus(item) {
     if (typeof item.proficient === 'boolean') return item.proficient;
     const name = weaponNameKey(item.name);
     if (name.includes('кошачьи когти')) return true;
-    const simpleName = [...SIMPLE_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
-    const martialName = [...MARTIAL_WEAPONS].find(weapon => name === weapon || name.startsWith(`${weapon} `));
+    const found = findWeapon(item.name);
+    const simpleName = found?.group === 'simple' ? found.name : undefined;
+    const martialName = found?.group === 'martial' ? found.name : undefined;
     const proficiencyKey = simpleName || martialName || name;
     const group = simpleName ? 'simple' : martialName ? 'martial' : null;
     const proficiencies = classRules[character.class]?.weaponProficiency || [];
