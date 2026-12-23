@@ -830,3 +830,12 @@ html[data-theme="terminal"]:root body #inventory-container .inventory-category-b
 /* Sidebar: the «Rest» title is as dim as the inventory headings; the vitals' labels are full brightness. */
 html[data-theme="terminal"]:has(body.dark-theme) .rest-bar::before { color: color-mix(in srgb, var(--a) 62%, #000); }
 html[data-theme="terminal"]:root body .main-stats :is(.main-stat-label, .main-stat-label *) { color: var(--a) !important; }
+
+/* Small buttons are bracketed text, not boxes: [×] [✎] [−] [+]. */
+html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn), html[data-theme="terminal"]:root body #inventory-container :is(.item-edit, .item-delete, .item-counter-btn) { border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--a) !important; white-space: nowrap; }
+html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn)::before { content: "[" !important; color: var(--a2); }
+html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn)::after { content: "]" !important; color: var(--a2); }
+html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn):hover, html[data-theme="terminal"]:root body #inventory-container :is(.item-edit, .item-delete, .item-counter-btn):hover { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn):hover::before, html[data-theme="terminal"]:root body :is(.item-edit, .item-delete, .item-counter-btn, .money-bar-btn, .close-btn, .ability-delete-btn):hover::after { color: var(--bg); }
+html[data-theme="terminal"]:root body #inventory-container .item-counter { border: 0 !important; background: transparent !important; }
+html[data-theme="terminal"]:root body #inventory-container .item-counter-value { border: 0 !important; min-width: 28px; }
