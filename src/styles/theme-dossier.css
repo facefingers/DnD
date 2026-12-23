@@ -841,20 +841,20 @@ html[data-theme="dossier"]:root body #character-list-modal :is(.character-export
 /* The base sheet paints these headings on a dark band; in Dossier they sit on the paper. */
 html[data-theme="dossier"]:root body :is(.section-header, .journal-events-heading, .journal-events) { background: transparent !important; }
 
-/* ---------- dark mode: the same file inverted. Near-black paper, light grey ink, brighter red (4.5:1 on the paper). ---------- */
+/* ---------- dark mode: the same file inverted, at lower contrast. Charcoal paper, soft grey ink and rules; red stays 4.5:1 on the sheet. ---------- */
 html[data-theme="dossier"]:root:has(body.dark-theme) {
-    --paper: #0d0e0c;
-    --sheet: #161714;
-    --ink: #e4e5df;
-    --mute: #a4a79e;
+    --paper: #191a17;
+    --sheet: #222320;
+    --ink: #c6c8c0;
+    --mute: #989b92;
     --red: #ea5a42;
-    --rule: #e4e5df;
+    --rule: #7d8077;
     --soft-red: rgba(234, 90, 66, 0.09);
-    --ink2: #cfd1ca;
+    --ink2: #b5b7af;
     --green: #6fcf97;
-    --on-red: #121311;
+    --on-red: #191a17;
     --veil: rgba(0, 0, 0, 0.72);
-    --wash: rgba(228, 229, 223, 0.1);
+    --wash: rgba(198, 200, 192, 0.1);
     --bar-fg: #484a44;
     color-scheme: dark;
 }
