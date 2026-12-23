@@ -120,8 +120,8 @@ describe('rule set', () => {
         const [old, current] = await Promise.all(EDITIONS.map(edition => load(edition, 'en')));
         for (const kind of ['classes', 'species', 'backgrounds']) expect(keysOf(old[kind]), kind).toEqual(keysOf(current[kind]));
         expect(Object.keys(old.species[0].subspecies[0] || current.species[0].subspecies[0]).sort()).toEqual(['abilityBonus', 'id', 'name', 'traits']);
-        expect(old.feats).toHaveLength(42);
-        expect(new Set(old.feats.map(feat => feat.id)).size).toBe(42);
+        expect(old.feats).toHaveLength(57);
+        expect(new Set(old.feats.map(feat => feat.id)).size).toBe(57);
         expect(keysOf(old.feats)).toEqual(keysOf(current.feats));
         expect(keysOf(current.feats)).toEqual(['category', 'description', 'id', 'minimumLevel', 'name', 'repeatable']);
     });

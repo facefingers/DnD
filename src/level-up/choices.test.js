@@ -3,7 +3,7 @@ import { loadRuleSet } from '../data/catalog/ruleset.js';
 import { loadClassProgression } from '../data/catalog/reference.js';
 import { SPELLS as SPELLS_2014 } from '../data/catalog/2014/en/spells.js';
 import { SPELLS as SPELLS_2024 } from '../data/catalog/2024/en/spells.js';
-import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featAbilityChoices, featBonuses, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
+import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, fromSources, featAbilityChoices, featBonuses, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
 import { CLASS_FEATURES } from '../data/catalog/2014/en/class-features.js';
 
 const scores = { str: 10, dex: 14, con: 14, int: 12, wis: 19, cha: 8 };
@@ -139,6 +139,12 @@ describe('a typed feat that raises an ability', () => {
 });
 
 describe('what a listed feat changes', () => {
+    it('offers only the ticked books, and always the player\'s own feats', () => {
+        const feats = [{ id: 'lucky' }, { id: 'fade-away' }, { id: 'custom-1' }];
+        expect(fromSources(feats, ['phb']).map(feat => feat.id)).toEqual(['lucky', 'custom-1']);
+        expect(fromSources(feats, ['xge']).map(feat => feat.id)).toEqual(['fade-away', 'custom-1']);
+    });
+
     it('raises only the abilities the feat allows', () => {
         expect(featAbilityChoices('2014', 'athlete')).toEqual(['str', 'dex']);
         expect(featAbilityChoices('2014', 'grappler')).toEqual([]);

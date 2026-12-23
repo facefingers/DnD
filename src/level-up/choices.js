@@ -1,6 +1,7 @@
 // The choices a level-up can owe: ability score improvement or feat, epic boon, subclass and spells.
-// Pure rules, used by the choices dialog (choices-dialog.js). Rules the data cannot state exactly (2014
-// has no SRD feats; Mystic Arcanum) are never hard blocks: the dialog always keeps a manual override.
+// Pure rules, used by the choices dialog (choices-dialog.js). Rules the data cannot state exactly (the player's own
+// feats; Mystic Arcanum) are never hard blocks: the dialog always keeps a manual override.
+import { FEATS, XGE_FEATS } from '../data/catalog/2014/feats.js';
 
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 const ABILITY_CAP = 20;
@@ -100,6 +101,18 @@ function spellChoiceState({ rules, classSpells, chosen }) {
     };
 }
 
+// ---- source books (2014) ----
+
+const FEAT_SOURCES = ['phb', 'xge'];
+const XGE = new Set(XGE_FEATS);
+// Feats outside the two books (the player's own rules) have no source and are always offered.
+const featSource = (catalogIds, featId) => XGE.has(featId) ? 'xge' : catalogIds.has(featId) ? 'phb' : null;
+const PHB = new Set(FEATS.en.map(feat => feat.id).filter(id => !XGE.has(id)));
+const fromSources = (feats, sources) => feats.filter(feat => {
+    const source = featSource(PHB, feat.id);
+    return !source || sources.includes(source);
+});
+
 // ---- what a catalog feat changes on the sheet ----
 
 // The abilities a feat can raise by 1 (the player picks when there is more than one).
@@ -107,7 +120,11 @@ const FEAT_ABILITIES = {
     2014: {
         actor: ['cha'], athlete: ['str', 'dex'], durable: ['con'], 'heavily-armored': ['str'], 'heavy-armor-master': ['str'],
         'keen-mind': ['int'], 'lightly-armored': ['str', 'dex'], linguist: ['int'], 'moderately-armored': ['str', 'dex'],
-        observant: ['int', 'wis'], resilient: ABILITIES, 'tavern-brawler': ['str', 'con'], 'weapon-master': ['str', 'dex']
+        observant: ['int', 'wis'], resilient: ABILITIES, 'tavern-brawler': ['str', 'con'], 'weapon-master': ['str', 'dex'],
+        'second-chance': ['dex', 'con', 'cha'], 'dwarven-fortitude': ['con'], 'dragon-fear': ['str', 'con', 'cha'],
+        'dragon-hide': ['str', 'con', 'cha'], 'infernal-constitution': ['con'], 'fade-away': ['dex', 'int'],
+        'squat-nimbleness': ['str', 'dex'], 'orcish-fury': ['str', 'con'], 'flames-of-phlegethos': ['int', 'cha'],
+        'fey-teleportation': ['int', 'cha'], 'elven-accuracy': ['dex', 'int', 'wis', 'cha']
     },
     2024: { grappler: ['str', 'dex'] }
 };
@@ -118,11 +135,11 @@ function featBonuses(feats, edition, proficiencyBonus) {
     const has = id => (feats || []).some(feat => feat?.id === id);
     return {
         initiative: has('alert') ? (edition === '2024' ? proficiencyBonus : 5) : 0,
-        speed: has('mobile') ? 10 : 0,
+        speed: (has('mobile') ? 10 : 0) + (has('squat-nimbleness') ? 5 : 0),
         passivePerception: has('observant') ? 5 : 0,
         // Resilient gives the saving throw of the ability it raised.
         saves: (feats || []).filter(feat => feat?.id === 'resilient' && feat.ability).map(feat => feat.ability)
     };
 }
 
-export { featAbilityChoices, featBonuses, ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
+export { FEAT_SOURCES, fromSources, featAbilityChoices, featBonuses, ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };

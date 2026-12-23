@@ -3,19 +3,19 @@
 // Each row: id, English name, English summary, Russian name, Russian summary.
 const ROWS = [
     ['actor', 'Actor', '+1 Charisma. Advantage on Deception and Performance to pass yourself off as someone else; you can mimic voices and sounds you have heard.',
-        'Актёр', '+1 к Харизме. Преимущество на Обман и Выступление, когда выдаёте себя за другого; можете подражать услышанным голосам и звукам.'],
+        'Артистичный', '+1 к Харизме. Преимущество на Обман и Выступление, когда выдаёте себя за другого; можете подражать услышанным голосам и звукам.'],
     ['alert', 'Alert', '+5 to initiative. You cannot be surprised while conscious, and unseen attackers get no advantage against you.',
         'Бдительный', '+5 к инициативе. Вас нельзя застать врасплох, пока вы в сознании; невидимые нападающие не получают преимущества.'],
     ['athlete', 'Athlete', '+1 Strength or Dexterity. Standing up costs 5 ft, climbing costs no extra movement, a running jump needs only a 5 ft start.',
-        'Атлет', '+1 к Силе или Ловкости. Встать стоит 5 фт, лазание не замедляет, для прыжка с разбега хватает 5 фт.'],
+        'Атлетичный', '+1 к Силе или Ловкости. Встать стоит 5 фт, лазание не замедляет, для прыжка с разбега хватает 5 фт.'],
     ['charger', 'Charger', 'After you Dash, make one melee attack or shove as a bonus action; after 10 ft in a straight line it deals +5 damage or pushes 10 ft.',
         'Налётчик', 'После Рывка можно бонусным действием атаковать в ближнем бою или толкнуть; после 10 фт по прямой: +5 урона или отталкивание на 10 фт.'],
     ['crossbow-expert', 'Crossbow Expert', 'Ignore loading on crossbows you are proficient with; no disadvantage on ranged attacks next to a foe; after attacking with a one-handed weapon, shoot a hand crossbow as a bonus action.',
-        'Эксперт по арбалетам', 'Не учитываете перезарядку арбалетов, которыми владеете; нет помехи на стрельбу вплотную; после атаки одноручным оружием можно бонусным действием выстрелить из ручного арбалета.'],
+        'Эксперт в арбалетах', 'Не учитываете перезарядку арбалетов, которыми владеете; нет помехи на стрельбу вплотную; после атаки одноручным оружием можно бонусным действием выстрелить из ручного арбалета.'],
     ['defensive-duelist', 'Defensive Duelist', 'Requires Dexterity 13. Holding a finesse weapon, use your reaction to add your proficiency bonus to AC against a melee attack.',
         'Оборонительный дуэлянт', 'Нужна Ловкость 13. С фехтовальным оружием реакцией добавляете бонус мастерства к КБ против атаки в ближнем бою.'],
     ['dual-wielder', 'Dual Wielder', '+1 AC with a melee weapon in each hand; two-weapon fighting works with weapons that are not light; draw or stow two at once.',
-        'Мастер парного оружия', '+1 к КБ с оружием ближнего боя в каждой руке; можно сражаться двумя не лёгкими оружиями; достаёте и убираете сразу два.'],
+        'Использование двух оружий', '+1 к КБ с оружием ближнего боя в каждой руке; можно сражаться двумя не лёгкими оружиями; достаёте и убираете сразу два.'],
     ['dungeon-delver', 'Dungeon Delver', 'Advantage on finding secret doors and on saves against traps; resistance to trap damage; you can watch for traps while travelling fast.',
         'Исследователь подземелий', 'Преимущество на поиск тайных дверей и спасброски от ловушек; сопротивление урону ловушек; замечаете их даже на быстрой скорости.'],
     ['durable', 'Durable', '+1 Constitution. A spent Hit Die restores at least twice your Constitution modifier.',
@@ -29,19 +29,19 @@ const ROWS = [
     ['healer', 'Healer', "Stabilizing with a healer's kit also restores 1 hit point. As an action, heal 1d6+4 plus the target's number of Hit Dice, once per rest per creature.",
         'Лекарь', 'Стабилизация набором целителя даёт ещё 1 хит. Действием лечите 1к6+4 плюс число костей хитов цели, раз за отдых на существо.'],
     ['heavily-armored', 'Heavily Armored', 'Requires medium armor proficiency. +1 Strength and proficiency with heavy armor.',
-        'Тяжело бронированный', 'Нужно владение средними доспехами. +1 к Силе и владение тяжёлыми доспехами.'],
+        'Знаток тяжёлых доспехов', 'Нужно владение средними доспехами. +1 к Силе и владение тяжёлыми доспехами.'],
     ['heavy-armor-master', 'Heavy Armor Master', 'Requires heavy armor proficiency. +1 Strength; in heavy armor, nonmagical bludgeoning, piercing and slashing damage is reduced by 3.',
         'Мастер тяжёлых доспехов', 'Нужно владение тяжёлыми доспехами. +1 к Силе; в них немагический дробящий, колющий и рубящий урон меньше на 3.'],
     ['inspiring-leader', 'Inspiring Leader', 'Requires Charisma 13. A 10-minute speech gives up to six creatures temporary hit points equal to your level + Charisma modifier.',
-        'Вдохновляющий лидер', 'Нужна Харизма 13. Речь за 10 минут даёт до шести существам временные хиты: ваш уровень + модификатор Харизмы.'],
+        'Воодушевляющий лидер', 'Нужна Харизма 13. Речь за 10 минут даёт до шести существам временные хиты: ваш уровень + модификатор Харизмы.'],
     ['keen-mind', 'Keen Mind', '+1 Intelligence. You always know north and the time to sunrise or sunset, and recall anything from the past month.',
-        'Острый ум', '+1 к Интеллекту. Всегда знаете, где север и сколько до рассвета или заката, помните всё за последний месяц.'],
+        'Отличная память', '+1 к Интеллекту. Всегда знаете, где север и сколько до рассвета или заката, помните всё за последний месяц.'],
     ['lightly-armored', 'Lightly Armored', '+1 Strength or Dexterity and proficiency with light armor.',
-        'Легко бронированный', '+1 к Силе или Ловкости и владение лёгкими доспехами.'],
+        'Знаток лёгких доспехов', '+1 к Силе или Ловкости и владение лёгкими доспехами.'],
     ['linguist', 'Linguist', '+1 Intelligence, three languages, and you can write ciphers.',
-        'Лингвист', '+1 к Интеллекту, три языка и умение составлять шифры.'],
+        'Языковед', '+1 к Интеллекту, три языка и умение составлять шифры.'],
     ['lucky', 'Lucky', '3 luck points per long rest: spend one to roll an extra d20 on your attack, check or save, or on an attack against you, and choose.',
-        'Везучий', '3 очка удачи на длительный отдых: потратив одно, бросаете лишний к20 на свою атаку, проверку, спасбросок или на атаку по вам и выбираете.'],
+        'Везунчик', '3 очка удачи на длительный отдых: потратив одно, бросаете лишний к20 на свою атаку, проверку, спасбросок или на атаку по вам и выбираете.'],
     ['mage-slayer', 'Mage Slayer', 'React with a melee attack when a creature next to you casts a spell; your hits give disadvantage on its concentration; advantage on saves against its spells.',
         'Убийца магов', 'Реакцией атакуете того, кто колдует вплотную; от ваших ударов концентрация с помехой; преимущество на спасброски от его заклинаний.'],
     ['magic-initiate', 'Magic Initiate', "Two cantrips and one 1st-level spell from one class's list; the spell is cast once per long rest.",
@@ -53,9 +53,9 @@ const ROWS = [
     ['mobile', 'Mobile', '+10 ft speed; Dash ignores difficult terrain; a creature you attacked in melee cannot make opportunity attacks against you that turn.',
         'Подвижный', '+10 фт скорости; при Рывке труднопроходимая местность не мешает; атакованный вами в ближнем бою не бьёт вас провоцированной атакой в этот ход.'],
     ['moderately-armored', 'Moderately Armored', 'Requires light armor proficiency. +1 Strength or Dexterity, medium armor and shields.',
-        'Умеренно бронированный', 'Нужно владение лёгкими доспехами. +1 к Силе или Ловкости, средние доспехи и щиты.'],
+        'Знаток средних доспехов', 'Нужно владение лёгкими доспехами. +1 к Силе или Ловкости, средние доспехи и щиты.'],
     ['mounted-combatant', 'Mounted Combatant', 'Advantage against unmounted creatures smaller than your mount; you can take attacks aimed at it, and it dodges area damage better.',
-        'Наездник', 'Преимущество против пеших меньше вашего скакуна; можете принять на себя атаку по нему; он лучше уходит от урона по площади.'],
+        'Верховой боец', 'Преимущество против пеших меньше вашего скакуна; можете принять на себя атаку по нему; он лучше уходит от урона по площади.'],
     ['observant', 'Observant', '+1 Intelligence or Wisdom; you can read lips; +5 to passive Perception and Investigation.',
         'Внимательный', '+1 к Интеллекту или Мудрости; читаете по губам; +5 к пассивным Вниманию и Анализу.'],
     ['polearm-master', 'Polearm Master', 'With a glaive, halberd, quarterstaff or spear: a 1d4 bonus attack with the other end; opportunity attacks when foes enter your reach.',
@@ -65,7 +65,7 @@ const ROWS = [
     ['ritual-caster', 'Ritual Caster', 'Requires Intelligence or Wisdom 13. A ritual book with two 1st-level rituals; you can copy more into it.',
         'Ритуальный заклинатель', 'Нужен Интеллект или Мудрость 13. Книга с двумя ритуалами 1-го уровня; в неё можно переписывать новые.'],
     ['savage-attacker', 'Savage Attacker', 'Once per turn, reroll melee weapon damage and use either roll.',
-        'Свирепый атакующий', 'Раз в ход перебрасываете урон оружием ближнего боя и берёте любой из результатов.'],
+        'Дикий атакующий', 'Раз в ход перебрасываете урон оружием ближнего боя и берёте любой из результатов.'],
     ['sentinel', 'Sentinel', 'Your opportunity attacks stop movement and ignore Disengage; react with an attack when a foe next to you attacks someone else.',
         'Страж', 'Ваши провоцированные атаки останавливают врага и действуют даже при Отходе; реакцией бьёте того, кто рядом атакует другого.'],
     ['sharpshooter', 'Sharpshooter', 'No disadvantage at long range; ignore half and three-quarters cover; take -5 to hit for +10 damage with a ranged weapon.',
@@ -75,11 +75,11 @@ const ROWS = [
     ['skilled', 'Skilled', 'Proficiency in any three skills or tools.',
         'Одарённый', 'Владение тремя любыми навыками или инструментами.'],
     ['skulker', 'Skulker', 'Requires Dexterity 13. Hide when lightly obscured; a missed ranged attack does not reveal you; dim light does not hamper your Perception.',
-        'Скрытник', 'Нужна Ловкость 13. Прячетесь в слабой заслонённости; промах издалека не выдаёт вас; тусклый свет не мешает Вниманию.'],
+        'Проныра', 'Нужна Ловкость 13. Прячетесь в слабой заслонённости; промах издалека не выдаёт вас; тусклый свет не мешает Вниманию.'],
     ['spell-sniper', 'Spell Sniper', 'Requires spellcasting. Double range for attack-roll spells, ignore half and three-quarters cover, learn one attack cantrip.',
-        'Магический снайпер', 'Нужно умение творить заклинания. Двойная дистанция заклинаний с броском атаки, игнорируете укрытие на половину и три четверти, один атакующий заговор.'],
+        'Меткие заклинания', 'Нужно умение творить заклинания. Двойная дистанция заклинаний с броском атаки, игнорируете укрытие на половину и три четверти, один атакующий заговор.'],
     ['tavern-brawler', 'Tavern Brawler', '+1 Strength or Constitution; proficiency with improvised weapons; d4 unarmed strikes; grapple as a bonus action after a hit.',
-        'Трактирный боец', '+1 к Силе или Телосложению; владение импровизированным оружием; безоружный удар 1к4; после попадания захват бонусным действием.'],
+        'Драчун', '+1 к Силе или Телосложению; владение импровизированным оружием; безоружный удар 1к4; после попадания захват бонусным действием.'],
     ['tough', 'Tough', 'Hit point maximum +2 for every level, past and future.',
         'Крепкий', 'Максимум хитов +2 за каждый уровень, прошлый и будущий.'],
     ['war-caster', 'War Caster', 'Requires spellcasting. Advantage on concentration saves; cast somatic spells with your hands full; cast a spell as an opportunity attack.',
@@ -88,9 +88,46 @@ const ROWS = [
         'Мастер оружия', '+1 к Силе или Ловкости и владение четырьмя видами оружия.']
 ];
 
+// Xanathar's Guide to Everything: the racial feats.
+const XGE_ROWS = [
+    ['bountiful-luck', 'Bountiful Luck', 'Halfling. When an ally within 30 ft rolls a 1 on a d20, use your reaction to let them reroll it.',
+        'Бездонная удача', 'Полурослик. Когда у союзника в 30 фт выпадает 1 на к20, реакцией даёте ему перебросить.'],
+    ['second-chance', 'Second Chance', 'Halfling. +1 Dexterity, Constitution or Charisma. React to make an attacker reroll a hit; once per combat or rest.',
+        'Второй шанс', 'Полурослик. +1 к Ловкости, Телосложению или Харизме. Реакцией заставляете перебросить попадание по вам; раз за бой или отдых.'],
+    ['prodigy', 'Prodigy', 'Half-elf, half-orc or human. A skill, a tool and a language, plus expertise in one skill.',
+        'Вундеркинд', 'Полуэльф, полуорк или человек. Навык, инструмент и язык, а также компетентность в одном навыке.'],
+    ['drow-high-magic', 'Drow High Magic', 'Drow. Detect magic at will; levitate and dispel magic once each per long rest.',
+        'Высшая магия дроу', 'Дроу. Обнаружение магии без ограничений; левитация и рассеивание магии по разу за длительный отдых.'],
+    ['dwarven-fortitude', 'Dwarven Fortitude', 'Dwarf. +1 Constitution. When you Dodge, you can spend a Hit Die to heal.',
+        'Дварфийская стойкость', 'Дварф. +1 к Телосложению. Уклоняясь, можете потратить кость хитов и подлечиться.'],
+    ['dragon-fear', 'Dragon Fear', 'Dragonborn. +1 Strength, Constitution or Charisma. Trade a breath weapon use for a roar that frightens creatures within 30 ft.',
+        'Драконий страх', 'Драконорождённый. +1 к Силе, Телосложению или Харизме. Вместо дыхания можете зареветь и напугать существ в 30 фт.'],
+    ['dragon-hide', 'Dragon Hide', 'Dragonborn. +1 Strength, Constitution or Charisma. AC 13 + Dexterity without armor; claws dealing 1d4.',
+        'Драконья шкура', 'Драконорождённый. +1 к Силе, Телосложению или Харизме. Без доспехов КБ 13 + Ловкость; когти 1к4.'],
+    ['infernal-constitution', 'Infernal Constitution', 'Tiefling. +1 Constitution, resistance to cold and poison, advantage on saves against being poisoned.',
+        'Инфернальное телосложение', 'Тифлинг. +1 к Телосложению, сопротивление холоду и яду, преимущество на спасброски от отравления.'],
+    ['fade-away', 'Fade Away', 'Gnome. +1 Dexterity or Intelligence. After taking damage, react to turn invisible briefly; once per rest.',
+        'Исчезновение', 'Гном. +1 к Ловкости или Интеллекту. Получив урон, реакцией ненадолго становитесь невидимым; раз за отдых.'],
+    ['wood-elf-magic', 'Wood Elf Magic', 'Wood elf. A druid cantrip; longstrider and pass without trace once each per long rest.',
+        'Магия лесных эльфов', 'Лесной эльф. Заговор друида; скороход и бесследное передвижение по разу за длительный отдых.'],
+    ['squat-nimbleness', 'Squat Nimbleness', 'Dwarf or Small race. +1 Strength or Dexterity, +5 ft speed, Acrobatics or Athletics, advantage on escaping a grapple.',
+        'Низкорослое проворство', 'Дварф или маленькая раса. +1 к Силе или Ловкости, +5 фт скорости, Акробатика или Атлетика, преимущество на выход из захвата.'],
+    ['orcish-fury', 'Orcish Fury', 'Half-orc. +1 Strength or Constitution. An extra weapon die once per rest; attack as a reaction after Relentless Endurance.',
+        'Орочье буйство', 'Полуорк. +1 к Силе или Телосложению. Раз за отдых лишняя кость урона оружия; после Непоколебимой стойкости атака реакцией.'],
+    ['flames-of-phlegethos', 'Flames of Phlegethos', 'Tiefling. +1 Intelligence or Charisma. Reroll 1s on spell fire damage; fire spells wreathe you in flames that burn melee attackers.',
+        'Пламя Флегетоса', 'Тифлинг. +1 к Интеллекту или Харизме. Перебрасываете 1 на уроне огнём; огненные заклинания окутывают вас пламенем, жгущим атакующих вблизи.'],
+    ['fey-teleportation', 'Fey Teleportation', 'High elf. +1 Intelligence or Charisma, the Sylvan language, misty step once per rest.',
+        'Телепортация фей', 'Высший эльф. +1 к Интеллекту или Харизме, язык сильван, туманный шаг раз за отдых.'],
+    ['elven-accuracy', 'Elven Accuracy', 'Elf or half-elf. +1 to an ability other than Strength or Constitution. With advantage on such an attack, reroll one die.',
+        'Эльфийская точность', 'Эльф или полуэльф. +1 к Ловкости, Интеллекту, Мудрости или Харизме. При преимуществе на такую атаку перебрасываете один к20.']
+];
+
+// The ids of the second book's feats; every other listed feat is from the Player's Handbook.
+export const XGE_FEATS = XGE_ROWS.map(row => row[0]);
+
 const REPEATABLE = new Set(['elemental-adept']);
 
-const list = (nameColumn, locale) => ROWS
+const list = (nameColumn, locale) => [...ROWS, ...XGE_ROWS]
     .map(row => ({ id: row[0], name: row[nameColumn], description: row[nameColumn + 1], category: 'general', minimumLevel: null, repeatable: REPEATABLE.has(row[0]) }))
     .sort((a, b) => a.name.localeCompare(b.name, locale));
 
