@@ -1856,3 +1856,6 @@ html[data-theme]:root body .money-bar .money-bar-btn { align-self: center; justi
 html[data-theme]:root body #conditions-modal .condition-name .ui-glyph { width: 24px !important; height: 24px !important; flex-basis: 24px !important; vertical-align: -6px; }
 
 html[data-theme]:root body #notes > .notes-module[hidden] { display: none !important; }
+/* Coins are drawn with more detail, so they get more room. */
+html[data-theme]:root body .money-bar .money-card-icon { width: 20px !important; height: 20px !important; flex-basis: 20px !important; }
+html[data-theme]:root body #money-modal .money-modal-icon { width: 22px; height: 22px; }
