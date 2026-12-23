@@ -1,7 +1,7 @@
 import { getDefaultInventory } from '../seed/seeds.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedDetail, localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
-import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
+import { getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
@@ -233,7 +233,8 @@ function renderInventory() {
                 <span class="inventory-item-drag-handle" aria-hidden="true" title="${t('inventory.item.handleTitle')}">⠿</span>
                 <div class="item-name-wrapper">
                     <span class="item-name">${localizedItemName(character, item)}`;
-            if (item.equipped) content += ` <span class="equipped-badge">●</span>`;
+            // The square is the proficiency mark, the same as on the attack cards (unknown weapons count as proficient).
+            if (type === 'weapon' && getWeaponProficiencyStatus(item) !== false) content += `<span class="prof-mark" role="img" aria-label="${t('combat.weapon.proficient')}" title="${t('combat.weapon.proficient')}"></span>`;
             if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span></span>`;
             content += `</span>`;
 
