@@ -1796,3 +1796,5 @@ html[data-theme]:root body #settings-modal .settings-actions .btn-cancel { width
 html[data-theme]:root body #settings-modal .settings-row { padding: 0; border: 0 !important; }
 html[data-theme]:root body #settings-modal .settings-reorder { border-radius: 0; }
 html[data-theme]:root body #settings-modal .terminal-color-row select { margin: 0; height: 38px; }
+/* Cheat sheet step number: a plain square, its digit set like the heading beside it. */
+html[data-theme="dossier"]:root body .combat-guide .combat-step-number { width: 30px !important; height: 30px !important; min-width: 30px; flex: 0 0 30px !important; border: 0 !important; font: 700 20px/1 var(--f-disp) !important; }
