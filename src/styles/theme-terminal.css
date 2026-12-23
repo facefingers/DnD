@@ -806,3 +806,6 @@ html[data-theme="terminal"] .stat-picker-list li.stat-picker-none { color: var(-
 html[data-theme="terminal"]:root body #inventory-container .item-category::before { content: none !important; }
 html[data-theme="terminal"]:root body.dark-theme #inventory-container .category-header .item-category.item-category[class*="category-"] { color: color-mix(in srgb, var(--a) 25%, #fff) !important; }
 html[data-theme="terminal"]:root body #inventory-container .inventory-item[class*="category-"] .learnable-badge { color: var(--a) !important; }
+
+/* Train buttons: solid accent with black text (white paper colour on the light printout). */
+html[data-theme="terminal"]:root body .btn-train { background: var(--a) !important; color: var(--bg) !important; border: 1px solid var(--a) !important; opacity: 1 !important; font-weight: 600 !important; }
