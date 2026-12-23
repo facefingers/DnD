@@ -888,8 +888,8 @@ html[data-theme="terminal"]:root body :is(.modal, dialog) :is(input[type="text"]
 html[data-theme="terminal"]:root body input:is([type="checkbox"], [type="radio"]):not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input)) { appearance: none !important; -webkit-appearance: none !important; border: 0 !important; background: none !important; box-shadow: none !important; width: auto !important; height: auto !important; min-width: 3ch; margin: 0 6px 0 0; font: 16px/1 var(--tf); color: var(--a); cursor: pointer; }
 html[data-theme="terminal"]:root body input[type="checkbox"]:not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input))::before { content: "[ ]" !important; white-space: pre; }
 html[data-theme="terminal"]:root body input[type="checkbox"]:not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input)):checked::before { content: "[x]" !important; }
-html[data-theme="terminal"]:root body input[type="radio"]::before { content: "( )" !important; white-space: pre; }
-html[data-theme="terminal"]:root body input[type="radio"]:checked::before { content: "(•)" !important; }
+html[data-theme="terminal"]:root body input[type="radio"]::before { content: "[ ]" !important; white-space: pre; }
+html[data-theme="terminal"]:root body input[type="radio"]:checked::before { content: "[•]" !important; }
 html[data-theme="terminal"]:root body input:is([type="checkbox"], [type="radio"]):not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input))::after { content: none !important; }
 html[data-theme="terminal"]:root body :is(.modal, dialog) .hp-board .hp-tap::before { content: none !important; }
 html[data-theme="terminal"]:root body :is(.modal, dialog) .hp-board .hp-tap::after { content: none !important; }
@@ -916,3 +916,9 @@ html[data-theme="terminal"]:root body .modal .settings-group + .settings-group {
 /* A group of spells is divided above its title, not between the title and the first entry. */
 html[data-theme="terminal"]:root body .tab-content h3.subsection-title { background-image: var(--rule) !important; background-repeat: no-repeat !important; background-size: 100% 1px !important; background-position: top left !important; padding-top: 14px !important; margin-top: 18px !important; }
 html[data-theme="terminal"]:root body .tab-content h3.subsection-title + * { background-image: none !important; border-top: 0 !important; }
+/* Spell slots are typed too: [ ] free, [x] spent. */
+html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check) { appearance: none !important; -webkit-appearance: none !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; width: auto !important; height: auto !important; min-width: 3ch; font: 18px/1 var(--tf); color: var(--a); cursor: pointer; }
+html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::before { content: "[ ]" !important; white-space: pre; }
+html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked::before { content: "[x]" !important; }
+html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::after { content: none !important; }
+html[data-theme="terminal"]:root body .tab-content .spell-slots { border-bottom: 0 !important; }

@@ -16,6 +16,15 @@ function findSlotComments() {
     return slots;
 }
 
+// Pinned text is written straight into the HTML, so the terminal's square brackets are applied to it here.
+function squareTextBrackets(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        node.nodeValue = node.nodeValue.replace(/\(/g, '[').replace(/\)/g, ']');
+    }
+}
+
 export function injectPinnedContent() {
     if (document.querySelector('[data-pinned-for]')) return;
     const slots = findSlotComments();
@@ -25,6 +34,7 @@ export function injectPinnedContent() {
             if (!marker) return;
             const template = document.createElement('template');
             template.innerHTML = html;
+            if (import.meta.env?.VITE_LOOK === 'terminal') squareTextBrackets(template.content);
             [...template.content.children].forEach(element => {
                 element.classList.add('pinned-content');
                 element.dataset.pinnedFor = seed.character.id;

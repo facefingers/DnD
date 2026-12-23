@@ -51,12 +51,17 @@ function interpolate(text, params) {
     return text.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined ? String(params[name]) : match));
 }
 
+// The terminal look writes brackets square. Only brackets that open a word are changed, so a call
+// inside an HTML string is left alone.
+const squareBrackets = text => text.replace(/(^|[\s>«])\(([^()]*)\)/g, '$1[$2]');
+const inLook = text => import.meta.env?.VITE_LOOK === 'terminal' ? squareBrackets(text) : text;
+
 // Looks a key up in the active Locale, then in Russian, then returns the key itself.
 function t(key, params, locale = activeLocale) {
     const own = dictionaries[normalizeLocale(locale)][key];
-    if (own !== undefined) return interpolate(own, params);
+    if (own !== undefined) return inLook(interpolate(own, params));
     const fallback = dictionaries[DEFAULT_LOCALE][key];
-    return fallback !== undefined ? interpolate(fallback, params) : key;
+    return fallback !== undefined ? inLook(interpolate(fallback, params)) : key;
 }
 
 const ATTRIBUTES = [
@@ -84,4 +89,4 @@ function applyLocale(root = document) {
 // Dice are written «1к4» in Russian; data keeps the «1d4» form.
 const localizedDice = dice => getLocale() === 'ru' ? String(dice).replace(/d(?=\d)/g, 'к') : String(dice);
 
-export { localizedDice, DEFAULT_LOCALE, applyLocale, dictionaries, getLocale, isLocale, normalizeLocale, onLocaleChange, setLocale, t };
+export { inLook, squareBrackets, localizedDice, DEFAULT_LOCALE, applyLocale, dictionaries, getLocale, isLocale, normalizeLocale, onLocaleChange, setLocale, t };

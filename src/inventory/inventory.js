@@ -2,7 +2,7 @@ import { getDefaultInventory } from '../seed/seeds.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedDetail, localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
-import { localizedDice, t, onLocaleChange } from '../i18n/i18n.js';
+import { localizedDice, inLook, t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
 
@@ -283,7 +283,7 @@ function renderInventoryList() {
                         <div class="learn-bar-fill" style="width: ${progress}%"></div>
                     </div>
                     <div class="learn-controls">
-                        <span class="learn-text">${progressText} (${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)})</span>
+                        <span class="learn-text">${progressText} ${inLook(`(${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)})`)}</span>
                         <div class="learn-buttons">
                             ${!isCompleted ? `
                                 <span class="progress-edit dice-offline-only">
