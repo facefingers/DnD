@@ -1825,7 +1825,6 @@ html[data-theme]:root body #money-modal .money-modal-buttons { display: grid; gr
 html[data-theme]:root body #money-modal .money-modal-buttons button { width: 100%; min-height: 44px; margin: 0; }
 html[data-theme]:root body #money-modal #money-save:disabled { opacity: .4; cursor: default; }
 html[data-theme="dossier"]:root body .money-bar .money-bar-btn { color: var(--ink) !important; border: 2px solid var(--rule) !important; }
-html[data-theme]:root body #money-modal .money-fix { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0; font-size: 14px; cursor: pointer; }
 /* The stepper is one frame: buttons and field the same height, straight row rules. */
 html[data-theme]:root body #money-modal .money-modal-row { border-radius: 0 !important; }
 html[data-theme]:root body #money-modal .money-stepper { align-items: stretch; }

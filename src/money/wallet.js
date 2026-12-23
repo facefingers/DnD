@@ -13,10 +13,9 @@ function fromCopper(total) {
     return out;
 }
 
-// mode 'add' | 'subtract' changes the wallet by `amounts` and exchanges small coins for big ones;
-// 'set' replaces the counts as typed. Returns null when there is not enough to spend.
+// mode 'add' | 'subtract' changes the wallet by `amounts` and exchanges small coins for big ones.
+// Returns null when there is not enough to spend.
 function applyMoney(money, amounts, mode) {
-    if (mode === 'set') return Object.fromEntries(COINS.map(coin => [coin, amounts[coin] || 0]));
     const total = inCopper(money) + (mode === 'add' ? 1 : -1) * inCopper(amounts);
     return total < 0 ? null : fromCopper(total);
 }

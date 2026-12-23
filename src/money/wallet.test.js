@@ -15,8 +15,4 @@ describe('applyMoney', () => {
     it('refuses to spend more than there is', () => {
         expect(applyMoney(wallet, { gold: 3 }, 'subtract')).toBeNull();
     });
-
-    it('sets the counts exactly as typed', () => {
-        expect(applyMoney(wallet, { copper: 25 }, 'set')).toEqual({ platinum: 0, gold: 0, silver: 0, copper: 25 });
-    });
 });

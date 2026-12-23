@@ -14,7 +14,7 @@ function renderMoney() {
 }
 
 
-let moneyModalMode = 'add'; // 'add' | 'subtract' | 'set'
+let moneyModalMode = 'add'; // 'add' | 'subtract'
 
 
 const typedAmounts = () => Object.fromEntries(COINS.map(coin => [coin, Math.max(0, parseInt(input(coin).value, 10) || 0)]));
@@ -37,35 +37,24 @@ function setMoneyMode(mode) {
     const money = readMoney();
     for (const coin of COINS) {
         document.getElementById(`modal-${coin}-current`).textContent = money[coin] || 0;
-        input(coin).value = mode === 'set' ? money[coin] || 0 : '';
+        input(coin).value = '';
     }
     document.getElementById('money-modal-title').textContent = t(`money.modal.${mode}`);
-    document.getElementById('money-fix').checked = mode === 'set';
     document.getElementById('money-save').textContent = t(`money.modal.save.${mode}`);
     updateMoneyPreview();
 }
 
 
-let openedAs = 'add'; // the mode to go back to when "correct" is unticked
-
-
-function toggleMoneyFix(on) {
-    setMoneyMode(on ? 'set' : openedAs);
-}
-
-
 function openMoneyModal(mode = 'add') {
-    openedAs = mode === 'set' ? 'add' : mode;
     setMoneyMode(mode);
     document.getElementById('money-modal').classList.add('active');
 }
 
 
-// A click on a coin in the wallet: correct the counts, starting with that coin.
+// A tap on a coin in the wallet opens the same window, at that coin's field.
 function editMoney(coin) {
-    openMoneyModal('set');
+    openMoneyModal('add');
     input(coin).focus();
-    input(coin).select();
 }
 
 
@@ -88,4 +77,4 @@ function saveMoneyModal() {
     closeMoneyModal();
 }
 
-export { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, renderMoney, saveMoneyModal, toggleMoneyFix, updateMoneyPreview };
+export { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, renderMoney, saveMoneyModal, updateMoneyPreview };
