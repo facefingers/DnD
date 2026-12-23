@@ -1961,3 +1961,6 @@ html:root body:has(.modal.active) .roll-results { top: 8px !important; bottom: a
 .feat-warning { margin: 0 0 8px; color: var(--red, var(--color-primary)); font-weight: 600; }
 
 .choice-extra[hidden] { display: none !important; }
+
+/* In the feat filters a ticked box is red: the ink fill alone does not read as ticked in the dark theme. */
+html[data-theme]:root body .feat-sources input[type="checkbox"]:checked:not(:where(.custom-slot-check, .spell-slot-check)) { border-color: var(--red, var(--color-primary)) !important; background: var(--red, var(--color-primary)) !important; }
