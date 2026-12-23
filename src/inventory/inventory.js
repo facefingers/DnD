@@ -179,6 +179,20 @@ function moveInventoryCategory(fromType, toType, after = false) {
 
 
 function renderInventory() {
+    const form = document.getElementById('add-item-form');
+    // Redrawing the list would destroy the form standing inside it, so it steps out meanwhile.
+    if (form && itemFormHome) itemFormHome.after(form);
+    // The item being edited was deleted or moved: saving would overwrite a different one.
+    if (editingItem) {
+        const now = getCharacterInventory()[editingItem.type]?.[editingItem.index];
+        if (now?.name !== editingItem.name) toggleAddItemForm();
+    }
+    renderInventoryList();
+    placeItemForm();
+}
+
+
+function renderInventoryList() {
     const container = document.getElementById('inventory-container');
     if (!container) return;
     const inventory = getCharacterInventory();
@@ -369,6 +383,18 @@ function renderInventory() {
 // Переменная для отслеживания режима редактирования
 let editingItem = null;
 
+// The one form serves both: a new item is typed at the top of the tab, an edited one right above itself.
+let itemFormHome = null;
+
+function placeItemForm() {
+    const form = document.getElementById('add-item-form');
+    if (!form) return;
+    itemFormHome ??= form.parentElement.insertBefore(document.createComment('item form'), form);
+    const item = editingItem && document.querySelector(`.inventory-item[data-category="${editingItem.type}"][data-inventory-index="${editingItem.index}"]`);
+    if (item) item.before(form);
+    else itemFormHome.after(form);
+}
+
 
 function toggleAddItemForm() {
     const form = document.getElementById('add-item-form');
@@ -377,6 +403,7 @@ function toggleAddItemForm() {
     if (isVisible) {
         form.style.display = 'none';
         editingItem = null;
+        placeItemForm();
         document.getElementById('item-name-input').value = '';
         document.getElementById('item-detail-input').value = '';
         document.getElementById('item-count-input').value = '1';
@@ -409,7 +436,7 @@ function editItem(type, index) {
     if (!item) return;
 
     // Сохраняем информацию о редактируемом предмете
-    editingItem = { type, index };
+    editingItem = { type, index, name: item.name };
 
     // Заполняем форму
     document.getElementById('item-name-input').value = localizedItemName(character, item);
@@ -441,6 +468,8 @@ function editItem(type, index) {
     }
 
     // Открываем форму
+    document.getElementById('learnable-fields').style.display = item.learnable ? 'block' : 'none';
+    placeItemForm();
     document.getElementById('add-item-form').style.display = 'block';
     document.getElementById('item-name-input').focus();
 }
@@ -516,8 +545,8 @@ function addInventoryItem() {
 
     saveInventory(inventory, inventoryKey);
 
-    renderInventory();
     toggleAddItemForm();
+    renderInventory();
 }
 
 
