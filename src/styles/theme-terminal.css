@@ -804,7 +804,7 @@ html[data-theme="terminal"] .stat-picker-list li.stat-picker-none { color: var(-
 /* Inventory sections: no colour per category and no square before the name; one slightly darker shade of the text colour.
    On the light printout the headings stay dark. */
 html[data-theme="terminal"]:root body #inventory-container .item-category::before { content: none !important; }
-html[data-theme="terminal"]:root body.dark-theme #inventory-container .category-header .item-category.item-category[class*="category-"] { color: color-mix(in srgb, var(--a) 80%, #000) !important; }
+html[data-theme="terminal"]:root body.dark-theme #inventory-container .category-header .item-category.item-category[class*="category-"] { color: color-mix(in srgb, var(--a) 62%, #000) !important; }
 html[data-theme="terminal"]:root body #inventory-container .inventory-item[class*="category-"] .learnable-badge { color: var(--a) !important; }
 
 /* Train buttons: solid accent with black text (white paper colour on the light printout). */
@@ -826,3 +826,7 @@ html[data-theme="terminal"]:root body .training-bar-fill {
 /* Inventory sections: more room on the sides, less above the heading. */
 html[data-theme="terminal"]:root body #inventory-container .inventory-category-block { padding: 6px 14px 8px !important; }
 html[data-theme="terminal"]:root body #inventory-container .inventory-category-block .category-header { margin-top: 0 !important; padding-top: 2px !important; }
+
+/* Sidebar: the «Rest» title is as dim as the inventory headings; the vitals' labels are full brightness. */
+html[data-theme="terminal"]:has(body.dark-theme) .rest-bar::before { color: color-mix(in srgb, var(--a) 62%, #000); }
+html[data-theme="terminal"]:root body .main-stats :is(.main-stat-label, .main-stat-label *) { color: var(--a) !important; }
