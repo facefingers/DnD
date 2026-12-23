@@ -1849,3 +1849,6 @@ html[data-theme="dossier"]:root body #spells .action-header .roll-btn-inline spa
 
 #spell-picker { display: flex; flex-direction: column; gap: 8px; }
 #spell-picker[hidden], #spellcasting-hint[hidden] { display: none; }
+/* The wallet keys are small squares beside the ledger, not as tall as it. */
+html[data-theme]:root body .money-bar { grid-template-columns: 32px minmax(0, 1fr) 32px !important; }
+html[data-theme]:root body .money-bar .money-bar-btn { align-self: center; justify-self: center; width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; font-size: 18px !important; line-height: 1; }
