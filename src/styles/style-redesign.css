@@ -1393,7 +1393,7 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-characters { --icon-src: url('../assets/icons/characters.png'); }
 .ui-icon-heart { --icon-src: url('../assets/icons/heart.png'); }
 .ui-icon-status-conditions { --icon-src: url('../assets/icons/status-conditions.svg'); }
-.ui-icon-status-exhaustion { --icon-src: url('../assets/icons/status-exhaustion.png'); }
+.ui-icon-status-exhaustion { --icon-src: url('../assets/icons/status-exhaustion.svg'); }
 .ui-icon-inspiration-player { --icon-src: url('../assets/icons/inspiration-player.svg'); }
 .ui-icon-inspiration-dm { --icon-src: url('../assets/icons/inspiration-dm.svg'); }
 .ui-icon-cup { --icon-src: url('../assets/icons/cup.png'); }
@@ -1464,6 +1464,7 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 :is(.inspiration-btn, .mobile-status-inspiration).active .ui-icon-inspiration-player { --icon-src: url('../assets/icons/inspiration-player-on.svg'); }
 :is(.inspiration-btn, .mobile-status-inspiration).active .ui-icon-inspiration-dm { --icon-src: url('../assets/icons/inspiration-dm-on.svg'); }
 :is(.header-status-btn, .mobile-status-condition).has-status .ui-icon-status-conditions { --icon-src: url('../assets/icons/status-conditions-on.svg'); }
+:is(.header-status-btn.has-status, .mobile-status-exhaustion.active) .ui-icon-status-exhaustion { --icon-src: url('../assets/icons/status-exhaustion-on.svg'); }
 .ui-icon-school-abjuration { --icon-src: url('../assets/icons/school-abjuration.png'); }
 .ui-icon-school-conjuration { --icon-src: url('../assets/icons/school-conjuration.png'); }
 .ui-icon-school-divination { --icon-src: url('../assets/icons/school-divination.png'); }

@@ -64,7 +64,9 @@ function changeExhaustion(delta) {
 
 function updateExhaustionDisplay() {
     const value = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0');
-    document.getElementById('exhaustion-display').textContent = value;
+    const display = document.getElementById('exhaustion-display');
+    display.textContent = value;
+    display.closest('button')?.classList.toggle('has-status', Number(value) > 0);
     const levelEl = document.getElementById('exhaustion-level');
     if (levelEl) levelEl.textContent = value;
     syncMobileHUD();
