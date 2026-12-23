@@ -1735,3 +1735,5 @@ html[data-theme]:root body #inventory-container .item-counter-value { min-width:
 @media (max-width: 1099px) {
     html[data-theme]:root body #inventory-container .item-counter-btn { width: 44px; min-width: 44px; min-height: 42px; }
 }
+/* Combat tab: room between the last card of one group and the next group's heading. */
+html[data-theme]:root body #combat .sortable-card-group > .section-title { margin-top: 32px !important; }
