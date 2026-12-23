@@ -6,7 +6,7 @@
 //         classSpells [{ index, name, level }], chosenSpells [{ name, level }], textLocale,
 //         onApply(result) }
 // result = { resolved: [index of pending], scores|null, feats [{ id, name }], subclass|null, spells [{ index|null, name, level }] }
-import { ABILITIES, abilitiesWithRoom, applyAbilityImprovement, eligibleFeats, spellChoiceState, subclassOptions } from './choices.js';
+import { ABILITIES, abilitiesWithRoom, applyAbilityImprovement, eligibleFeats, featAbilityChoices, spellChoiceState, subclassOptions } from './choices.js';
 import { escapeHtml, featCardHtml, featureCardHtml } from '../cards/cards.js';
 import { getLocale, t } from '../i18n/i18n.js';
 
@@ -108,7 +108,27 @@ function updateCards(section) {
         const card = section.querySelector(type === 'asi' ? '[data-role="feat-card"]' : '[data-role="boon-card"]');
         const feat = select && ctx.ruleSet.feats.find(entry => entry.id === select.value);
         if (card) card.innerHTML = feat ? featCardHtml(feat, { locale }) : '';
+        if (type === 'asi') updateFeatExtras(section, feat);
     }
+}
+
+// A listed feat fills its own bonuses: only the abilities it can raise are offered, and nothing is typed.
+// A feat the player names keeps both fields.
+function updateFeatExtras(section, feat) {
+    const select = section.querySelector('[data-role="feat-ability"]');
+    const custom = section.querySelector('[data-role="custom-feat"]').value.trim();
+    const allowed = custom || !feat ? null : featAbilityChoices(ctx.character.edition || '2014', feat.id);
+    const offered = ABILITIES.filter(key => !allowed || allowed.includes(key));
+    const key = allowed ? offered.join() : 'any';
+    if (select.dataset.offered !== key) {
+        const previous = select.value;
+        select.dataset.offered = key;
+        const room = abilitiesWithRoom(ctx.character, 1).filter(ability => offered.includes(ability));
+        select.innerHTML = (allowed ? '' : '<option value="">—</option>') + options(room.map(ability => [ability, `${abilityLabel(ability)} (${ctx.character[ability]})`]));
+        if (offered.includes(previous)) select.value = previous;
+    }
+    select.closest('label').hidden = !!allowed && !offered.length;
+    section.querySelector('[data-role="feat-hp"]').closest('label').hidden = !!allowed;
 }
 
 function wire(section) {
@@ -118,7 +138,10 @@ function wire(section) {
         }
         if (section.dataset.type === 'spells') renderSpellList(section); else updateCards(section);
     });
-    section.addEventListener('input', event => { if (event.target.matches('[data-role="search"]')) renderSpellList(section); });
+    section.addEventListener('input', event => {
+        if (event.target.matches('[data-role="search"]')) renderSpellList(section);
+        if (event.target.matches('[data-role="custom-feat"]')) updateCards(section);
+    });
     if (section.dataset.type === 'spells') renderSpellList(section); else updateCards(section);
 }
 
@@ -143,7 +166,10 @@ function readAsi(section) {
         return { feat: { id: null, name: custom, ...(ability ? { ability } : {}), ...(hpPerLevel ? { hpPerLevel } : {}) } };
     }
     const feat = select && ctx.ruleSet.feats.find(entry => entry.id === select.value);
-    return feat ? { feat: { id: feat.id, name: feat.name } } : null;
+    if (!feat) return null;
+    const ability = featAbilityChoices(ctx.character.edition || '2014', feat.id).length
+        ? row('feat').querySelector('[data-role="feat-ability"]').value : '';
+    return { feat: { id: feat.id, name: feat.name, ...(ability ? { ability } : {}) } };
 }
 
 function readSection(section) {

@@ -100,4 +100,29 @@ function spellChoiceState({ rules, classSpells, chosen }) {
     };
 }
 
-export { ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
+// ---- what a catalog feat changes on the sheet ----
+
+// The abilities a feat can raise by 1 (the player picks when there is more than one).
+const FEAT_ABILITIES = {
+    2014: {
+        actor: ['cha'], athlete: ['str', 'dex'], durable: ['con'], 'heavily-armored': ['str'], 'heavy-armor-master': ['str'],
+        'keen-mind': ['int'], 'lightly-armored': ['str', 'dex'], linguist: ['int'], 'moderately-armored': ['str', 'dex'],
+        observant: ['int', 'wis'], resilient: ABILITIES, 'tavern-brawler': ['str', 'con'], 'weapon-master': ['str', 'dex']
+    },
+    2024: { grappler: ['str', 'dex'] }
+};
+const featAbilityChoices = (edition, featId) => FEAT_ABILITIES[edition]?.[featId] || [];
+
+// Bonuses to numbers the sheet works out itself. 2024's Alert adds the proficiency bonus, 2014's adds 5.
+function featBonuses(feats, edition, proficiencyBonus) {
+    const has = id => (feats || []).some(feat => feat?.id === id);
+    return {
+        initiative: has('alert') ? (edition === '2024' ? proficiencyBonus : 5) : 0,
+        speed: has('mobile') ? 10 : 0,
+        passivePerception: has('observant') ? 5 : 0,
+        // Resilient gives the saving throw of the ability it raised.
+        saves: (feats || []).filter(feat => feat?.id === 'resilient' && feat.ability).map(feat => feat.ability)
+    };
+}
+
+export { featAbilityChoices, featBonuses, ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };

@@ -3,7 +3,7 @@ import { loadRuleSet } from '../data/catalog/ruleset.js';
 import { loadClassProgression } from '../data/catalog/reference.js';
 import { SPELLS as SPELLS_2014 } from '../data/catalog/2014/en/spells.js';
 import { SPELLS as SPELLS_2024 } from '../data/catalog/2024/en/spells.js';
-import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
+import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featAbilityChoices, featBonuses, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
 import { CLASS_FEATURES } from '../data/catalog/2014/en/class-features.js';
 
 const scores = { str: 10, dex: 14, con: 14, int: 12, wis: 19, cha: 8 };
@@ -135,5 +135,21 @@ describe('a typed feat that raises an ability', () => {
         expect(applyFeatAbility(scores, 'cha').cha).toBe(20);
         expect(applyFeatAbility(scores, '')).toBe(scores);
         expect(() => applyFeatAbility(scores, 'luck')).toThrow();
+    });
+});
+
+describe('what a listed feat changes', () => {
+    it('raises only the abilities the feat allows', () => {
+        expect(featAbilityChoices('2014', 'athlete')).toEqual(['str', 'dex']);
+        expect(featAbilityChoices('2014', 'grappler')).toEqual([]);
+        expect(featAbilityChoices('2024', 'grappler')).toEqual(['str', 'dex']);
+        expect(featAbilityChoices('2014', null)).toEqual([]);
+    });
+
+    it('adds initiative, speed, passive perception and a saving throw', () => {
+        const feats = [{ id: 'alert' }, { id: 'mobile' }, { id: 'observant' }, { id: 'resilient', ability: 'con' }, { id: null, name: 'Own' }];
+        expect(featBonuses(feats, '2014', 2)).toEqual({ initiative: 5, speed: 10, passivePerception: 5, saves: ['con'] });
+        expect(featBonuses([{ id: 'alert' }], '2024', 3).initiative).toBe(3);
+        expect(featBonuses(undefined, '2014', 2)).toEqual({ initiative: 0, speed: 0, passivePerception: 0, saves: [] });
     });
 });

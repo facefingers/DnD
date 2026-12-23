@@ -16,7 +16,7 @@ import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../d
 import { storage } from '../storage/storage.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
-import { applyFeatAbility, featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
+import { applyFeatAbility, featBonuses, featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
 import { DRACONIC_SUBCLASSES, retroactiveConHp } from '../level-up/hp.js';
 import { sheetArmorClass } from '../rules-engine/armor-class.js';
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
@@ -457,14 +457,16 @@ function updateAllCalculations() {
     document.getElementById('level-display').textContent = character.level;
     document.getElementById('hp-max-display').textContent = character.hpMax;
     document.getElementById('ac-display').textContent = character.ac;
-    const initText = dexMod >= 0 ? `+${dexMod}` : `${dexMod}`;
+    const feats = currentFeatBonuses();
+    const initiative = dexMod + feats.initiative;
+    const initText = initiative >= 0 ? `+${initiative}` : `${initiative}`;
     document.getElementById('init-display').textContent = initText;
     const initGuide = document.getElementById('init-bonus-guide');
     if (initGuide) initGuide.textContent = initText;
 
     // Скорость по расе
     const raceInfo = character.edition === '2024' ? rules2024Species()[character.race] : ((typeof races !== 'undefined') ? races[character.race] : null);
-    const speed = raceInfo ? raceInfo.speed + (character.subrace === 'wood-elf' ? 5 : 0) : 30;
+    const speed = (raceInfo ? raceInfo.speed + (character.subrace === 'wood-elf' ? 5 : 0) : 30) + feats.speed;
     const speedEl = document.getElementById('speed-display');
     if (speedEl) speedEl.textContent = speed;
     const speedGuide = document.getElementById('speed-guide');
@@ -481,7 +483,7 @@ function updateAllCalculations() {
 
     // Пассивное восприятие использует тот же бонус Внимательности, что и список навыков.
     const perceptionBonus = getSkillTotalBonus(skills.find(skill => skill.name === 'Внимательность'));
-    document.getElementById('passive-perception').textContent = 10 + perceptionBonus;
+    document.getElementById('passive-perception').textContent = 10 + perceptionBonus + feats.passivePerception;
 
     // Обновляем навыки
     updateSkillsList();
@@ -676,8 +678,13 @@ function fitMobileCharacterName() {
 function getSaveProficiencies() {
     const map = { 'Сила': 'str', 'Ловкость': 'dex', 'Телосложение': 'con', 'Интеллект': 'int', 'Мудрость': 'wis', 'Харизма': 'cha' };
     const info = classRules[character.class];
-    if (!info) return ['dex', 'int'];
-    return info.savingThrows.map(n => map[n]).filter(Boolean);
+    const fromClass = info ? info.savingThrows.map(n => map[n]).filter(Boolean) : ['dex', 'int'];
+    return [...new Set([...fromClass, ...currentFeatBonuses().saves])];
+}
+
+// What the Character's feats add to the numbers the sheet works out itself.
+function currentFeatBonuses() {
+    return featBonuses(character.feats, character.edition || '2014', getProficiencyBonus(character.level));
 }
 
 
