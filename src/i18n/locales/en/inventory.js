@@ -70,7 +70,6 @@ export default {
     'money.label.copper': 'CP',
     'money.modal.add': 'Receive',
     'money.modal.subtract': 'Spend',
-    'money.modal.title': 'Wallet',
     'money.modal.set': 'Correct',
     'money.modal.save.add': 'Receive',
     'money.modal.save.subtract': 'Spend',

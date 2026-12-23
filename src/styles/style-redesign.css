@@ -1799,25 +1799,17 @@ html[data-theme]:root body #settings-modal .terminal-color-row select { margin: 
 /* Cheat sheet step number: a plain square, its digit set like the heading beside it. */
 html[data-theme="dossier"]:root body .combat-guide .combat-step-number { width: 30px !important; height: 30px !important; min-width: 30px; flex: 0 0 30px !important; border: 0 !important; font: 700 20px/1 var(--f-disp) !important; }
 
-/* Wallet: one ledger of four coins with "receive" and "spend" under it. */
-html[data-theme]:root body .money-bar { --line: var(--ink, var(--a)); --thin: var(--rule, var(--a3)); display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 0 16px; padding: 0; }
+/* Wallet: one ledger of four coins between "spend" and "receive", all one height. */
+html[data-theme]:root body .money-bar { --line: var(--ink, var(--a)); --thin: var(--rule, var(--a3)); display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: stretch; gap: 8px; margin: 0 0 16px; padding: 0; }
 html[data-theme]:root body .money-bar .money-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 2px solid var(--thin); }
 html[data-theme]:root body .money-bar .money-card { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; margin: 0; padding: 10px 4px; border: 0 !important; border-radius: 0 !important; cursor: pointer; }
 html[data-theme]:root body .money-bar .money-card + .money-card { border-left: 1px solid var(--thin) !important; }
 html[data-theme]:root body .money-bar .money-card-info { display: flex; align-items: center; gap: 6px; }
-html[data-theme]:root body .money-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-html[data-theme]:root body .money-bar .money-bar-btn { width: auto; height: auto; min-height: 44px; margin: 0; padding: 0 12px; border-radius: 0 !important; font-size: 14px !important; font-weight: 600; }
+html[data-theme]:root body .money-bar .money-bar-btn { width: auto; height: auto; min-height: 0; align-self: stretch; margin: 0; padding: 0; border-radius: 0 !important; font-size: 24px !important; }
 
 html[data-theme]:root body #money-modal { --line: var(--ink, var(--a)); --thin: var(--rule, var(--a3)); --paper: var(--sheet, var(--bg)); }
 html[data-theme]:root body #money-modal .money-modal-content { width: min(100%, 460px); }
 html[data-theme]:root body #money-modal .money-modal-body { display: flex; flex-direction: column; gap: 10px; margin: 0; }
-html[data-theme]:root body #money-modal .money-modes { display: flex; border: 1px solid var(--line); }
-html[data-theme]:root body #money-modal .money-modes label { position: relative; flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 40px; margin: 0; font-size: 14px; cursor: pointer; }
-html[data-theme]:root body #money-modal .money-modes label + label { border-left: 1px solid var(--line); }
-html[data-theme]:root body #money-modal .money-modes input { position: absolute; opacity: 0; width: 1px !important; height: 1px !important; min-width: 0 !important; min-height: 0 !important; }
-html[data-theme]:root body #money-modal .money-modes label:has(input:checked) { background: var(--line); }
-html[data-theme]:root body #money-modal .money-modes label:has(input:checked) span { color: var(--paper) !important; }
-html[data-theme]:root body #money-modal .money-modes label:has(input:focus-visible) { outline: 2px solid var(--line); outline-offset: 3px; }
 html[data-theme]:root body #money-modal .money-modal-row { display: grid; grid-template-columns: 18px 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 0; padding: 0 0 10px; border: 0 !important; border-bottom: 1px dotted var(--thin) !important; background: transparent !important; }
 html[data-theme]:root body #money-modal .money-modal-icon { width: 18px; height: 18px; }
 html[data-theme]:root body #money-modal .money-modal-label { margin: 0; font-size: 14px; }
@@ -1833,3 +1825,10 @@ html[data-theme]:root body #money-modal .money-modal-buttons { display: grid; gr
 html[data-theme]:root body #money-modal .money-modal-buttons button { width: 100%; min-height: 44px; margin: 0; }
 html[data-theme]:root body #money-modal #money-save:disabled { opacity: .4; cursor: default; }
 html[data-theme="dossier"]:root body .money-bar .money-bar-btn { color: var(--ink) !important; border: 2px solid var(--rule) !important; }
+html[data-theme]:root body #money-modal .money-fix { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0; font-size: 14px; cursor: pointer; }
+/* The stepper is one frame: buttons and field the same height, straight row rules. */
+html[data-theme]:root body #money-modal .money-modal-row { border-radius: 0 !important; }
+html[data-theme]:root body #money-modal .money-stepper { align-items: stretch; }
+html[data-theme]:root body #money-modal .money-stepper :is(button, input) { box-sizing: border-box; height: 44px !important; min-height: 44px !important; max-height: 44px; margin: 0 !important; border-radius: 0 !important; line-height: 1; }
+html[data-theme]:root body #money-modal .money-stepper input { padding: 0; color: var(--line); }
+html[data-theme]:root body #money-modal .money-stepper input::placeholder { color: var(--line); opacity: .45; }

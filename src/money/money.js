@@ -39,13 +39,23 @@ function setMoneyMode(mode) {
         document.getElementById(`modal-${coin}-current`).textContent = money[coin] || 0;
         input(coin).value = mode === 'set' ? money[coin] || 0 : '';
     }
-    document.querySelectorAll('input[name="money-mode"]').forEach(radio => { radio.checked = radio.value === mode; });
+    document.getElementById('money-modal-title').textContent = t(`money.modal.${mode}`);
+    document.getElementById('money-fix').checked = mode === 'set';
     document.getElementById('money-save').textContent = t(`money.modal.save.${mode}`);
     updateMoneyPreview();
 }
 
 
+let openedAs = 'add'; // the mode to go back to when "correct" is unticked
+
+
+function toggleMoneyFix(on) {
+    setMoneyMode(on ? 'set' : openedAs);
+}
+
+
 function openMoneyModal(mode = 'add') {
+    openedAs = mode === 'set' ? 'add' : mode;
     setMoneyMode(mode);
     document.getElementById('money-modal').classList.add('active');
 }
@@ -78,4 +88,4 @@ function saveMoneyModal() {
     closeMoneyModal();
 }
 
-export { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, renderMoney, saveMoneyModal, setMoneyMode, updateMoneyPreview };
+export { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, renderMoney, saveMoneyModal, toggleMoneyFix, updateMoneyPreview };

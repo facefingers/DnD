@@ -70,7 +70,6 @@ export default {
     'money.label.copper': 'ММ',
     'money.modal.add': 'Получить',
     'money.modal.subtract': 'Потратить',
-    'money.modal.title': 'Кошелёк',
     'money.modal.set': 'Исправить',
     'money.modal.save.add': 'Получить',
     'money.modal.save.subtract': 'Потратить',

@@ -572,6 +572,7 @@
 
                 <!-- Деньги -->
                 <div class="money-bar">
+                    <button class="money-bar-btn" type="button" onclick="openMoneyModal('subtract')" aria-label="Потратить" data-i18n-aria-label="money.modal.subtract" title="Потратить" data-i18n-title="money.modal.subtract">−</button>
                     <div class="money-grid">
                         <button class="money-card" type="button" onclick="editMoney('platinum')">
                             <span class="money-card-info">
@@ -602,10 +603,7 @@
                             <span class="money-card-value" id="money-copper">0</span>
                         </button>
                     </div>
-                    <div class="money-actions">
-                        <button class="money-bar-btn" type="button" onclick="openMoneyModal('add')" data-i18n="money.modal.add">Получить</button>
-                        <button class="money-bar-btn" type="button" onclick="openMoneyModal('subtract')" data-i18n="money.modal.subtract">Потратить</button>
-                    </div>
+                    <button class="money-bar-btn" type="button" onclick="openMoneyModal('add')" aria-label="Получить" data-i18n-aria-label="money.modal.add" title="Получить" data-i18n-title="money.modal.add">+</button>
                 </div>
 
                 <div id="inventory-container">
@@ -1290,15 +1288,10 @@
         <div id="money-modal" class="modal">
             <div class="modal-content money-modal-content">
                 <div class="modal-header">
-                    <h2 data-i18n="money.modal.title">Кошелёк</h2>
+                    <h2 id="money-modal-title">Получить</h2>
                     <button class="close-btn" type="button" onclick="closeMoneyModal()" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
                 </div>
                 <form class="modal-body money-modal-body" onsubmit="event.preventDefault(); saveMoneyModal()">
-                    <div class="money-modes" role="radiogroup">
-                        <label><input type="radio" name="money-mode" value="add" onchange="setMoneyMode('add')"><span data-i18n="money.modal.add">Получить</span></label>
-                        <label><input type="radio" name="money-mode" value="subtract" onchange="setMoneyMode('subtract')"><span data-i18n="money.modal.subtract">Потратить</span></label>
-                        <label><input type="radio" name="money-mode" value="set" onchange="setMoneyMode('set')"><span data-i18n="money.modal.set">Исправить</span></label>
-                    </div>
                     <div class="money-modal-row">
                         <span class="money-modal-icon ui-glyph ui-icon-coin-platinum" aria-hidden="true"></span>
                         <label class="money-modal-label" for="modal-platinum-input" data-i18n="money.label.platinum">ПМ</label>
@@ -1339,6 +1332,7 @@
                             <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('copper', 1)">+</button>
                         </div>
                     </div>
+                    <label class="money-fix"><input type="checkbox" id="money-fix" onchange="toggleMoneyFix(this.checked)"><span data-i18n="money.modal.set">Исправить</span></label>
                     <p class="money-preview" id="money-preview" role="status"></p>
                     <div class="money-modal-buttons">
                         <button class="btn-cancel" type="button" onclick="closeMoneyModal()" data-i18n="money.modal.cancel">Отмена</button>

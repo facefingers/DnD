@@ -7,7 +7,7 @@ import { closeCharacterList, deleteCharacter, openCharacterList } from './charac
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
 import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
 import { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
-import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal, setMoneyMode, updateMoneyPreview } from './money/money.js';
+import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal, toggleMoneyFix, updateMoneyPreview } from './money/money.js';
 import { longRest, shortRest } from './rest/rest.js';
 import { rollPlainD20, rollSneakAttack, toggleD20Mode } from './rolls/rolls.js';
 import { toggleRollPanel } from './rolls/roll-panel.js';
@@ -28,7 +28,7 @@ Object.assign(window, {
   editMoney,
   openMoneyModal,
   saveMoneyModal,
-  setMoneyMode,
+  toggleMoneyFix,
   updateMoneyPreview,
   addEvent,
   addInventoryItem,
