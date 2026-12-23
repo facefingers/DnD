@@ -776,9 +776,9 @@ html[data-theme="terminal"] .header-status-btn .flat-icon { width: 18px; height:
 
 /* Icons: the terminal look uses text symbols, not the PNG icon set. Every icon is hidden unless it has a symbol below.
    The status icons (conditions, exhaustion, both inspirations) and the header buttons (settings, dice, theme)
-   are the same masks as in dossier. */
-html[data-theme="terminal"] :is(.ui-icon, .ui-glyph):not(.ui-icon-status-conditions, .ui-icon-status-exhaustion, .ui-icon-inspiration-player, .ui-icon-inspiration-dm, .ui-icon-settings, .ui-icon-theme-dark, .ui-icon-theme-light, .ui-icon-dice-online, .ui-icon-dice-offline) { display: none !important; }
-html[data-theme="terminal"] :is(.ui-icon, .ui-glyph):is(.ui-icon-arrow-up, .ui-icon-die, .ui-icon-book, .ui-icon-sparkle) {
+   are the same masks as in dossier, and so is the book on items that can be studied. */
+html[data-theme="terminal"] :is(.ui-icon, .ui-glyph):not(.ui-icon-status-conditions, .ui-icon-status-exhaustion, .ui-icon-inspiration-player, .ui-icon-inspiration-dm, .ui-icon-settings, .ui-icon-theme-dark, .ui-icon-theme-light, .ui-icon-dice-online, .ui-icon-dice-offline, .ui-icon-book) { display: none !important; }
+html[data-theme="terminal"] :is(.ui-icon, .ui-glyph):is(.ui-icon-arrow-up, .ui-icon-die, .ui-icon-sparkle) {
     display: inline-flex !important; align-items: center; justify-content: center;
     width: auto !important; height: auto !important; flex: 0 0 auto !important;
     background: none !important; -webkit-mask: none !important; mask: none !important;
@@ -786,7 +786,6 @@ html[data-theme="terminal"] :is(.ui-icon, .ui-glyph):is(.ui-icon-arrow-up, .ui-i
 }
 html[data-theme="terminal"] .ui-icon-arrow-up::before { content: "↑"; }
 html[data-theme="terminal"] .ui-icon-die::before { content: "⚄"; }
-html[data-theme="terminal"] .ui-icon-book::before { content: "※"; }
 html[data-theme="terminal"] .ui-icon-sparkle::before { content: "✦"; }
 
 /* Creator skill options: room between the square, the name and the ability. */
@@ -801,3 +800,9 @@ html[data-theme="terminal"] .stat-picker-list { list-style: none; margin: 10px 0
 html[data-theme="terminal"] .stat-picker-list li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px; cursor: pointer; }
 html[data-theme="terminal"] .stat-picker-list li[aria-selected="true"] { background: var(--a); color: var(--bg); }
 html[data-theme="terminal"] .stat-picker-list li.stat-picker-none { color: var(--a2); cursor: default; }
+
+/* Inventory sections: no colour per category and no square before the name; one near-white tint of the text colour.
+   On the light printout the headings stay dark. */
+html[data-theme="terminal"]:root body #inventory-container .item-category::before { content: none !important; }
+html[data-theme="terminal"]:root body.dark-theme #inventory-container .category-header .item-category.item-category[class*="category-"] { color: color-mix(in srgb, var(--a) 25%, #fff) !important; }
+html[data-theme="terminal"]:root body #inventory-container .inventory-item[class*="category-"] .learnable-badge { color: var(--a) !important; }
