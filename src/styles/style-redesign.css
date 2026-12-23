@@ -1992,3 +1992,4 @@ html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter
 html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) > .item-name-wrapper { flex: 1 1 130px !important; min-width: 0; }
 html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) > .item-actions { margin-left: auto; }
 html[data-theme="dossier"]:root body #inventory .inventory-add-btn::before { content: "+\00a0"; }
+#exhaustion-modal .exhaustion-item { cursor: pointer; }

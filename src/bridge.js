@@ -18,7 +18,7 @@ import { closeLevelUpDialog, confirmLevelUp, rollLevelUpDie, setLevelUpClass, se
 import { addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, setTempHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, openStatsFromGrid, saveCharacterStats, toggleSkillsFilter } from './sheet/sheet.js';
 import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './spells/custom-content.js';
 import { rollSpell } from './spells/spells.js';
-import { changeExhaustion, closeConditionsModal, closeExhaustionModal, openConditionsModal, openExhaustionModal, toggleInspirationDM, toggleInspirationPlayer, updateConditions } from './status/status.js';
+import { changeExhaustion, closeConditionsModal, closeExhaustionModal, openConditionsModal, openExhaustionModal, pickExhaustion, toggleInspirationDM, toggleInspirationPlayer, updateConditions } from './status/status.js';
 
 Object.assign(window, {
   shortRest,
@@ -36,6 +36,7 @@ Object.assign(window, {
   applyRolledStats,
   calculatePointBuy,
   changeExhaustion,
+  pickExhaustion,
   changeHitDice,
   changeItemCount,
   changeWizardEdition,

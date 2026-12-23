@@ -53,6 +53,13 @@ function closeExhaustionModal() {
 }
 
 
+// A click on a level sets it; a click on the current level takes it off.
+function pickExhaustion(level) {
+    const current = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0');
+    changeExhaustion((level === current ? level - 1 : level) - current);
+}
+
+
 function changeExhaustion(delta) {
     const current = parseInt(storage.getItem(`${activeCharacterId}-exhaustion`) || '0');
     const newValue = Math.max(0, Math.min(6, current + delta));
@@ -121,4 +128,4 @@ function loadConditions() {
     syncMobileHUD();
 }
 
-export { changeExhaustion, closeConditionsModal, closeExhaustionModal, loadConditions, loadInspiration, openConditionsModal, openExhaustionModal, toggleInspirationDM, toggleInspirationPlayer, updateConditions, updateExhaustionDisplay };
+export { changeExhaustion, closeConditionsModal, closeExhaustionModal, loadConditions, loadInspiration, openConditionsModal, openExhaustionModal, pickExhaustion, toggleInspirationDM, toggleInspirationPlayer, updateConditions, updateExhaustionDisplay };
