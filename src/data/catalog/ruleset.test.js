@@ -55,8 +55,7 @@ describe('rule set', () => {
                 const [ru, en] = await Promise.all(LOCALES.map(locale => load(edition, locale)));
                 expect(ru.edition).toBe(edition);
                 for (const kind of ['classes', 'species', 'backgrounds', 'feats']) {
-                    // 2014 has no feats; everything else is filled.
-                    if (kind !== 'feats' || edition === '2024') expect(ru[kind].length, kind).toBeGreaterThan(0);
+                    expect(ru[kind].length, kind).toBeGreaterThan(0);
                     expect(withoutText(ru[kind]), kind).toEqual(withoutText(en[kind]));
                 }
             });
@@ -120,7 +119,8 @@ describe('rule set', () => {
         const [old, current] = await Promise.all(EDITIONS.map(edition => load(edition, 'en')));
         for (const kind of ['classes', 'species', 'backgrounds']) expect(keysOf(old[kind]), kind).toEqual(keysOf(current[kind]));
         expect(Object.keys(old.species[0].subspecies[0] || current.species[0].subspecies[0]).sort()).toEqual(['abilityBonus', 'id', 'name', 'traits']);
-        expect(old.feats).toEqual([]);
+        expect(old.feats.map(feat => feat.id)).toEqual(['grappler']);
+        expect(keysOf(old.feats)).toEqual(keysOf(current.feats));
         expect(keysOf(current.feats)).toEqual(['category', 'description', 'id', 'minimumLevel', 'name', 'repeatable']);
     });
 

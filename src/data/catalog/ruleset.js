@@ -19,9 +19,10 @@
 //
 // A choice with one option is a package the player simply receives (a 2014 background's gear and gold).
 // `text` is something the equipment catalog has no item for, shown as a custom item.
-// 2014 has no feats and no species traits with ids; 2024 species carry no ability bonuses or languages.
+// 2014 has one SRD feat and no species traits with ids; 2024 species carry no ability bonuses or languages.
 import { loadCatalog } from './catalog.js';
 import { loadStructure } from './structure.js';
+import { FEATS as FEATS_2014 } from './2014/feats.js';
 
 const SIZES = { medium: 'medium', small: 'small', 'средний': 'medium', 'маленький': 'small' };
 // Currency ids; the Russian 2024 catalog writes the unit in Russian («зм»), so it is normalized here.
@@ -159,7 +160,7 @@ function backgroundEquipment2014(structure, lines) {
     return [{ choose: 1, from: [{ bundle: options }] }];
 }
 
-function buildRuleSet2014(catalog, structure) {
+function buildRuleSet2014(catalog, structure, feats = []) {
     return {
         edition: '2014',
         // The player's custom entries are merged in later (custom-rules.js); the legacy catalogs may already hold them.
@@ -213,7 +214,7 @@ function buildRuleSet2014(catalog, structure) {
                 startingEquipment: backgroundEquipment2014(entry, data.equipment)
             };
         }),
-        feats: []
+        feats
     };
 }
 
@@ -228,7 +229,7 @@ function loadRuleSet(edition, locale) {
         cache.set(key, (async () => {
             const catalog = await loadCatalog(edition, locale);
             if (edition === '2024') return buildRuleSet2024(catalog.rules);
-            return buildRuleSet2014(catalog, await loadStructure('2014'));
+            return buildRuleSet2014(catalog, await loadStructure('2014'), FEATS_2014[locale] || FEATS_2014.ru);
         })());
     }
     return cache.get(key);

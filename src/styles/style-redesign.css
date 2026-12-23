@@ -1940,3 +1940,16 @@ html:root body.dark-theme .ui-icon-coin-copper { --icon-src: url('../assets/icon
     html[data-theme]:root body #add-item-form .form-row > #item-count-input { flex: 0 0 64px; width: 64px !important; min-width: 0; }
     html[data-theme]:root body #add-item-form > label.checkbox-label { display: flex !important; align-items: center; min-height: 40px !important; margin: 0 !important; }
 }
+
+/* Radio buttons are the spell slot circles: a ring, with a red circle inside when chosen. */
+html:root body input[type="radio"] {
+    appearance: none;
+    width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important;
+    flex: 0 0 22px; margin: 0; padding: 0 !important;
+    border: 2px solid currentColor !important; border-radius: 50% !important; background: transparent !important; cursor: pointer;
+}
+html:root body input[type="radio"]:checked { border-color: var(--red, var(--color-primary)) !important; background: radial-gradient(circle closest-side, var(--red, var(--color-primary)) 0 50%, transparent 56%) !important; }
+html:root body input[type="radio"]::before, html:root body input[type="radio"]::after { content: none !important; }
+
+/* While a dialog is open the result popup moves to the top, clear of the dialog's buttons. */
+html:root body:has(.modal.active) .roll-results { top: 8px !important; bottom: auto !important; }

@@ -41,8 +41,8 @@ describe('feats', () => {
         const ruleSet = await loadRuleSet('2024', 'en');
         expect(eligibleFeats(ruleSet, { category: 'epic-boon', level: 19 }).length).toBeGreaterThan(3);
     });
-    it('2014 has no SRD feats, so only the manual override remains', async () => {
-        expect(eligibleFeats(await loadRuleSet('2014', 'en'), { category: 'general', level: 4 })).toEqual([]);
+    it('2014 offers the one SRD feat', async () => {
+        expect(eligibleFeats(await loadRuleSet('2014', 'en'), { category: 'general', level: 4 }).map(feat => feat.id)).toEqual(['grappler']);
     });
     it('Tough gives 2 hit points per level already taken', () => {
         expect(featHitPoints('tough', 6)).toBe(12);

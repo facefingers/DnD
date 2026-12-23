@@ -55,10 +55,10 @@ describe('merged into the rule data', () => {
         expect(cls.subclasses).toHaveLength(2);
     });
 
-    it('custom feats are offered by category and level, also in 2014 which has no SRD feats', async () => {
+    it('custom feats are offered by category and level, beside the one 2014 SRD feat', async () => {
         const merged = mergeRuleSet(await loadRuleSet('2014', 'en'), custom);
-        expect(eligibleFeats(merged, { category: 'general', level: 4, taken: [] }).map(f => f.name)).toEqual(['Мастер ножей']);
-        expect(eligibleFeats(merged, { category: 'general', level: 3, taken: [] })).toEqual([]);
+        expect(eligibleFeats(merged, { category: 'general', level: 4, taken: [] }).map(f => f.name)).toEqual(['Grappler', 'Мастер ножей']);
+        expect(eligibleFeats(merged, { category: 'general', level: 3, taken: [] }).map(f => f.name)).toEqual(['Grappler']);
     });
 
     it('the creation engine can build a Character from a custom class and species', async () => {
