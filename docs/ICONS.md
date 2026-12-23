@@ -14,4 +14,4 @@ One icon set for the whole interface: monochrome thin-outline PNGs, 96px, genera
 
 The two inspirations (an upturned palm with a spark from a fellow player, a ringed planet from the DM) and conditions (skull) are hand-written SVG pairs: outline, and `-on` solid while something is active.
 
-Exhaustion is an SVG pair too: an hourglass, outline at level 0 and solid above it.
+Exhaustion is an SVG pair too: a flat battery, outline at level 0 and solid above it.
