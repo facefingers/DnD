@@ -506,13 +506,11 @@ function addInventoryItem() {
         }
     }
 
-    // Если редактируем - заменяем, иначе добавляем
-    if (editingItem) {
-        // Удаляем старый предмет
-        inventory[editingItem.type].splice(editingItem.index, 1);
-        // Добавляем обновлённый в новую категорию
-        inventory[type].push(item);
+    // An edited item keeps its place in the list; a new one, or one moved to another category, goes to the end.
+    if (editingItem && editingItem.type === type) {
+        inventory[type].splice(editingItem.index, 1, item);
     } else {
+        if (editingItem) inventory[editingItem.type].splice(editingItem.index, 1);
         inventory[type].push(item);
     }
 
