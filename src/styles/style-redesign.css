@@ -1718,3 +1718,6 @@ html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #notes, #jour
     html[data-theme]:root body #journal > #journal-container { grid-column: 1; grid-row: 3; }
     html[data-theme]:root body #journal > .journal-events { grid-column: 2; grid-row: 3; margin-top: 0; padding-inline: 0; padding-top: 0; }
 }
+/* Spells, online mode: a card without a damage roll keeps the button's space, so level badges line up. */
+body.online-mode #spells .action-header .roll-btn-inline { box-sizing: border-box; width: 76px !important; min-width: 76px !important; }
+body.online-mode #spells .action-header > .spell-level-badge { margin-right: calc(76px + 0.5rem); }
