@@ -200,7 +200,7 @@ function rollInventoryDamage(index) {
     const rolls = rollMultipleDice(info.dice, info.sides);
     const sum = rolls.reduce((a, b) => a + b, 0);
     const total = Math.max(0, sum + info.mod);
-    const typeStr = info.dmgType ? ` ${iconHtml(damageType(info.dmgType))}${info.dmgType}` : '';
+    const typeStr = info.dmgType ? ` ${info.dmgType}` : '';
     showRollResult(t('combat.weapon.damageTitle', { name: localizedItemName(character, w) }), total, `${t('spells.roll.dice', { dice: info.dice, sides: info.sides })}(${rolls.join(', ')})${modText(info.mod)}${typeStr}`);
 }
 
