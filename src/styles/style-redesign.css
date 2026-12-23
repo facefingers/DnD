@@ -1708,3 +1708,13 @@ html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #inventory, #
     font-weight: 600 !important;
 }
 html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #notes, #journal) :is(p, li) > span:not([class]) { font-family: inherit !important; font-size: inherit !important; }
+
+/* Journal: the diary and the event tracker are two separate columns, each under its own heading. */
+@media (min-width: 681px) {
+    html[data-theme]:root body #journal { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
+    html[data-theme]:root body #journal > .section-header { grid-column: 1; grid-row: 1; align-self: stretch; margin-top: 0; }
+    html[data-theme]:root body #journal > .journal-events-heading { grid-column: 2; grid-row: 1; }
+    html[data-theme]:root body #journal > #journal-form { grid-column: 1; grid-row: 2; }
+    html[data-theme]:root body #journal > #journal-container { grid-column: 1; grid-row: 3; }
+    html[data-theme]:root body #journal > .journal-events { grid-column: 2; grid-row: 3; margin-top: 0; padding-inline: 0; padding-top: 0; }
+}
