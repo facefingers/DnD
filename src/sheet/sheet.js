@@ -1102,6 +1102,8 @@ async function openPendingChoices() {
     const spellRules = getSpellRules({ edition, classId, level, abilityScores: character, row: progression[classId]?.[level - 1] });
     openChoicesDialog({
         character, edition, level, ruleSet, spellRules,
+        // Spell slots on the sheet: the Character casts, whatever their class says.
+        castsSpells: !!document.querySelector('.spell-slot-check, .custom-slot-check'),
         pending: shown,
         classFeatures: features.data[classId],
         textLocale: features.locale,

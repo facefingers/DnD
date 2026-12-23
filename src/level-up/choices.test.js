@@ -3,7 +3,7 @@ import { loadRuleSet } from '../data/catalog/ruleset.js';
 import { loadClassProgression } from '../data/catalog/reference.js';
 import { SPELLS as SPELLS_2014 } from '../data/catalog/2014/en/spells.js';
 import { SPELLS as SPELLS_2024 } from '../data/catalog/2024/en/spells.js';
-import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featFitsRace, fromSources, featAbilityChoices, featBonuses, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
+import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featProblem, featFitsRace, fromSources, featAbilityChoices, featBonuses, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
 import { CLASS_FEATURES } from '../data/catalog/2014/en/class-features.js';
 
 const scores = { str: 10, dex: 14, con: 14, int: 12, wis: 19, cha: 8 };
@@ -139,6 +139,20 @@ describe('a typed feat that raises an ability', () => {
 });
 
 describe('what a listed feat changes', () => {
+    it('says why a feat does not suit the Character', () => {
+        const rix = { race: 'tabaxi', class: 'rogue', str: 10, dex: 16, int: 12, wis: 13, cha: 15, feats: [] };
+        expect(featProblem('fade-away', rix)).toBe('race');
+        expect(featProblem('grappler', rix)).toBe('ability');
+        expect(featProblem('skulker', rix)).toBeNull();
+        expect(featProblem('ritual-caster', rix)).toBeNull();
+        expect(featProblem('heavy-armor-master', rix)).toBe('armor');
+        expect(featProblem('moderately-armored', rix)).toBeNull();
+        expect(featProblem('war-caster', rix)).toBe('spells');
+        expect(featProblem('war-caster', rix, { castsSpells: true })).toBeNull();
+        expect(featProblem('war-caster', { ...rix, subclass: 'arcane-trickster' })).toBeNull();
+        expect(featProblem('heavy-armor-master', { ...rix, class: 'homebrew' })).toBeNull();
+    });
+
     it('knows which race a racial feat is for', () => {
         expect(featFitsRace('lucky', 'tabaxi')).toBe(true);
         expect(featFitsRace('fade-away', 'tabaxi')).toBe(false);

@@ -127,6 +127,48 @@ const FEAT_RACES = {
 const featFitsRace = (featId, race, subrace) => !FEAT_RACES[featId]
     || FEAT_RACES[featId].includes(race) || FEAT_RACES[featId].includes(`${race}/${subrace}`);
 
+// ---- what else a 2014 feat asks of the Character ----
+
+// Ability 13 or higher: any one of the listed ones.
+const FEAT_MINIMUMS = {
+    'defensive-duelist': ['dex'], grappler: ['str'], 'inspiring-leader': ['cha'], 'ritual-caster': ['int', 'wis'], skulker: ['dex']
+};
+const FEAT_ARMOR = { 'heavily-armored': 'medium', 'heavy-armor-master': 'heavy', 'medium-armor-master': 'medium', 'moderately-armored': 'light' };
+const FEAT_SPELLS = new Set(['elemental-adept', 'spell-sniper', 'war-caster']);
+
+const CLASS_ARMOR = {
+    barbarian: ['light', 'medium'], bard: ['light'], cleric: ['light', 'medium'], druid: ['light', 'medium'],
+    fighter: ['light', 'medium', 'heavy'], monk: [], paladin: ['light', 'medium', 'heavy'], ranger: ['light', 'medium'],
+    rogue: ['light'], sorcerer: [], warlock: ['light'], wizard: []
+};
+const ARMOR_FROM_FEATS = { 'lightly-armored': 'light', 'moderately-armored': 'medium', 'heavily-armored': 'heavy' };
+const CASTER_CLASSES = ['bard', 'cleric', 'druid', 'paladin', 'ranger', 'sorcerer', 'warlock', 'wizard'];
+const CASTER_SUBCLASSES = ['arcane-trickster', 'eldritch-knight'];
+const CASTER_RACES = ['elf/high-elf', 'elf/drow', 'gnome/forest-gnome', 'tiefling'];
+
+const classIds = character => [character.class, ...Object.keys(character.subclasses || {}), ...Object.keys(character.classLevels || {})];
+
+// Why the feat does not suit the Character: 'race', 'ability', 'armor', 'spells' or null. A class the app
+// does not know (homebrew) is not held against the player. `castsSpells` is the sheet's own knowledge,
+// for Characters whose spellcasting is kept by hand.
+function featProblem(featId, character, { castsSpells = false } = {}) {
+    if (!featFitsRace(featId, character.race, character.subrace)) return 'race';
+    if (FEAT_MINIMUMS[featId] && !FEAT_MINIMUMS[featId].some(key => character[key] >= 13)) return 'ability';
+    const classes = classIds(character);
+    const known = classes.every(id => id in CLASS_ARMOR);
+    const armor = FEAT_ARMOR[featId];
+    if (armor && known && !classes.some(id => CLASS_ARMOR[id].includes(armor))
+        && !(character.race === 'dwarf' && character.subrace === 'mountain-dwarf' && armor !== 'heavy')
+        && !(character.feats || []).some(feat => ARMOR_FROM_FEATS[feat?.id] === armor)) return 'armor';
+    if (FEAT_SPELLS.has(featId) && known && !castsSpells) {
+        const subclasses = [character.subclass, ...Object.values(character.subclasses || {})].map(entry => entry?.id ?? entry);
+        const casts = classes.some(id => CASTER_CLASSES.includes(id)) || subclasses.some(id => CASTER_SUBCLASSES.includes(id))
+            || CASTER_RACES.includes(character.race) || CASTER_RACES.includes(`${character.race}/${character.subrace}`);
+        if (!casts) return 'spells';
+    }
+    return null;
+}
+
 // ---- what a catalog feat changes on the sheet ----
 
 // The abilities a feat can raise by 1 (the player picks when there is more than one).
@@ -156,4 +198,4 @@ function featBonuses(feats, edition, proficiencyBonus) {
     };
 }
 
-export { featFitsRace, FEAT_SOURCES, fromSources, featAbilityChoices, featBonuses, ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
+export { featProblem, featFitsRace, FEAT_SOURCES, fromSources, featAbilityChoices, featBonuses, ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
