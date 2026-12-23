@@ -1908,7 +1908,7 @@ html[data-theme="dossier"]:root body #hp-modal :is(.hp-tap, .hp-quick button).hp
 html[data-theme="dossier"]:root body #hp-modal :is(.hp-tap, .hp-quick button, .hp-stepper button):active { background: var(--ink); color: var(--sheet); }
 html[data-theme="dossier"]:root body #hp-modal :is(.hp-tap, .hp-quick button).hp-hurt:active { background: var(--red); color: var(--on-red); }
 /* The Terminal theme sets its own type size on everything; the total and the signs stay large there too. */
-html[data-theme="terminal"]:root body #hp-modal #hp-modal-current { font: 700 64px/1 var(--f-mono, monospace) !important; }
+html[data-theme="terminal"]:root body #hp-modal #hp-modal-current { font: 600 64px/1 "IBM Plex Mono", ui-monospace, Consolas, monospace !important; }
 html[data-theme="terminal"]:root body #hp-modal .hp-tap b { font: 700 36px/1 var(--f-mono, monospace) !important; }
 /* The d20 control and the four status buttons are one row: the same height and the same space between. */
 @media (min-width: 681px) {
