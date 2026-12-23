@@ -793,3 +793,7 @@ html[data-theme="terminal"] .ui-icon-arrow-up::before { content: "↑"; }
 html[data-theme="terminal"] .ui-icon-die::before { content: "⚄"; }
 html[data-theme="terminal"] .ui-icon-book::before { content: "※"; }
 html[data-theme="terminal"] .ui-icon-sparkle::before { content: "✦"; }
+
+/* Creator skill options: room between the square, the name and the ability. */
+html[data-theme="terminal"] body .class-skill-option { display: flex !important; align-items: center; gap: 10px; }
+html[data-theme="terminal"] body .class-skill-option small { margin-left: auto; }

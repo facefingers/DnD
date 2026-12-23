@@ -1620,3 +1620,23 @@ html[data-theme]:root body .mobile-skill-row.trained > span:first-child::before 
 html[data-theme]:root body .mobile-skill-row.expert > span:first-child::before { transform: rotate(45deg) scale(.9); }
 html[data-theme]:root body .mobile-skill-row.trained :is(b, .mobile-skill-state),
 html[data-theme]:root body .mobile-saves .is-proficient { color: var(--prof) !important; }
+
+/* Character Creator skill picker: the checkbox is the proficiency square itself, empty until picked. */
+html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"] {
+    appearance: none;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    flex: 0 0 14px;
+    margin: 0;
+    padding: 0 !important;
+    border: 1.5px solid var(--color-border) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"]:checked { border-color: var(--prof) !important; background: var(--prof) !important; }
+/* Terminal inverts a picked option, so its square takes the screen colour. */
+html[data-theme="terminal"]:root body #character-creator-modal .class-skill-option input[type="checkbox"]:checked { border-color: var(--bg) !important; background: var(--bg) !important; }
+html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"]::before,
+html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"]::after { content: none !important; }

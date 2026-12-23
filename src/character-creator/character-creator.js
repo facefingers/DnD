@@ -263,9 +263,21 @@ function renderClassSkillOptions() {
     const backgroundSet = new Set(backgroundSkills.map(toSheetSkill));
     [...wizardSelectedClassSkills].forEach(skill => { if (!eligible.includes(SKILL_LABELS_EN[skill])) wizardSelectedClassSkills.delete(skill); });
     const hint = document.getElementById('skill-choice-hint');
-    if (hint) hint.textContent = backgroundSkills.length
-        ? t('creator.skills.hintWithBackground', { count, skills: backgroundSkills.map(skillLabel).join(', ') })
-        : t('creator.skills.hint', { count });
+    if (hint && !backgroundSkills.length) hint.textContent = t('creator.skills.hint', { count });
+    else if (hint) {
+        // The background already gives these skills, so each name carries a proficiency square.
+        const [before, after] = t('creator.skills.hintWithBackground', { count, skills: '\u0000' }).split('\u0000');
+        const names = backgroundSkills.flatMap((name, index) => {
+            const mark = document.createElement('span');
+            mark.className = 'prof-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            const skill = document.createElement('span');
+            skill.style.whiteSpace = 'nowrap'; // the square never wraps away from its name
+            skill.append(mark, ` ${skillLabel(name)}`);
+            return index ? [', ', skill] : [skill];
+        });
+        hint.replaceChildren(before, ...names, after || '');
+    }
     container.innerHTML = skills.filter(s => eligible.includes(SKILL_LABELS_EN[s.name]) && !backgroundSet.has(s.name)).map(skill => `
         <label class="class-skill-option"><input type="checkbox" value="${skill.name}" ${wizardSelectedClassSkills.has(skill.name) ? 'checked' : ''} onchange="toggleClassSkill(this)"><span>${skillLabel(skill.name)}</span><small>${abilityShort[skill.ability]}</small></label>
     `).join('');
