@@ -16,7 +16,7 @@ html[data-theme="dossier"]:root {
     --veil: rgba(18, 19, 17, 0.6);
     --wash: rgba(18, 19, 17, 0.08);
     --bar-fg: #b9bbb3;
-    --f-disp: "Oswald", Impact, sans-serif;
+    --f-disp: "Heading U", "Oswald", Impact, sans-serif;
     --f-body: "Golos Text", system-ui, sans-serif;
     --f-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
     background: var(--paper) !important;

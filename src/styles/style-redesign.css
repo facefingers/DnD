@@ -1832,3 +1832,18 @@ html[data-theme]:root body #money-modal .money-stepper { align-items: stretch; }
 html[data-theme]:root body #money-modal .money-stepper :is(button, input) { box-sizing: border-box; height: 44px !important; min-height: 44px !important; max-height: 44px; margin: 0 !important; border-radius: 0 !important; line-height: 1; }
 html[data-theme]:root body #money-modal .money-stepper input { padding: 0; color: var(--line); }
 html[data-theme]:root body #money-modal .money-stepper input::placeholder { color: var(--line); opacity: .45; }
+
+/* Oswald's Cyrillic capital U hangs below the baseline. That one letter comes from Roboto Condensed,
+   scaled to Oswald's cap height. */
+@font-face {
+    font-family: "Heading U";
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19a7DRs5.woff2) format("woff2");
+    size-adjust: 114%;
+    unicode-range: U+0423;
+}
+
+/* Damage dice buttons on the spell list: one line, set like the headings. */
+html[data-theme="dossier"]:root body #spells .action-header .roll-btn-inline { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; font: 700 18px/1 var(--f-disp) !important; }
+html[data-theme="dossier"]:root body #spells .action-header .roll-btn-inline span[data-i18n] { font: inherit !important; text-transform: uppercase; }
