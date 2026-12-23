@@ -924,3 +924,8 @@ html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-chec
 html[data-theme="terminal"]:root body .tab-content .spell-slots { border-bottom: 0 !important; }
 /* Nothing round in the terminal. */
 html[data-theme="terminal"]:root body *, html[data-theme="terminal"]:root body *::before, html[data-theme="terminal"]:root body *::after { border-radius: 0 !important; }
+/* A held Inspiration is black on amber; conditions and exhaustion stay on the dark background and only turn red. */
+html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobile-status-inspiration.active), html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobile-status-inspiration.active) *, html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobile-status-inspiration.active)::before, html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobile-status-inspiration.active)::after { color: var(--bg) !important; }
+html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobile-status-inspiration.active) { background-color: var(--a) !important; }
+html[data-theme="terminal"]:root body .header :is(.header-status-btn, .mobile-status-condition, .mobile-status-exhaustion) { background-color: transparent !important; }
+html[data-theme="terminal"]:root body .header :is(.inspiration-btn.active, .mobile-status-inspiration.active) * { filter: none !important; }
