@@ -1873,3 +1873,6 @@ html[data-theme]:root body :is(.money-card-icon, .money-modal-icon).ui-glyph:is(
     mask: none;
     background: var(--icon-src) center / contain no-repeat !important;
 }
+/* Dossier: the inventory's "add" wears the red frame and mono type of the cantrip badge. */
+html[data-theme="dossier"]:root body #inventory .inventory-add-btn { border-color: var(--red) !important; color: var(--red) !important; font-family: var(--f-mono) !important; font-weight: 500 !important; }
+html[data-theme="dossier"]:root body #inventory .inventory-add-btn:is(:hover, :active) { background: var(--red) !important; color: var(--sheet) !important; }
