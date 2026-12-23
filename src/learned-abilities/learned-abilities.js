@@ -69,8 +69,12 @@ function renderTrainingModal() {
                         </div>
                     </div>
                     <div class="training-actions">
-                        <button class="btn-train" onclick="trainItem('${type}', ${index}); renderTrainingModal()">${t('inventory.item.train')}</button>
-                        <button class="btn-add-points" onclick="addProgressManual('${type}', ${index}); renderTrainingModal()">${t('inventory.item.addPointsTitle')}</button>
+                        <button class="btn-train dice-online-only" onclick="trainItem('${type}', ${index}); renderTrainingModal()">${t('inventory.item.train')}</button>
+                        <span class="progress-edit dice-offline-only">
+                            <input type="number" class="progress-input" value="${item.progress}" min="0" max="${item.target}" aria-label="${t('learned.training.manual')}">
+                            <span class="progress-max">/ ${item.target}</span>
+                            <button class="btn-add-points" onclick="saveProgress('${type}', ${index}, this.parentElement.querySelector('input').value); renderTrainingModal()">${t('learned.training.save')}</button>
+                        </span>
                     </div>
                 `;
 
@@ -144,7 +148,7 @@ function renderTraining() {
                         <div class="manual-progress-controls">
                             <input type="number" class="progress-input" value="${item.progress}" min="0" max="${item.target}" id="progress-${type}-${index}">
                             <span class="progress-max">/ ${item.target}</span>
-                            <button class="btn-save-progress" onclick="saveProgress('${type}', ${index})">${t('learned.training.save')}</button>
+                            <button class="btn-save-progress" onclick="saveProgress('${type}', ${index}, this.parentElement.querySelector('input').value)">${t('learned.training.save')}</button>
                         </div>
                     </div>
                     ${!isMastered
@@ -167,13 +171,12 @@ function renderTraining() {
 
 
 // Сохранение прогресса вручную
-function saveProgress(type, index) {
+function saveProgress(type, index, value) {
     const inventoryKey = `${activeCharacterId}-inventory`;
     const inventory = getCharacterInventory();
     const item = inventory[type][index];
 
-    const input = document.getElementById(`progress-${type}-${index}`);
-    const newProgress = parseInt(input.value);
+    const newProgress = parseInt(value, 10);
 
     if (isNaN(newProgress) || newProgress < 0) {
         showRollResult(t('learned.training.errorTitle'), t('learned.training.invalidValue'), '');
@@ -188,6 +191,9 @@ function saveProgress(type, index) {
     renderInventory();
 
     showRollResult(t('learned.training.updated'), `${oldProgress} → ${item.progress}`, item.name);
+    if (item.progress >= item.target && oldProgress < item.target) {
+        setTimeout(() => showRollResult(t('learned.points.doneTitle'), t('learned.points.doneMsg', { name: item.name }), t('learned.points.doneHint')), 1000);
+    }
 }
 
 
@@ -287,48 +293,6 @@ function trainAll() {
         renderTraining();
         renderInventory();
     }, trained * 1000 + 500);
-}
-
-
-// Добавить очки вручную
-function addProgressManual(type, index) {
-    const inventoryKey = `${activeCharacterId}-inventory`;
-    const inventory = getCharacterInventory();
-    const item = inventory[type][index];
-
-    if (!item || !item.learnable || item.progress >= item.target) return;
-
-    const pointsToAdd = prompt(t('learned.points.prompt', { name: item.name, progress: item.progress, target: item.target }), '5');
-
-    if (pointsToAdd === null) return; // Отмена
-
-    const points = parseInt(pointsToAdd);
-    if (isNaN(points) || points <= 0) {
-        alert(t('learned.points.invalid'));
-        return;
-    }
-
-    // Добавляем очки
-    const oldProgress = item.progress;
-    inventory[type][index].progress = Math.min(item.progress + points, item.target);
-    const newProgress = inventory[type][index].progress;
-
-    // Сохраняем
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
-
-    // Показываем результат
-    showRollResult(t('learned.points.addedTitle'), `${item.name}: +${points}`, `${oldProgress} → ${newProgress}/${item.target}`);
-
-    // Если достигнута цель
-    if (newProgress >= item.target && oldProgress < item.target) {
-        setTimeout(() => {
-            showRollResult(t('learned.points.doneTitle'), t('learned.points.doneMsg', { name: item.name }), t('learned.points.doneHint'));
-        }, 1000);
-    }
-
-    // Перерисовываем
-    renderInventory();
-    renderTraining();
 }
 
 
@@ -648,4 +612,4 @@ onLocaleChange(renderLearnedAbilities);
 onTextIndexReady(renderLearnedAbilities);
 onLocaleChange(renderTraining);
 
-export { addProgressManual, closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, openTrainingModal, renderLearnedAbilities, renderTraining, renderTrainingModal, restoreAbilities, saveAbility, saveProgress, trainAll, trainItem, useAbility };
+export { closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, openTrainingModal, renderLearnedAbilities, renderTraining, renderTrainingModal, restoreAbilities, saveAbility, saveProgress, trainAll, trainItem, useAbility };

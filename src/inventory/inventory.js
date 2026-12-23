@@ -286,8 +286,10 @@ function renderInventoryList() {
                         <span class="learn-text">${progressText} (${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)})</span>
                         <div class="learn-buttons">
                             ${!isCompleted ? `
-                                <button class="btn-train-small" onclick='trainItem("${type}", ${index})' title="${t('inventory.item.trainTitle', { dice: localizedDice(item.dice) })}">${t('inventory.item.train')}</button>
-                                <button class="btn-add-progress" onclick='addProgressManual("${type}", ${index})' title="${t('inventory.item.addPointsTitle')}">+</button>
+                                <span class="progress-edit dice-offline-only">
+                                    <input type="number" class="progress-input" value="${item.progress}" min="0" max="${item.target}" aria-label="${t('learned.training.manual')}">
+                                    <button class="btn-add-progress" onclick='saveProgress("${type}", ${index}, this.previousElementSibling.value)'>${t('learned.training.save')}</button>
+                                </span>
                             ` : `
                                 <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><span class="flat-icon ability-ready-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span> ${t('inventory.item.convert')}</button>
                             `}

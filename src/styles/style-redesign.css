@@ -1975,3 +1975,14 @@ html[data-theme="dossier"]:root body .class-card > .class-hit-die { align-self: 
 .training-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 html[data-theme]:root body .training-actions > button { flex: 1 1 140px; width: auto !important; min-height: 44px; margin: 0 !important; cursor: pointer; }
 html[data-theme]:root body .training-actions > .btn-add-points { background: transparent !important; color: inherit !important; border: 1px solid currentColor !important; font: inherit; }
+
+/* Learning progress: the dice roll belongs to online mode, typing the value to offline mode. */
+body.online-mode .dice-offline-only, body:not(.online-mode) .dice-online-only { display: none !important; }
+.progress-edit { display: flex; flex: 1 1 100%; align-items: center; gap: 8px; }
+html[data-theme]:root body .progress-edit .progress-input { flex: 1 1 0; width: auto !important; min-width: 0; max-width: 96px; margin: 0; }
+.progress-edit > button { min-height: 36px; }
+html[data-theme]:root body .learn-controls { flex-wrap: wrap; }
+/* The reward fields of the item form stack when the category column is narrow. */
+html[data-theme]:root body #add-item-form #learnable-fields .form-row { flex-wrap: wrap !important; }
+html[data-theme]:root body #add-item-form #learnable-fields .form-row > div { flex: 1 1 160px !important; min-width: 0; }
+html[data-theme]:root body #add-item-form #learnable-fields :is(input, select) { width: 100% !important; min-width: 0; box-sizing: border-box; }
