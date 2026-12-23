@@ -4,6 +4,7 @@ import { loadCatalogSet } from '../data/catalog/catalog-set.js';
 import { loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { getSeed, getConvertedSeeds } from '../seed/seeds.js';
 import { buildTextIndex } from './stored-text.js';
+import { RIX_TEXT_EN } from '../seed/rix-text-en.js';
 import { dictionaries, getLocale, t } from './i18n.js';
 
 const LOCALES = ['ru', 'en'];
@@ -13,7 +14,7 @@ let index = null;
 let loading = null;
 const listeners = [];
 
-// Characters that carry hand-written text (the seed Rix and his copy) keep it in every Locale.
+// Characters that carry hand-written text (the seed Rix and his copy) are not matched against the catalogs.
 const keepsOriginalText = character => !!character && (!!character.keepOriginalText || !!getSeed(character.id) || getConvertedSeeds().some(seed => seed.character.id === character.id));
 
 // Names that are not in the 2014 catalogs: 2024 species, backgrounds and classes, the words for damage types and the
@@ -75,8 +76,10 @@ function ensureSpellIndex(edition) {
 
 // Each returns the saved text unchanged until the index is ready, for kept characters, and for text it does not know.
 function localized(character, fn, fallback) {
+    // Rix's own text has its English at hand and needs no index.
+    if (keepsOriginalText(character)) return (getLocale() === 'en' && RIX_TEXT_EN.get(fallback)) || fallback;
     if (!index) { ensureTextIndex(); return fallback; }
-    return keepsOriginalText(character) ? fallback : fn(index, getLocale());
+    return fn(index, getLocale());
 }
 const localizedItemName = (character, item) => localized(character, (ix, locale) => ix.item(item.itemId, item.name, locale), item.name);
 const localizedText = (character, text) => localized(character, (ix, locale) => ix.translate(text, locale), text);

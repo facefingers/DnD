@@ -1,5 +1,5 @@
 import { activeCharacterId, character } from '../characters/characters.js';
-import { localizedSource, localizedText, onTextIndexReady } from '../i18n/stored-text-loader.js';
+import { localizedItemName, localizedSource, localizedText, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getCharacterInventory, renderInventory } from '../inventory/inventory.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
@@ -54,7 +54,7 @@ function renderTrainingModal() {
 
                 div.innerHTML = `
                     <div class="training-header">
-                        <h4>${item.name}</h4>
+                        <h4>${localizedItemName(character, item)}</h4>
                         <span class="training-status ${statusClass}">${statusText}</span>
                     </div>
                     <div class="training-progress">
@@ -122,7 +122,7 @@ function renderTraining() {
 
                 div.innerHTML = `
                     <div class="training-header">
-                        <h4>${item.name}</h4>
+                        <h4>${localizedItemName(character, item)}</h4>
                         <span class="training-status ${statusClass}">${statusText}</span>
                     </div>
                     <div class="training-progress">
