@@ -1721,3 +1721,7 @@ html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #notes, #jour
 /* Spells, online mode: a card without a damage roll keeps the button's space, so level badges line up. */
 body.online-mode #spells .action-header .roll-btn-inline { box-sizing: border-box; width: 76px !important; min-width: 76px !important; }
 body.online-mode #spells .action-header > .spell-level-badge { margin-right: calc(76px + 0.5rem); }
+
+/* Inventory category headings have no handle or icon: the title starts at the column's edge and is itself draggable. */
+html[data-theme]:root body #inventory-container .category-header { cursor: grab; padding-left: 0 !important; }
+html[data-theme]:root body #inventory-container .category-header .item-category { margin-left: 0; padding-left: 0 !important; }

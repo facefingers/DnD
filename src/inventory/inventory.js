@@ -2,7 +2,6 @@ import { getDefaultInventory } from '../seed/seeds.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedDetail, localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getWeaponTypeAndProperties } from '../sheet/sheet.js';
-import { categoryIcon, iconHtml } from '../icons/icons.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
@@ -194,9 +193,12 @@ function renderInventory() {
 
         const header = document.createElement('div');
         header.className = 'category-header';
+        // The whole heading is what a category is dragged by.
+        header.draggable = true;
+        header.dataset.categoryDrag = type;
+        header.title = t('inventory.drag.categoryTitle');
         header.innerHTML = `
-            <span class="inventory-drag-handle" draggable="true" data-category-drag="${type}" title="${t('inventory.drag.categoryTitle')}" aria-label="${t('inventory.drag.categoryLabel')}">⠿</span>
-            <span class="item-category category-${type}">${iconHtml(categoryIcon(type))}${t(`inventory.category.${type}`)}</span>
+            <span class="item-category category-${type}">${t(`inventory.category.${type}`)}</span>
             <span class="category-count">${items.length}</span>
         `;
         block.appendChild(header);
