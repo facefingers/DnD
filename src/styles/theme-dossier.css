@@ -454,7 +454,6 @@ html[data-theme="dossier"]:root {
     & .desktop-character-name { font-size: clamp(56px, 8vw, 112px) !important; line-height: 0.95 !important; }
     & .rest-bar-icon { display: none !important; }
     & .rest-bar-btn { justify-content: flex-start !important; }
-    & .skills-filter input[type="checkbox"] { appearance: auto !important; width: 18px; height: 18px; background: transparent !important; }
     & .header-level span { font-size: 40px !important; }
 }
 @media (min-width: 1100px) {

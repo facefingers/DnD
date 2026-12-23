@@ -1737,3 +1737,27 @@ html[data-theme]:root body #inventory-container .item-counter-value { min-width:
 }
 /* Combat tab: room between the last card of one group and the next group's heading. */
 html[data-theme]:root body #combat .sortable-card-group > .section-title { margin-top: 32px !important; }
+/* Every checkbox is the same square as the proficiency one, in ink instead of red: empty until ticked.
+   Spell slots stay circles. Proficiency boxes (weapon cards, creator skills) keep their red through more specific rules. */
+html[data-theme]:root body input[type="checkbox"]:not(:where(.custom-slot-check, .spell-slot-check, .slot > input)) {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-sizing: border-box;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    flex: 0 0 14px;
+    padding: 0 !important;
+    border: 1.5px solid var(--ink, var(--a)) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+html[data-theme]:root body input[type="checkbox"]:checked:not(:where(.custom-slot-check, .spell-slot-check, .slot > input)) { background: var(--ink, var(--a)) !important; }
+html[data-theme]:root body input[type="checkbox"]:not(:where(.custom-slot-check, .spell-slot-check, .slot > input))::before,
+html[data-theme]:root body input[type="checkbox"]:not(:where(.custom-slot-check, .spell-slot-check, .slot > input))::after { content: none !important; }
+html[data-theme]:root body input[type="checkbox"]:focus-visible:not(:where(.custom-slot-check, .spell-slot-check, .slot > input)) { outline: 2px solid var(--ink, var(--a)) !important; outline-offset: 2px; }
+html[data-theme]:root body input[type="checkbox"]:focus:not(:focus-visible):not(:where(.custom-slot-check, .spell-slot-check, .slot > input)) { outline: none !important; }
+html[data-theme]:root body .add-item-form .checkbox-label { margin-right: 24px; }
