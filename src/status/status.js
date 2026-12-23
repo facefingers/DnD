@@ -2,6 +2,12 @@ import { activeCharacterId } from '../characters/characters.js';
 import { syncMobileHUD } from '../sheet/sheet.js';
 import { storage } from '../storage/storage.js';
 
+function showConditionCount(count) {
+    const counter = document.getElementById('conditions-count');
+    counter.textContent = count;
+    counter.closest('button')?.classList.toggle('has-status', count > 0);
+}
+
 // === ВДОХНОВЕНИЕ ===
 function toggleInspirationPlayer(event) {
     event.stopPropagation();
@@ -96,7 +102,7 @@ function updateConditions() {
     });
 
     storage.setItem(`${activeCharacterId}-conditions`, JSON.stringify(conditions));
-    document.getElementById('conditions-count').textContent = conditions.length;
+    showConditionCount(conditions.length);
     syncMobileHUD();
 }
 
@@ -109,7 +115,7 @@ function loadConditions() {
         checkbox.checked = conditions.includes(checkbox.dataset.condition);
     });
 
-    document.getElementById('conditions-count').textContent = conditions.length;
+    showConditionCount(conditions.length);
     syncMobileHUD();
 }
 

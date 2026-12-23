@@ -1392,10 +1392,10 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-glyph { background-color: currentColor; -webkit-mask: var(--icon-src) center / contain no-repeat; mask: var(--icon-src) center / contain no-repeat; }
 .ui-icon-characters { --icon-src: url('../assets/icons/characters.png'); }
 .ui-icon-heart { --icon-src: url('../assets/icons/heart.png'); }
-.ui-icon-status-conditions { --icon-src: url('../assets/icons/status-conditions.png'); }
+.ui-icon-status-conditions { --icon-src: url('../assets/icons/status-conditions.svg'); }
 .ui-icon-status-exhaustion { --icon-src: url('../assets/icons/status-exhaustion.png'); }
-.ui-icon-inspiration-player { --icon-src: url('../assets/icons/inspiration-player.png'); }
-.ui-icon-inspiration-dm { --icon-src: url('../assets/icons/inspiration-dm.png'); }
+.ui-icon-inspiration-player { --icon-src: url('../assets/icons/inspiration-player.svg'); }
+.ui-icon-inspiration-dm { --icon-src: url('../assets/icons/inspiration-dm.svg'); }
 .ui-icon-cup { --icon-src: url('../assets/icons/cup.png'); }
 .ui-icon-bed { --icon-src: url('../assets/icons/bed.png'); }
 .ui-icon-weapon-sword { --icon-src: url('../assets/icons/weapon-sword.png'); }
@@ -1460,8 +1460,10 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-damage-slashing { --icon-src: url('../assets/icons/damage-slashing.png'); }
 .ui-icon-damage-thunder { --icon-src: url('../assets/icons/damage-thunder.png'); }
 .ui-icon-dice-offline { --icon-src: url('../assets/icons/dice-offline.png'); }
-.ui-icon-inspiration-dm-on { --icon-src: url('../assets/icons/inspiration-dm-on.png'); }
-.ui-icon-inspiration-player-on { --icon-src: url('../assets/icons/inspiration-player-on.png'); }
+/* A header icon is drawn solid while something is active in it. */
+:is(.inspiration-btn, .mobile-status-inspiration).active .ui-icon-inspiration-player { --icon-src: url('../assets/icons/inspiration-player-on.svg'); }
+:is(.inspiration-btn, .mobile-status-inspiration).active .ui-icon-inspiration-dm { --icon-src: url('../assets/icons/inspiration-dm-on.svg'); }
+:is(.header-status-btn, .mobile-status-condition).has-status .ui-icon-status-conditions { --icon-src: url('../assets/icons/status-conditions-on.svg'); }
 .ui-icon-school-abjuration { --icon-src: url('../assets/icons/school-abjuration.png'); }
 .ui-icon-school-conjuration { --icon-src: url('../assets/icons/school-conjuration.png'); }
 .ui-icon-school-divination { --icon-src: url('../assets/icons/school-divination.png'); }
