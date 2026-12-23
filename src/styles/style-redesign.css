@@ -1725,3 +1725,11 @@ body.online-mode #spells .action-header > .spell-level-badge { margin-right: cal
 /* Inventory category headings have no handle or icon: the title starts at the column's edge and is itself draggable. */
 html[data-theme]:root body #inventory-container .category-header { cursor: grab; padding-left: 0 !important; }
 html[data-theme]:root body #inventory-container .category-header .item-category { margin-left: 0; padding-left: 0 !important; }
+/* Item counter: three equal cells in one frame, "−", the number, "+". The frame takes its height from
+   the buttons, so the 44px touch size on narrow screens no longer pushes the signs out of it. */
+html[data-theme]:root body #inventory-container .item-counter { display: inline-flex; align-items: stretch; height: auto; padding: 0; border: 1px solid var(--color-border); border-radius: 0; overflow: hidden; }
+html[data-theme]:root body #inventory-container .item-counter-btn { display: flex; align-items: center; justify-content: center; width: 36px; min-width: 36px; height: auto; min-height: 34px; margin: 0; padding: 0; border: 0 !important; border-radius: 0 !important; font-size: 18px; line-height: 1; }
+html[data-theme]:root body #inventory-container .item-counter-value { min-width: 40px; border-inline: 1px solid var(--color-border); font-size: 14px; }
+@media (max-width: 1099px) {
+    html[data-theme]:root body #inventory-container .item-counter-btn { width: 44px; min-width: 44px; min-height: 42px; }
+}
