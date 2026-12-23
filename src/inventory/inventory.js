@@ -236,6 +236,7 @@ function renderInventory() {
                 <div class="item-name-wrapper">
                     <span class="item-name">${localizedItemName(character, item)}`;
             if (item.equipped) content += ` <span class="equipped-badge">●</span>`;
+            if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span></span>`;
             content += `</span>`;
 
             if (detailText) {
