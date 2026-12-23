@@ -3,7 +3,7 @@ import { localizedItemName, localizedSource, localizedText, onTextIndexReady } f
 import { getCharacterInventory, renderInventory } from '../inventory/inventory.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
-import { t, onLocaleChange } from '../i18n/i18n.js';
+import { localizedDice, t, onLocaleChange } from '../i18n/i18n.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
 import { abilitySource } from './ability-source.js';
@@ -64,7 +64,7 @@ function renderTrainingModal() {
                             <div class="training-bar-fill" style="width: ${progress}%"></div>
                         </div>
                         <div class="training-info">
-                            <span>${item.dice} + ${item.ability.toUpperCase()}</span>
+                            <span>${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)}</span>
                             <span>${Math.floor(progress)}%</span>
                         </div>
                     </div>
@@ -132,7 +132,7 @@ function renderTraining() {
                             <div class="training-bar-fill" style="width: ${progress}%"></div>
                         </div>
                         <div class="training-info">
-                            <span>${item.dice} + ${item.ability.toUpperCase()}</span>
+                            <span>${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)}</span>
                             <span>${Math.floor(progress)}%</span>
                         </div>
                     </div>
@@ -213,7 +213,7 @@ function trainItem(type, index) {
 
     // Показываем результат
     const resultMsg = `${item.name}: +${total} (${newProgress}/${item.target})`;
-    showRollResult(t('learned.training.rollTitle'), resultMsg, `${item.dice}(${rolls.join(', ')}) + ${mod}`);
+    showRollResult(t('learned.training.rollTitle'), resultMsg, `${localizedDice(item.dice)}(${rolls.join(', ')}) + ${mod}`);
 
     // Если достигнута цель
     if (newProgress >= item.target && oldProgress < item.target) {
@@ -256,7 +256,7 @@ function trainAll() {
 
                 // Показываем результат
                 const resultMsg = `${item.name}: +${total} (${newProgress}/${item.target})`;
-                showRollResult(t('learned.training.rollTitle'), resultMsg, `${item.dice}(${rolls.join(', ')}) + ${mod}`);
+                showRollResult(t('learned.training.rollTitle'), resultMsg, `${localizedDice(item.dice)}(${rolls.join(', ')}) + ${mod}`);
 
                 // Если достигнута цель
                 if (newProgress >= item.target && oldProgress < item.target) {

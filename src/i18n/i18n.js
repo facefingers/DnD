@@ -80,5 +80,8 @@ function applyLocale(root = document) {
         });
     }
 }
+
+// Dice are written «1к4» in Russian; data keeps the «1d4» form.
+const localizedDice = dice => getLocale() === 'ru' ? String(dice).replace(/d(?=\d)/g, 'к') : String(dice);
 
-export { DEFAULT_LOCALE, applyLocale, dictionaries, getLocale, isLocale, normalizeLocale, onLocaleChange, setLocale, t };
+export { localizedDice, DEFAULT_LOCALE, applyLocale, dictionaries, getLocale, isLocale, normalizeLocale, onLocaleChange, setLocale, t };
