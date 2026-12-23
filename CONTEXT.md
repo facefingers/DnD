@@ -36,5 +36,5 @@ A UI and rules-text language, Russian (default) or English. Chosen per player, n
 _Avoid_: Language setting, translation
 
 **Rules Catalog**:
-The per-Rules-Edition, per-Locale reference data (classes, species, backgrounds, feats, spells) from the SRD.
+The per-Rules-Edition, per-Locale reference data (classes, species, backgrounds, feats, spells) from the SRD. Exception: 2014 feats other than Grappler are names with short summaries written for this app.
 _Avoid_: Database, rules data

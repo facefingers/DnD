@@ -30,7 +30,7 @@ const abilitiesWithRoom = (scores, points) => ABILITIES.filter(ability => scores
 // ---- feats ----
 
 // Feats a Character can take at an ASI (category 'general') or an epic boon (category 'epic-boon').
-// Non-repeatable feats already taken are left out. The 2014 SRD has only Grappler.
+// Non-repeatable feats already taken are left out. 2014 feat summaries: data/catalog/2014/feats.js.
 function eligibleFeats(ruleSet, { category, level, taken = [] }) {
     const takenIds = new Set(taken.map(feat => feat?.id ?? feat));
     return ruleSet.feats.filter(feat => feat.category === category

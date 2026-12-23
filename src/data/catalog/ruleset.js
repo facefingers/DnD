@@ -19,7 +19,7 @@
 //
 // A choice with one option is a package the player simply receives (a 2014 background's gear and gold).
 // `text` is something the equipment catalog has no item for, shown as a custom item.
-// 2014 has one SRD feat and no species traits with ids; 2024 species carry no ability bonuses or languages.
+// 2014 feats are short summaries and its species traits have no ids; 2024 species carry no ability bonuses or languages.
 import { loadCatalog } from './catalog.js';
 import { loadStructure } from './structure.js';
 import { FEATS as FEATS_2014 } from './2014/feats.js';

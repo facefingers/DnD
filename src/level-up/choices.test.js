@@ -41,8 +41,11 @@ describe('feats', () => {
         const ruleSet = await loadRuleSet('2024', 'en');
         expect(eligibleFeats(ruleSet, { category: 'epic-boon', level: 19 }).length).toBeGreaterThan(3);
     });
-    it('2014 offers the one SRD feat', async () => {
-        expect(eligibleFeats(await loadRuleSet('2014', 'en'), { category: 'general', level: 4 }).map(feat => feat.id)).toEqual(['grappler']);
+    it('2014 offers the feats of its rulebook, a taken one only if repeatable', async () => {
+        const ids = eligibleFeats(await loadRuleSet('2014', 'en'), { category: 'general', level: 4, taken: ['lucky', 'elemental-adept'] }).map(feat => feat.id);
+        expect(ids).toContain('sharpshooter');
+        expect(ids).toContain('elemental-adept');
+        expect(ids).not.toContain('lucky');
     });
     it('Tough gives 2 hit points per level already taken', () => {
         expect(featHitPoints('tough', 6)).toBe(12);

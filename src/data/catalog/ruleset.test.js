@@ -56,7 +56,8 @@ describe('rule set', () => {
                 expect(ru.edition).toBe(edition);
                 for (const kind of ['classes', 'species', 'backgrounds', 'feats']) {
                     expect(ru[kind].length, kind).toBeGreaterThan(0);
-                    expect(withoutText(ru[kind]), kind).toEqual(withoutText(en[kind]));
+                    const byId = list => kind === 'feats' ? [...list].sort((a, b) => a.id.localeCompare(b.id)) : list;
+                    expect(withoutText(byId(ru[kind])), kind).toEqual(withoutText(byId(en[kind])));
                 }
             });
 
@@ -119,7 +120,8 @@ describe('rule set', () => {
         const [old, current] = await Promise.all(EDITIONS.map(edition => load(edition, 'en')));
         for (const kind of ['classes', 'species', 'backgrounds']) expect(keysOf(old[kind]), kind).toEqual(keysOf(current[kind]));
         expect(Object.keys(old.species[0].subspecies[0] || current.species[0].subspecies[0]).sort()).toEqual(['abilityBonus', 'id', 'name', 'traits']);
-        expect(old.feats.map(feat => feat.id)).toEqual(['grappler']);
+        expect(old.feats).toHaveLength(42);
+        expect(new Set(old.feats.map(feat => feat.id)).size).toBe(42);
         expect(keysOf(old.feats)).toEqual(keysOf(current.feats));
         expect(keysOf(current.feats)).toEqual(['category', 'description', 'id', 'minimumLevel', 'name', 'repeatable']);
     });
