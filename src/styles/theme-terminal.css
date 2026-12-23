@@ -344,6 +344,13 @@ html[data-theme="terminal"] .skill-row {
 html[data-theme="terminal"] .skill-row:hover { background: var(--a) !important; color: var(--bg); }
 html[data-theme="terminal"] .skill-row:hover * { color: var(--bg) !important; }
 html[data-theme="terminal"] .skill-name { font-size: 16px; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+/* The bonus tags sit under the skill name, so a long name never runs into them. */
+html[data-theme="terminal"] body .skills-section .skill-row { grid-template-columns: minmax(0, 1fr) auto !important; row-gap: 0; }
+html[data-theme="terminal"] body .skills-section .skill-name { grid-column: 1; grid-row: 1; flex-wrap: wrap; }
+html[data-theme="terminal"] body .skills-section .skill-value { grid-column: 2; grid-row: 1; }
+html[data-theme="terminal"] body .skills-section .skill-tags { grid-column: 1; grid-row: 2; padding-left: 19px; justify-self: start; }
+html[data-theme="terminal"] body .skills-section .skill-tags:empty { display: none; }
+
 html[data-theme="terminal"] .skill-marker { color: var(--a2); min-width: 3ch; display: inline-block; }
 html[data-theme="terminal"] .skill-ability { font-size: 14px; }
 html[data-theme="terminal"] .skill-value { font-weight: 600; min-width: 3ch; text-align: right; font-size: 17px; color: var(--a); }

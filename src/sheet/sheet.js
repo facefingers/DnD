@@ -431,7 +431,7 @@ function syncMobileHUD() {
             const save = document.getElementById(`${key}-save`);
             const item = document.createElement('span');
             item.className = saves.includes(key) ? 'is-proficient' : '';
-            item.textContent = `${shortName} ${save?.textContent || '+0'}${saves.includes(key) ? '●' : ''}`;
+            item.textContent = `${shortName} ${save?.textContent || '+0'}${saves.includes(key) ? ' ■' : ''}`;
             savesContainer.appendChild(item);
         });
     }

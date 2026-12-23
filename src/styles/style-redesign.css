@@ -1550,3 +1550,73 @@ html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check) 
 }
 html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked { border-color: var(--color-primary) !important; background: radial-gradient(circle closest-side, var(--color-primary) 0 50%, transparent 56%) !important; }
 html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::before, html:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check)::after { content: none !important; }
+
+/* Proficiency markers, the same everywhere: a square for proficiency, a diamond for expertise.
+   Dossier draws them red; Terminal draws them in its own text colour. */
+html[data-theme] { --prof: var(--red, #b02510); }
+html[data-theme="terminal"] { --prof: var(--a); }
+
+.prof-mark,
+html:root body .proficiency-state-indicator {
+    display: inline-block;
+    width: .55em;
+    height: .55em;
+    margin-left: .45em;
+    border-radius: 0 !important;
+    background: var(--prof) !important;
+    vertical-align: .05em;
+}
+
+/* Skill rows */
+html[data-theme]:root body #stats .skill-row .skill-marker {
+    display: inline-block;
+    width: 11px !important;
+    min-width: 11px !important;
+    height: 11px !important;
+    align-self: center;
+    font-size: 0 !important;
+    border: 1.5px solid var(--color-border) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+html[data-theme]:root body #stats .skill-row .skill-marker::before { content: none !important; }
+html[data-theme]:root body #stats .skill-row:is(.proficient, .expert) .skill-marker { border-color: var(--prof) !important; background: var(--prof) !important; }
+html[data-theme]:root body #stats .skill-row.expert .skill-marker { transform: rotate(45deg) scale(.9) !important; }
+html[data-theme]:root body #stats .skill-row:is(.proficient, .expert):hover .skill-marker { border-color: currentColor !important; background: currentColor !important; }
+
+/* Saving throws: a square in the corner of the cell, and in the legend */
+html[data-theme]:root body #stats .abilities-table td.save-proficient { position: relative; background: transparent !important; color: var(--prof) !important; }
+html[data-theme]:root body #stats .abilities-table td.save-proficient::after { content: none !important; }
+html[data-theme]:root body #stats .abilities-table td.save-proficient::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 7px;
+    height: 7px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    background: var(--prof) !important;
+}
+html[data-theme]:root body #stats .legend-dot { display: inline-block; width: 8px; height: 8px; font-size: 0 !important; background: var(--prof) !important; }
+
+/* Weapon proficiency block */
+.weapon-proficiency-heading strong::before { content: ''; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--prof); }
+
+/* Proficiency Bonus */
+html[data-theme]:root body :is(#prof-bonus-display, #mobile-proficiency) { color: var(--prof) !important; }
+html[data-theme]:root body :is(#prof-bonus-display, #mobile-proficiency)::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 8px; background: var(--prof); vertical-align: middle; }
+
+/* Badges and the bonus key */
+html[data-theme]:root body :is(.skill-badge:not(.skill-source-badge), [data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"]) { color: var(--prof) !important; }
+html[data-theme]:root body :is([data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"])::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--prof); }
+html[data-theme]:root body [data-i18n="sheet.skills.badgeExpert"]::before { transform: rotate(45deg); }
+
+/* Phone */
+html[data-theme]:root body .mobile-skill-row > span:first-child::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border: 1.5px solid var(--color-border); }
+html[data-theme]:root body .mobile-skill-row.trained > span:first-child::before { border-color: var(--prof); background: var(--prof); }
+html[data-theme]:root body .mobile-skill-row.expert > span:first-child::before { transform: rotate(45deg) scale(.9); }
+html[data-theme]:root body .mobile-skill-row.trained :is(b, .mobile-skill-state),
+html[data-theme]:root body .mobile-saves .is-proficient { color: var(--prof) !important; }

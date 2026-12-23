@@ -79,6 +79,9 @@ function getWeaponInfo(item) {
     };
 }
 
+// The square that marks a proficiency (see the marker rules in style-redesign.css).
+const PROF_MARK = '<span class="prof-mark" aria-hidden="true"></span>';
+
 function renderWeaponAttacks() {
     const box = document.getElementById('weapon-attacks-container');
     // The Locale can change while settings load, before the Character exists; the load renders this again.
@@ -92,7 +95,7 @@ function renderWeaponAttacks() {
     let html = `
         <div class="action-card weapon" data-layout-id="unarmed">
             <div class="action-header">
-                <h4>${t('combat.weapon.unarmed')}</h4>
+                <h4>${t('combat.weapon.unarmed')}${PROF_MARK}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollUnarmedAttack()">${t('combat.hitShort')}</button>
                     <button class="roll-btn-inline" onclick="rollUnarmedDamage()">${t('combat.dmgShort')}</button>
@@ -131,7 +134,7 @@ function renderWeaponAttacks() {
         html += `
         <div class="action-card weapon" data-layout-id="weapon-${i}">
             <div class="action-header">
-                <h4>${escHtml(localizedItemName(character, w))}${w.equipped ? ' <span class="equipped-badge">●</span>' : ''}</h4>
+                <h4>${escHtml(localizedItemName(character, w))}${w.proficient === false ? '' : PROF_MARK}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">${t('combat.hitShort')}</button>
                     ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">${t('combat.dmgShort')}</button>` : ''}
