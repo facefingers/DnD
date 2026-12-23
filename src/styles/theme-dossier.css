@@ -518,7 +518,7 @@ html[data-theme="dossier"]:root body :is(button, input:not([type="checkbox"]):no
 
 /* ---- spells ---- */
 html[data-theme="dossier"]:root body #spells {
-    & .pinned-content { display: block !important; }
+    & .pinned-content:not(.pinned-inactive) { display: block !important; }
     & .pinned-content > .action-card { margin: 0 !important; }
     & .action-card.expandable { border-left: 0 !important; background: transparent !important; }
     & .spell-slots { border: 2px solid var(--rule) !important; border-radius: 0 !important; background: transparent !important; padding: 8px 10px !important; }
