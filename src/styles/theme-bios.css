@@ -1,0 +1,65 @@
+/* Terminal look, BIOS dress: hatched title bars, double rules, gauges, boot messages.
+   To go back to the plain terminal, drop the two imports of this dress in theme/terminal.js
+   (the plain version is also tagged archive/terminal-classic). */
+
+html[data-theme="terminal"]:root body {
+    --hatch: repeating-linear-gradient(115deg, var(--a3) 0 2px, transparent 2px 6px);
+    --rule: repeating-linear-gradient(90deg, var(--a2) 0 8px, transparent 8px 10px), repeating-linear-gradient(90deg, var(--a2) 0 8px, transparent 8px 10px);
+}
+/* A section is opened by a double line: ===== */
+html[data-theme="terminal"]:root body * { --rule-size: 100% 1px, 100% 1px; }
+html[data-theme="terminal"]:root body :is(.tab-content > .section-header:not(:first-child), .money-bar, .inventory-category-block, .notes-module + .notes-module, .tab-content .action-card, .tab-content .combat-phase) {
+    background-size: var(--rule-size) !important;
+    background-position: 0 0, 0 4px !important;
+}
+
+/* Titles: an amber label on a hatched bar. */
+html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title) {
+    display: block !important;
+    flex: 1 1 auto;
+    width: auto;
+    margin-right: 10px !important;
+    padding: 2px 0 2px 34px !important;
+    border: 0 !important;
+    background: var(--hatch) !important;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.5 !important;
+}
+html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::before { content: "\00a0" !important; }
+html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::after { content: "\00a0" !important; }
+html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::first-line { background-color: var(--a); color: var(--bg); }
+
+/* Inventory category names and the two side panels get the same bar. */
+html[data-theme="terminal"]:root body #inventory-container .inventory-category-block > :first-child { background: var(--hatch) !important; padding: 3px 8px !important; }
+html[data-theme="terminal"]:root body #inventory-container .inventory-category-block > :first-child > * { background: var(--bg); color: var(--a) !important; padding: 0 6px; text-transform: uppercase; }
+html[data-theme="terminal"]:root body :is(.main-stats, .rest-bar) { border: 0 !important; background-image: var(--hatch) !important; background-size: 100% 16px !important; background-position: top left !important; background-repeat: no-repeat !important; }
+html[data-theme="terminal"]:root body :is(.main-stats, .rest-bar)::before { background: var(--a) !important; color: var(--bg) !important; opacity: 1 !important; top: -1px !important; left: 28px !important; padding: 0 8px !important; line-height: 18px; text-transform: uppercase; }
+
+/* Tabs sit between two double lines, in capitals. */
+html[data-theme="terminal"]:root body .app .tabs { border: 0 !important; border-top: 3px double var(--a2) !important; border-bottom: 3px double var(--a2) !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+html[data-theme="terminal"]:root body .tabs .tab { text-transform: uppercase; }
+html[data-theme="terminal"]:root body .header .character-name { text-transform: uppercase; }
+html[data-theme="terminal"]:root body .app > .header { border-bottom: 0 !important; }
+
+/* Gauge under the hit points: ▮▮▮▮▯▯ */
+html[data-theme="terminal"]:root body .main-stats .main-stat.clickable { flex-wrap: wrap; }
+html[data-theme="terminal"]:root body .bios-gauge { flex: 0 0 100%; width: 100%; grid-column: 1 / -1; text-align: right; white-space: nowrap; overflow: hidden; font-size: 17px; line-height: 1.2; letter-spacing: 1px; color: var(--a); }
+html[data-theme="terminal"]:root body .bios-gauge i { font-style: normal; color: var(--a3); }
+html[data-theme="terminal"]:root body .bios-gauge.low { color: #ff5a14; }
+
+/* Boot messages under the rest buttons. */
+html[data-theme="terminal"]:root body .rest-bar::after { content: "> загрузка листа... OK\A> сигнал стабилен"; white-space: pre; display: block; grid-column: 1 / -1; width: 100%; margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--a2); text-align: left; }
+html[data-theme="terminal"][lang="en"]:root body .rest-bar::after { content: "> loading sheet... OK\A> signal stable"; }
+
+/* Where the plain terminal has stronger rules of its own. */
+html[data-theme="terminal"]:root body .app .tab-content :is(h2.section-title, .section-header h2, h3.subsection-title) { text-transform: uppercase !important; }
+html[data-theme="terminal"]:root body .app .header :is(h1, .character-name, .character-name *) { text-transform: uppercase !important; }
+html[data-theme="terminal"]:root body .app :is(.tab-content > .section-header:not(:first-child), .money-bar, #inventory-container .inventory-category-block, .notes-module + .notes-module, .tab-content .action-card, .tab-content .combat-phase) {
+    background-image: var(--rule) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 1px, 100% 1px !important;
+    background-position: 0 0, 0 4px !important;
+}
+html[data-theme="terminal"]:root body .app #inventory-container .category-header .item-category { background: var(--a) !important; color: var(--bg) !important; opacity: 1 !important; padding: 0 8px !important; }
+html[data-theme="terminal"]:root body .app #inventory-container .category-header .category-count { background: var(--bg) !important; color: var(--a) !important; padding: 0 6px; }

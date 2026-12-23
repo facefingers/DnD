@@ -4,6 +4,7 @@
 import { rollPlainD20, toggleD20Mode } from '../rolls/rolls.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
 import { openStatPicker } from './stat-picker.js';
+import './bios.js';
 
 const TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
 const rollsOn = () => document.body.classList.contains('online-mode');
