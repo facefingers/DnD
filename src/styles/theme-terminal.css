@@ -907,3 +907,12 @@ html[data-theme="terminal"]:root body .tab-content :is(.spell-stat, .spell-slots
 html[data-theme="terminal"]:root body .tab-content :is(.component-badge, .roll-btn-inline) { border: 0 !important; box-shadow: none !important; }
 html[data-theme="terminal"]:root body .tab-content .roll-btn-inline::before { content: "[" !important; position: static !important; }
 html[data-theme="terminal"]:root body .tab-content .roll-btn-inline::after { content: "]" !important; position: static !important; }
+/* Logical parts are divided by a typed line: - - - - */
+html[data-theme="terminal"]:root body { --rule: repeating-linear-gradient(90deg, var(--a2) 0 6px, transparent 6px 10px); }
+html[data-theme="terminal"]:root body :is(.tab-content > .section-header:not(:first-child), .tab-content h2.section-title:not(:first-child), .skills-toolbar, .money-bar, .inventory-category-block, .notes-module + .notes-module, .tab-content .action-card, .tab-content .combat-phase, .tab-content .combat-action-type, .combat-weapons, .combat-class-actions, .main-stats, .rest-bar) { border-top: 0 !important; background-image: var(--rule) !important; background-repeat: no-repeat !important; background-size: 100% 1px !important; background-position: top left !important; padding-top: 14px !important; }
+html[data-theme="terminal"]:root body .tab-content > :is(.section-header:not(:first-child), h2.section-title:not(:first-child), .skills-toolbar) { margin-top: 18px !important; }
+html[data-theme="terminal"]:root body .modal .modal-header { border-bottom: 0 !important; background-image: var(--rule) !important; background-repeat: no-repeat !important; background-size: 100% 1px !important; background-position: bottom left !important; }
+html[data-theme="terminal"]:root body .modal .settings-group + .settings-group { border-top: 0 !important; background-image: var(--rule) !important; background-repeat: no-repeat !important; background-size: 100% 1px !important; padding-top: 14px !important; }
+/* A group of spells is divided above its title, not between the title and the first entry. */
+html[data-theme="terminal"]:root body .tab-content h3.subsection-title { background-image: var(--rule) !important; background-repeat: no-repeat !important; background-size: 100% 1px !important; background-position: top left !important; padding-top: 14px !important; margin-top: 18px !important; }
+html[data-theme="terminal"]:root body .tab-content h3.subsection-title + * { background-image: none !important; border-top: 0 !important; }
