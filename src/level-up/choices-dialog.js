@@ -6,7 +6,7 @@
 //         classSpells [{ index, name, level }], chosenSpells [{ name, level }], textLocale,
 //         onApply(result) }
 // result = { resolved: [index of pending], scores|null, feats [{ id, name }], subclass|null, spells [{ index|null, name, level }] }
-import { ABILITIES, abilitiesWithRoom, applyAbilityImprovement, FEAT_SOURCES, eligibleFeats, featAbilityChoices, fromSources, spellChoiceState, subclassOptions } from './choices.js';
+import { ABILITIES, abilitiesWithRoom, applyAbilityImprovement, FEAT_SOURCES, eligibleFeats, featAbilityChoices, featFitsRace, fromSources, spellChoiceState, subclassOptions } from './choices.js';
 import { escapeHtml, featCardHtml, featureCardHtml } from '../cards/cards.js';
 import { getLocale, t } from '../i18n/i18n.js';
 
@@ -33,7 +33,7 @@ function asiSection(choice, index) {
         <label class="radio-option"><input type="radio" name="asi-mode-${index}" value="feat"><span>${escapeHtml(t('choices.asi.feat'))}</span></label>
         <div class="choice-row" data-for="feat" hidden>
             ${feats.length && (ctx.character.edition || '2014') === '2014' ? `<fieldset class="feat-sources"><legend>${escapeHtml(t('choices.asi.sources'))}</legend>${FEAT_SOURCES.map(source => `<label><input type="checkbox" data-role="feat-source" value="${source}"${chosenSources().includes(source) ? ' checked' : ''}> ${escapeHtml(t(`choices.asi.source.${source}`))}</label>`).join('')}</fieldset>` : ''}
-            ${feats.length ? `<select class="form-input" data-role="feat">${options(fromSources(feats, chosenSources()).map(feat => [feat.id, feat.name]))}</select><div class="choice-card" data-role="feat-card"></div>` : `<p class="detail-card-note">${escapeHtml(t('choices.asi.noFeats'))}</p>`}
+            ${feats.length ? `<select class="form-input" data-role="feat">${options(featOptions(fromSources(feats, chosenSources())))}</select><div class="choice-card" data-role="feat-card"></div>` : `<p class="detail-card-note">${escapeHtml(t('choices.asi.noFeats'))}</p>`}
             <input type="text" class="form-input" data-role="custom-feat" placeholder="${escapeHtml(t('choices.asi.customFeat'))}">
             <label class="choice-extra"><span>${escapeHtml(t('choices.asi.featAbility'))}</span><select class="form-input" data-role="feat-ability"><option value="">—</option>${abilityOptions(1)}</select></label>
             <label class="choice-extra"><span>${escapeHtml(t('choices.asi.featHp'))}</span><input type="number" class="form-input" data-role="feat-hp" min="0" max="10" step="1" value="0"></label>
@@ -108,7 +108,8 @@ function updateCards(section) {
         const select = section.querySelector(type === 'asi' ? '[data-role="feat"]' : '[data-role="boon"]');
         const card = section.querySelector(type === 'asi' ? '[data-role="feat-card"]' : '[data-role="boon-card"]');
         const feat = select && ctx.ruleSet.feats.find(entry => entry.id === select.value);
-        if (card) card.innerHTML = feat ? featCardHtml(feat, { locale }) : '';
+        const warning = feat && !fitsRace(feat) ? `<p class="feat-warning">${escapeHtml(t('choices.asi.wrongRace'))}</p>` : '';
+        if (card) card.innerHTML = feat ? warning + featCardHtml(feat, { locale }) : '';
         if (type === 'asi') updateFeatExtras(section, feat);
     }
 }
@@ -132,6 +133,10 @@ function updateFeatExtras(section, feat) {
     section.querySelector('[data-role="feat-hp"]').closest('label').hidden = !!allowed;
 }
 
+const fitsRace = feat => featFitsRace(feat.id, ctx.character.race, ctx.character.subrace);
+// Racial feats meant for someone else stay in the list, marked.
+const featOptions = feats => feats.map(feat => [feat.id, fitsRace(feat) ? feat.name : t('choices.asi.otherRace', { name: feat.name })]);
+
 const chosenSources = () => ctx.character.featSources || FEAT_SOURCES;
 
 // The list follows the ticked books; the choice is remembered on the Character.
@@ -141,7 +146,7 @@ function filterFeats(section) {
     const previous = select.value;
     const level = ctx.pending[section.dataset.index].level;
     const feats = fromSources(eligibleFeats(ctx.ruleSet, { category: 'general', level, taken: ctx.character.feats || [] }), ctx.character.featSources);
-    select.innerHTML = options(feats.map(feat => [feat.id, feat.name]));
+    select.innerHTML = options(featOptions(feats));
     if (feats.some(feat => feat.id === previous)) select.value = previous;
 }
 

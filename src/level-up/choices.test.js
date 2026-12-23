@@ -3,7 +3,7 @@ import { loadRuleSet } from '../data/catalog/ruleset.js';
 import { loadClassProgression } from '../data/catalog/reference.js';
 import { SPELLS as SPELLS_2014 } from '../data/catalog/2014/en/spells.js';
 import { SPELLS as SPELLS_2024 } from '../data/catalog/2024/en/spells.js';
-import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, fromSources, featAbilityChoices, featBonuses, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
+import { abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featFitsRace, fromSources, featAbilityChoices, featBonuses, featHitPoints, spellChoiceState, spellRules, subclassOptions } from './choices.js';
 import { CLASS_FEATURES } from '../data/catalog/2014/en/class-features.js';
 
 const scores = { str: 10, dex: 14, con: 14, int: 12, wis: 19, cha: 8 };
@@ -139,6 +139,15 @@ describe('a typed feat that raises an ability', () => {
 });
 
 describe('what a listed feat changes', () => {
+    it('knows which race a racial feat is for', () => {
+        expect(featFitsRace('lucky', 'tabaxi')).toBe(true);
+        expect(featFitsRace('fade-away', 'tabaxi')).toBe(false);
+        expect(featFitsRace('fade-away', 'gnome', 'rock-gnome')).toBe(true);
+        expect(featFitsRace('drow-high-magic', 'elf', 'drow')).toBe(true);
+        expect(featFitsRace('drow-high-magic', 'elf', 'wood-elf')).toBe(false);
+        expect(featFitsRace('elven-accuracy', 'elf', 'wood-elf')).toBe(true);
+    });
+
     it('offers only the ticked books, and always the player\'s own feats', () => {
         const feats = [{ id: 'lucky' }, { id: 'fade-away' }, { id: 'custom-1' }];
         expect(fromSources(feats, ['phb']).map(feat => feat.id)).toEqual(['lucky', 'custom-1']);

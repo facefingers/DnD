@@ -14,6 +14,8 @@ export default {
     "choices.asi.sources": "Feats from",
     "choices.asi.source.phb": "Player's Handbook",
     "choices.asi.source.xge": "Xanathar's Guide",
+    "choices.asi.wrongRace": "Not for your race.",
+    "choices.asi.otherRace": "{name} (not your race)",
     "choices.asi.featHp": "Extra hit points per level",
     "choices.subclass.title": "Subclass (level {level})",
     "choices.subclass.custom": "Custom subclass (name)",

@@ -14,6 +14,8 @@ export default {
     "choices.asi.sources": "Черты из книг",
     "choices.asi.source.phb": "Книга игрока",
     "choices.asi.source.xge": "Руководство Зантара",
+    "choices.asi.wrongRace": "Не подходит вашей расе.",
+    "choices.asi.otherRace": "{name} (не ваша раса)",
     "choices.asi.featHp": "Доп. хиты за уровень",
     "choices.subclass.title": "Подкласс (уровень {level})",
     "choices.subclass.custom": "Свой подкласс (название)",

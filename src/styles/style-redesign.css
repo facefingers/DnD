@@ -1957,3 +1957,6 @@ html:root body:has(.modal.active) .roll-results { top: 8px !important; bottom: a
 .feat-sources { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; border: 0; }
 .feat-sources legend { padding: 0; margin-bottom: 8px; }
 .feat-sources label { display: inline-flex; align-items: center; gap: 8px; }
+.feat-warning { margin: 0 0 8px; color: var(--red, var(--color-primary)); font-weight: 600; }
+
+.choice-extra[hidden] { display: none !important; }

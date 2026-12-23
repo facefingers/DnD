@@ -113,6 +113,20 @@ const fromSources = (feats, sources) => feats.filter(feat => {
     return !source || sources.includes(source);
 });
 
+// ---- racial feats ----
+
+// Who each Xanathar feat is for: a race, or 'race/subrace'.
+const FEAT_RACES = {
+    'bountiful-luck': ['halfling'], 'second-chance': ['halfling'], prodigy: ['half-elf', 'half-orc', 'human'],
+    'drow-high-magic': ['elf/drow'], 'dwarven-fortitude': ['dwarf'], 'dragon-fear': ['dragonborn'], 'dragon-hide': ['dragonborn'],
+    'infernal-constitution': ['tiefling'], 'fade-away': ['gnome'], 'wood-elf-magic': ['elf/wood-elf'],
+    'squat-nimbleness': ['dwarf', 'halfling', 'gnome'], 'orcish-fury': ['half-orc'], 'flames-of-phlegethos': ['tiefling'],
+    'fey-teleportation': ['elf/high-elf'], 'elven-accuracy': ['elf', 'half-elf']
+};
+// A warning only: the player can still take the feat (a homebrew race may count as one of these).
+const featFitsRace = (featId, race, subrace) => !FEAT_RACES[featId]
+    || FEAT_RACES[featId].includes(race) || FEAT_RACES[featId].includes(`${race}/${subrace}`);
+
 // ---- what a catalog feat changes on the sheet ----
 
 // The abilities a feat can raise by 1 (the player picks when there is more than one).
@@ -142,4 +156,4 @@ function featBonuses(feats, edition, proficiencyBonus) {
     };
 }
 
-export { FEAT_SOURCES, fromSources, featAbilityChoices, featBonuses, ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
+export { featFitsRace, FEAT_SOURCES, fromSources, featAbilityChoices, featBonuses, ABILITIES, ABILITY_CAP, SPELLCASTING_ABILITY, abilitiesWithRoom, applyAbilityImprovement, applyFeatAbility, eligibleFeats, featHitPoints, modifier, spellChoiceState, spellRules, subclassOptions };
