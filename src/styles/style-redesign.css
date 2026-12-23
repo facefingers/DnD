@@ -1986,3 +1986,8 @@ html[data-theme]:root body .learn-controls { flex-wrap: wrap; }
 html[data-theme]:root body #add-item-form #learnable-fields .form-row { flex-wrap: wrap !important; }
 html[data-theme]:root body #add-item-form #learnable-fields .form-row > div { flex: 1 1 160px !important; min-width: 0; }
 html[data-theme]:root body #add-item-form #learnable-fields :is(input, select) { width: 100% !important; min-width: 0; box-sizing: border-box; }
+
+/* A counted item in a narrow column: the counter and buttons drop under the name instead of covering it. */
+html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) { flex-wrap: wrap !important; }
+html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) > .item-name-wrapper { flex: 1 1 130px !important; min-width: 0; }
+html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) > .item-actions { margin-left: auto; }
