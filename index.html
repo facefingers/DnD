@@ -997,32 +997,37 @@
                     <button class="close-btn" onclick="closeHPModal()">×</button>
                 </div>
                 <div class="modal-body hp-modal-body">
-                    <div class="hp-row">
-                        <label data-i18n="sheet.hp.current">Здоровье</label>
-                        <div class="hp-value" id="hp-modal-current">13</div>
+                    <div class="hp-board">
+                        <button type="button" class="hp-tap hp-hurt" onclick="changeHP(-1)"><b>−</b><small data-i18n="sheet.hp.damageOne">урон 1</small></button>
+                        <div class="hp-total">
+                            <span class="hp-caption" data-i18n="sheet.hp.current">Здоровье</span>
+                            <div class="hp-numbers" aria-live="polite"><strong id="hp-modal-current">13</strong><span>/<span id="hp-modal-max">13</span></span></div>
+                        </div>
+                        <button type="button" class="hp-tap hp-mend" onclick="changeHP(1)"><b>+</b><small data-i18n="sheet.hp.healOne">лечить 1</small></button>
                     </div>
-                    <div class="hp-row">
-                        <label data-i18n="sheet.hp.max">Максимум</label>
-                        <div class="hp-value" id="hp-modal-max">13</div>
-                    </div>
-                    <div class="hp-row">
-                        <label data-i18n="sheet.hp.temp">Временное</label>
-                        <input type="number" id="hp-temp" value="0" min="0" class="hp-input">
+                    <div class="hp-quick">
+                        <button type="button" class="hp-hurt" onclick="changeHP(-10)">−10</button>
+                        <button type="button" class="hp-hurt" onclick="changeHP(-5)">−5</button>
+                        <button type="button" class="hp-mend" onclick="changeHP(5)">+5</button>
+                        <button type="button" class="hp-mend" onclick="changeHP(10)">+10</button>
                     </div>
 
-                    <div class="hit-dice-section">
-                        <label id="hit-die-label">Кость хитов к8</label>
-                        <div class="item-controls">
-                            <button class="item-control-btn" onclick="changeHitDice(-1)">−</button>
-                            <span class="item-count" id="hit-dice-count">3</span>
-                            <button class="item-control-btn" onclick="changeHitDice(1)">+</button>
+                    <div class="hp-line">
+                        <label for="hp-temp" data-i18n="sheet.hp.temp">Временные</label>
+                        <div class="hp-stepper">
+                            <button type="button" onclick="changeTempHP(-1)">−</button>
+                            <input type="number" id="hp-temp" value="0" min="0" inputmode="numeric" onchange="setTempHP(this.value)">
+                            <button type="button" onclick="changeTempHP(1)">+</button>
                         </div>
                     </div>
 
-                    <div class="hp-buttons">
-                        <button class="btn-heal" onclick="healHP()" data-i18n="sheet.hp.heal">Лечение</button>
-                        <div class="hp-divider"></div>
-                        <button class="btn-damage" onclick="damageHP()" data-i18n="sheet.hp.damage">Урон</button>
+                    <div class="hp-line">
+                        <label id="hit-die-label">Кость хитов к8</label>
+                        <div class="hp-stepper">
+                            <button type="button" onclick="changeHitDice(-1)">−</button>
+                            <span id="hit-dice-count">3</span>
+                            <button type="button" onclick="changeHitDice(1)">+</button>
+                        </div>
                     </div>
 
                     <!-- Отдыхи -->

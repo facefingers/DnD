@@ -5,6 +5,7 @@ import { SPELLS_CATALOG, classData, classRules } from '../data/catalog/active-ca
 import { rules2024Species } from '../character-creator/character-creator.js';
 import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
+import { applyHpChange, storedNumber } from './hit-points.js';
 import { rollTheD20, showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { skillBonusParts } from '../domain/skill-check.js';
 import { isCrit, isFumble } from '../rolls/d20.js';
@@ -916,9 +917,9 @@ function renderHitDieLabel() {
 
 // HP Modal
 function openHPModal() {
-    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
-    const tempHP = parseInt(storage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
-    const hitDice = parseInt(storage.getItem(`${activeCharacterId}-hit-dice`)) || character.level;
+    const currentHP = storedNumber(storage.getItem(`${activeCharacterId}-hp`), character.hpMax);
+    const tempHP = storedNumber(storage.getItem(`${activeCharacterId}-temp-hp`), 0);
+    const hitDice = storedNumber(storage.getItem(`${activeCharacterId}-hit-dice`), character.level);
 
     document.getElementById('hp-modal-current').textContent = currentHP;
     document.getElementById('hp-modal-max').textContent = character.hpMax;
@@ -932,67 +933,36 @@ function openHPModal() {
 
 function closeHPModal() {
     // Сохраняем временные HP при закрытии
-    const tempHP = parseInt(document.getElementById('hp-temp').value) || 0;
-    storage.setItem(`${activeCharacterId}-temp-hp`, tempHP);
-
+    setTempHP(document.getElementById('hp-temp').value);
     document.getElementById('hp-modal').classList.remove('active');
 }
 
 
-function healHP() {
-    const amount = prompt(t('sheet.hp.healPrompt'));
-    if (amount === null) return;
-
-    const heal = parseInt(amount);
-    if (isNaN(heal) || heal <= 0) return;
-
-    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
-    const newHP = Math.min(currentHP + heal, character.hpMax);
-
-    storage.setItem(`${activeCharacterId}-hp`, newHP);
-    document.getElementById('hp-current-display').textContent = newHP;
-    document.getElementById('hp-modal-current').textContent = newHP;
-    syncMobileHUD();
-
-    showRollResult(t('sheet.hp.healResultTitle'), t('sheet.hp.healResultValue', { amount: heal }), t('sheet.hp.currentResult', { current: newHP, max: character.hpMax }));
+function setTempHP(value) {
+    const temp = Math.max(0, storedNumber(value, 0));
+    storage.setItem(`${activeCharacterId}-temp-hp`, temp);
+    document.getElementById('hp-temp').value = temp;
 }
 
 
-function damageHP() {
-    const amount = prompt(t('sheet.hp.damagePrompt'));
-    if (amount === null) return;
+function changeTempHP(delta) {
+    setTempHP(storedNumber(document.getElementById('hp-temp').value, 0) + delta);
+}
 
-    const damage = parseInt(amount);
-    if (isNaN(damage) || damage <= 0) return;
 
-    const currentHP = parseInt(storage.getItem(`${activeCharacterId}-hp`)) || character.hpMax;
-    const tempHP = parseInt(storage.getItem(`${activeCharacterId}-temp-hp`)) || 0;
+// One tap in the dialog: negative is damage, positive is healing.
+function changeHP(delta) {
+    const { hp, temp } = applyHpChange({
+        hp: storedNumber(storage.getItem(`${activeCharacterId}-hp`), character.hpMax),
+        temp: storedNumber(document.getElementById('hp-temp').value, 0),
+        max: character.hpMax
+    }, delta);
 
-    let remainingDamage = damage;
-    let newTempHP = tempHP;
-
-    // Сначала отнимаем от временных
-    if (tempHP > 0) {
-        if (tempHP >= remainingDamage) {
-            newTempHP = tempHP - remainingDamage;
-            remainingDamage = 0;
-        } else {
-            newTempHP = 0;
-            remainingDamage -= tempHP;
-        }
-        storage.setItem(`${activeCharacterId}-temp-hp`, newTempHP);
-        document.getElementById('hp-temp').value = newTempHP;
-    }
-
-    // Затем от обычных
-    const newHP = Math.max(0, currentHP - remainingDamage);
-
-    storage.setItem(`${activeCharacterId}-hp`, newHP);
-    document.getElementById('hp-current-display').textContent = newHP;
-    document.getElementById('hp-modal-current').textContent = newHP;
+    setTempHP(temp);
+    storage.setItem(`${activeCharacterId}-hp`, hp);
+    document.getElementById('hp-current-display').textContent = hp;
+    document.getElementById('hp-modal-current').textContent = hp;
     syncMobileHUD();
-
-    showRollResult(t('sheet.hp.damageResultTitle'), `-${damage}`, t('sheet.hp.currentResult', { current: newHP, max: character.hpMax }));
 }
 
 
@@ -1268,7 +1238,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, closeStatsModal, damageHP, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, healHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());
