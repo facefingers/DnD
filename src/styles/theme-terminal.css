@@ -862,3 +862,13 @@ html[data-theme="terminal"]:root body :is(.mobile-card, .info-box, .mobile-card.
     html[data-theme="terminal"]:root body .mobile-status-icons { gap: 2px !important; }
     html[data-theme="terminal"]:root body .mobile-status-icons .mobile-status-chip { min-width: 0 !important; width: auto !important; padding: 0 1px !important; flex: 0 0 auto !important; gap: 1px !important; }
 }
+/* «Add» reads as a command line: > Добавить _ */
+html[data-theme="terminal"]:root body #inventory .inventory-add-btn.add-btn:not(:hover):not(:active) { background: transparent !important; border: 0 !important; padding: 6px 4px !important; font-weight: 600 !important; }
+html[data-theme="terminal"]:root body #inventory .inventory-add-btn::before { content: "> " !important; }
+html[data-theme="terminal"]:root body #inventory .inventory-add-btn::after { content: "_" !important; }
+html[data-theme="terminal"]:root body #inventory .inventory-add-btn:hover { background: var(--a) !important; color: var(--bg) !important; }
+/* Hints are smaller than the item descriptions. */
+html[data-theme="terminal"]:root body #inventory :is(.inventory-drag-hint, .inventory-learnable-legend, .inventory-learnable-legend span) { font-size: 12px !important; line-height: 1.4; }
+/* Combat guide cards and their groups: no boxes either. */
+html[data-theme="terminal"]:root body #combat-guide :is(.action-card, .guide-group, .turn-group, .info-box), html[data-theme="terminal"]:root body .tab-content .action-card, html[data-theme="terminal"]:root body .tab-content .action-card .action-card { border: 0 !important; border-top: 1px dotted var(--a3) !important; }
+html[data-theme="terminal"]:root body .tab-content :is(.combat-phase, .combat-phase.special, .combat-action-type) { border: 0 !important; border-top: 1px dotted var(--a3) !important; }

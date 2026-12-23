@@ -1,7 +1,7 @@
 // inventory and money strings for the ru Locale.
 export default {
     'inventory.title': 'Инвентарь',
-    'inventory.add': '+ Добавить',
+    'inventory.add': 'Добавить',
     'inventory.dragHint': 'Перетаскивайте заголовок категории или значок ⠿ у предмета, чтобы изменить порядок или переместить предмет.',
     'inventory.learnableLegend': 'Значок на предмете означает, что его можно изучать.',
     'inventory.form.name': 'Название предмета',

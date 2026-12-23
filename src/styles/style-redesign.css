@@ -1991,3 +1991,4 @@ html[data-theme]:root body #add-item-form #learnable-fields :is(input, select) {
 html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) { flex-wrap: wrap !important; }
 html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) > .item-name-wrapper { flex: 1 1 130px !important; min-width: 0; }
 html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) > .item-actions { margin-left: auto; }
+html[data-theme="dossier"]:root body #inventory .inventory-add-btn::before { content: "+\00a0"; }
