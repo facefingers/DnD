@@ -1582,8 +1582,10 @@ html[data-theme]:root body #stats .skill-row .skill-marker {
 html[data-theme]:root body #stats .skill-row .skill-marker::before { content: none !important; }
 html[data-theme]:root body #stats .skill-row:is(.proficient, .expert) .skill-marker { border-color: var(--prof) !important; background: var(--prof) !important; }
 html[data-theme]:root body #stats .skill-row.expert .skill-marker { transform: none !important; outline: 1.5px solid var(--prof); outline-offset: 2px; }
-html[data-theme]:root body #stats .skill-row:is(.proficient, .expert):hover .skill-marker { border-color: currentColor !important; background: currentColor !important; }
-html[data-theme]:root body #stats .skill-row.expert:hover .skill-marker { outline-color: currentColor; }
+html[data-theme="terminal"]:root body #stats .skill-row:is(.proficient, .expert):hover .skill-marker { border-color: currentColor !important; background: currentColor !important; }
+html[data-theme="terminal"]:root body #stats .skill-row.expert:hover .skill-marker { outline-color: currentColor; }
+
+/* Only Terminal recolours a marker on hover: its hovered row is inverted. Dossier keeps the red square. */
 
 /* Saving throws: a square in the corner of the cell, and in the legend */
 html[data-theme]:root body #stats .abilities-table td.save-proficient { position: relative; background: transparent !important; color: var(--prof) !important; }

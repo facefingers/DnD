@@ -228,10 +228,6 @@ function renderInventory() {
                     detailText = `${prefix} · ${detailText}`;
                 }
             }
-            // Добавляем точку в конце, если её нет
-            if (detailText && !detailText.match(/[.!?]$/)) {
-                detailText += '.';
-            }
 
             let content = `<div class="item-main-row">
                 <span class="inventory-item-drag-handle" aria-hidden="true" title="${t('inventory.item.handleTitle')}">⠿</span>

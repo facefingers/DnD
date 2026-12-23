@@ -125,10 +125,6 @@ function renderWeaponAttacks() {
         // Первое слово с заглавной буквы
         if (weaponDetailsText) {
             weaponDetailsText = weaponDetailsText.charAt(0).toUpperCase() + weaponDetailsText.slice(1);
-            // Добавляем точку в конце
-            if (!weaponDetailsText.match(/[.!?]$/)) {
-                weaponDetailsText += '.';
-            }
         }
 
         html += `
