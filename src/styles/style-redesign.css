@@ -1667,3 +1667,13 @@ html[data-theme]:root body .action-card.weapon .checkbox-label input[type="check
 html[data-theme]:root body .action-card.weapon .checkbox-label input[type="checkbox"]:checked { border-color: var(--prof) !important; background: var(--prof) !important; }
 html[data-theme]:root body .action-card.weapon .checkbox-label input[type="checkbox"]::before,
 html[data-theme]:root body .action-card.weapon .checkbox-label input[type="checkbox"]::after { content: none !important; }
+/* Desktop header: inspiration, conditions and exhaustion are four buttons of one size, with icons of one size. */
+@media (min-width: 681px) {
+    html[data-theme]:root body .header-inspiration > button { box-sizing: border-box; width: 56px !important; min-width: 56px !important; height: 48px !important; min-height: 48px !important; }
+    html[data-theme="dossier"]:root body .header-inspiration > button .ui-glyph { width: 22px; height: 22px; min-width: 22px; flex: 0 0 22px; }
+}
+/* Proficiency Bonus and Passive Perception: labels start on the same first line, numbers sit on the same bottom line. */
+html[data-theme]:root body #stats > .info-boxes .info-box { justify-content: flex-start; }
+html[data-theme]:root body #stats > .info-boxes .info-box-value { margin-top: auto; }
+/* The saving throw legend is a footnote: no larger than the table's row labels. */
+html[data-theme]:root body #stats .table-legend, html[data-theme]:root body #stats .table-legend span:not(.legend-dot) { font-size: 11px !important; }
