@@ -809,3 +809,16 @@ html[data-theme="terminal"]:root body #inventory-container .inventory-item[class
 
 /* Train buttons: solid accent with black text (white paper colour on the light printout). */
 html[data-theme="terminal"]:root body .btn-train { background: var(--a) !important; color: var(--bg) !important; border: 1px solid var(--a) !important; opacity: 1 !important; font-weight: 600 !important; }
+
+/* Training progress, terminal style: the count in square brackets, the bar as a row of character cells. */
+html[data-theme="terminal"]:root body .training-status { background: transparent !important; color: var(--a) !important; border: 0 !important; padding: 0 !important; white-space: nowrap; }
+html[data-theme="terminal"]:root body .training-status::before { content: "[ "; color: var(--a2); }
+html[data-theme="terminal"]:root body .training-status::after { content: " ]"; color: var(--a2); }
+html[data-theme="terminal"]:root body .training-bar {
+    height: 14px !important; margin: 8px 0; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; overflow: hidden;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--a) 22%, transparent) 0 8px, transparent 8px 11px) !important;
+}
+html[data-theme="terminal"]:root body .training-bar-fill {
+    height: 100% !important; border-radius: 0 !important; box-shadow: none !important;
+    background: repeating-linear-gradient(90deg, var(--a) 0 8px, var(--bg) 8px 11px) !important;
+}
