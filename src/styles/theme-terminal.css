@@ -874,3 +874,36 @@ html[data-theme="terminal"]:root body #combat-guide :is(.action-card, .guide-gro
 html[data-theme="terminal"]:root body .tab-content :is(.combat-phase, .combat-phase.special, .combat-action-type) { border: 0 !important; border-top: 1px dotted var(--a3) !important; }
 /* Ubuntu Mono is drawn small: keep its lowercase as tall as the previous font at every size. */
 html[data-theme="terminal"] body, html[data-theme="terminal"] body * { font-size-adjust: 0.55; }
+/* Windows and the creator: only the window keeps its frame. */
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.character-export, .character-delete, .hp-hurt, .hp-mend, .money-modal-btn, .item-control-btn, .modal-body > button, .hp-modal-body button, .modal-footer button) { border: 0 !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.character-export, .character-delete, .hp-hurt, .hp-mend, .money-modal-btn, .item-control-btn, .modal-body > button, .hp-modal-body button, .modal-footer button)::before { content: "[" !important; position: static !important; margin-right: 2px; opacity: .7; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.character-export, .character-delete, .hp-hurt, .hp-mend, .money-modal-btn, .item-control-btn, .modal-body > button, .hp-modal-body button, .modal-footer button)::after { content: "]" !important; position: static !important; margin-left: 2px; opacity: .7; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.detail-panel, .radio-option, .settings-segment, .exhaustion-controls, .exhaustion-item, .training-card, .modal-note, .wizard-hint, .wizard-step-circle) { border: 0 !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.detail-panel, .training-card) { border-top: 1px dotted var(--a3) !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .wizard-step-circle::before { content: "["; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .wizard-step-circle::after { content: "]"; }
+/* Fields are a line to write on. */
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(input[type="text"], input[type="number"], input:not([type]), select, textarea) { border-width: 0 0 1px !important; box-shadow: none !important; }
+/* Tick boxes are typed: [ ] [x], ( ) (•). */
+html[data-theme="terminal"]:root body input:is([type="checkbox"], [type="radio"]):not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input)) { appearance: none !important; -webkit-appearance: none !important; border: 0 !important; background: none !important; box-shadow: none !important; width: auto !important; height: auto !important; min-width: 3ch; margin: 0 6px 0 0; font: 16px/1 var(--tf); color: var(--a); cursor: pointer; }
+html[data-theme="terminal"]:root body input[type="checkbox"]:not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input))::before { content: "[ ]" !important; white-space: pre; }
+html[data-theme="terminal"]:root body input[type="checkbox"]:not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input)):checked::before { content: "[x]" !important; }
+html[data-theme="terminal"]:root body input[type="radio"]::before { content: "( )" !important; white-space: pre; }
+html[data-theme="terminal"]:root body input[type="radio"]:checked::before { content: "(•)" !important; }
+html[data-theme="terminal"]:root body input:is([type="checkbox"], [type="radio"]):not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input))::after { content: none !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .hp-board .hp-tap::before { content: none !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .hp-board .hp-tap::after { content: none !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .money-stepper { border: 0 !important; border-bottom: 1px dotted var(--a3) !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .money-stepper :is(input, button) { border: 0 !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.wizard-info-box, .equipment-choice, .character-summary, .spell-catalog-results, .class-hit-die, .class-complexity, .class-complexity .complexity-dot) { border: 0 !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .class-card:not(.selected) { border: 0 !important; border-top: 1px dotted var(--a3) !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .class-hit-die::before { content: "["; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .class-hit-die::after { content: "]"; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) .wizard-modal :is(.wizard-steps, .wizard-steps > *) { border-left: 0 !important; border-right: 0 !important; }
+html[data-theme="terminal"]:root body .modal .wizard-progress > .wizard-step-indicator { border-left: 0 !important; border-right: 0 !important; }
+html[data-theme="terminal"]:root body .modal :is(.character-export, .character-delete) { display: inline-flex !important; flex-direction: row !important; align-items: center; width: auto !important; min-width: 40px; }
+html[data-theme="terminal"]:root body .modal .class-skill-option:not(:has(input:checked)) { border: 0 !important; border-bottom: 1px dotted var(--a3) !important; }
+html[data-theme="terminal"]:root body .tab-content :is(.spell-stat, .spell-slots) { border: 0 !important; border-bottom: 1px dotted var(--a3) !important; }
+html[data-theme="terminal"]:root body .tab-content :is(.component-badge, .roll-btn-inline) { border: 0 !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body .tab-content .roll-btn-inline::before { content: "[" !important; position: static !important; }
+html[data-theme="terminal"]:root body .tab-content .roll-btn-inline::after { content: "]" !important; position: static !important; }
