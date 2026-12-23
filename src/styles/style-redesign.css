@@ -1932,3 +1932,11 @@ html:root body.dark-theme .ui-icon-coin-platinum { --icon-src: url('../assets/ic
 html:root body.dark-theme .ui-icon-coin-gold { --icon-src: url('../assets/icons/coin-gold-dark.svg'); }
 html:root body.dark-theme .ui-icon-coin-silver { --icon-src: url('../assets/icons/coin-silver-dark.svg'); }
 html:root body.dark-theme .ui-icon-coin-copper { --icon-src: url('../assets/icons/coin-copper-dark.svg'); }
+
+/* On a phone the item form is compact: the count beside the description, the two checkboxes close together. */
+@media (max-width: 680px) {
+    html[data-theme]:root body #add-item-form .form-row { display: flex !important; flex-wrap: nowrap !important; gap: 8px; }
+    html[data-theme]:root body #add-item-form .form-row > #item-detail-input { flex: 1 1 0; width: auto !important; min-width: 0; }
+    html[data-theme]:root body #add-item-form .form-row > #item-count-input { flex: 0 0 64px; width: 64px !important; min-width: 0; }
+    html[data-theme]:root body #add-item-form > label.checkbox-label { display: flex !important; align-items: center; min-height: 40px !important; margin: 0 !important; }
+}
