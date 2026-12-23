@@ -32,7 +32,7 @@
             <button class="mobile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings" title="Настройки" data-i18n-title="sheet.header.settings"><span class="ui-icon ui-icon-settings" aria-hidden="true"></span></button>
             <div class="mobile-status-icons" aria-label="Состояние персонажа" data-i18n-aria-label="sheet.header.status">
                 <button class="mobile-status-chip mobile-status-hp" type="button" onclick="openHPModal()" title="Хиты" data-i18n-title="sheet.hp.title">
-                    <span class="flat-icon ui-glyph ui-icon-heart" aria-hidden="true"></span><span id="mobile-status-hp-value">13/13</span>
+                    <span id="mobile-status-hp-value">13/13</span>
                 </button>
                 <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
                     <span class="flat-icon ui-glyph ui-icon-status-conditions" aria-hidden="true"></span><span id="mobile-status-condition-count">0</span>
@@ -137,7 +137,7 @@
         <!-- Основные показатели -->
         <div class="main-stats">
             <div class="main-stat clickable" onclick="openHPModal()">
-                <div class="main-stat-label"><span class="ui-glyph ui-inline ui-icon-heart" aria-hidden="true"></span><span data-i18n="sheet.hp.title">Хиты</span></div>
+                <div class="main-stat-label"><span data-i18n="sheet.hp.title">Хиты</span></div>
                 <div class="main-stat-value">
                     <span id="hp-current-display">13</span>
                     <span class="hp-max">/<span id="hp-max-display">13</span></span>
