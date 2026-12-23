@@ -1,7 +1,8 @@
 import { activeCharacterId, character } from '../characters/characters.js';
 import { getDefaultInventory } from '../seed/seeds.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
-import { getMod, getWeaponTypeAndProperties } from '../sheet/sheet.js';
+import { getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
+import { weaponNameKey } from '../sheet/weapon-names.js';
 import { damageType, iconHtml, spellDamageType } from '../icons/icons.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
@@ -52,7 +53,7 @@ function getInventoryWeapons() {
 // Определяем характеристику, бонус и кубик урона по названию и описанию предмета
 function getWeaponInfo(item) {
     const detail = item.detail || '';
-    const text = `${item.name} ${detail}`.toLowerCase();
+    const text = `${item.name} ${weaponNameKey(item.name)} ${detail}`.toLowerCase();
 
     const ranged = /дальн|лук|арбалет|праща|дротик/.test(text);
     const finesse = /фехтов|кинжал|рапир|короткий меч|скимитар|плеть|дротик/.test(text);
@@ -65,13 +66,15 @@ function getWeaponInfo(item) {
     else if (finesse) ability = dexMod > strMod ? 'dex' : 'str';
 
     const mod = getMod(ability);
-    const prof = item.proficient === false ? 0 : getProficiencyBonus(character.level);
+    const proficient = getWeaponProficiencyStatus(item) !== false; // unknown items count as proficient
+    const prof = proficient ? getProficiencyBonus(character.level) : 0;
     const m = detail.match(/(\d+)\s*[кkdд]\s*(\d+)/i);
 
     return {
         ability,
         mod,
         prof,
+        proficient,
         hit: mod + prof,
         dice: m ? parseInt(m[1]) : 0,
         sides: m ? parseInt(m[2]) : 0,
@@ -130,7 +133,7 @@ function renderWeaponAttacks() {
         html += `
         <div class="action-card weapon" data-layout-id="weapon-${i}">
             <div class="action-header">
-                <h4>${escHtml(localizedItemName(character, w))}${w.proficient === false ? '' : PROF_MARK}</h4>
+                <h4>${escHtml(localizedItemName(character, w))}${info.proficient ? PROF_MARK : ''}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">${t('combat.hitShort')}</button>
                     ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">${t('combat.dmgShort')}</button>` : ''}
@@ -142,7 +145,7 @@ function renderWeaponAttacks() {
                 ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: iconHtml(damageType(info.dmgType)) + escHtml(info.dmgType) })}</p>`
                 : `<p class="action-desc">${t('combat.weapon.damageUnknown')}</p>`}
             <label class="checkbox-label">
-                <input type="checkbox" ${w.proficient === false ? '' : 'checked'} onchange="toggleWeaponProficiency(${i}, this.checked)">
+                <input type="checkbox" ${info.proficient ? 'checked' : ''} onchange="toggleWeaponProficiency(${i}, this.checked)">
                 ${t('combat.weapon.proficient')}
             </label>
         </div>`;

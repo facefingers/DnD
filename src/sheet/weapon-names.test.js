@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findWeapon, weaponNameKey } from './weapon-names.js';
+import { findWeapon, weaponNameKey, weaponProficiency } from './weapon-names.js';
 import { EQUIPMENT as EN_2014 } from '../data/catalog/2014/en/equipment.js';
 import { EQUIPMENT as EN_2024 } from '../data/catalog/2024/en/equipment.js';
 import { EQUIPMENT as RU_2014 } from '../data/catalog/2014/ru/equipment.js';
@@ -27,5 +27,22 @@ describe('findWeapon', () => {
         expect(findWeapon('Кинжал деда').name).toBe('кинжал');
         expect(findWeapon('Веревка с наболдашником')).toBeNull();
         expect(weaponNameKey('Spear')).toBe('копье');
+    });
+});
+
+describe('weaponProficiency', () => {
+    const wizard = ['Кинжалы', 'Дротики', 'Пращи', 'Боевые посохи', 'Лёгкие арбалеты'];
+
+    it('follows the class list for named weapons and for whole groups', () => {
+        expect(weaponProficiency('Greataxe', wizard)).toBe(false);
+        expect(weaponProficiency('Dagger', wizard)).toBe(true);
+        expect(weaponProficiency('Лёгкий арбалет', wizard)).toBe(true);
+        expect(weaponProficiency('Секира', ['Простое оружие'])).toBe(false);
+        expect(weaponProficiency('Spear', ['Простое оружие'])).toBe(true);
+        expect(weaponProficiency('Дубинка', ['Дубинки'])).toBe(true);
+    });
+
+    it('does not guess about things that are not weapons', () => {
+        expect(weaponProficiency('Веревка с наболдашником', wizard)).toBeNull();
     });
 });

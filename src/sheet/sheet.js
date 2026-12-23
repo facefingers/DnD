@@ -6,7 +6,7 @@ import { rules2024Species } from '../character-creator/character-creator.js';
 import { races } from '../data/catalog/active-catalogs.js';
 import { updateSpellCalculations } from '../spells/spells.js';
 import { applyHpChange, storedNumber } from './hit-points.js';
-import { findWeapon, weaponNameKey } from './weapon-names.js';
+import { findWeapon, weaponNameKey, weaponProficiency } from './weapon-names.js';
 import { rollTheD20, showRollResult, updateSneakAttack } from '../rolls/rolls.js';
 import { skillBonusParts } from '../domain/skill-check.js';
 import { isCrit, isFumble } from '../rolls/d20.js';
@@ -754,14 +754,6 @@ function toggleSkillsFilter(checked) {
 
 
 // Обновить расчеты оружия
-const WEAPON_PROFICIENCY_ALIASES = {
-    'кинжал': ['кинжалы'], 'дротик': ['дротики'], 'праща': ['пращи'], 'боевой посох': ['боевые посохи'],
-    'легкий арбалет': ['лёгкие арбалеты', 'легкие арбалеты'], 'ручной арбалет': ['ручные арбалеты'],
-    'длинный меч': ['длинные мечи'], 'короткий меч': ['короткие мечи'], 'рапира': ['рапиры'],
-    'булава': ['булавы'], 'копье': ['копья'], 'серп': ['серпы'], 'скимитар': ['скимитары']
-};
-
-
 const WEAPON_PROPERTIES = {
     // Простое оружие ближнего боя
     'дубинка': ['легкое'],
@@ -858,22 +850,7 @@ function getWeaponTypeAndProperties(item) {
 
 function getWeaponProficiencyStatus(item) {
     if (typeof item.proficient === 'boolean') return item.proficient;
-    const name = weaponNameKey(item.name);
-    if (name.includes('кошачьи когти')) return true;
-    const found = findWeapon(item.name);
-    const simpleName = found?.group === 'simple' ? found.name : undefined;
-    const martialName = found?.group === 'martial' ? found.name : undefined;
-    const proficiencyKey = simpleName || martialName || name;
-    const group = simpleName ? 'simple' : martialName ? 'martial' : null;
-    const proficiencies = classRules[character.class]?.weaponProficiency || [];
-    const normalized = proficiencies.map(weaponNameKey);
-    const specificAliases = (WEAPON_PROFICIENCY_ALIASES[proficiencyKey] || []).map(weaponNameKey);
-    const specificMatch = specificAliases.some(alias => normalized.includes(alias));
-    if (group === 'simple') return normalized.includes('простое оружие') || normalized.includes('воинское оружие') || specificMatch;
-    if (group === 'martial') return normalized.includes('воинское оружие') || specificMatch;
-    if (specificMatch) return true;
-    if (normalized.some(proficiency => proficiency.includes(proficiencyKey) || proficiencyKey.includes(proficiency))) return true;
-    return null;
+    return weaponProficiency(item.name, classRules[character.class]?.weaponProficiency);
 }
 
 
@@ -1239,7 +1216,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());

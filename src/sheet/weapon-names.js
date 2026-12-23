@@ -69,4 +69,27 @@ function findWeapon(itemName) {
     return name ? { name, group: SIMPLE_WEAPONS.has(name) ? 'simple' : 'martial' } : null;
 }
 
-export { findWeapon, weaponNameKey };
+// How class rules word a proficiency with one kind of weapon.
+const PROFICIENCY_PLURALS = {
+    'дубинка': 'дубинки', 'кинжал': 'кинжалы', 'дротик': 'дротики', 'праща': 'пращи', 'боевой посох': 'боевые посохи',
+    'легкий арбалет': 'легкие арбалеты', 'ручной арбалет': 'ручные арбалеты', 'длинный меч': 'длинные мечи',
+    'короткий меч': 'короткие мечи', 'рапира': 'рапиры', 'булава': 'булавы', 'копье': 'копья', 'серп': 'серпы',
+    'скимитар': 'скимитары'
+};
+
+// Whether class rules listing `proficiencies` cover the item: true, false, or null when the item
+// is not a known weapon and nothing in the list names it.
+function weaponProficiency(itemName, proficiencies = []) {
+    if (plain(itemName).includes('кошачьи когти')) return true;
+    const listed = proficiencies.map(plain);
+    const found = findWeapon(itemName);
+    if (found) {
+        return listed.includes('воинское оружие')
+            || (found.group === 'simple' && listed.includes('простое оружие'))
+            || listed.includes(PROFICIENCY_PLURALS[found.name]);
+    }
+    const name = weaponNameKey(itemName);
+    return listed.some(entry => entry.includes(name) || name.includes(entry)) ? true : null;
+}
+
+export { findWeapon, weaponNameKey, weaponProficiency };
