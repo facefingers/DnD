@@ -1916,3 +1916,8 @@ html[data-theme="terminal"]:root body #hp-modal .hp-tap b { font: 700 36px/1 var
     html[data-theme]:root body .roll-panel .header-inspiration { gap: 8px !important; align-items: stretch !important; margin: 0 !important; }
     html[data-theme]:root body .roll-panel .header-inspiration > button { height: auto !important; min-height: 0 !important; width: 56px; margin: 0 !important; align-self: stretch; }
 }
+/* Conditions and exhaustion turn red, icon and number, while something is active. */
+html[data-theme]:root body :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active),
+html[data-theme]:root body :is(.header-status-btn.has-status, .mobile-status-condition.has-status, .mobile-status-exhaustion.active) * {
+    color: var(--red, #ff5f56) !important;
+}
