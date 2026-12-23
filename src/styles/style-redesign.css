@@ -1694,3 +1694,17 @@ html[data-theme]:root body .combat-guide .combat-action-type .action-list li str
 /* Terminal hangs its "-" bullet in the line's own left padding. */
 html[data-theme="terminal"]:root body #guide .combat-guide .action-list li { padding-left: 3ch !important; text-indent: -3ch; }
 html[data-theme="terminal"]:root body #guide .combat-guide .action-list li::before { position: static !important; display: inline !important; margin: 0 !important; }
+
+/* Dossier: text on every tab is set like an inventory item. Names are Golos 14px, descriptions are Plex Mono 13px.
+   (Terminal already uses one mono face everywhere.) */
+html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #inventory, #notes, #journal) :is(p, li, .component-text, .action-details, .checkbox-label, .weapon-proficiency-inline, .learn-text, p em) {
+    font-family: var(--f-mono) !important;
+    font-size: 13px !important;
+    line-height: 1.55;
+}
+html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #inventory, #notes, #journal) :is(h4:not(.action-type-title), strong:not(.guide-stat), .item-name) {
+    font-family: var(--f-body) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #notes, #journal) :is(p, li) > span:not([class]) { font-family: inherit !important; font-size: inherit !important; }
