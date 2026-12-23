@@ -83,35 +83,35 @@ export const RIX_SEED = {
 
                 <div class="action-card">
                     <div class="action-header">
-                        <h4>Скрытая атака <span class="level-badge" id="sneak-level">3 ур</span></h4>
+                        <h4><span data-i18n="sheet.pinned.sneak.name">Скрытая атака</span> <span class="level-badge" id="sneak-level">3 ур</span></h4>
                         <button class="roll-btn-inline" onclick="rollSneakAttack()" aria-label="Бросок скрытой атаки" data-i18n-aria-label="combat.sneak.rollAria"><span class="flat-icon ui-glyph ui-icon-die" aria-hidden="true"></span></button>
                     </div>
                     <p class="action-desc" id="sneak-calc"></p>
-                    <p class="action-desc">Раз в ход при преимуществе на атаку ИЛИ если рядом с целью (в 5 фт) союзник, который не недееспособен (без помехи на атаку).</p>
+                    <p class="action-desc" data-i18n="sheet.pinned.sneak.rule">Раз в ход при преимуществе на атаку ИЛИ если рядом с целью (в 5 фт) союзник, который не недееспособен (без помехи на атаку).</p>
                 </div>
 
                 <div class="action-card">
                     <div class="action-header">
                         <h4 data-i18n="combat.cunningAction.title">Хитрое действие</h4>
                     </div>
-                    <p class="action-desc"><strong>Бонусное действие:</strong> Рывок, Отход или Засада (Скрыться).</p>
-                    <p class="action-desc">Отход: до конца хода ваше передвижение не провоцирует атаки по возможности.</p>
+                    <p class="action-desc" data-i18n-html="sheet.pinned.cunning.bonus"><strong>Бонусное действие:</strong> Рывок, Отход или Засада (Скрыться).</p>
+                    <p class="action-desc" data-i18n="sheet.pinned.cunning.disengage">Отход: до конца хода ваше передвижение не провоцирует атаки по возможности.</p>
                 </div>
 
                 <div class="action-card">
                     <div class="action-header">
-                        <h4>Кошачье проворство</h4>
+                        <h4 data-i18n="sheet.pinned.feline.name">Кошачье проворство</h4>
                     </div>
-                    <p class="action-desc"><strong>Использование:</strong> 1 раз между отдыхами</p>
-                    <p class="action-desc">Удваивает скорость (<span data-stat="speed">30</span> → <span data-stat="speed-double">60</span> фт) до конца хода. Восстанавливается после 0 футов движения в один из ваших ходов.</p>
+                    <p class="action-desc" data-i18n-html="sheet.pinned.feline.use"><strong>Использование:</strong> 1 раз между отдыхами</p>
+                    <p class="action-desc"><span data-i18n="sheet.pinned.feline.double">Удваивает скорость</span> (<span data-stat="speed">30</span> → <span data-stat="speed-double">60</span> <span data-i18n="sheet.pinned.feline.after">фт) до конца хода. Восстанавливается после 0 футов движения в один из ваших ходов.</span></p>
                 </div>
                 </div>
                 </div>`,
 
-            'combat-bonus-actions': `                                <li><strong>Хитрое действие</strong> (Плут) — Рывок, Отход или Засада</li>
-                                <li><strong>Улучшенная волшебная рука</strong> — управление рукой</li>`,
+            'combat-bonus-actions': `                                <li data-i18n-html="sheet.pinned.bonus.cunning"><strong>Хитрое действие</strong> (Плут) — Рывок, Отход или Засада</li>
+                                <li data-i18n-html="sheet.pinned.bonus.hand"><strong>Улучшенная волшебная рука</strong> — управление рукой</li>`,
 
-            'combat-advantage-note': `                        <p class="combat-desc-small"><em>Преимущество нужно для Скрытой атаки!</em></p>`,
+            'combat-advantage-note': `                        <p class="combat-desc-small"><em data-i18n="sheet.pinned.sneak.note">Преимущество нужно для Скрытой атаки!</em></p>`,
 
             'spells': `                <div>
                 <h3 class="subsection-title" data-i18n="spells.cantrips.unlimited">Заговоры (неограниченно)</h3>
@@ -203,84 +203,84 @@ export const RIX_SEED = {
             </div>`,
 
             'notes-racial': `                <div class="notes-module" data-notes-module="racial">
-                <h2 class="section-title title-racial"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="racial" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Расовые черты (Табакси)</h2>
+                <h2 class="section-title title-racial"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="racial" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span><span data-i18n="sheet.pinned.notes.racial">Расовые черты (Табакси)</span></h2>
 
                 <div class="feature-card feature-racial">
-                    <h4>Тёмное зрение (60 фт)</h4>
-                    <p>В темноте видите как при тусклом освещении (оттенки серого).</p>
+                    <h4 data-i18n="sheet.pinned.darkvision.name">Тёмное зрение (60 фт)</h4>
+                    <p data-i18n="sheet.pinned.darkvision.text">В темноте видите как при тусклом освещении (оттенки серого).</p>
                 </div>
 
                 <div class="feature-card feature-racial">
-                    <h4>Кошачьи когти</h4>
-                    <p>Безоружная атака 1к4 + Сила рубящим. Скорость лазания 20 фт.</p>
+                    <h4 data-i18n="sheet.pinned.claws.name">Кошачьи когти</h4>
+                    <p data-i18n="sheet.pinned.claws.text">Безоружная атака 1к4 + Сила рубящим. Скорость лазания 20 фт.</p>
                 </div>
 
                 <div class="feature-card feature-racial">
-                    <h4>Кошачье проворство</h4>
-                    <p>Удвоение скорости в бою (1 раз). Восстановление после 0 фт движения.</p>
+                    <h4 data-i18n="sheet.pinned.feline.name">Кошачье проворство</h4>
+                    <p data-i18n="sheet.pinned.feline.note">Удвоение скорости в бою (1 раз). Восстановление после 0 фт движения.</p>
                 </div>
 
                 </div>`,
 
             'notes-class': `                <div class="notes-module" data-notes-module="class">
-                <h2 class="section-title title-class"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="class" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Классовые черты (Разбойник)</h2>
+                <h2 class="section-title title-class"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="class" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span><span data-i18n="sheet.pinned.notes.class">Классовые черты (Разбойник)</span></h2>
 
                 <div class="feature-card feature-class">
-                    <h4>Компетентность (Экспертиза)</h4>
-                    <p>Удвоенный бонус мастерства для: <span data-stat="expertise">Внимательность, Убеждение</span></p>
+                    <h4 data-i18n="sheet.pinned.expertise.name">Компетентность (Экспертиза)</h4>
+                    <p><span data-i18n="sheet.pinned.expertise.text">Удвоенный бонус мастерства для:</span> <span data-stat="expertise">Внимательность, Убеждение</span></p>
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>Скрытая атака</h4>
-                    <p>Дополнительный урон раз в ход при определённых условиях. Растёт с уровнем.</p>
+                    <h4 data-i18n="sheet.pinned.sneak.title">Скрытая атака</h4>
+                    <p data-i18n="sheet.pinned.sneak.short">Дополнительный урон раз в ход при определённых условиях. Растёт с уровнем.</p>
                 </div>
 
                 <div class="feature-card feature-class">
                     <h4 data-i18n="combat.cunningAction.title">Хитрое действие</h4>
-                    <p>Бонусное действие: Рывок, Отход, Засада.</p>
+                    <p data-i18n="sheet.pinned.cunning.short">Бонусное действие: Рывок, Отход, Засада.</p>
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>Воровской жаргон</h4>
-                    <p>Секретный язык воров. Зашифрованные сообщения, специальные символы.</p>
+                    <h4 data-i18n="sheet.pinned.cant.name">Воровской жаргон</h4>
+                    <p data-i18n="sheet.pinned.cant.text">Секретный язык воров. Зашифрованные сообщения, специальные символы.</p>
                 </div>
 
                 <div class="feature-card feature-class">
-                    <h4>Мистический плут</h4>
-                    <p>Заклинания от Интеллекта. Улучшенная волшебная рука.</p>
+                    <h4 data-i18n="sheet.pinned.trickster.name">Мистический плут</h4>
+                    <p data-i18n="sheet.pinned.trickster.text">Заклинания от Интеллекта. Улучшенная волшебная рука.</p>
                 </div>
                 </div>`,
 
             'notes-personality': `                <div class="notes-module" data-notes-module="personality">
-                <h2 class="section-title title-personality"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="personality" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Личность</h2>
+                <h2 class="section-title title-personality"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="personality" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span><span data-i18n="sheet.pinned.notes.personality">Личность</span></h2>
 
                 <div class="feature-card feature-personality">
-                    <h4>Черты</h4>
-                    <p>Осторожен и уважителен в делах, находясь в заброшенных землях.</p>
+                    <h4 data-i18n="sheet.pinned.traits.name">Черты</h4>
+                    <p data-i18n="sheet.pinned.traits.text">Осторожен и уважителен в делах, находясь в заброшенных землях.</p>
                 </div>
 
                 <div class="feature-card feature-personality">
-                    <h4>Идеалы</h4>
-                    <p>Свобода - величайшее сокровище. Никто не отберёт её снова.</p>
+                    <h4 data-i18n="sheet.pinned.ideals.name">Идеалы</h4>
+                    <p data-i18n="sheet.pinned.ideals.text">Свобода - величайшее сокровище. Никто не отберёт её снова.</p>
                 </div>
 
                 <div class="feature-card feature-personality">
-                    <h4>Привязанности</h4>
-                    <p>Притворяюсь, что не понимаю местный язык, чтобы избежать нежелательных взаимодействий.</p>
+                    <h4 data-i18n="sheet.pinned.bonds.name">Привязанности</h4>
+                    <p data-i18n="sheet.pinned.bonds.text">Притворяюсь, что не понимаю местный язык, чтобы избежать нежелательных взаимодействий.</p>
                 </div>
 
                 </div>`,
 
             'notes-info': `                <div class="notes-module" data-notes-module="info">
-                <h2 class="section-title title-info"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="info" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span>Общая информация</h2>
+                <h2 class="section-title title-info"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="info" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span><span data-i18n="sheet.pinned.notes.info">Общая информация</span></h2>
                 <div class="note-card note-info">
                     <h4><span data-i18n="combat.proficiency.heading">Владение оружием</span> <span class="proficiency-state-indicator" title="Есть владение" aria-label="Есть владение" data-i18n-title="sheet.proficiency.has" data-i18n-aria-label="sheet.proficiency.has"></span></h4>
-                    <p>Простое оружие, ручные арбалеты, длинный меч, рапира и короткий меч.</p>
+                    <p data-i18n="sheet.pinned.weapons.text">Простое оружие, ручные арбалеты, длинный меч, рапира и короткий меч.</p>
                 </div>
 
                 <div class="note-card note-info">
-                    <h4>Языки</h4>
-                    <p>Общий, Эльфийский, Сильван</p>
+                    <h4 data-i18n="sheet.pinned.languages.name">Языки</h4>
+                    <p data-i18n="sheet.pinned.languages.text">Общий, Эльфийский, Сильван</p>
                 </div>
             </div>`
         }
