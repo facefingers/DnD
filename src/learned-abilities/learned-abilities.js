@@ -68,7 +68,10 @@ function renderTrainingModal() {
                             <span>${Math.floor(progress)}%</span>
                         </div>
                     </div>
-                    <button class="btn-train" onclick="trainItem('${type}', ${index}); renderTrainingModal()">${t('learned.training.train')}</button>
+                    <div class="training-actions">
+                        <button class="btn-train" onclick="trainItem('${type}', ${index}); renderTrainingModal()">${t('inventory.item.train')}</button>
+                        <button class="btn-add-points" onclick="addProgressManual('${type}', ${index}); renderTrainingModal()">${t('inventory.item.addPointsTitle')}</button>
+                    </div>
                 `;
 
                 container.appendChild(div);
