@@ -6,6 +6,8 @@ import { escapeSkillBonusText, getMod } from '../sheet/sheet.js';
 import { t, onLocaleChange } from '../i18n/i18n.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
+import { abilitySource } from './ability-source.js';
+import { classData } from '../data/catalog/active-catalogs.js';
 
 // Конвертация предметов в способности
 let convertingItem = null;
@@ -516,13 +518,9 @@ function renderLearnedAbilities() {
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
     const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
-    if (abilities.length === 0) {
-        container.innerHTML = '<div class="empty-state"><p>' + t('learned.card.empty') + '</p></div>';
-        setupContentCardDragAndDrop();
-        return;
-    }
-
-    container.innerHTML = abilities.map(ability => {
+    const classNames = Object.values(classData).map(entry => entry.name);
+    const sources = new Map(abilities.map(ability => [ability, abilitySource(ability.source, classNames)]));
+    const card = ability => {
         const rechargeKey = ['short', 'long', 'dawn', 'passive'].includes(ability.recharge) ? ability.recharge : 'other';
         const rechargeText = t(`learned.card.recharge.${rechargeKey}`);
 
@@ -548,18 +546,39 @@ function renderLearnedAbilities() {
             `;
         }
 
+        // Under a source's own heading a card reads like a written feature: no star, no "passive", no source line.
+        const grouped = sources.get(ability);
+        if (grouped && isPassive) usesSection = '';
+        const star = grouped ? '' : '<span class="flat-icon ability-title-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span>';
+        const meta = grouped ? (isPassive ? '' : rechargeText)
+            : !isPassive ? t('learned.card.sourceRecharge', { source: localizedSource(character, ability.source), recharge: rechargeText })
+                : t('learned.card.source', { source: localizedSource(character, ability.source) });
+
         return `
             <div class="feature-card feature-learned ${!isAvailable && !isPassive ? 'depleted' : ''}" data-layout-id="ability-${escapeSkillBonusText(ability.id)}">
                 <div class="ability-header">
-                    <h4><span class="flat-icon ability-title-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span>${localizedText(character, ability.name)}</h4>
+                    <h4>${star}${localizedText(character, ability.name)}</h4>
                     ${usesSection}
                 </div>
                 <p>${localizedText(character, ability.description)}</p>
-                <p class="ability-meta"><small>${!isPassive ? t('learned.card.sourceRecharge', { source: localizedSource(character, ability.source), recharge: rechargeText }) : t('learned.card.source', { source: localizedSource(character, ability.source) })}</small></p>
+                ${meta ? `<p class="ability-meta"><small>${meta}</small></p>` : ''}
                 <button class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>
             </div>
         `;
-    }).join('');
+    };
+
+    for (const kind of ['race', 'class', 'background']) {
+        const own = abilities.filter(ability => sources.get(ability)?.kind === kind);
+        const module = document.querySelector(`[data-notes-module="source-${kind}"]`);
+        module.hidden = !own.length;
+        document.getElementById(`source-${kind}-container`).innerHTML = own.map(card).join('');
+        if (!own.length) continue;
+        const names = [...new Set(own.map(ability => localizedText(character, sources.get(ability).name)))];
+        module.querySelector('.source-title').textContent = t(`learned.section.${kind}`, { name: names.join(', ') });
+    }
+    const others = abilities.filter(ability => !sources.get(ability));
+    container.innerHTML = others.length ? others.map(card).join('')
+        : '<div class="empty-state"><p>' + t('learned.card.empty') + '</p></div>';
     setupContentCardDragAndDrop();
 }
 

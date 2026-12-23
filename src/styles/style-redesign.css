@@ -1854,3 +1854,5 @@ html[data-theme]:root body .money-bar { grid-template-columns: 32px minmax(0, 1f
 html[data-theme]:root body .money-bar .money-bar-btn { align-self: center; justify-self: center; width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; font-size: 18px !important; line-height: 1; }
 /* The condition pictures carry the meaning: large enough to read. */
 html[data-theme]:root body #conditions-modal .condition-name .ui-glyph { width: 24px !important; height: 24px !important; flex-basis: 24px !important; vertical-align: -6px; }
+
+html[data-theme]:root body #notes > .notes-module[hidden] { display: none !important; }

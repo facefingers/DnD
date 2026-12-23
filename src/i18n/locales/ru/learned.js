@@ -83,5 +83,8 @@ export default {
     'learned.use.used': 'Способность использована',
     'learned.use.oneUse': 'До конца дня использовано',
     'learned.use.remaining': 'Осталось: {current}/{max}',
-    'learned.delete.confirm': 'Удалить эту способность?'
+    'learned.delete.confirm': 'Удалить эту способность?',
+    'learned.section.race': 'Расовые черты ({name})',
+    'learned.section.class': 'Классовые черты ({name})',
+    'learned.section.background': 'Происхождение ({name})',
 };

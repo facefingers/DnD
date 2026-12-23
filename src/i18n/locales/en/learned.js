@@ -83,5 +83,8 @@ export default {
     'learned.use.used': 'Ability used',
     'learned.use.oneUse': 'Used until the end of the day',
     'learned.use.remaining': 'Remaining: {current}/{max}',
-    'learned.delete.confirm': 'Delete this ability?'
+    'learned.delete.confirm': 'Delete this ability?',
+    'learned.section.race': 'Racial Traits ({name})',
+    'learned.section.class': 'Class Features ({name})',
+    'learned.section.background': 'Background ({name})',
 };
