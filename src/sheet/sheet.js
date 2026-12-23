@@ -1064,10 +1064,13 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
             const existing = JSON.parse(storage.getItem(`${activeCharacterId}-custom-slots`)) || {};
             storage.setItem(`${activeCharacterId}-custom-slots`, JSON.stringify(storedSlots(preview.slots.to, existing)));
         }
-        if (preview.choices.length) {
-            character.pendingChoices = [...(character.pendingChoices || []), ...preview.choices.map(choice => ({ ...choice, level, classId, classLevel }))];
-            note += ' ' + t('levelUp.pending', { choices: preview.choices.map(choice => t(`levelUp.choice.${choice.type}`)).join(', ') });
-        }
+    }
+
+    // Every Character chooses its ability scores or feat. A hand-kept one keeps its subclass and spells by hand.
+    const choices = (preview?.choices || []).filter(choice => !hasPinnedContent() || choice.type === 'asi' || choice.type === 'epic-boon');
+    if (choices.length) {
+        character.pendingChoices = [...(character.pendingChoices || []), ...choices.map(choice => ({ ...choice, level, classId, classLevel }))];
+        note += ' ' + t('levelUp.pending', { choices: choices.map(choice => t(`levelUp.choice.${choice.type}`)).join(', ') });
     }
 
     const index = characters.findIndex(c => c.id === activeCharacterId);
