@@ -12,6 +12,6 @@ One icon set for the whole interface: monochrome thin-outline PNGs, 96px, genera
 - The Terminal look uses text symbols instead (rules at the end of `src/styles/theme-terminal.css`): every icon is hidden unless it has a symbol there, so new icons are hidden in Terminal by default. The four status icons (`status-conditions`, `status-exhaustion`, `inspiration-player`, `inspiration-dm`) are the exception: they must read by their picture, so Terminal shows them as masks too.
 - To add or redo an icon: generate it on a sheet in the same style (thin black outline on white), slice it, trim to the drawing, centre it in 96px with 8px padding, and save black pixels with an alpha channel.
 
-The two inspirations (a hand from a fellow player, a ringed planet from the DM) and conditions (skull) are hand-written SVG pairs: outline, and `-on` solid while something is active.
+The two inspirations (an upturned palm with a spark from a fellow player, a ringed planet from the DM) and conditions (skull) are hand-written SVG pairs: outline, and `-on` solid while something is active.
 
 Exhaustion is an SVG pair too: an hourglass, outline at level 0 and solid above it.

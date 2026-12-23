@@ -99,22 +99,21 @@ html[data-theme="dossier"]:root {
         white-space: normal;
         overflow-wrap: anywhere;
     }
-    /* The level is a round seal pressed onto the case file: the ink is level-seal.svg, the button only holds the figures. */
     & .header-level {
         grid-area: stamp;
         align-self: start; justify-self: end;
-        width: 132px; height: 132px; min-width: 0; padding: 0;
-        border: 0 !important;
+        width: 124px; height: 124px; min-width: 0; padding: 14px;
+        border: 3px solid var(--red) !important; border-radius: 50% !important;
         background: transparent !important; color: var(--red) !important;
-        display: grid; place-content: center; text-align: center !important;
+        display: grid; place-items: center; text-align: center !important;
         transform: rotate(-9deg) !important;
-        font: 700 15px/1 var(--f-disp) !important; text-transform: uppercase !important; letter-spacing: 0.12em !important;
+        font: 700 16px/1.1 var(--f-disp) !important; text-transform: uppercase !important; letter-spacing: 0.04em !important;
         position: relative;
         cursor: pointer;
     }
-    & .header-level::before { content: ""; position: absolute; inset: 0; background: var(--red); -webkit-mask: url('../assets/icons/level-seal.svg') center / contain no-repeat; mask: url('../assets/icons/level-seal.svg') center / contain no-repeat; pointer-events: none; }
+    & .header-level::after { content: ""; position: absolute; inset: 6px; border: 1px solid var(--red) !important; border-radius: 50% !important; pointer-events: none; }
     & .header-level span { font-size: 44px !important; line-height: 1; display: block; }
-    & .header-level:hover { transform: rotate(-3deg) scale(1.04) !important; }
+    & .header-level:hover { background: var(--soft-red) !important; }
 
     /* ---------- vitals strip ---------- */
     & .main-stats, & .secondary-stats {
