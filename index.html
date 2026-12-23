@@ -572,43 +572,40 @@
 
                 <!-- Деньги -->
                 <div class="money-bar">
-                    <button class="money-bar-btn" onclick="openMoneyModal('subtract')">−</button>
-
                     <div class="money-grid">
-                        <div class="money-card" onclick="editMoney('platinum')">
-                            <div class="money-card-info">
+                        <button class="money-card" type="button" onclick="editMoney('platinum')">
+                            <span class="money-card-info">
                                 <span class="money-card-icon platinum ui-glyph ui-icon-coin-platinum" aria-hidden="true"></span>
-                                <div class="money-card-label" data-i18n="money.label.platinum">ПМ</div>
-                            </div>
-                            <div class="money-card-value" id="money-platinum">0</div>
-                        </div>
-
-                        <div class="money-card" onclick="editMoney('gold')">
-                            <div class="money-card-info">
+                                <span class="money-card-label" data-i18n="money.label.platinum">ПМ</span>
+                            </span>
+                            <span class="money-card-value" id="money-platinum">0</span>
+                        </button>
+                        <button class="money-card" type="button" onclick="editMoney('gold')">
+                            <span class="money-card-info">
                                 <span class="money-card-icon gold ui-glyph ui-icon-coin-gold" aria-hidden="true"></span>
-                                <div class="money-card-label" data-i18n="money.label.gold">ЗМ</div>
-                            </div>
-                            <div class="money-card-value" id="money-gold">0</div>
-                        </div>
-
-                        <div class="money-card" onclick="editMoney('silver')">
-                            <div class="money-card-info">
+                                <span class="money-card-label" data-i18n="money.label.gold">ЗМ</span>
+                            </span>
+                            <span class="money-card-value" id="money-gold">0</span>
+                        </button>
+                        <button class="money-card" type="button" onclick="editMoney('silver')">
+                            <span class="money-card-info">
                                 <span class="money-card-icon silver ui-glyph ui-icon-coin-silver" aria-hidden="true"></span>
-                                <div class="money-card-label" data-i18n="money.label.silver">СМ</div>
-                            </div>
-                            <div class="money-card-value" id="money-silver">0</div>
-                        </div>
-
-                        <div class="money-card" onclick="editMoney('copper')">
-                            <div class="money-card-info">
+                                <span class="money-card-label" data-i18n="money.label.silver">СМ</span>
+                            </span>
+                            <span class="money-card-value" id="money-silver">0</span>
+                        </button>
+                        <button class="money-card" type="button" onclick="editMoney('copper')">
+                            <span class="money-card-info">
                                 <span class="money-card-icon copper ui-glyph ui-icon-coin-copper" aria-hidden="true"></span>
-                                <div class="money-card-label" data-i18n="money.label.copper">ММ</div>
-                            </div>
-                            <div class="money-card-value" id="money-copper">0</div>
-                        </div>
+                                <span class="money-card-label" data-i18n="money.label.copper">ММ</span>
+                            </span>
+                            <span class="money-card-value" id="money-copper">0</span>
+                        </button>
                     </div>
-
-                    <button class="money-bar-btn" onclick="openMoneyModal('add')">+</button>
+                    <div class="money-actions">
+                        <button class="money-bar-btn" type="button" onclick="openMoneyModal('add')" data-i18n="money.modal.add">Получить</button>
+                        <button class="money-bar-btn" type="button" onclick="openMoneyModal('subtract')" data-i18n="money.modal.subtract">Потратить</button>
+                    </div>
                 </div>
 
                 <div id="inventory-container">
@@ -1291,49 +1288,63 @@
 
         <!-- Модальное окно денег -->
         <div id="money-modal" class="modal">
-            <div class="modal-content">
+            <div class="modal-content money-modal-content">
                 <div class="modal-header">
-                    <h2 id="money-modal-title" data-i18n="money.modal.add">Добавить</h2>
-                    <button class="close-btn" onclick="closeMoneyModal()">×</button>
+                    <h2 data-i18n="money.modal.title">Кошелёк</h2>
+                    <button class="close-btn" type="button" onclick="closeMoneyModal()" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
                 </div>
-                <div class="modal-body">
+                <form class="modal-body money-modal-body" onsubmit="event.preventDefault(); saveMoneyModal()">
+                    <div class="money-modes" role="radiogroup">
+                        <label><input type="radio" name="money-mode" value="add" onchange="setMoneyMode('add')"><span data-i18n="money.modal.add">Получить</span></label>
+                        <label><input type="radio" name="money-mode" value="subtract" onchange="setMoneyMode('subtract')"><span data-i18n="money.modal.subtract">Потратить</span></label>
+                        <label><input type="radio" name="money-mode" value="set" onchange="setMoneyMode('set')"><span data-i18n="money.modal.set">Исправить</span></label>
+                    </div>
                     <div class="money-modal-row">
-                        <span class="money-modal-icon" style="color: #e5e4e2;">◈</span>
-                        <span class="money-modal-label" data-i18n="money.label.platinum">ПМ</span>
+                        <span class="money-modal-icon ui-glyph ui-icon-coin-platinum" aria-hidden="true"></span>
+                        <label class="money-modal-label" for="modal-platinum-input" data-i18n="money.label.platinum">ПМ</label>
                         <span class="money-modal-current" id="modal-platinum-current">0</span>
-                        <button class="money-modal-btn" id="btn-platinum" onclick="adjustMoneyModal('platinum', 1)">+</button>
-                        <input type="number" id="modal-platinum-input" class="money-modal-input" placeholder="0" min="0">
+                        <div class="money-stepper">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('platinum', -1)">−</button>
+                            <input type="number" inputmode="numeric" id="modal-platinum-input" class="money-modal-input" placeholder="0" min="0" oninput="updateMoneyPreview()">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('platinum', 1)">+</button>
+                        </div>
                     </div>
-
                     <div class="money-modal-row">
-                        <span class="money-modal-icon" style="color: #ffd700;">●</span>
-                        <span class="money-modal-label" data-i18n="money.label.gold">ЗМ</span>
+                        <span class="money-modal-icon ui-glyph ui-icon-coin-gold" aria-hidden="true"></span>
+                        <label class="money-modal-label" for="modal-gold-input" data-i18n="money.label.gold">ЗМ</label>
                         <span class="money-modal-current" id="modal-gold-current">0</span>
-                        <button class="money-modal-btn" id="btn-gold" onclick="adjustMoneyModal('gold', 1)">+</button>
-                        <input type="number" id="modal-gold-input" class="money-modal-input" placeholder="0" min="0">
+                        <div class="money-stepper">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('gold', -1)">−</button>
+                            <input type="number" inputmode="numeric" id="modal-gold-input" class="money-modal-input" placeholder="0" min="0" oninput="updateMoneyPreview()">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('gold', 1)">+</button>
+                        </div>
                     </div>
-
                     <div class="money-modal-row">
-                        <span class="money-modal-icon" style="color: #c0c0c0;">●</span>
-                        <span class="money-modal-label" data-i18n="money.label.silver">СМ</span>
+                        <span class="money-modal-icon ui-glyph ui-icon-coin-silver" aria-hidden="true"></span>
+                        <label class="money-modal-label" for="modal-silver-input" data-i18n="money.label.silver">СМ</label>
                         <span class="money-modal-current" id="modal-silver-current">0</span>
-                        <button class="money-modal-btn" id="btn-silver" onclick="adjustMoneyModal('silver', 1)">+</button>
-                        <input type="number" id="modal-silver-input" class="money-modal-input" placeholder="0" min="0">
+                        <div class="money-stepper">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('silver', -1)">−</button>
+                            <input type="number" inputmode="numeric" id="modal-silver-input" class="money-modal-input" placeholder="0" min="0" oninput="updateMoneyPreview()">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('silver', 1)">+</button>
+                        </div>
                     </div>
-
                     <div class="money-modal-row">
-                        <span class="money-modal-icon" style="color: #b87333;">●</span>
-                        <span class="money-modal-label" data-i18n="money.label.copper">ММ</span>
+                        <span class="money-modal-icon ui-glyph ui-icon-coin-copper" aria-hidden="true"></span>
+                        <label class="money-modal-label" for="modal-copper-input" data-i18n="money.label.copper">ММ</label>
                         <span class="money-modal-current" id="modal-copper-current">0</span>
-                        <button class="money-modal-btn" id="btn-copper" onclick="adjustMoneyModal('copper', 1)">+</button>
-                        <input type="number" id="modal-copper-input" class="money-modal-input" placeholder="0" min="0">
+                        <div class="money-stepper">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('copper', -1)">−</button>
+                            <input type="number" inputmode="numeric" id="modal-copper-input" class="money-modal-input" placeholder="0" min="0" oninput="updateMoneyPreview()">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('copper', 1)">+</button>
+                        </div>
                     </div>
-
+                    <p class="money-preview" id="money-preview" role="status"></p>
                     <div class="money-modal-buttons">
-                        <button class="btn-cancel" onclick="closeMoneyModal()" data-i18n="money.modal.cancel">Отмена</button>
-                        <button class="btn-save" onclick="saveMoneyModal()" data-i18n="money.modal.save">Сохранить</button>
+                        <button class="btn-cancel" type="button" onclick="closeMoneyModal()" data-i18n="money.modal.cancel">Отмена</button>
+                        <button class="btn-save" type="submit" id="money-save">Получить</button>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
 
