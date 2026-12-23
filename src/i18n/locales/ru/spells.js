@@ -28,7 +28,7 @@ export default {
     'combat.guide.bonus.offhand': '<strong>Атака вторым оружием</strong> — если держите 2 лёгких оружия (без модификатора урона)',
     'combat.guide.move.title': 'Движение',
     'combat.guide.move.upTo': 'До',
-    'combat.guide.move.split': '(можно разбить: 10 фт → действие → 20 фт)',
+    'combat.guide.move.split': '(можно разбить: 10 фт → действие → {rest} фт)',
     'combat.guide.free.title': 'Бесплатное взаимодействие',
     'combat.guide.free.weapon': 'Достать/убрать оружие',
     'combat.guide.free.door': 'Открыть/закрыть дверь',

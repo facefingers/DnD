@@ -28,7 +28,7 @@ export default {
     'combat.guide.bonus.offhand': '<strong>Two-Weapon Fighting</strong> — if you hold 2 light weapons (without the ability modifier to damage)',
     'combat.guide.move.title': 'Movement',
     'combat.guide.move.upTo': 'Up to',
-    'combat.guide.move.split': '(can be split: 10 ft → action → 20 ft)',
+    'combat.guide.move.split': '(can be split: 10 ft → action → {rest} ft)',
     'combat.guide.free.title': 'Free Interaction',
     'combat.guide.free.weapon': 'Draw/stow a weapon',
     'combat.guide.free.door': 'Open/close a door',

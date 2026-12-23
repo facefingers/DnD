@@ -103,7 +103,7 @@ export const RIX_SEED = {
                         <h4>Кошачье проворство</h4>
                     </div>
                     <p class="action-desc"><strong>Использование:</strong> 1 раз между отдыхами</p>
-                    <p class="action-desc">Удваивает скорость (30 → 60 фт) до конца хода. Восстанавливается после 0 футов движения в один из ваших ходов.</p>
+                    <p class="action-desc">Удваивает скорость (<span data-stat="speed">30</span> → <span data-stat="speed-double">60</span> фт) до конца хода. Восстанавливается после 0 футов движения в один из ваших ходов.</p>
                 </div>
                 </div>
                 </div>`,
@@ -227,7 +227,7 @@ export const RIX_SEED = {
 
                 <div class="feature-card feature-class">
                     <h4>Компетентность (Экспертиза)</h4>
-                    <p>Удвоенный бонус мастерства для: Восприятие, Убеждение</p>
+                    <p>Удвоенный бонус мастерства для: <span data-stat="expertise">Внимательность, Убеждение</span></p>
                 </div>
 
                 <div class="feature-card feature-class">

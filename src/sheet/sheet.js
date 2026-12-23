@@ -469,6 +469,14 @@ function updateAllCalculations() {
     if (speedGuide) speedGuide.textContent = t('sheet.stats.speedFeet', { speed });
     document.getElementById('prof-bonus-display').textContent = `+${prof}`;
 
+    // Numbers and names quoted inside hand-written feature text follow the Character too.
+    const fill = (stat, value) => document.querySelectorAll(`[data-stat="${stat}"]`).forEach(element => { element.textContent = value; });
+    fill('speed', speed);
+    fill('speed-double', speed * 2);
+    fill('expertise', skills.filter(skill => getSkillBonusState(skill).hasExpertise).map(skill => skillLabel(skill.name)).join(', ') || '—');
+    const split = document.getElementById('speed-split');
+    if (split) split.textContent = t('combat.guide.move.split', { rest: speed - 10 });
+
     // Пассивное восприятие использует тот же бонус Внимательности, что и список навыков.
     const perceptionBonus = getSkillTotalBonus(skills.find(skill => skill.name === 'Внимательность'));
     document.getElementById('passive-perception').textContent = 10 + perceptionBonus;
