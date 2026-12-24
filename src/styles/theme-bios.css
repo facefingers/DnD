@@ -164,10 +164,10 @@ html[data-theme="terminal"]:root body #guide#guide .combat-phase.special .combat
 /* Hit points, spell save DC and spell attack bonus are the numbers looked up most: large. */
 html[data-theme="terminal"]:root body #hp-current-display#hp-current-display { font-size: 58px !important; line-height: 1 !important; }
 html[data-theme="terminal"]:root body #hp-max-display#hp-max-display { font-size: 22px !important; }
-html[data-theme="terminal"]:root body .spell-stat .spell-stat-value.spell-stat-value { font-size: 52px !important; line-height: 1.1 !important; }
+html[data-theme="terminal"]:root body :is(.spell-stat .spell-stat-value.spell-stat-value, .info-box .info-box-value.info-box-value) { font-size: 52px !important; line-height: 1.1 !important; }
 
 /* The key numbers are set in a code editor's face. */
-html[data-theme="terminal"]:root body :is(#hp-current-display#hp-current-display, #hp-max-display#hp-max-display, .spell-stat .spell-stat-value.spell-stat-value) { font-family: "JetBrains Mono", var(--tf) !important; font-weight: 700 !important; }
+html[data-theme="terminal"]:root body :is(#hp-current-display#hp-current-display, #hp-max-display#hp-max-display, .spell-stat .spell-stat-value.spell-stat-value, .info-box .info-box-value.info-box-value) { font-family: "JetBrains Mono", var(--tf) !important; font-weight: 700 !important; }
 /* A spent slot holds a square, not a dot. */
 html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked { background: none !important; }
 html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked::before { content: "[■]" !important; }
