@@ -152,3 +152,6 @@ html[data-theme="terminal"]:root body #guide#guide *:not(.combat-step-number) { 
 /* In the guide an action's name is bright and what it does is darker. */
 html[data-theme="terminal"]:root body #guide#guide .combat-guide .action-list li:has(> strong) { color: var(--a3) !important; }
 html[data-theme="terminal"]:root body #guide#guide .combat-guide .action-list li:has(> strong) > strong { color: var(--a) !important; }
+
+/* Explanations in the guide are set smaller than what you do. */
+html[data-theme="terminal"]:root body #guide#guide :is(.combat-hint, .combat-desc-small), html[data-theme="terminal"]:root body #guide#guide .combat-desc-small * { font-size: 13px !important; line-height: 1.5 !important; }
