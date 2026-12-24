@@ -90,3 +90,8 @@ html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats
 html[data-theme="terminal"]:root body .mobile-skill-row > span:first-child::before,
 html[data-theme="terminal"]:root body .weapon-proficiency-heading strong::before { width: 6px; height: 6px; }
 html[data-theme="terminal"]:root body :is(.prof-mark, .proficiency-state-indicator) { width: 6px; height: 6px; }
+
+/* Footnote marks by the saving-throw note and the proficiency bonus are tiny, the first one raised; the filter box is bigger. */
+html[data-theme="terminal"]:root body #stats#stats .legend-dot.legend-dot.legend-dot { width: 5px !important; height: 5px !important; position: relative; top: -4px; }
+html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { width: 5px; height: 5px; }
+html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof { width: 11px !important; height: 11px !important; min-width: 11px !important; min-height: 11px !important; flex-basis: 11px; }
