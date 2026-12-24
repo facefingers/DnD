@@ -955,4 +955,4 @@ html[data-theme="terminal"]:root body #stats .skill-bonus-guide .component-badge
 html[data-theme="terminal"]:root body #stats .skill-bonus-guide :is(h4, h4 *) { font-size: 13px !important; }
 
 /* Explanations inside windows: a dim brown of the text colour, not grey. */
-html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.field-hint, .modal-hint, .modal-note, .modal-note *) { color: var(--a3) !important; }
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.field-hint, .modal-hint, .modal-note, .modal-note *) { color: color-mix(in srgb, var(--a) 42%, var(--bg)) !important; }
