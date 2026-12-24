@@ -8,7 +8,7 @@ import { renderEvents } from '../journal/events.js';
 import { RULES_2024_RU } from '../character-creator/character-creator.js';
 import { RULES_2024, catalogLocales, races as catalogRaces } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
-import { onLocaleChange, t } from '../i18n/i18n.js';
+import { onLocaleChange, t, headingName } from '../i18n/i18n.js';
 
 
 // Система персонажей
@@ -88,7 +88,7 @@ function switchCharacter(charId) {
     applyNotesModuleOrder();
 
     // Обновляем все
-    document.getElementById('character-name-display').textContent = character.name;
+    document.getElementById('character-name-display').textContent = headingName(character.name);
     const editionTag = document.getElementById('character-edition-display');
     if (editionTag) editionTag.textContent = `5e · ${character.edition || '2014'}`;
     updateAllCalculations();

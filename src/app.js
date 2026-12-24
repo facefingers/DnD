@@ -1,3 +1,4 @@
+import { headingName } from './i18n/i18n.js';
 import { injectPinnedContent } from './characters/pinned-content.js';
 import { fitMobileCharacterName, updateAllCalculations } from './sheet/sheet.js';
 import { loadAppSettings } from './settings/settings.js';
@@ -70,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Устанавливаем имя персонажа
     const nameDisplay = document.getElementById('character-name-display');
     if (nameDisplay) {
-        nameDisplay.textContent = character.name;
+        nameDisplay.textContent = headingName(character.name);
     }
     const editionTag = document.getElementById('character-edition-display');
     if (editionTag) editionTag.textContent = `5e · ${character.edition || '2014'}`;

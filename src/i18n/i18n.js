@@ -90,3 +90,9 @@ function applyLocale(root = document) {
 const localizedDice = dice => getLocale() === 'ru' ? String(dice).replace(/d(?=\d)/g, 'к') : String(dice);
 
 export { inLook, squareBrackets, localizedDice, DEFAULT_LOCALE, applyLocale, dictionaries, getLocale, isLocale, normalizeLocale, onLocaleChange, setLocale, t };
+
+// Terminal writes a character's nickname after "//" instead of in brackets; the stored name is untouched.
+export function headingName(name) {
+    if (import.meta.env?.VITE_LOOK !== 'terminal') return name;
+    return String(name).replace(/^(.+?)\s*[([](.+)[)\]]\s*$/, '$1 // $2');
+}
