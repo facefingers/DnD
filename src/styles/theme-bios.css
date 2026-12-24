@@ -173,3 +173,9 @@ html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-chec
 html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked { position: relative; }
 html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked::before { content: "[ ]" !important; }
 html[data-theme="terminal"]:root body input[type="checkbox"]:is(.spell-slot-check, .custom-slot-check):checked::after { content: "" !important; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -2.5px 0 0 -3.5px; background: var(--a) !important; transform: none !important; rotate: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+
+/* The item form's tick boxes are typed like the spell slots: [ ], and a small square when ticked. */
+html[data-theme="terminal"]:root body #add-item-form#add-item-form input[type="checkbox"] { position: relative; appearance: none !important; border: 0 !important; background: none !important; box-shadow: none !important; outline-offset: 2px; width: 3ch !important; min-width: 3ch !important; height: 18px !important; flex: 0 0 3ch; margin: 0 8px 0 0; padding: 0 !important; font: 18px/1 var(--tf); color: var(--a); cursor: pointer; }
+html[data-theme="terminal"]:root body #add-item-form#add-item-form input[type="checkbox"]::before { content: "[ ]" !important; white-space: pre; }
+html[data-theme="terminal"]:root body #add-item-form#add-item-form input[type="checkbox"]::after { content: none !important; }
+html[data-theme="terminal"]:root body #add-item-form#add-item-form input[type="checkbox"]:checked::after { content: "" !important; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -2.5px 0 0 -3.5px; background: var(--a) !important; transform: none !important; border: 0 !important; border-radius: 0 !important; }
