@@ -953,3 +953,6 @@ html[data-theme="terminal"]:root body .skills-section .skill-row:is(.proficient,
 html[data-theme="terminal"]:root body #stats .skill-bonus-guide :is(.component-text, .component-text *, .skill-source-list, .skill-source-list *) { font-size: 12px !important; line-height: 1.5 !important; }
 html[data-theme="terminal"]:root body #stats .skill-bonus-guide .component-badge { font-size: 11px !important; }
 html[data-theme="terminal"]:root body #stats .skill-bonus-guide :is(h4, h4 *) { font-size: 13px !important; }
+
+/* Explanations inside windows: a dim brown of the text colour, not grey. */
+html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.field-hint, .modal-hint, .modal-note, .modal-note *) { color: var(--a3) !important; }
