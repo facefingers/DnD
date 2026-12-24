@@ -95,3 +95,6 @@ html[data-theme="terminal"]:root body :is(.prof-mark, .proficiency-state-indicat
 html[data-theme="terminal"]:root body #stats#stats .legend-dot.legend-dot.legend-dot { width: 5px !important; height: 5px !important; position: relative; top: -4px; }
 html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { width: 5px; height: 5px; position: relative; top: -7px; }
 html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof { width: 11px !important; height: 11px !important; min-width: 11px !important; min-height: 11px !important; flex-basis: 11px; }
+
+/* One typeface everywhere, digits included. */
+html[data-theme="terminal"]:root body *:not(#_), html[data-theme="terminal"]:root body *:not(#_)::before, html[data-theme="terminal"]:root body *:not(#_)::after { font-family: var(--tf) !important; }
