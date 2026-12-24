@@ -101,3 +101,8 @@ html[data-theme="terminal"]:root body *:not(#_), html[data-theme="terminal"]:roo
 
 /* The bonus key title: regular weight, and no brighter than the text under it. */
 html[data-theme="terminal"]:root body #stats#stats .skill-bonus-guide .action-header h4, html[data-theme="terminal"]:root body #stats#stats .skill-bonus-guide .action-header h4 * { font-weight: 400 !important; color: var(--a2) !important; }
+
+/* The proficiency note sits close under the skill name, small and quiet. */
+html[data-theme="terminal"]:root body #stats#stats .skill-row .skill-tags { margin-top: -5px !important; line-height: 1.2 !important; }
+html[data-theme="terminal"]:root body #stats#stats .skill-row .skill-tags .skill-badge { font-size: 11px !important; line-height: 1.2 !important; font-weight: 400 !important; color: var(--a2) !important; }
+html[data-theme="terminal"]:root body #stats#stats .skill-row:hover .skill-tags .skill-badge { color: var(--bg) !important; }
