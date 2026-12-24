@@ -56,12 +56,15 @@ function interpolate(text, params) {
 const squareBrackets = text => text.replace(/(^|[\s>«])\(([^()]*)\)/g, '$1[$2]');
 const inLook = text => import.meta.env?.VITE_LOOK === 'terminal' ? squareBrackets(text) : text;
 
+// In the combat guide the terminal look writes "//" where the sentence has a dash.
+const slashed = (key, text) => import.meta.env?.VITE_LOOK === 'terminal' && /^(combat\.guide|sheet\.pinned\.bonus)\./.test(key) ? text.replace(/ — /g, ' // ') : text;
+
 // Looks a key up in the active Locale, then in Russian, then returns the key itself.
 function t(key, params, locale = activeLocale) {
     const own = dictionaries[normalizeLocale(locale)][key];
-    if (own !== undefined) return inLook(interpolate(own, params));
+    if (own !== undefined) return slashed(key, inLook(interpolate(own, params)));
     const fallback = dictionaries[DEFAULT_LOCALE][key];
-    return fallback !== undefined ? inLook(interpolate(fallback, params)) : key;
+    return fallback !== undefined ? slashed(key, inLook(interpolate(fallback, params))) : key;
 }
 
 const ATTRIBUTES = [
@@ -85,7 +88,7 @@ function applyLocale(root = document) {
         });
     }
 }
-
+
 // Dice are written «1к4» in Russian; data keeps the «1d4» form.
 const localizedDice = dice => getLocale() === 'ru' ? String(dice).replace(/d(?=\d)/g, 'к') : String(dice);
 
