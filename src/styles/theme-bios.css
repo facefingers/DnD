@@ -26,9 +26,11 @@ html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-co
     letter-spacing: .04em;
     line-height: 1.5 !important;
 }
-html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::before { content: "\00a0" !important; }
-html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::after { content: "\00a0" !important; }
-html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::first-line { background-color: var(--a); color: var(--bg); }
+
+html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title) :is(.bios-label, .notes-module-drag-handle) { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::before, html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title)::after { content: none !important; }
+html[data-theme="terminal"]:root body :is(.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title) .bios-label { padding: 0 .5ch; text-transform: uppercase !important; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html[data-theme="terminal"]:root body .tab-content .section-header:not(#_) > button { flex: 0 0 auto; white-space: nowrap; }
 
 /* Inventory category names and the two side panels get the same bar. */
 html[data-theme="terminal"]:root body #inventory-container .inventory-category-block > :first-child { background: var(--hatch) !important; padding: 3px 8px !important; }

@@ -32,3 +32,26 @@ if (current && max) {
     for (const node of [current, max]) observer.observe(node, { childList: true, characterData: true, subtree: true });
     draw();
 }
+
+// A title's amber label has to follow the text onto a second line, so the text gets an element of its own.
+// Translation rewrites titles, hence the watching.
+const TITLES = '.tab-content h2.section-title, .tab-content .section-header h2, .tab-content h3.subsection-title, .modal .modal-header h2, .settings-group-title';
+
+function labelTitles() {
+    for (const title of document.querySelectorAll(TITLES)) {
+        for (const node of [...title.childNodes]) {
+            if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+                const label = document.createElement('span');
+                label.className = 'bios-label';
+                label.textContent = node.textContent.trim();
+                node.replaceWith(label);
+            } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'SPAN' && !node.classList.contains('notes-module-drag-handle') && !node.classList.contains('ui-icon')) {
+                node.classList.add('bios-label');
+            }
+        }
+    }
+}
+
+new MutationObserver(labelTitles).observe(document.body, { childList: true, subtree: true });
+labelTitles();
+
