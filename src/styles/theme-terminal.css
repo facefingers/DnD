@@ -944,3 +944,7 @@ html[data-theme="terminal"][lang="en"]:root body #exhaustion-modal .exhaustion-i
 html[data-theme="terminal"]:root body #conditions-modal .condition-item:has(.condition-check:checked), html[data-theme="terminal"]:root body #exhaustion-modal .exhaustion-item.active { background: var(--a) !important; }
 html[data-theme="terminal"]:root body #conditions-modal .condition-item:has(.condition-check:checked) *, html[data-theme="terminal"]:root body #conditions-modal .condition-item:has(.condition-check:checked)::before, html[data-theme="terminal"]:root body #exhaustion-modal .exhaustion-item.active *, html[data-theme="terminal"]:root body #exhaustion-modal .exhaustion-item.active::before { color: var(--bg) !important; }
 html[data-theme="terminal"]:root body #conditions-modal .condition-item .condition-name * { font-weight: inherit !important; font-size: inherit !important; }
+
+/* A hovered proficient or expert skill inverts like any other row. */
+html[data-theme="terminal"]:root body .skill-row:is(.proficient, .expert):hover { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme="terminal"]:root body .skills-section .skill-row:is(.proficient, .expert):hover :not(.skill-marker) { color: var(--bg) !important; }
