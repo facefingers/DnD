@@ -155,3 +155,8 @@ html[data-theme="terminal"]:root body #guide#guide .combat-guide .action-list li
 
 /* Explanations in the guide are set smaller than what you do. */
 html[data-theme="terminal"]:root body #guide#guide :is(.combat-hint, .combat-desc-small), html[data-theme="terminal"]:root body #guide#guide .combat-desc-small * { font-size: 13px !important; line-height: 1.5 !important; }
+
+/* The side cards of the guide are headed like its actions: "##" and no icon. The "##" is still the drag handle. */
+html[data-theme="terminal"]:root body #guide#guide .combat-phase.special .combat-phase-title .combat-title-icon { display: none !important; }
+html[data-theme="terminal"]:root body #guide#guide .combat-phase.special .combat-phase-title .sortable-card-handle { position: relative; display: inline-block; flex: 0 0 2ch; width: 2ch; margin-right: 1ch !important; overflow: hidden; white-space: nowrap; color: transparent !important; -webkit-text-fill-color: transparent; opacity: 1 !important; }
+html[data-theme="terminal"]:root body #guide#guide .combat-phase.special .combat-phase-title .sortable-card-handle::before { content: "##"; position: absolute; left: 0; top: 0; font-size: 16px; color: var(--a2); -webkit-text-fill-color: var(--a2); }
