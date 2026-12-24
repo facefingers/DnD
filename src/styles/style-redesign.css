@@ -1993,3 +1993,8 @@ html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter
 html[data-theme]:root body #inventory-container .item-main-row:has(.item-counter) > .item-actions { margin-left: auto; }
 html[data-theme="dossier"]:root body #inventory .inventory-add-btn::before { content: "+\00a0"; }
 #exhaustion-modal .exhaustion-item { cursor: pointer; }
+
+/* Terminal: smaller skill squares, plainly empty without proficiency. */
+html[data-theme="terminal"]:root body #stats .skill-row .skill-marker { width: 8px !important; min-width: 8px !important; height: 8px !important; border-width: 1px !important; color: transparent !important; overflow: hidden; }
+html[data-theme="terminal"]:root body #stats .skill-row.expert .skill-marker { outline-width: 1px; outline-offset: 2px; }
+html[data-theme="terminal"]:root body .mobile-skill-row > span:first-child::before { width: 7px; height: 7px; border-width: 1px; }
