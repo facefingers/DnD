@@ -64,3 +64,6 @@ html[data-theme="terminal"]:root body .app :is(.tab-content > .section-header:no
 }
 html[data-theme="terminal"]:root body .app #inventory-container .category-header .item-category { background: var(--a) !important; color: var(--bg) !important; opacity: 1 !important; padding: 0 8px !important; }
 html[data-theme="terminal"]:root body .app #inventory-container .category-header .category-count { background: var(--bg) !important; color: var(--a) !important; padding: 0 6px; }
+
+/* Window titles: capitals, regular weight. */
+html[data-theme="terminal"]:root body .modal .modal-header :is(h2, h3), html[data-theme="terminal"]:root body .modal .modal-header :is(h2, h3) * { text-transform: uppercase !important; font-weight: 400 !important; }
