@@ -137,3 +137,6 @@ html[data-theme="terminal"]:root body .action-card.weapon p.bios-roll { display:
 html[data-theme="terminal"]:root body .action-card.weapon p.bios-roll .bios-roll-tag { min-width: 13ch; padding: 0 8px; background: var(--a); color: var(--bg); text-transform: uppercase !important; }
 html[data-theme="terminal"]:root body .action-card.weapon p.bios-roll .bios-roll-result { font-size: 28px !important; line-height: 1.25; color: var(--a) !important; }
 html[data-theme="terminal"]:root body .action-card.weapon p.bios-roll .bios-roll-formula { flex: 1 1 180px; font-size: 13px !important; color: var(--a3) !important; }
+
+/* Step numbers: a large bold digit in the middle of its square. */
+html[data-theme="terminal"]:root body #guide .combat-step-number.combat-step-number { display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 30px; width: 30px !important; height: 30px !important; padding: 0 !important; margin-right: 6px; font-size: 24px !important; line-height: 1 !important; font-weight: 700 !important; vertical-align: middle; position: static; top: 0; }
