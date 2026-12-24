@@ -67,3 +67,7 @@ html[data-theme="terminal"]:root body .app #inventory-container .category-header
 
 /* Window titles: capitals, regular weight. */
 html[data-theme="terminal"]:root body .modal .modal-header :is(h2, h3), html[data-theme="terminal"]:root body .modal .modal-header :is(h2, h3) * { text-transform: uppercase !important; font-weight: 400 !important; }
+
+/* Buttons speak in regular weight. */
+html[data-theme="terminal"]:root body :is(button, .btn-save, .add-btn), html[data-theme="terminal"]:root body :is(button, .btn-save, .add-btn) * { font-weight: 400 !important; }
+html[data-theme="terminal"]:root body .app .tabs button.tab.tab, html[data-theme="terminal"]:root body .app .tabs button.tab.tab * { font-weight: 400 !important; }
