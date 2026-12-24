@@ -106,3 +106,7 @@ html[data-theme="terminal"]:root body #stats#stats .skill-bonus-guide .action-he
 html[data-theme="terminal"]:root body #stats#stats .skill-row .skill-tags { margin-top: -1px !important; padding-left: 14px !important; line-height: 1.2 !important; }
 html[data-theme="terminal"]:root body #stats#stats .skill-row .skill-tags .skill-badge { font-size: 11px !important; line-height: 1.2 !important; font-weight: 400 !important; color: var(--a2) !important; }
 html[data-theme="terminal"]:root body #stats#stats .skill-row:hover .skill-tags .skill-badge { color: var(--bg) !important; }
+
+/* A filled row is its own separator: no dotted line next to it. The row above is two back in two columns, one back in one. */
+@media (min-width: 681px) { html[data-theme="terminal"]:root body #stats#stats #skills-list .skill-row:has(+ * + .skill-row:is(.proficient, .expert)) { border-bottom-color: transparent !important; } }
+@media (max-width: 680px) { html[data-theme="terminal"]:root body #stats#stats #skills-list .skill-row:has(+ .skill-row:is(.proficient, .expert)) { border-bottom-color: transparent !important; } }
