@@ -85,6 +85,8 @@ function getWeaponInfo(item) {
 // The square that marks a proficiency (see the marker rules in style-redesign.css).
 const PROF_MARK = '<span class="prof-mark" aria-hidden="true"></span>';
 
+const equipMark = () => `<span class="equip-mark" role="img" aria-label="${t('inventory.form.equipped')}" title="${t('inventory.form.equipped')}"></span>`;
+
 function renderWeaponAttacks() {
     const box = document.getElementById('weapon-attacks-container');
     // The Locale can change while settings load, before the Character exists; the load renders this again.
@@ -133,7 +135,7 @@ function renderWeaponAttacks() {
         html += `
         <div class="action-card weapon" data-layout-id="weapon-${i}">
             <div class="action-header">
-                <h4>${escHtml(localizedItemName(character, w))}${info.proficient ? PROF_MARK : ''}</h4>
+                <h4>${escHtml(localizedItemName(character, w))}${info.proficient ? PROF_MARK : ''}${w.equipped ? equipMark() : ''}</h4>
                 <div class="weapon-rolls">
                     <button class="roll-btn-inline" onclick="rollInventoryAttack(${i})">${t('combat.hitShort')}</button>
                     ${hasDamage ? `<button class="roll-btn-inline" onclick="rollInventoryDamage(${i})">${t('combat.dmgShort')}</button>` : ''}
