@@ -72,7 +72,10 @@ html[data-theme="terminal"]:root body .modal .modal-header :is(h2, h3), html[dat
 html[data-theme="terminal"]:root body :is(button, .btn-save, .add-btn), html[data-theme="terminal"]:root body :is(button, .btn-save, .add-btn) * { font-weight: 400 !important; }
 html[data-theme="terminal"]:root body .app .tabs button.tab.tab, html[data-theme="terminal"]:root body .app .tabs button.tab.tab * { font-weight: 400 !important; }
 
-/* "Proficiencies only": one plain square, filled when on, like the proficiency marker. */
-html[data-theme="terminal"]:root body #stats input#skills-only-prof { width: 14px !important; height: 14px !important; min-width: 14px !important; min-height: 14px !important; border: 1px solid var(--a) !important; background: transparent !important; box-shadow: none !important; }
-html[data-theme="terminal"]:root body #stats input#skills-only-prof:checked { background: var(--a) !important; }
-html[data-theme="terminal"]:root body #stats input#skills-only-prof::before, html[data-theme="terminal"]:root body #stats input#skills-only-prof::after { content: none !important; }
+/* "Proficiencies only": one plain square the size of the skill markers, filled when on. */
+html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof { width: 8px !important; height: 8px !important; min-width: 8px !important; min-height: 8px !important; flex: 0 0 8px; padding: 0 !important; border: 1px solid var(--a) !important; background: transparent !important; box-shadow: none !important; }
+html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof:checked { background: var(--a) !important; }
+html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof::before, html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof::after { content: none !important; }
+
+/* The square beside the proficiency bonus is the same size. */
+html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { width: 8px; height: 8px; }
