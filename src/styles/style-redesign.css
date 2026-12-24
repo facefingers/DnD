@@ -1697,8 +1697,8 @@ html[data-theme]:root body #guide .combat-guide .action-type-title { margin: 0 0
 html[data-theme]:root body .combat-guide .combat-action-type .action-list li { padding-top: 10px !important; padding-bottom: 10px !important; line-height: 1.55; }
 html[data-theme]:root body .combat-guide .combat-action-type .action-list li strong { font-size: 1.07em; font-weight: 700 !important; }
 /* Terminal hangs its "-" bullet in the line's own left padding. */
-html[data-theme="terminal"]:root body #guide .combat-guide .action-list li { padding-left: 2ch !important; text-indent: -2ch; }
-html[data-theme="terminal"]:root body #guide .combat-guide .action-list li::before { position: static !important; display: inline !important; margin: 0 !important; }
+html[data-theme="terminal"]:root body #guide .combat-guide .action-list li { padding-left: 3ch !important; text-indent: -3ch; }
+html[data-theme="terminal"]:root body #guide .combat-guide .action-list li::before { position: static !important; display: inline !important; margin: 0 !important; content: "// " !important; }
 
 /* Dossier: text on every tab is set like an inventory item. Names are Golos 14px, descriptions are Plex Mono 13px.
    (Terminal already uses one mono face everywhere.) */

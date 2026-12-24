@@ -56,16 +56,12 @@ function interpolate(text, params) {
 const squareBrackets = text => text.replace(/(^|[\s>«])\(([^()]*)\)/g, '$1[$2]');
 const inLook = text => import.meta.env?.VITE_LOOK === 'terminal' ? squareBrackets(text) : text;
 
-// Titles the terminal look splits with "//" after the first word.
-const SLASHED_TITLES = ['combat.guide.title'];
-const slashed = (key, text) => import.meta.env?.VITE_LOOK === 'terminal' && SLASHED_TITLES.includes(key) ? text.replace(' ', ' // ') : text;
-
 // Looks a key up in the active Locale, then in Russian, then returns the key itself.
 function t(key, params, locale = activeLocale) {
     const own = dictionaries[normalizeLocale(locale)][key];
-    if (own !== undefined) return slashed(key, inLook(interpolate(own, params)));
+    if (own !== undefined) return inLook(interpolate(own, params));
     const fallback = dictionaries[DEFAULT_LOCALE][key];
-    return fallback !== undefined ? slashed(key, inLook(interpolate(fallback, params))) : key;
+    return fallback !== undefined ? inLook(interpolate(fallback, params)) : key;
 }
 
 const ATTRIBUTES = [
