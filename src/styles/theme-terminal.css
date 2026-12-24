@@ -948,3 +948,8 @@ html[data-theme="terminal"]:root body #conditions-modal .condition-item .conditi
 /* A hovered proficient or expert skill inverts like any other row. */
 html[data-theme="terminal"]:root body .skill-row:is(.proficient, .expert):hover { background: var(--a) !important; color: var(--bg) !important; }
 html[data-theme="terminal"]:root body .skills-section .skill-row:is(.proficient, .expert):hover :not(.skill-marker) { color: var(--bg) !important; }
+
+/* The skill bonus key is a footnote, sized like the saving-throw legend above it. */
+html[data-theme="terminal"]:root body #stats .skill-bonus-guide :is(.component-text, .component-text *, .skill-source-list, .skill-source-list *) { font-size: 12px !important; line-height: 1.5 !important; }
+html[data-theme="terminal"]:root body #stats .skill-bonus-guide .component-badge { font-size: 11px !important; }
+html[data-theme="terminal"]:root body #stats .skill-bonus-guide :is(h4, h4 *) { font-size: 13px !important; }
