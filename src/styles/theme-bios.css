@@ -79,3 +79,14 @@ html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills
 
 /* The square beside the proficiency bonus is the same size. */
 html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { width: 8px; height: 8px; }
+
+/* Every proficiency square is the same small size. */
+html[data-theme="terminal"]:root body #stats#stats .skill-row .skill-marker.skill-marker { width: 6px !important; min-width: 6px !important; height: 6px !important; }
+html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof { width: 6px !important; height: 6px !important; min-width: 6px !important; min-height: 6px !important; flex-basis: 6px; }
+html[data-theme="terminal"]:root body #stats#stats .abilities-table td.save-proficient::before { width: 6px !important; height: 6px !important; }
+html[data-theme="terminal"]:root body #stats#stats .legend-dot.legend-dot { width: 6px !important; height: 6px !important; }
+html[data-theme="terminal"]:root body :is([data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"])::before,
+html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after,
+html[data-theme="terminal"]:root body .mobile-skill-row > span:first-child::before,
+html[data-theme="terminal"]:root body .weapon-proficiency-heading strong::before { width: 6px; height: 6px; }
+html[data-theme="terminal"]:root body :is(.prof-mark, .proficiency-state-indicator) { width: 6px; height: 6px; }
