@@ -110,3 +110,22 @@ html[data-theme="terminal"]:root body #stats#stats .skill-row:hover .skill-tags 
 /* A filled row is its own separator: no dotted line next to it. The row above is two back in two columns, one back in one. */
 @media (min-width: 681px) { html[data-theme="terminal"]:root body #stats#stats #skills-list .skill-row:has(+ * + .skill-row:is(.proficient, .expert)) { border-bottom-color: transparent !important; } }
 @media (max-width: 680px) { html[data-theme="terminal"]:root body #stats#stats #skills-list .skill-row:has(+ .skill-row:is(.proficient, .expert)) { border-bottom-color: transparent !important; } }
+
+/* Weapon proficiencies: a compact box whose top lines up with the status column beside it. */
+html[data-theme="terminal"]:root body #weapon-proficiency-summary#weapon-proficiency-summary { padding: 7px 10px !important; }
+html[data-theme="terminal"]:root body #weapon-proficiency-summary#weapon-proficiency-summary :is(.weapon-proficiency-content, .weapon-proficiency-content *) { font-size: 13px !important; line-height: 1.45 !important; }
+
+/* Every tab starts level with the top of the status column. */
+@media (min-width: 681px) {
+  html[data-theme="terminal"]:root body main.content:not(#_) { padding-top: 0 !important; }
+  html[data-theme="terminal"]:root body .tab-content:not(#_) > :first-child, html[data-theme="terminal"]:root body .tab-content:not(#_) > :first-child > :first-child { margin-top: 0 !important; }
+  html[data-theme="terminal"]:root body .tab-content:not(#_) > :is(.section-title, .section-header, .notes-module, .journal-section):first-child, html[data-theme="terminal"]:root body .tab-content:not(#_) > .section-header:first-child > .section-title { padding-top: 0 !important; }
+  html[data-theme="terminal"]:root body .tab-content:not(#_) > .section-header:first-child { align-items: flex-start !important; }
+  html[data-theme="terminal"]:root body #notes:not(#_) > .notes-module { padding-top: 0 !important; }
+  html[data-theme="terminal"]:root body #journal#journal > .journal-events-heading { margin-top: 0 !important; padding-top: 0 !important; align-self: start; }
+}
+
+/* In the first row there is nothing to separate from, so the second column gets no rule over its title. */
+@media (min-width: 681px) {
+  html[data-theme="terminal"]:root body .app #notes#notes > .notes-module:not([hidden]) ~ .notes-module:not([hidden]):not(.notes-module:not([hidden]) ~ .notes-module:not([hidden]) ~ .notes-module), html[data-theme="terminal"]:root body .app #journal#journal > .journal-events-heading { background-image: none !important; }
+}
