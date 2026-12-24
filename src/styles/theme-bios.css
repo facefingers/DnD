@@ -98,3 +98,6 @@ html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills
 
 /* One typeface everywhere, digits included. */
 html[data-theme="terminal"]:root body *:not(#_), html[data-theme="terminal"]:root body *:not(#_)::before, html[data-theme="terminal"]:root body *:not(#_)::after { font-family: var(--tf) !important; }
+
+/* The bonus key title: regular weight, and no brighter than the text under it. */
+html[data-theme="terminal"]:root body #stats#stats .skill-bonus-guide .action-header h4, html[data-theme="terminal"]:root body #stats#stats .skill-bonus-guide .action-header h4 * { font-weight: 400 !important; color: var(--a2) !important; }
