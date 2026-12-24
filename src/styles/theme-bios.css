@@ -148,3 +148,7 @@ html[data-theme="terminal"]:root, html[data-theme="terminal"]:root body { --tf: 
 
 /* The combat guide is set in one weight; only the step numbers stay bold. */
 html[data-theme="terminal"]:root body #guide#guide *:not(.combat-step-number) { font-weight: 400 !important; }
+
+/* In the guide an action's name is bright and what it does is darker. */
+html[data-theme="terminal"]:root body #guide#guide .combat-guide .action-list li:has(> strong) { color: var(--a3) !important; }
+html[data-theme="terminal"]:root body #guide#guide .combat-guide .action-list li:has(> strong) > strong { color: var(--a) !important; }
