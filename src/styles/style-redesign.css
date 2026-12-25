@@ -2018,3 +2018,8 @@ html[data-theme="dossier"]:root body #skills-grouped[aria-pressed="true"] { back
 html[data-theme="terminal"]:root body #skills-grouped[aria-pressed="true"],
 html[data-theme="terminal"]:root body #skills-grouped[aria-pressed="true"]::before,
 html[data-theme="terminal"]:root body #skills-grouped[aria-pressed="true"]::after { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme]:root body .character-pdf { font-size: 13px !important; font-weight: 700; }
+html[data-theme]:root body .character-card { display: flex !important; gap: 8px; align-items: center; }
+html[data-theme]:root body .character-card .character-info { flex: 1; min-width: 0; }
+html[data-theme]:root body .character-card > button { flex: none; }
+html[data-theme="dossier"]:root body #character-list-modal .character-card { grid-template-columns: minmax(0, 1fr) auto auto auto !important; }

@@ -1,5 +1,5 @@
 // Reads the active Character off the sheet and opens the print dialog (where "Save as PDF" lives).
-import { activeCharacterId, character, getRaceName } from '../characters/characters.js';
+import { activeCharacterId, character, getRaceName, switchCharacter } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
 import { classData, classRules } from '../data/catalog/active-catalogs.js';
 import { renderFeats } from '../feats/sheet-feats.js';
@@ -119,4 +119,10 @@ function printFrame(html, title) {
     document.body.appendChild(frame);
 }
 
-export { printSheet };
+// From the list of sheets: the page is read off the screen, so that Character is opened first.
+function printCharacter(id) {
+    if (id !== activeCharacterId) switchCharacter(id);
+    return printSheet();
+}
+
+export { printCharacter, printSheet };
