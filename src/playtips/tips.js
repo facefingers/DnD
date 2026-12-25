@@ -30,6 +30,10 @@ const RACE_TIPS = {
     dwarf: ['darkvision'],
 };
 
+// The first Rix sheet was written by hand: his subclass is in its text, not in the record.
+const subclassOf = character => character.subclass?.id || character.subclass
+    || (character.id === 'rix-tabaxi' ? 'arcane-trickster' : '');
+
 function tipsFor(character) {
     // Each class counts its own levels when there are several.
     const levels = character.classLevels || { [character.class]: character.level || 1 };
@@ -37,7 +41,7 @@ function tipsFor(character) {
     const fromClasses = Object.entries(levels).flatMap(([id, level]) => reached(CLASS_TIPS[id], level));
     return [...new Set([
         ...fromClasses,
-        ...reached(SUBCLASS_TIPS[character.subclass?.id], levels[character.class] || 1),
+        ...reached(SUBCLASS_TIPS[subclassOf(character)], levels[character.class] || 1),
         ...(RACE_TIPS[character.race] || []),
         ...GENERAL,
     ])];
