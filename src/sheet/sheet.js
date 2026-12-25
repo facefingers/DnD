@@ -565,7 +565,11 @@ function syncMobileHUD() {
             const save = document.getElementById(`${key}-save`);
             const item = document.createElement('span');
             item.className = saves.includes(key) ? 'is-proficient' : '';
-            item.textContent = `${shortName} ${save?.textContent || '+0'}${saves.includes(key) ? ' ■' : ''}`;
+            const name = document.createElement('small');
+            name.textContent = `${shortName}${saves.includes(key) ? ' ■' : ''}`;
+            const value = document.createElement('b');
+            value.textContent = save?.textContent || '+0';
+            item.append(name, value);
             item.dataset.rollSave = key;
             savesContainer.appendChild(item);
         });

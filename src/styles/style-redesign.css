@@ -2030,3 +2030,19 @@ html[data-theme="dossier"]:root body #character-list-modal .character-card { gri
     html[data-theme="dossier"]:root body #character-list-modal .character-card { grid-template-columns: repeat(4, auto) !important; justify-content: start; }
     html[data-theme="dossier"]:root body #character-list-modal .character-card .character-info { grid-column: 1 / -1; }
 }
+
+/* Saving throws on a phone: six equal columns, name over number, so they stay on one row in any language. */
+html[data-theme]:root body .mobile-saves-card .mobile-saves { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 !important; }
+html[data-theme]:root body .mobile-saves-card .mobile-saves > span { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; }
+html[data-theme]:root body .mobile-saves > span small { font-size: 12px; color: inherit; }
+html[data-theme]:root body .mobile-saves > span b { font-size: 18px; color: inherit; }
+
+/* Expertise: a ring drawn by border and padding on the square itself. An offset outline rendered unevenly. */
+html[data-theme]:root body #stats#stats .skill-row.expert .skill-marker.skill-marker,
+html[data-theme]:root body .mobile-skill-row.expert > span:first-child::before { box-sizing: border-box; width: 11px !important; min-width: 11px !important; height: 11px !important; border: 1.5px solid var(--prof) !important; padding: 1.5px; background: var(--prof) content-box !important; outline: 0 !important; }
+html[data-theme]:root body .mobile-skill-row.expert > span:first-child::before { margin-right: 7px; }
+html[data-theme="terminal"]:root body #stats#stats .skill-row.expert .skill-marker.skill-marker,
+html[data-theme="terminal"]:root body .mobile-skill-row.expert > span:first-child::before { width: 10px !important; min-width: 10px !important; height: 10px !important; border-width: 1px !important; padding: 1px; }
+html[data-theme="terminal"]:root body #stats#stats .skill-row.expert:hover .skill-marker.skill-marker { border-color: currentColor !important; background: currentColor content-box !important; }
+html[data-theme="terminal"]:root body .mobile-skill-row.expert > span:first-child::before { margin-right: 6px; }
+html[data-theme]:root body .mobile-saves-card .mobile-saves > span.is-proficient > * { color: var(--prof) !important; }
