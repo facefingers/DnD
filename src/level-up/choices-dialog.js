@@ -6,7 +6,7 @@
 //         classSpells [{ index, name, level }], chosenSpells [{ name, level }], textLocale,
 //         onApply(result) }
 // result = { resolved: [index of pending], scores|null, feats [{ id, name }], subclass|null, spells [{ index|null, name, level }] }
-import { ABILITIES, abilitiesWithRoom, applyAbilityImprovement, FEAT_SOURCES, eligibleFeats, featAbilityChoices, featProblem, fromSources, spellChoiceState, subclassOptions } from './choices.js';
+import { ABILITIES, abilitiesWithRoom, applyAbilityImprovement, FEAT_SOURCES, eligibleFeats, featAbilityChoices, featProblem, fromSources, modifier, spellChoiceState, subclassOptions } from './choices.js';
 import { escapeHtml, featCardHtml, featureCardHtml } from '../cards/cards.js';
 import { getLocale, t } from '../i18n/i18n.js';
 
@@ -23,13 +23,17 @@ function asiSection(choice, index) {
     const { character, ruleSet } = ctx;
     const scores = Object.fromEntries(ABILITIES.map(key => [key, character[key]]));
     const feats = eligibleFeats(ruleSet, { category: 'general', level: choice.level, taken: character.feats || [] });
-    const abilityOptions = points => options(abilitiesWithRoom(scores, points).map(key => [key, `${abilityLabel(key)} (${scores[key]})`]));
+    const abilityOptions = (points, pick = 0) => {
+        const items = abilitiesWithRoom(scores, points).map(key => [key, `${abilityLabel(key)} (${scores[key]})`]);
+        return options(items, items[pick]?.[0]);
+    };
     return `<section class="choice-section" data-index="${index}" data-type="asi">
         <h3>${escapeHtml(t('choices.asi.title', { level: choice.level }))}</h3>
+        <p class="detail-card-note">${escapeHtml(t('choices.asi.parity'))}</p>
         <label class="radio-option"><input type="radio" name="asi-mode-${index}" value="two" checked><span>${escapeHtml(t('choices.asi.two'))}</span></label>
-        <div class="choice-row" data-for="two"><select class="form-input" data-role="a">${abilityOptions(1)}</select><select class="form-input" data-role="b">${abilityOptions(1)}</select></div>
+        <div class="choice-row" data-for="two"><select class="form-input" data-role="a">${abilityOptions(1)}</select><select class="form-input" data-role="b">${abilityOptions(1, 1)}</select><p class="detail-card-note" data-role="preview" aria-live="polite"></p></div>
         <label class="radio-option"><input type="radio" name="asi-mode-${index}" value="one"><span>${escapeHtml(t('choices.asi.one'))}</span></label>
-        <div class="choice-row" data-for="one" hidden><select class="form-input" data-role="a">${abilityOptions(2)}</select></div>
+        <div class="choice-row" data-for="one" hidden><select class="form-input" data-role="a">${abilityOptions(2)}</select><p class="detail-card-note" data-role="preview" aria-live="polite"></p></div>
         <label class="radio-option"><input type="radio" name="asi-mode-${index}" value="feat"><span>${escapeHtml(t('choices.asi.feat'))}</span></label>
         <div class="choice-row" data-for="feat" hidden>
             ${feats.length && (ctx.character.edition || '2014') === '2014' ? `<fieldset class="feat-sources"><legend>${escapeHtml(t('choices.asi.sources'))}</legend>${FEAT_SOURCES.map(source => `<label><input type="checkbox" data-role="feat-source" value="${source}"${chosenSources().includes(source) ? ' checked' : ''}> ${escapeHtml(t(`choices.asi.source.${source}`))}</label>`).join('')}<label class="feat-fit"><input type="checkbox" data-role="feat-fit"${fitOnly() ? ' checked' : ''}> ${escapeHtml(t('choices.asi.fitOnly'))}</label></fieldset>` : ''}
@@ -98,9 +102,31 @@ function renderSpellList(section) {
 
 // ---- cards under selects ----
 
+// What the picked raise does to the modifier, which only moves on an even score.
+const signed = value => value >= 0 ? `+${value}` : String(value);
+
+function previewLine(ability, points) {
+    const from = ctx.character[ability];
+    const to = from + points;
+    const before = modifier(from);
+    const after = modifier(to);
+    return t(after > before ? 'choices.asi.modUp' : 'choices.asi.modSame',
+        { ability: abilityLabel(ability), from, to, before: signed(before), after: signed(after) });
+}
+
+function updateAsiPreview(section) {
+    for (const [mode, points] of [['two', 1], ['one', 2]]) {
+        const row = section.querySelector(`[data-for="${mode}"]`);
+        const picked = [...row.querySelectorAll('select')].map(select => select.value).filter(Boolean);
+        const lines = new Set(picked).size < picked.length ? [t('choices.asi.differ')] : picked.map(ability => previewLine(ability, points));
+        row.querySelector('[data-role="preview"]').innerHTML = lines.map(escapeHtml).join('<br>');
+    }
+}
+
 function updateCards(section) {
     const type = section.dataset.type;
     const locale = getLocale();
+    if (type === 'asi') updateAsiPreview(section);
     if (type === 'subclass') {
         const sub = subclassOptions(ctx.classFeatures).find(entry => entry.index === section.querySelector('[data-role="subclass"]').value);
         section.querySelector('[data-role="subclass-card"]').innerHTML = sub ? featureCardHtml({ name: sub.name, description: sub.description }, { locale, textLocale: ctx.textLocale }) : '';
