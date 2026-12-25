@@ -10,12 +10,25 @@ const storageKey = () => `${activeCharacterId}-playtips`;
 function tipRow(id) {
     const row = document.createElement('div');
     row.className = 'playtip';
-    const title = document.createElement('h3');
+    const title = document.createElement('h4');
     title.textContent = t(`playtips.${id}.title`);
     const text = document.createElement('p');
     text.textContent = t(`playtips.${id}.text`);
     row.append(title, text);
     return row;
+}
+
+function tipGroups() {
+    const tips = tipsFor(character);
+    const groups = ['combo', 'if'].filter(kind => tips[kind].length).flatMap(kind => {
+        const heading = document.createElement('h3');
+        heading.textContent = t(`playtips.${kind}`);
+        return [heading, ...tips[kind].map(tipRow)];
+    });
+    if (groups.length) return groups;
+    const none = document.createElement('p');
+    none.textContent = t('playtips.none');
+    return [none];
 }
 
 function renderPlayTips() {
@@ -25,7 +38,7 @@ function renderPlayTips() {
     const shown = storage.getItem(storageKey()) === 'true';
     toggle.textContent = t(shown ? 'playtips.hide' : 'playtips.show');
     toggle.setAttribute('aria-expanded', String(shown));
-    container.replaceChildren(...(shown ? tipsFor(character).map(tipRow) : []));
+    container.replaceChildren(...(shown ? tipGroups() : []));
 }
 
 document.getElementById('playtips-toggle')?.addEventListener('click', () => {

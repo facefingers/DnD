@@ -2075,5 +2075,6 @@ html[data-theme]:root body .money-bar .money-grid { grid-template-columns: none 
 html[data-theme]:root body :is(.money-card, .money-modal-row)[hidden] { display: none !important; }
 /* Optional playing tips on the Notes tab. */
 #playtips-container .playtip { padding: 10px 0; border-bottom: 1px dotted currentColor; }
-#playtips-container .playtip h3 { margin: 0 0 4px; font-size: 15px; }
+#playtips-container > h3 { margin: 18px 0 0; font-size: 17px; }
+#playtips-container .playtip h4 { margin: 0 0 4px; font-size: 14px; }
 #playtips-container .playtip p { margin: 0; font-size: 13px; line-height: 1.5; }
