@@ -27,6 +27,7 @@ import { previewHtml } from '../level-up/preview-view.js';
 import { loadClassFeatures, loadClassProgression, loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 import { classActionIds } from '../combat/class-actions.js';
+import { renderPlayTips } from '../playtips/playtips.js';
 
 // Навыки (отсортированы по алфавиту)
 const skills = [
@@ -1126,6 +1127,7 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
     import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
     showRollResult('', t('sheet.hp.levelUpResultTitle', { level }), note);
     if (character.pendingChoices?.length) openPendingChoices();
+    renderPlayTips();
 }
 
 // The choices dialog for character.pendingChoices (subclass, ability score improvement or feat, epic boon, spells).
