@@ -192,7 +192,7 @@ function getClassName(cls) {
     return name === key ? cls : name;
 }
 
-export { activeCharacterId, character, characters, closeCharacterList, deleteCharacter, generateCharacterId, getActiveCharacter, loadCharacters, openCharacterList, saveCharacters, switchCharacter };
+export { activeCharacterId, character, characters, closeCharacterList, deleteCharacter, generateCharacterId, getActiveCharacter, getRaceName, loadCharacters, openCharacterList, saveCharacters, switchCharacter };
 
 // The species names in the list come from the catalog, so redraw it when the catalogs change.
 document.addEventListener('catalogs-changed', () => {

@@ -4,6 +4,7 @@
 import { applyRolledStats, calculatePointBuy, changeWizardEdition, closeCharacterCreator, closeReceipt, createNewCharacter, openCharacterCreator, renderStartingSpellOptions, rollStats, setStatsMode, setWizardManualCombatStats, toggleClassSkill, toggleStartingEquipment, updateBackgroundInfo, updateSubraceOptions, updateWizardCombatStats, wizardNextStep, wizardPrevStep } from './character-creator/character-creator.js';
 import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } from './characters/character-transfer.js';
 import { downloadLss } from './export/lss-download.js';
+import { printSheet } from './export/print-download.js';
 import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
 import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
@@ -138,6 +139,7 @@ Object.assign(window, {
 
   exportCharacter,
   downloadLss,
+  printSheet,
   handleCharacterImportFile,
   triggerCharacterImport,
 });

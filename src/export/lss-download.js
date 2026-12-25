@@ -28,7 +28,7 @@ function cards(modules) {
 // The hand-written spell cards of a pinned Character, as { name, text }.
 const pinnedSpells = () => [...document.querySelectorAll('.pinned-content .action-card:is(.spell-cantrip, [class*="spell-level"])')]
     .filter(shown)
-    .map(card => ({ name: clean(card.querySelector('h4')), text: [...card.querySelectorAll('.action-details p')].map(clean).join(' ') }));
+    .map(card => ({ level: Number(card.className.match(/spell-level-?(\d)/)?.[1]) || 0, name: clean(card.querySelector('h4')), text: [...card.querySelectorAll('.action-details p')].map(clean).join('\n') }));
 
 // SRD spells are linked by slug; a spell of the player's own stays in the notes.
 async function spellList(edition, list) {
@@ -114,4 +114,4 @@ async function downloadLss() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export { downloadLss };
+export { cards, downloadLss, pinnedSpells };

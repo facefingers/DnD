@@ -715,6 +715,7 @@
                     <div id="characters-list"></div>
                     <button class="btn-save full-width" onclick="openCharacterCreator()" data-i18n="characters.list.create">+ Создать нового персонажа</button>
                     <button class="btn-save full-width" onclick="triggerCharacterImport()" data-i18n="characters.list.import">Импорт персонажа из файла</button>
+                    <button class="btn-save full-width" onclick="printSheet()" data-i18n="print.button">Лист в PDF (печать)</button>
                     <button class="btn-save full-width" onclick="downloadLss()" data-i18n="settings.lssExport">Выгрузить для Long Story Short</button>
                     <input type="file" id="character-import-input" accept=".json,application/json" hidden onchange="handleCharacterImportFile(this)">
                 </div>
@@ -1172,6 +1173,7 @@
                     <section class="settings-group settings-actions">
                         <h3 data-i18n="settings.group.data">Правила и данные</h3>
                         <button class="btn-cancel" type="button" onclick="openCustomRulesDialog()" data-i18n="customRules.open">Свои классы, черты и виды</button>
+                        <button class="btn-cancel" type="button" onclick="printSheet()" data-i18n="print.button">Лист в PDF (печать)</button>
                         <button class="btn-cancel" type="button" onclick="downloadLss()" data-i18n="settings.lssExport">Выгрузить для Long Story Short</button>
                         <button class="btn-cancel" type="button" onclick="deleteLegacyStorage()" data-i18n="settings.legacy.button">Удалить старые ключи хранилища</button>
                     </section>

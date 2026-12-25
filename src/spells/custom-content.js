@@ -471,4 +471,4 @@ onLocaleChange(() => { if (character) renderWeaponAttacks(); });
 // so the spell list is drawn again when they are ready, or a sheet opened in English would keep its Russian spells (#109).
 onTextIndexReady(() => { if (character) { renderWeaponAttacks(); renderCustomSpells(); } });
 
-export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency };
+export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, getInventoryWeapons, getWeaponInfo, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency };
