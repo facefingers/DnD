@@ -147,7 +147,7 @@ async function printSheet() {
         features: cards(['feats', 'racial', 'class', 'source-race', 'source-class', 'source-background', 'learned']),
         personality: cards(['personality', 'info']),
         equipment: Object.values(inventory).flat().map(item => `${localizedItemName(character, item)}${item.count > 1 ? ` ×${item.count}` : ''}${item.detail ? ` — ${item.detail}` : ''}`),
-        money: ['platinum', 'gold', 'silver', 'copper'].filter(coin => money[coin]).map(coin => `${money[coin]} ${t(`money.label.${coin}`)}`).join(' · '),
+        money: ['mithril', 'platinum', 'gold', 'silver', 'copper'].filter(coin => money[coin]).map(coin => `${money[coin]} ${t(`money.label.${coin}`)}`).join(' · '),
         notes: parse(data.notes, []).map(note => (typeof note === 'string' ? note : note?.text || '')).filter(Boolean)
     });
 

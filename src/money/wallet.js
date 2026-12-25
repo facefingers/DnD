@@ -1,6 +1,7 @@
-// Coin arithmetic for the wallet: 10 copper = 1 silver, 10 silver = 1 gold, 10 gold = 1 platinum.
-const COINS = ['platinum', 'gold', 'silver', 'copper'];
-const WORTH = { platinum: 1000, gold: 100, silver: 10, copper: 1 };
+// Coin arithmetic for the wallet: 10 copper = 1 silver, 10 silver = 1 gold, 10 gold = 1 platinum,
+// 10 platinum = 1 mithril (a house rule: the books stop at platinum).
+const COINS = ['mithril', 'platinum', 'gold', 'silver', 'copper'];
+const WORTH = { mithril: 10000, platinum: 1000, gold: 100, silver: 10, copper: 1 };
 
 const inCopper = money => COINS.reduce((sum, coin) => sum + (money[coin] || 0) * WORTH[coin], 0);
 
@@ -20,4 +21,7 @@ function applyMoney(money, amounts, mode) {
     return total < 0 ? null : fromCopper(total);
 }
 
-export { COINS, applyMoney };
+// Gold, silver and copper are always in the wallet; a dearer coin appears once there is one.
+const isShown = (money, coin) => !['mithril', 'platinum'].includes(coin) || money[coin] > 0;
+
+export { COINS, applyMoney, isShown };

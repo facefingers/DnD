@@ -62,6 +62,7 @@ export default {
     'inventory.reward.noDescription': 'No description provided',
     'inventory.confirm.removeCompletely': 'Remove this item completely?',
     'inventory.confirm.delete': 'Delete this item?',
+    'money.label.mithril': 'MP',
     'money.label.platinum': 'PP',
     'money.label.gold': 'GP',
     'money.label.silver': 'SP',

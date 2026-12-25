@@ -577,6 +577,13 @@
                 <div class="money-bar">
                     <button class="money-bar-btn" type="button" onclick="openMoneyModal('subtract')" aria-label="Потратить" data-i18n-aria-label="money.modal.subtract" title="Потратить" data-i18n-title="money.modal.subtract">−</button>
                     <div class="money-grid">
+                        <button class="money-card" type="button" onclick="editMoney('mithril')">
+                            <span class="money-card-info">
+                                <span class="money-card-icon mithril ui-glyph ui-icon-coin-mithril" aria-hidden="true"></span>
+                                <span class="money-card-label" data-i18n="money.label.mithril">МФ</span>
+                            </span>
+                            <span class="money-card-value" id="money-mithril">0</span>
+                        </button>
                         <button class="money-card" type="button" onclick="editMoney('platinum')">
                             <span class="money-card-info">
                                 <span class="money-card-icon platinum ui-glyph ui-icon-coin-platinum" aria-hidden="true"></span>
@@ -1335,6 +1342,16 @@
                     <div class="money-mode" role="group">
                         <button type="button" data-money-mode="add" onclick="switchMoneyMode('add')" data-i18n="money.modal.add">Получить</button>
                         <button type="button" data-money-mode="subtract" onclick="switchMoneyMode('subtract')" data-i18n="money.modal.subtract">Потратить</button>
+                    </div>
+                    <div class="money-modal-row">
+                        <span class="money-modal-icon ui-glyph ui-icon-coin-mithril" aria-hidden="true"></span>
+                        <label class="money-modal-label" for="modal-mithril-input" data-i18n="money.label.mithril">МФ</label>
+                        <span class="money-modal-current" id="modal-mithril-current">0</span>
+                        <div class="money-stepper">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('mithril', -1)">−</button>
+                            <input type="number" inputmode="numeric" id="modal-mithril-input" class="money-modal-input" placeholder="0" min="0" oninput="updateMoneyPreview()">
+                            <button class="money-modal-btn" type="button" onclick="adjustMoneyModal('mithril', 1)">+</button>
+                        </div>
                     </div>
                     <div class="money-modal-row">
                         <span class="money-modal-icon ui-glyph ui-icon-coin-platinum" aria-hidden="true"></span>

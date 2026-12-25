@@ -62,6 +62,7 @@ export default {
     'inventory.reward.noDescription': 'Способность не описана',
     'inventory.confirm.removeCompletely': 'Удалить предмет полностью?',
     'inventory.confirm.delete': 'Удалить предмет?',
+    'money.label.mithril': 'МФ',
     'money.label.platinum': 'ПМ',
     'money.label.gold': 'ЗМ',
     'money.label.silver': 'СМ',

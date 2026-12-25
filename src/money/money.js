@@ -1,7 +1,7 @@
 import { activeCharacterId, character } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
 import { t } from '../i18n/i18n.js';
-import { COINS, applyMoney } from './wallet.js';
+import { COINS, applyMoney, isShown } from './wallet.js';
 
 // === ДЕНЬГИ ===
 const moneyKey = () => `${activeCharacterId}-money`;
@@ -10,7 +10,11 @@ const input = coin => document.getElementById(`modal-${coin}-input`);
 
 function renderMoney() {
     const money = readMoney();
-    for (const coin of COINS) document.getElementById(`money-${coin}`).textContent = money[coin] || 0;
+    for (const coin of COINS) {
+        const value = document.getElementById(`money-${coin}`);
+        value.textContent = money[coin] || 0;
+        value.closest('.money-card').hidden = !isShown(money, coin);
+    }
 }
 
 
@@ -25,7 +29,7 @@ function updateMoneyPreview() {
     const next = applyMoney(money, typedAmounts(), moneyModalMode);
     const preview = document.getElementById('money-preview');
     preview.textContent = next
-        ? t('money.preview', { list: COINS.map(coin => `${next[coin]} ${t(`money.label.${coin}`)}`).join(' · ') })
+        ? t('money.preview', { list: COINS.filter(coin => isShown(next, coin)).map(coin => `${next[coin]} ${t(`money.label.${coin}`)}`).join(' · ') })
         : t('money.insufficient');
     preview.classList.toggle('is-short', !next);
     document.getElementById('money-save').disabled = !next;
@@ -38,6 +42,8 @@ function setMoneyMode(mode) {
     for (const coin of COINS) {
         document.getElementById(`modal-${coin}-current`).textContent = money[coin] || 0;
         input(coin).value = '';
+        // Platinum can always be received; mithril only turns up by exchange until there is some.
+        if (coin === 'mithril') input(coin).closest('.money-modal-row').hidden = !isShown(money, coin);
     }
     document.getElementById('money-modal-title').textContent = t(`money.modal.${mode}`);
     document.getElementById('money-save').textContent = t(`money.modal.save.${mode}`);

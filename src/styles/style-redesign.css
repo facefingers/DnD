@@ -1403,6 +1403,7 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-die { --icon-src: url('../assets/icons/die.png'); }
 .ui-icon-book { --icon-src: url('../assets/icons/book.png'); }
 .ui-icon-sparkle { --icon-src: url('../assets/icons/sparkle.png'); }
+.ui-icon-coin-mithril { --icon-src: url('../assets/icons/coin-mithril.svg'); }
 .ui-icon-coin-platinum { --icon-src: url('../assets/icons/coin-platinum.svg'); }
 .ui-icon-coin-gold { --icon-src: url('../assets/icons/coin-gold.svg'); }
 .ui-icon-coin-silver { --icon-src: url('../assets/icons/coin-silver.svg'); }
@@ -1868,7 +1869,7 @@ html[data-theme]:root body #inventory .inventory-add-btn { min-height: 52px !imp
 html[data-theme]:root body #inventory .inventory-add-btn:not(:hover):not(:active) { background: color-mix(in srgb, currentColor 12%, transparent) !important; }
 
 /* Coins are drawn in their metal's colours, so they are shown as pictures, not as tinted masks. */
-html[data-theme]:root body :is(.money-card-icon, .money-modal-icon).ui-glyph:is(.ui-icon-coin-platinum, .ui-icon-coin-gold, .ui-icon-coin-silver, .ui-icon-coin-copper) {
+html[data-theme]:root body :is(.money-card-icon, .money-modal-icon).ui-glyph:is(.ui-icon-coin-mithril, .ui-icon-coin-platinum, .ui-icon-coin-gold, .ui-icon-coin-silver, .ui-icon-coin-copper) {
     -webkit-mask: none;
     mask: none;
     background: var(--icon-src) center / contain no-repeat !important;
@@ -1928,6 +1929,7 @@ html[data-theme="dossier"]:root body .equip-mark { background: var(--ink) !impor
 html[data-theme="terminal"]:root body .equip-mark { background: transparent !important; border: 1px solid var(--a); }
 
 /* On the dark sheet the coins are outlined in white. */
+html:root body.dark-theme .ui-icon-coin-mithril { --icon-src: url('../assets/icons/coin-mithril-dark.svg'); }
 html:root body.dark-theme .ui-icon-coin-platinum { --icon-src: url('../assets/icons/coin-platinum-dark.svg'); }
 html:root body.dark-theme .ui-icon-coin-gold { --icon-src: url('../assets/icons/coin-gold-dark.svg'); }
 html:root body.dark-theme .ui-icon-coin-silver { --icon-src: url('../assets/icons/coin-silver-dark.svg'); }
@@ -2085,3 +2087,9 @@ html[data-theme]:root body #money-modal .money-mode button[aria-pressed="true"] 
 }
 @media (max-width: 680px) { html[data-theme="dossier"]:root body #inventory .money-bar > .money-bar-btn:last-child { font-size: 26px !important; border-width: 1px !important; } }
 html[data-theme="dossier"]:root body .money-bar .money-btn-narrow { font-size: 28px !important; line-height: 1; }
+/* The wallet holds three to five coins: equal columns, however many are in it. */
+html[data-theme]:root body .money-bar .money-grid { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+html[data-theme]:root body :is(.money-card, .money-modal-row)[hidden] { display: none !important; }
+@media (max-width: 680px) {
+    html[data-theme]:root body .money-bar .money-grid { grid-auto-columns: auto; }
+}
