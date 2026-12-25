@@ -606,7 +606,7 @@
                             <span class="money-card-value" id="money-copper">0</span>
                         </button>
                     </div>
-                    <button class="money-bar-btn" type="button" onclick="openMoneyModal('add')" aria-label="Получить" data-i18n-aria-label="money.modal.add" title="Получить" data-i18n-title="money.modal.add">+</button>
+                    <button class="money-bar-btn" type="button" onclick="openMoneyModal('add')" aria-label="Получить" data-i18n-aria-label="money.modal.add" title="Получить" data-i18n-title="money.modal.add"><span class="money-btn-wide">+</span><span class="money-btn-narrow">±</span></button>
                 </div>
 
                 <div id="inventory-container">
@@ -1332,6 +1332,10 @@
                     <button class="close-btn" type="button" onclick="closeMoneyModal()" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
                 </div>
                 <form class="modal-body money-modal-body" onsubmit="event.preventDefault(); saveMoneyModal()">
+                    <div class="money-mode" role="group">
+                        <button type="button" data-money-mode="add" onclick="switchMoneyMode('add')" data-i18n="money.modal.add">Получить</button>
+                        <button type="button" data-money-mode="subtract" onclick="switchMoneyMode('subtract')" data-i18n="money.modal.subtract">Потратить</button>
+                    </div>
                     <div class="money-modal-row">
                         <span class="money-modal-icon ui-glyph ui-icon-coin-platinum" aria-hidden="true"></span>
                         <label class="money-modal-label" for="modal-platinum-input" data-i18n="money.label.platinum">ПМ</label>

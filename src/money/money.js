@@ -41,6 +41,16 @@ function setMoneyMode(mode) {
     }
     document.getElementById('money-modal-title').textContent = t(`money.modal.${mode}`);
     document.getElementById('money-save').textContent = t(`money.modal.save.${mode}`);
+    for (const button of document.querySelectorAll('[data-money-mode]')) button.setAttribute('aria-pressed', String(button.dataset.moneyMode === mode));
+    updateMoneyPreview();
+}
+
+
+// The switch inside the window: the amounts already typed stay.
+function switchMoneyMode(mode) {
+    const typed = COINS.map(coin => input(coin).value);
+    setMoneyMode(mode);
+    COINS.forEach((coin, index) => { input(coin).value = typed[index]; });
     updateMoneyPreview();
 }
 
@@ -77,4 +87,4 @@ function saveMoneyModal() {
     closeMoneyModal();
 }
 
-export { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, renderMoney, saveMoneyModal, updateMoneyPreview };
+export { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, renderMoney, saveMoneyModal, switchMoneyMode, updateMoneyPreview };
