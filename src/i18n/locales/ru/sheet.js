@@ -5,6 +5,7 @@ export default {
     'sheet.header.settings': 'Настройки',
     'sheet.header.status': 'Состояние персонажа',
     'sheet.header.online': 'Онлайн режим',
+    'sheet.header.levelUp': 'Повысить уровень',
     'sheet.header.theme': 'Тема',
     'sheet.header.overview': 'Обзор персонажа',
     'sheet.hp.title': 'Хиты',

@@ -2046,3 +2046,10 @@ html[data-theme="terminal"]:root body .mobile-skill-row.expert > span:first-chil
 html[data-theme="terminal"]:root body #stats#stats .skill-row.expert:hover .skill-marker.skill-marker { border-color: currentColor !important; background: currentColor content-box !important; }
 html[data-theme="terminal"]:root body .mobile-skill-row.expert > span:first-child::before { margin-right: 6px; }
 html[data-theme]:root body .mobile-saves-card .mobile-saves > span.is-proficient > * { color: var(--prof) !important; }
+html[data-theme]:root body .header button.mobile-status-level { white-space: nowrap; font-weight: 700; }
+html[data-theme="dossier"]:root body .header button.mobile-status-level { color: var(--red) !important; border-color: var(--red) !important; }
+/* The level chip made the phone's chip row too long for the dice button beside it. */
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body .header .mobile-status-icons { flex-wrap: nowrap; gap: 3px !important; padding-right: 0 !important; }
+    html[data-theme="dossier"]:root body .header .mobile-status-chip { min-width: 36px; padding: 0 3px !important; flex: 0 0 auto; }
+}

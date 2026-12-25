@@ -5,6 +5,7 @@ export default {
     'sheet.header.settings': 'Settings',
     'sheet.header.status': 'Character status',
     'sheet.header.online': 'Online mode',
+    'sheet.header.levelUp': 'Level up',
     'sheet.header.theme': 'Theme',
     'sheet.header.overview': 'Character overview',
     'sheet.hp.title': 'Hit Points',
