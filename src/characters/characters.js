@@ -6,6 +6,7 @@ import { renderLearnedAbilities } from '../learned-abilities/learned-abilities.j
 import { renderMoney } from '../money/money.js';
 import { renderEvents } from '../journal/events.js';
 import { renderNotes } from '../notes/notes.js';
+import { renderFeats } from '../feats/sheet-feats.js';
 import { RULES_2024_RU } from '../character-creator/character-creator.js';
 import { RULES_2024, catalogLocales, races as catalogRaces } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
@@ -99,6 +100,7 @@ function switchCharacter(charId) {
     renderMoney();
     renderEvents();
     renderNotes();
+    renderFeats();
 
     // Загружаем хиты персонажа
     const savedHP = storage.getItem(`${charId}-hp`);

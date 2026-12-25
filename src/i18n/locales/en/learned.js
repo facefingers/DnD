@@ -1,5 +1,8 @@
 // learned ability strings for the en Locale.
 export default {
+    'learned.feats.title': 'Feats',
+    'learned.feats.ability': 'Chosen: +1 {ability}',
+    'learned.feats.hpPerLevel': 'Extra hit points per level: {value}',
     'learned.freeNotes.title': 'Notes',
     'learned.freeNotes.add': '+ Note',
     'learned.freeNotes.placeholder': 'Write something…',

@@ -2003,3 +2003,6 @@ html[data-theme="terminal"]:root body .mobile-skill-row > span:first-child::befo
 .note-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
 html:root body .note-row .note-text { flex: 1; min-width: 0; min-height: 3.6em; margin: 0; field-sizing: content; resize: vertical; font: inherit; font-size: 14px; line-height: 1.5; }
 .note-delete { flex: 0 0 auto; min-width: 32px; min-height: 32px; border: 0; background: transparent; color: inherit; font-size: 18px; cursor: pointer; }
+
+.feat-text p, .feat-text ul { margin: 0 0 0.4rem; }
+.feat-text ul { padding-left: 1.2rem; }

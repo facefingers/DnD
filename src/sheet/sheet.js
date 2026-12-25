@@ -1141,6 +1141,7 @@ async function applyChoicesResult(result, edition, locale, classId, shown) {
             changeMaxHp(shown.find(choice => choice.type === 'subclass')?.classLevel ?? classLevels(character).sorcerer ?? character.level);
         }
     }
+    import('../feats/sheet-feats.js').then(module => module.renderFeats());
     if (result.spells.length) {
         const details = (await loadSpellDetails(edition, locale)).data;
         const list = JSON.parse(storage.getItem(`${activeCharacterId}-spells`)) || [];

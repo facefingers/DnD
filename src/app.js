@@ -10,6 +10,7 @@ import { renderWeaponAttacks } from './spells/custom-content.js';
 import { loadConditions, loadInspiration, updateExhaustionDisplay } from './status/status.js';
 import { renderEvents } from './journal/events.js';
 import { renderNotes } from './notes/notes.js';
+import { renderFeats } from './feats/sheet-feats.js';
 import { applyNotesModuleOrder, applyTabOrder, setActiveTab, setupLayoutDragAndDrop } from './layout/layout.js';
 import { storage } from './storage/storage.js';
 
@@ -106,6 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Рендерим события
     renderEvents();
     renderNotes();
+    renderFeats();
 
     // Переключение вкладок
     applyTabOrder();

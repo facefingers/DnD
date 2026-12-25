@@ -1,5 +1,8 @@
 // learned ability strings for the ru Locale.
 export default {
+    'learned.feats.title': 'Черты',
+    'learned.feats.ability': 'Выбрано: +1, {ability}',
+    'learned.feats.hpPerLevel': 'Дополнительные хиты за уровень: {value}',
     'learned.freeNotes.title': 'Заметки',
     'learned.freeNotes.add': '+ Заметка',
     'learned.freeNotes.placeholder': 'Напишите что-нибудь…',
