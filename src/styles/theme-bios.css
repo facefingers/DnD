@@ -192,3 +192,5 @@ html[data-theme="terminal"]:root body :is(#inventory#inventory, #weapon-attacks-
 
 /* Inventory section names are in capitals, like the other titles. */
 html[data-theme="terminal"]:root body #inventory#inventory .item-category { text-transform: uppercase !important; }
+
+html[data-theme="terminal"]:root body .feat-text li { color: var(--a2) !important; }

@@ -10,7 +10,7 @@ export default {
     "choices.asi.noFeats": "This edition has no SRD feats — enter your own.",
     "choices.asi.customFeat": "Custom feat (name)",
     "choices.asi.parity": "The modifier only rises on even scores (12, 14, 16…): +1 to an odd score raises it, +1 to an even score does not yet.",
-    "choices.asi.modUp": "{ability} {from} → {to}: modifier {before} → {after}",
+    "choices.asi.modUp": "{ability} {from} → {to}: modifier {before}\u00a0→\u00a0{after}",
     "choices.asi.modSame": "{ability} {from} → {to}: modifier stays {before}",
     "choices.asi.differ": "Pick two different abilities.",
     "choices.asi.featAbility": "Feat: +1 to an ability",

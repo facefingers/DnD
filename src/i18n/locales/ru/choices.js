@@ -10,7 +10,7 @@ export default {
     "choices.asi.noFeats": "В SRD этой редакции нет черт — введите свою.",
     "choices.asi.customFeat": "Своя черта (название)",
     "choices.asi.parity": "Модификатор растёт только на чётных значениях (12, 14, 16…): +1 к нечётному значению повышает его, +1 к чётному — пока нет.",
-    "choices.asi.modUp": "{ability} {from} → {to}: модификатор {before} → {after}",
+    "choices.asi.modUp": "{ability} {from} → {to}: модификатор {before}\u00a0→\u00a0{after}",
     "choices.asi.modSame": "{ability} {from} → {to}: модификатор остаётся {before}",
     "choices.asi.differ": "Выберите две разные характеристики.",
     "choices.asi.featAbility": "+1 к характеристике от черты",
