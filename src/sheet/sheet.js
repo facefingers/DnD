@@ -584,16 +584,16 @@ function syncMobileHUD() {
 
     const skillList = document.getElementById('mobile-skills');
     if (!skillList || typeof skills === 'undefined') return;
-    const onlyProficient = storage.getItem('skillsOnlyProficient') === 'true';
     skillList.replaceChildren();
-    skills.forEach(skill => {
+    skillGroups(visibleSkills()).forEach(group => {
+    if (group.ability) skillList.appendChild(skillGroupHeading(group.ability));
+    group.skills.forEach(skill => {
         const state = getSkillBonusState(skill);
-        if (onlyProficient && state.multiplier <= 0) return;
         const row = document.createElement('div');
         row.className = `mobile-skill-row${state.multiplier > 0 ? ' trained' : ''}${state.multiplier > 1 ? ' expert' : ''}`;
         const label = document.createElement('span');
         label.textContent = skillLabel(skill.name);
-        if (state.multiplier > 0) {
+        if (state.multiplier > 0 && !group.ability) {
             const ability = document.createElement('small');
             ability.className = 'mobile-skill-ability';
             ability.textContent = abilityShort[skill.ability];
@@ -612,6 +612,7 @@ function syncMobileHUD() {
         row.append(label, stateLabel, bonus);
         row.dataset.rollSkill = skill.name;
         skillList.appendChild(row);
+    });
     });
     syncRollables();
 }
@@ -699,6 +700,28 @@ const abilityShort = {
 };
 
 
+// The skills as groups: one alphabetical group, or one per ability with that ability's heading (as on a paper sheet).
+function skillGroups(shown) {
+    if (storage.getItem('skillsGrouped') !== 'true') return [{ skills: shown }];
+    return ['str', 'dex', 'con', 'int', 'wis', 'cha']
+        .map(ability => ({ ability, skills: shown.filter(skill => skill.ability === ability) }))
+        .filter(group => group.skills.length);
+}
+
+function skillGroupHeading(ability) {
+    const heading = document.createElement('div');
+    heading.className = 'skill-group';
+    const name = document.createElement('span');
+    name.textContent = t(`creator.abilityName.${ability}`);
+    const mod = document.createElement('b');
+    const value = getMod(ability);
+    mod.textContent = `${value >= 0 ? '+' : ''}${value}`;
+    heading.append(name, mod);
+    return heading;
+}
+
+const visibleSkills = () => skills.filter(skill => storage.getItem('skillsOnlyProficient') !== 'true' || getSkillBonusState(skill).multiplier > 0);
+
 // Обновить список навыков
 function updateSkillsList() {
     const skillsList = document.getElementById('skills-list');
@@ -707,10 +730,13 @@ function updateSkillsList() {
     if (filterBox) filterBox.checked = onlyProf;
     skillsList.innerHTML = '';
     renderSkillBonusSources();
+    const groupBox = document.getElementById('skills-grouped');
+    if (groupBox) groupBox.checked = storage.getItem('skillsGrouped') === 'true';
 
-    skills.forEach(skill => {
+    skillGroups(visibleSkills()).forEach(group => {
+    if (group.ability) skillsList.appendChild(skillGroupHeading(group.ability));
+    group.skills.forEach(skill => {
         const state = getSkillBonusState(skill);
-        if (onlyProf && state.multiplier <= 0) return;
 
         const bonus = getSkillTotalBonus(skill);
         let marker = '○';
@@ -742,12 +768,13 @@ function updateSkillsList() {
             <span class="skill-name">
                 <span class="skill-marker">${marker}</span>
                 ${skillLabel(skill.name)}
-                <span class="skill-ability">${abilityShort[skill.ability]}</span>
+                ${group.ability ? '' : `<span class="skill-ability">${abilityShort[skill.ability]}</span>`}
             </span>
             <span class="skill-tags">${badges.join('')}</span>
             <span class="skill-value">${bonus >= 0 ? '+' : ''}${bonus}</span>
         `;
         skillsList.appendChild(div);
+    });
     });
     syncRollables();
 }
@@ -755,6 +782,13 @@ function updateSkillsList() {
 
 function toggleSkillsFilter(checked) {
     storage.setItem('skillsOnlyProficient', checked ? 'true' : 'false');
+    updateSkillsList();
+    syncMobileHUD();
+}
+
+
+function toggleSkillsGrouping(checked) {
+    storage.setItem('skillsGrouped', checked ? 'true' : 'false');
     updateSkillsList();
     syncMobileHUD();
 }
@@ -1229,7 +1263,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, toggleSkillsGrouping, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());

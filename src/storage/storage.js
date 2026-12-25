@@ -17,7 +17,7 @@ const DOC_SCHEMA_VERSION = 1;
 const LEGACY_TOP_LEVEL_KEYS = ['characters', 'activeCharacterId', 'appSettings', 'activeTab', 'skillsOnlyProficient'];
 
 // Глобальные строковые значения, которые живут в документе приложения.
-const APP_GLOBAL_KEYS = ['activeTab', 'skillsOnlyProficient', 'offeredSeeds', 'customRules'];
+const APP_GLOBAL_KEYS = ['activeTab', 'skillsOnlyProficient', 'skillsGrouped', 'offeredSeeds', 'customRules'];
 
 const CHARACTER_EXPORT_FORMAT = 'dnd-character-sheet';
 const CHARACTER_EXPORT_SCHEMA_VERSION = 2;

@@ -53,6 +53,7 @@ export default {
     'sheet.stats.proficiencyBonus': 'Бонус мастерства',
     'sheet.stats.passivePerception': 'Пассивная внимательность',
     'sheet.skills.addSource': '＋ Источник',
+    'sheet.skills.grouped': 'По характеристикам',
     'sheet.skills.onlyProficient': 'Только владения',
     'sheet.skills.guideTitle': 'Расшифровка бонуса навыков',
     'sheet.skills.badgeProficient': 'БМ ×1',

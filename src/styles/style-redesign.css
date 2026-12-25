@@ -2009,3 +2009,5 @@ html:root body .note-row .note-text { flex: 1; min-width: 0; min-height: 3.6em; 
 
 #free-notes-container { margin-bottom: 1rem; }
 .choice-section > .detail-card-note { margin-bottom: 0.75rem; }
+
+.skill-group { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 2px; padding-bottom: 4px; border-bottom: 2px solid currentColor; font-size: 14px; font-weight: 700; text-transform: uppercase; grid-column: 1 / -1; }

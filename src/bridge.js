@@ -16,7 +16,7 @@ import { closeSettingsModal, deleteLegacyStorage, openSettingsModal, toggleOnlin
 import { applyChoices, closeChoicesDialog } from './level-up/choices-dialog.js';
 import { closeCustomRulesDialog, openCustomRulesDialog } from './custom-rules/custom-rules-dialog.js';
 import { closeLevelUpDialog, confirmLevelUp, rollLevelUpDie, setLevelUpClass, setLevelUpMethod, setLevelUpRoll } from './level-up/level-up.js';
-import { addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, setTempHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, openStatsFromGrid, saveCharacterStats, toggleSkillsFilter } from './sheet/sheet.js';
+import { addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, setTempHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, openStatsFromGrid, saveCharacterStats, toggleSkillsFilter, toggleSkillsGrouping } from './sheet/sheet.js';
 import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './spells/custom-content.js';
 import { rollSpell } from './spells/spells.js';
 import { changeExhaustion, closeConditionsModal, closeExhaustionModal, openConditionsModal, openExhaustionModal, pickExhaustion, toggleInspirationDM, toggleInspirationPlayer, updateConditions } from './status/status.js';
@@ -102,6 +102,7 @@ Object.assign(window, {
   toggleLearnableFields,
   toggleOnlineMode,
   toggleSkillsFilter,
+  toggleSkillsGrouping,
   toggleStartingEquipment,
   toggleTheme,
   updateTerminalColor,
