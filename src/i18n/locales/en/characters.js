@@ -9,7 +9,7 @@ export default {
     'characters.list.cannotDeleteLast': 'You cannot delete the only character',
     'characters.list.confirmDelete': 'Delete this character?',
     'characters.list.levelEdition': 'Level {level} · 5e {edition}',
-    'characters.list.exportJson': 'Export to JSON',
+    'characters.list.exportJson': 'Backup file for this app',
     'characters.class.rogue': 'Rogue',
     'characters.class.fighter': 'Fighter',
     'characters.class.wizard': 'Wizard',

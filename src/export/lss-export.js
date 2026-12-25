@@ -98,6 +98,7 @@ function exportLssCharacter(options) {
         jsonType: 'character',
         version: '2',
         edition: character.edition === '2024' ? '2024' : '2014',
+        sheetEdition: character.edition === '2024' ? '2024' : '2014',
         spells: { mode: 'cards', prepared: spellSlugs, book: character.class === 'wizard' ? spellSlugs : [] },
         disabledBlocks: { 'info-left': [], 'info-right': [], 'subinfo-left': [], 'subinfo-right': [], 'notes-left': [], 'notes-right': [] },
         data: JSON.stringify(sheet)

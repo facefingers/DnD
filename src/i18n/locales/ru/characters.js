@@ -9,7 +9,7 @@ export default {
     'characters.list.cannotDeleteLast': 'Нельзя удалить единственного персонажа',
     'characters.list.confirmDelete': 'Удалить персонажа?',
     'characters.list.levelEdition': '{level} ур. · 5e {edition}',
-    'characters.list.exportJson': 'Экспорт в JSON',
+    'characters.list.exportJson': 'Резервная копия для этого приложения',
     'characters.class.rogue': 'Разбойник',
     'characters.class.fighter': 'Воин',
     'characters.class.wizard': 'Волшебник',
