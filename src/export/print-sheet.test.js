@@ -5,7 +5,7 @@ const model = extra => ({
     lang: 'ru', name: 'Рикс', subtitle: ['Табакси', '', 'Плут 3'], stats: [{ label: 'КБ', value: 14 }],
     labels: { save: 'Спасбросок', attacks: 'Атаки', spells: 'Заклинания', features: 'Умения', personality: 'Личность', equipment: 'Снаряжение', notes: 'Заметки' },
     abilities: [{ name: 'Ловкость', score: 16, mod: 3, save: 5, saveProficient: true, skills: [{ name: 'Скрытность', bonus: 5, level: 1 }] }],
-    attacks: [], slots: [], spells: [], features: [], personality: [], equipment: [], money: '', notes: [],
+    attacks: [], slots: [], spells: [], spellStats: [], actions: [], proficiencies: [], journal: [], guide: [], features: [], personality: [], equipment: [], money: '', notes: [],
     ...extra
 });
 

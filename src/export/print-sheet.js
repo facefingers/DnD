@@ -30,7 +30,7 @@ header p { color: #50534c; }
 .mark.on { border-color: #ad2b14; background: #ad2b14; }
 .mark.expert { border: 1.2pt solid #ad2b14; background: #ad2b14; box-shadow: inset 0 0 0 .8pt #fff; width: 7pt; height: 7pt; }
 h2 { font-size: 12pt; text-transform: uppercase; letter-spacing: .03em; border-bottom: 1.5pt solid #121311; margin: 10pt 0 4pt; break-after: avoid; }
-section:first-child h2 { margin-top: 0; }
+main section:first-child h2 { margin-top: 0; }
 table { width: 100%; border-collapse: collapse; }
 td { padding: 2.5pt 4pt; border-bottom: .5pt solid #b9bab4; vertical-align: top; }
 td:first-child { padding-left: 0; }
@@ -42,6 +42,7 @@ td.num { font-size: 12pt; white-space: nowrap; }
 .slots i.used { background: #121311; }
 ul { padding-left: 12pt; }
 .columns { columns: 2; column-gap: 14pt; }
+.columns .entry { break-inside: auto; }
 `;
 
 const section = (title, body) => (body ? `<section><h2>${escape(title)}</h2>${body}</section>` : '');
@@ -64,7 +65,8 @@ function buildPrintSheet(model) {
     const slots = model.slots.length
         ? `<div class="slots">${model.slots.map(slot => `<span>${escape(slot.label)}${Array.from({ length: slot.total }, (_, i) => `<i${i < slot.used ? ' class="used"' : ''}></i>`).join('')}</span>`).join('')}</div>`
         : '';
-    const spells = slots + entries(model.spells);
+    const stats = model.spellStats.map(line => `<p><b>${escape(line)}</b></p>`).join('');
+    const spells = stats + slots + entries(model.spells);
     return `<!doctype html>
 <html lang="${escape(model.lang)}"><head><meta charset="utf-8"><title>${escape(model.name)}</title>${model.fontLinks || ''}<style>${CSS}</style></head>
 <body>
@@ -74,13 +76,17 @@ function buildPrintSheet(model) {
 <aside>${model.abilities.map(ability => abilityBox(ability, labels)).join('')}</aside>
 <main>
 ${section(labels.attacks, attacks)}
+${section(labels.actions, entries(model.actions))}
 ${section(labels.features, entries(model.features))}
 ${section(labels.spells, spells)}
+${section(labels.proficiencies, entries(model.proficiencies))}
 ${section(labels.equipment, items(model.equipment) + (model.money ? `<p><b>${escape(model.money)}</b></p>` : ''))}
 ${section(labels.personality, entries(model.personality))}
 ${section(labels.notes, items(model.notes))}
+${section(labels.journal, entries(model.journal))}
 </main>
 </div>
+${section(labels.guide, model.guide.length ? `<div class="columns">${entries(model.guide)}</div>` : '')}
 </body></html>`;
 }
 

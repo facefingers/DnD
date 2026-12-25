@@ -23,12 +23,61 @@ function skillLine(skill, proficiencyBonus) {
     return { name: skillLabel(skill.name), bonus: total, level: state.multiplier > 1 ? 2 : state.multiplier > 0 ? 1 : 0 };
 }
 
+// The text of an element as printed: without drag handles, buttons and step numbers.
+function plain(element) {
+    const copy = element.cloneNode(true);
+    copy.querySelectorAll('.sortable-card-handle, button, .combat-step-number').forEach(part => part.remove());
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+}
+
+// Cards the sheet draws from its markup, as { title, lines }.
+const domCards = selector => [...document.querySelectorAll(selector)]
+    .filter(card => !card.closest('.pinned-inactive, [hidden]'))
+    .map(card => {
+        const heading = card.querySelector('h3, h4');
+        return {
+            title: heading ? plain(heading) : '',
+            lines: [...card.querySelectorAll('h4, p, li, .component-row')]
+                .filter(line => line !== heading && !line.querySelector('p, li'))
+                .map(plain).filter(Boolean)
+        };
+    })
+    .filter(card => card.lines.length);
+
+// The "general information" block: proficiencies and languages under small headings.
+function infoCards() {
+    const found = [];
+    document.querySelectorAll('#notes [data-notes-module="info"] :is(h3, h4, p, li)').forEach(element => {
+        if (element.closest('.pinned-inactive, [hidden]')) return;
+        if (element.matches('h3, h4')) found.push({ title: plain(element), lines: [] });
+        else if (found.length) found[found.length - 1].lines.push(plain(element));
+    });
+    return found.filter(card => card.lines.length);
+}
+
+const spellStats = () => ['spell-dc-calc', 'spell-attack-calc']
+    .map(id => [...(document.getElementById(id)?.childNodes || [])].map(node => node.textContent.trim()).filter(Boolean).join(' ').replace(/\s+/g, ' '))
+    .filter(Boolean);
+
+function journalEntries() {
+    const read = key => parse(storage.getItem(`${activeCharacterId}-${key}`), []);
+    return [
+        ...read('journal').map(entry => ({ title: [entry.date, entry.title].filter(Boolean).join(' · '), lines: String(entry.text || '').split('\n').filter(line => line.trim()) })),
+        ...read('events').map(event => ({ title: event.name, lines: [[event.location, t('journal.events.inDays', { days: event.daysLeft })].filter(Boolean).join(' · ')] }))
+    ];
+}
+
 function attackList() {
-    return getInventoryWeapons().map(item => {
+    const strength = getMod('str');
+    const unarmed = {
+        name: t('combat.weapon.unarmed'), proficient: true,
+        hit: strength + getProficiencyBonus(character.level), damage: String(Math.max(0, 1 + strength))
+    };
+    return [unarmed, ...getInventoryWeapons().map(item => {
         const info = getWeaponInfo(item);
         const dice = info.dice ? `${t('spells.roll.dice', { dice: info.dice, sides: info.sides })}${info.mod ? signed(info.mod) : ''}` : '—';
         return { name: localizedItemName(character, item), proficient: info.proficient, hit: info.hit, damage: [dice, info.dmgType].filter(Boolean).join(' ') };
-    });
+    })];
 }
 
 function spellEntries(data) {
@@ -67,7 +116,8 @@ async function printSheet() {
         labels: {
             save: t('sheet.stats.rowSave'),
             attacks: t('print.attacks'), spells: t('print.spells'), features: t('print.features'),
-            personality: t('print.personality'), equipment: t('print.equipment'), notes: t('print.notes')
+            personality: t('print.personality'), equipment: t('print.equipment'), notes: t('print.notes'),
+            actions: t('print.actions'), proficiencies: t('print.proficiencies'), journal: t('print.journal'), guide: t('print.guide')
         },
         stats: [
             { label: t('sheet.stats.ac'), value: onSheet('ac-display', character.ac) },
@@ -89,6 +139,11 @@ async function printSheet() {
         attacks: attackList(),
         slots: slotList(data),
         spells: spellEntries(data),
+        spellStats: spellEntries(data).length || slotList(data).length ? spellStats() : [],
+        actions: domCards('#combat .pinned-content .action-card'),
+        proficiencies: infoCards(),
+        journal: journalEntries(),
+        guide: domCards('#guide .combat-phase, #guide .pinned-content .action-card'),
         features: cards(['feats', 'racial', 'class', 'source-race', 'source-class', 'source-background', 'learned']),
         personality: cards(['personality', 'info']),
         equipment: Object.values(inventory).flat().map(item => `${localizedItemName(character, item)}${item.count > 1 ? ` ×${item.count}` : ''}${item.detail ? ` — ${item.detail}` : ''}`),
