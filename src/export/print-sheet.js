@@ -41,6 +41,7 @@ td.num { font-size: 12pt; white-space: nowrap; }
 .slots i { display: inline-block; width: 9pt; height: 9pt; border: 1pt solid #121311; margin-left: 3pt; vertical-align: -1pt; }
 .slots i.used { background: #121311; }
 ul { padding-left: 12pt; }
+.guide { break-before: page; }
 .columns { columns: 2; column-gap: 14pt; }
 .columns .entry { break-inside: auto; }
 `;
@@ -86,7 +87,7 @@ ${section(labels.notes, items(model.notes))}
 ${section(labels.journal, entries(model.journal))}
 </main>
 </div>
-${section(labels.guide, model.guide.length ? `<div class="columns">${entries(model.guide)}</div>` : '')}
+${model.guide.length ? `<div class="guide">${section(labels.guide, `<div class="columns">${entries(model.guide)}</div>`)}</div>` : ''}
 </body></html>`;
 }
 
