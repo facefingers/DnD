@@ -1229,7 +1229,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
+export { getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());

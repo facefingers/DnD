@@ -42,6 +42,7 @@ export default {
     'settings.tab.inventory': 'Инвентарь',
     'settings.tab.notes': 'Заметки и черты',
     'settings.tab.journal': 'Дневник',
+    'settings.lssExport': 'Выгрузить для Long Story Short',
     'settings.legacy.button': 'Удалить старые ключи хранилища',
     'settings.legacy.none': 'Старых ключей нет.',
     'settings.legacy.confirm': 'Будет безвозвратно удалено старых ключей в этом браузере: {count}. Персонажи и настройки хранятся в новых документах и не пострадают, но вернуться к старой версии приложения будет нельзя. Удалить?',

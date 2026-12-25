@@ -55,12 +55,14 @@ function importLssCharacter(text, { classIds = new Set(), spellDetails = null, n
 
     // Skills: `isProf` true or 1 proficient, 2 expertise.
     const skillIds = Object.keys(SKILL_NAMES_RU);
+    // Their keys have spaces ("sleight of hand"), ours hyphens.
+    const theirs = id => sheet.skills?.[id.replaceAll('-', ' ')] ?? sheet.skills?.[id];
     const profLevel = skill => { const v = skill?.isProf; return v === true ? 1 : num(v, 0); };
-    const skillProficiencies = skillIds.filter(id => profLevel(sheet.skills?.[id]) >= 1).map(id => SKILL_NAMES_RU[id]);
-    const expertiseSkills = skillIds.filter(id => profLevel(sheet.skills?.[id]) >= 2).map(id => SKILL_NAMES_RU[id]);
+    const skillProficiencies = skillIds.filter(id => profLevel(theirs(id)) >= 1).map(id => SKILL_NAMES_RU[id]);
+    const expertiseSkills = skillIds.filter(id => profLevel(theirs(id)) >= 2).map(id => SKILL_NAMES_RU[id]);
 
-    const acFormula = evaluateFormula(vitality.ac, scores);
-    if (acFormula === null) warnings.push({ key: 'acFormula', value: String(vitality.ac ?? '') });
+    const acFormula = evaluateFormula(valueOf(vitality.ac), scores);
+    if (acFormula === null) warnings.push({ key: 'acFormula', value: String(valueOf(vitality.ac) ?? '') });
     const shield = vitality.shield?.value ? num(vitality.shield.mod, 2) : 0;
     const coins = sheet.coins || {};
 
@@ -88,7 +90,7 @@ function importLssCharacter(text, { classIds = new Set(), spellDetails = null, n
 
     const data = {
         hp: String(Math.min(num(valueOf(vitality['hp-current']), hpMax), hpMax + 0)),
-        'hit-dice': String(Math.max(0, num(vitality['hp-dice-current'], level)))
+        'hit-dice': String(Math.max(0, num(valueOf(vitality['hp-dice-current']), level)))
     };
     if (num(valueOf(vitality['hp-temp'])) > 0) data['temp-hp'] = String(num(valueOf(vitality['hp-temp'])));
     if (num(sheet.exhaustion) > 0) data.exhaustion = String(Math.min(6, num(sheet.exhaustion)));
