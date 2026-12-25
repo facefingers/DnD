@@ -2060,10 +2060,10 @@ html[data-theme="dossier"]:root body .header button.mobile-status-level { color:
 html[data-theme]:root body #money-modal .money-mode { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
 html[data-theme]:root body #money-modal .money-mode button { min-height: 40px; margin: 0; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: var(--line) !important; cursor: pointer; }
 html[data-theme]:root body #money-modal .money-mode button[aria-pressed="true"] { background: var(--line) !important; color: var(--paper) !important; }
+/* The wallet is the framed coins alone: a tap on it opens the window. */
+html[data-theme]:root body .money-bar { grid-template-columns: minmax(0, 1fr) !important; }
 /* Phone: the wallet is one framed line of equal coin columns; a tap on it opens the window. */
 @media (max-width: 680px) {
-    html[data-theme]:root body .money-bar { grid-template-columns: minmax(0, 1fr) !important; }
-    html[data-theme]:root body .money-bar > .money-bar-btn { display: none !important; }
     html[data-theme]:root body .money-bar .money-card { display: grid; grid-template-columns: auto auto; grid-template-areas: "icon value" "name value"; align-content: center; align-items: center; justify-content: center; justify-items: center; column-gap: 6px; row-gap: 1px; padding: 6px 2px; min-height: 58px; }
     html[data-theme]:root body .money-bar .money-card-info { display: contents; }
     html[data-theme]:root body .money-bar .money-card-icon { grid-area: icon; width: 18px; height: 18px; }
