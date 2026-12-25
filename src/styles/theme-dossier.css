@@ -18,7 +18,8 @@ html[data-theme="dossier"]:root {
     --bar-fg: #b9bbb3;
     --f-disp: "Heading U", "Oswald", Impact, sans-serif;
     --f-body: "Golos Text", system-ui, sans-serif;
-    --f-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+    /* Captions and descriptions share the proportional face: a fixed-width one left uneven gaps in Cyrillic. */
+    --f-mono: "Golos Text", system-ui, sans-serif;
     background: var(--paper) !important;
     color-scheme: light;
 
