@@ -228,3 +228,14 @@ describe('third casters get their slots from the subclass', () => {
         expect((await subclassPreview('2014', 'rogue', 'arcane-trickster', 2)).slots.changed).toBe(false);
     });
 });
+
+describe('a subclass that was never picked', () => {
+    const types = async (level, needsSubclass, classId = 'sorcerer') =>
+        levelUpPreview({ edition: '2014', classId, level, needsSubclass, ...await load('2014') }).choices.map(choice => choice.type);
+
+    it('is asked at the next level-up', async () => {
+        expect(await types(2, true)).toContain('subclass');
+        expect(await types(2, false)).not.toContain('subclass');
+        expect(await types(2, true, 'fighter')).not.toContain('subclass'); // picked at level 3
+    });
+});

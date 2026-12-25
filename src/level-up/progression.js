@@ -60,7 +60,7 @@ const maxSpellLevel = slots => slots ? slots.reduce((max, count, index) => (coun
 
 // What happens when a Character of `classId` goes to `level`. `progression` is CLASS_PROGRESSION and
 // `featureText` is FEATURE_TEXT (one Locale). A feature with no text in the Locale keeps only its id.
-function levelUpPreview({ edition, classId, level, progression, featureText, subclassId = null }) {
+function levelUpPreview({ edition, classId, level, progression, featureText, subclassId = null, needsSubclass = false }) {
     const rows = progression[classId];
     const row = rows && levelOf(rows, level);
     if (!row) throw new Error(`No progression for ${classId} at level ${level}`);
@@ -84,7 +84,9 @@ function levelUpPreview({ edition, classId, level, progression, featureText, sub
     const spells = casting ? { kind: key, from: castingBefore?.[key] ?? 0, to: casting[key] ?? 0 } : null;
 
     const choices = [];
-    if (features.some(f => f.kind === 'subclass')) choices.push({ type: 'subclass' });
+    // A subclass picked at level 1 (2014 Cleric, Sorcerer, Warlock) is not asked at creation: the first level-up asks.
+    const missed = needsSubclass && subclassLevel !== null && subclassLevel < level;
+    if (missed || features.some(f => f.kind === 'subclass')) choices.push({ type: 'subclass' });
     if (features.some(f => f.kind === 'asi')) choices.push({ type: 'asi' });
     if (features.some(f => f.kind === 'epic-boon')) choices.push({ type: 'epic-boon' });
     // Spells to learn or prepare: new cantrips, a bigger known/prepared list (2014 prepared casters choose daily, so only

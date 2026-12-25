@@ -31,11 +31,13 @@ function speciesHpPerLevel({ edition, race, subrace } = {}) {
 
 // +1 hit point per Sorcerer level from the Draconic subclass (Draconic Bloodline 2014, Draconic Sorcery 2024).
 const DRACONIC_SUBCLASSES = ['draconic', 'draconic-sorcery'];
+// The level-up choice stores a subclass as { id, name }; older data holds the id alone.
+const isDraconic = subclass => DRACONIC_SUBCLASSES.includes(subclass?.id ?? subclass);
 function subclassOf(character, classId) {
     return classId === character?.class ? character.subclass : character?.subclasses?.[classId];
 }
 function subclassHpPerLevel(character, classId) {
-    return classId === 'sorcerer' && DRACONIC_SUBCLASSES.includes(subclassOf(character, classId)) ? 1 : 0;
+    return classId === 'sorcerer' && isDraconic(subclassOf(character, classId)) ? 1 : 0;
 }
 
 // Hit points per level a typed feat adds (the player enters the number when taking it; Tough has its own rule above).
@@ -64,4 +66,4 @@ function levelUpHp({ die, method, roll, con, tough = false, extra = 0 }) {
 // When a Constitution change moves the modifier, every level already taken gains or loses the difference.
 const retroactiveConHp = (oldCon, newCon, level) => (modifier(newCon) - modifier(oldCon)) * level;
 
-export { DRACONIC_SUBCLASSES, MAX_LEVEL, averageRoll, extraHpPerLevel, featHpPerLevel, hasTough, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie, speciesHpPerLevel };
+export { DRACONIC_SUBCLASSES, MAX_LEVEL, averageRoll, extraHpPerLevel, featHpPerLevel, hasTough, isDraconic, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie, speciesHpPerLevel };

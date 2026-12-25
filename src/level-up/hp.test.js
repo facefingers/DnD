@@ -106,3 +106,21 @@ describe('hit points per level from a typed feat', () => {
         expect(levelUpHp({ die: 10, method: 'average', con: 12, extra: extraHpPerLevel(character, 'fighter') })).toMatchObject({ gain: 6 + 1 + 3 });
     });
 });
+// The totals of https://5ehpcalculator.com/ (average): the die and CON at level 1, then die / 2 + 1 and CON
+// per level, plus 1 per level for a Hill Dwarf or a Draconic Sorcerer and 2 per level for Tough.
+describe('average hit points match 5ehpcalculator.com', async () => {
+    const { extraHpPerLevel } = await import('./hp.js');
+    const total = (die, con, level, character, tough = false) => {
+        const extra = extraHpPerLevel(character, character.class);
+        let hp = die + Math.floor((con - 10) / 2) + extra + (tough ? 2 : 0);
+        for (let next = 2; next <= level; next++) hp += levelUpHp({ die, method: 'average', con, tough, extra }).gain;
+        return hp;
+    };
+
+    it('adds up level by level', () => {
+        expect(total(8, 12, 3, { class: 'cleric' })).toBe(21);
+        expect(total(12, 16, 5, { class: 'barbarian' }, true)).toBe(65);
+        expect(total(8, 14, 4, { class: 'cleric', edition: '2014', race: 'dwarf', subrace: 'hill-dwarf' })).toBe(35);
+        expect(total(6, 14, 5, { class: 'sorcerer', subclass: { id: 'draconic', name: 'Draconic Bloodline' } })).toBe(37);
+    });
+});

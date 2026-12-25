@@ -17,7 +17,7 @@ import { storage } from '../storage/storage.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
 import { applyFeatAbility, featBonuses, featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
-import { DRACONIC_SUBCLASSES, retroactiveConHp } from '../level-up/hp.js';
+import { isDraconic, retroactiveConHp } from '../level-up/hp.js';
 import { sheetArmorClass } from '../rules-engine/armor-class.js';
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { levelUpPreview } from '../level-up/progression.js';
@@ -980,7 +980,7 @@ async function levelUp() {
         let preview = null;
         if (progression?.[classId] && classLevel <= 20) {
             const subclass = classId === character.class ? character.subclass : character.subclasses?.[classId];
-            preview = levelUpPreview({ edition, classId, level: classLevel, progression, featureText: text.data, subclassId: typeof subclass === 'string' ? subclass : subclass?.id || null });
+            preview = levelUpPreview({ edition, classId, level: classLevel, progression, featureText: text.data, subclassId: typeof subclass === 'string' ? subclass : subclass?.id || null, needsSubclass: !subclass });
             if (Object.keys(after).length > 1) preview = multiclassPreview(preview, { edition, levelsBefore: levels, levelsAfter: after, progression });
         }
         const check = multiclassCheck(character, classId);
@@ -1137,7 +1137,7 @@ async function applyChoicesResult(result, edition, locale, classId, shown) {
         if (classId === character.class) character.subclass = result.subclass;
         else character.subclasses = { ...(character.subclasses || {}), [classId]: result.subclass };
         // Draconic Sorcerers get 1 hit point for every Sorcerer level taken so far (later levels add it as they come).
-        if (classId === 'sorcerer' && DRACONIC_SUBCLASSES.includes(result.subclass)) {
+        if (classId === 'sorcerer' && isDraconic(result.subclass)) {
             changeMaxHp(shown.find(choice => choice.type === 'subclass')?.classLevel ?? classLevels(character).sorcerer ?? character.level);
         }
     }
