@@ -123,7 +123,7 @@
                     <h2 data-i18n="sheet.skills.title">Навыки</h2>
                     <div class="mobile-skills-actions">
                         <button type="button" onclick="toggleSkillsFilter(!document.getElementById('skills-only-prof').checked)" aria-label="Показывать только навыки с бонусом" data-i18n-aria-label="sheet.skills.filterAria">☷</button>
-                        <button type="button" onclick="toggleSkillsGrouping(!document.getElementById('skills-grouped').checked)" aria-label="Группировать по характеристикам" data-i18n-aria-label="sheet.skills.grouped">⇅</button>
+                        <button type="button" onclick="toggleSkillsGrouping(document.getElementById('skills-grouped').getAttribute('aria-pressed') !== 'true')" aria-label="Группировать по характеристикам" data-i18n-aria-label="sheet.skills.grouped">⇅</button>
                         <button type="button" onclick="openSkillBonusModal()" aria-label="Добавить источник бонуса" data-i18n-aria-label="sheet.skills.addSourceAria">＋</button>
                     </div>
                 </div>
@@ -244,10 +244,7 @@
                             <input type="checkbox" id="skills-only-prof" onchange="toggleSkillsFilter(this.checked)">
                             <span data-i18n="sheet.skills.onlyProficient">Только владения</span>
                         </label>
-                        <label class="skills-filter">
-                            <input type="checkbox" id="skills-grouped" onchange="toggleSkillsGrouping(this.checked)">
-                            <span data-i18n="sheet.skills.grouped">По характеристикам</span>
-                        </label>
+                        <button class="skills-manage-btn" type="button" id="skills-grouped" aria-pressed="false" onclick="toggleSkillsGrouping(this.getAttribute('aria-pressed') !== 'true')" data-i18n="sheet.skills.grouped">По статам</button>
                     </div>
                 </div>
                 <div class="action-card components-info skill-bonus-guide">

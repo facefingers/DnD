@@ -53,7 +53,7 @@ export default {
     'sheet.stats.proficiencyBonus': 'Proficiency Bonus',
     'sheet.stats.passivePerception': 'Passive Perception',
     'sheet.skills.addSource': '＋ Source',
-    'sheet.skills.grouped': 'Group by ability',
+    'sheet.skills.grouped': 'By ability',
     'sheet.skills.onlyProficient': 'Proficient only',
     'sheet.skills.guideTitle': 'Skill bonus key',
     'sheet.skills.badgeProficient': 'PB ×1',

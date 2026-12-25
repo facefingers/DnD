@@ -731,7 +731,7 @@ function updateSkillsList() {
     skillsList.innerHTML = '';
     renderSkillBonusSources();
     const groupBox = document.getElementById('skills-grouped');
-    if (groupBox) groupBox.checked = storage.getItem('skillsGrouped') === 'true';
+    if (groupBox) groupBox.setAttribute('aria-pressed', String(storage.getItem('skillsGrouped') === 'true'));
 
     skillGroups(visibleSkills()).forEach(group => {
     if (group.ability) skillsList.appendChild(skillGroupHeading(group.ability));
