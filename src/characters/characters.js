@@ -159,6 +159,7 @@ function renderCharacterList() {
                 <p>${getRaceName(char.race, char.edition)} ${getClassName(char.class)} ${t('characters.list.levelEdition', { level: char.level, edition: char.edition || '2014' })}</p>
             </div>
             <button class="character-export character-pdf" title="${t('print.button')}" aria-label="${t('print.button')}" onclick="event.stopPropagation(); printCharacter('${char.id}')">PDF</button>
+            <button class="character-export character-pdf" title="${t('settings.lssExport')}" aria-label="${t('settings.lssExport')}" onclick="event.stopPropagation(); downloadCharacterLss('${char.id}')">LSS</button>
             <button class="character-export" title="${t('characters.list.exportJson')}" aria-label="${t('characters.list.exportJson')}" onclick="event.stopPropagation(); exportCharacter('${char.id}')">⭳</button>
             <button class="character-delete" onclick="event.stopPropagation(); deleteCharacter('${char.id}')">×</button>
         `;

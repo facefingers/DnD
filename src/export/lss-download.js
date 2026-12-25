@@ -1,5 +1,5 @@
 // Reads the active Character off the sheet and downloads it as a Long Story Short file.
-import { activeCharacterId, character } from '../characters/characters.js';
+import { activeCharacterId, character, switchCharacter } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
 import { getPinned } from '../characters/pinned-content.js';
 import { classData, classRules, races } from '../data/catalog/active-catalogs.js';
@@ -114,4 +114,10 @@ async function downloadLss() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export { cards, downloadLss, pinnedSpells };
+// From the list of sheets: the file is read off the screen, so that Character is opened first.
+function downloadCharacterLss(id) {
+    if (id !== activeCharacterId) switchCharacter(id);
+    return downloadLss();
+}
+
+export { cards, downloadCharacterLss, downloadLss, pinnedSpells };

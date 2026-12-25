@@ -2023,3 +2023,10 @@ html[data-theme]:root body .character-card { display: flex !important; gap: 8px;
 html[data-theme]:root body .character-card .character-info { flex: 1; min-width: 0; }
 html[data-theme]:root body .character-card > button { flex: none; }
 html[data-theme="dossier"]:root body #character-list-modal .character-card { grid-template-columns: minmax(0, 1fr) auto auto auto !important; }
+html[data-theme="dossier"]:root body #character-list-modal .character-card { grid-template-columns: minmax(0, 1fr) repeat(4, auto) !important; }
+@media (max-width: 560px) {
+    html[data-theme]:root body .character-card { flex-wrap: wrap; justify-content: flex-start; }
+    html[data-theme]:root body .character-card .character-info { flex-basis: 100%; }
+    html[data-theme="dossier"]:root body #character-list-modal .character-card { grid-template-columns: repeat(4, auto) !important; justify-content: start; }
+    html[data-theme="dossier"]:root body #character-list-modal .character-card .character-info { grid-column: 1 / -1; }
+}
