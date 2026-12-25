@@ -1,5 +1,10 @@
 // learned ability strings for the en Locale.
 export default {
+    'learned.freeNotes.title': 'Notes',
+    'learned.freeNotes.add': '+ Note',
+    'learned.freeNotes.placeholder': 'Write something…',
+    'learned.freeNotes.delete': 'Delete note',
+    'learned.freeNotes.confirmDelete': 'Delete this note?',
     'learned.notes.title': 'Learned Abilities',
     'learned.notes.dragTitle': 'Drag the block',
     'learned.modal.title': 'Item Training',

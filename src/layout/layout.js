@@ -5,7 +5,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
 
 const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal'];
 
-const DEFAULT_NOTES_MODULE_ORDER = ['racial', 'class', 'source-race', 'source-class', 'source-background', 'learned', 'personality', 'info'];
+const DEFAULT_NOTES_MODULE_ORDER = ['notes', 'racial', 'class', 'source-race', 'source-class', 'source-background', 'learned', 'personality', 'info'];
 
 const TAB_DRAG_TYPE = 'application/x-dnd-sheet-tab';
 

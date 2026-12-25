@@ -1,5 +1,10 @@
 // learned ability strings for the ru Locale.
 export default {
+    'learned.freeNotes.title': 'Заметки',
+    'learned.freeNotes.add': '+ Заметка',
+    'learned.freeNotes.placeholder': 'Напишите что-нибудь…',
+    'learned.freeNotes.delete': 'Удалить заметку',
+    'learned.freeNotes.confirmDelete': 'Удалить эту заметку?',
     'learned.notes.title': 'Изученные способности',
     'learned.notes.dragTitle': 'Перетащите блок',
     'learned.modal.title': 'Обучение предметам',
