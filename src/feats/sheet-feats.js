@@ -1,6 +1,6 @@
 // The "Feats" block on the sheet: every feat the Character took, with its full rules.
 import { activeCharacterId, character } from '../characters/characters.js';
-import { bodyHtml, deepLink, escapeHtml } from '../cards/cards.js';
+import { bodyHtml, escapeHtml } from '../cards/cards.js';
 import { loadRuleSetWithCustom } from '../custom-rules/custom-rules.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
@@ -32,7 +32,7 @@ async function renderFeats() {
         ].filter(Boolean).join(' · ');
         return `<div class="feature-card feature-learned" data-layout-id="feat-${escapeHtml(feat.id || `${activeCharacterId}-${index}`)}">
             <div class="ability-header"><h4>${escapeHtml(feat.name)}</h4></div>
-            <div class="feat-text">${bodyHtml(feat.description)}${feat.id ? deepLink('feat', feat.name, locale) : ''}</div>
+            <div class="feat-text">${bodyHtml(feat.description)}</div>
             ${bonus ? `<p class="ability-meta"><small>${escapeHtml(bonus)}</small></p>` : ''}
         </div>`;
     }).join('');
