@@ -2102,3 +2102,8 @@ html[data-theme]:root body #inventory .inventory-add-btn { flex: 0 0 auto; width
     html[data-theme]:root body .header .mobile-status-icons .mobile-status-pair { display: flex; flex: 2 0 auto; gap: 3px; }
     html[data-theme="dossier"]:root body .header .mobile-status-pair .mobile-status-chip { flex: 1 0 auto; }
 }
+
+/* The brackets of a spell component badge are drawn here, lifted to sit level with the letter. */
+.component-row .component-badge::before { content: "("; }
+.component-row .component-badge::after { content: ")"; }
+.component-row .component-badge::before, .component-row .component-badge::after { position: relative; top: -1px; }
