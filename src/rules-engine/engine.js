@@ -116,10 +116,12 @@ function computeArmorClass(items, abilityScores, classId) {
 
 // ---- the whole creation ----
 
-// Money in units the sheet does not store (platinum, electrum) is folded into gold and silver.
+// Money in units the sheet does not take from the books (platinum, electrum) is folded into gold
+// and silver at its worth in gold: 10 gp for platinum, half a gp (50 silver on this sheet) for electrum.
 function foldMoney(money) {
-    const gp = (money.gp || 0) + (money.pp || 0) * 10;
-    const sp = (money.sp || 0) + (money.ep || 0) * 5;
+    const ep = money.ep || 0;
+    const gp = (money.gp || 0) + (money.pp || 0) * 10 + Math.floor(ep / 2);
+    const sp = (money.sp || 0) + (ep % 2) * 50;
     return { gold: gp, silver: sp, copper: money.cp || 0 };
 }
 

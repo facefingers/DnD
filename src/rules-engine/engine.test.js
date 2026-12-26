@@ -129,7 +129,7 @@ describe('armor class', () => {
 
 describe('money', () => {
     it('folds platinum and electrum into gold and silver', () => {
-        expect(foldMoney({ pp: 1, gp: 5, ep: 2, sp: 1, cp: 3 })).toEqual({ gold: 15, silver: 11, copper: 3 });
+        expect(foldMoney({ pp: 1, gp: 5, ep: 2, sp: 1, cp: 3 })).toEqual({ gold: 16, silver: 1, copper: 3 });
     });
 });
 

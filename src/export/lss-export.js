@@ -86,7 +86,7 @@ function exportLssCharacter(options) {
             'notes-1': block(sections([...notes.map(text => ({ lines: [text] })), ...(spellLines.length ? [{ title: '✦', lines: spellLines }] : [])]))
         },
         coins: {
-            pp: { value: (money.platinum || 0) + (money.mithril || 0) * 10 }, gp: { value: money.gold || 0 }, sp: { value: money.silver || 0 },
+            pp: { value: (money.platinum || 0) * 10 + (money.mithril || 0) * 1000 }, gp: { value: money.gold || 0 }, sp: { value: money.silver || 0 },
             cp: { value: money.copper || 0 }, ep: { value: 0 }
         },
         conditions,

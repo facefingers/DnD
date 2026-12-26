@@ -83,7 +83,8 @@ function importLssCharacter(text, { classIds = new Set(), spellDetails = null, n
         expertiseSkills,
         feats: [],
         pendingChoices: [],
-        money: { platinum: num(valueOf(coins.pp)), gold: num(valueOf(coins.gp)) + 0, silver: num(valueOf(coins.sp)) + num(valueOf(coins.ep)) * 5, copper: num(valueOf(coins.cp)) }
+        // A platinum coin of the books is 10 gp; the sheet's is 100 gp.
+        money: { platinum: Math.floor(num(valueOf(coins.pp)) / 10), gold: num(valueOf(coins.gp)) + (num(valueOf(coins.pp)) % 10) * 10 + Math.floor(num(valueOf(coins.ep)) / 2), silver: num(valueOf(coins.sp)) + (num(valueOf(coins.ep)) % 2) * 50, copper: num(valueOf(coins.cp)) }
     };
     const spellAbility = sheet.spellsInfo?.base?.code;
     if (ABILITIES.includes(spellAbility)) character.spellcastingAbility = spellAbility;

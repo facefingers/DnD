@@ -1,7 +1,7 @@
-// Coin arithmetic for the wallet: 10 copper = 1 silver, 10 silver = 1 gold, 10 gold = 1 platinum,
-// 10 platinum = 1 mithril (a house rule: the books stop at platinum).
+// Coin arithmetic for the wallet: 100 copper = 1 silver, 100 silver = 1 gold,
+// 100 gold = 1 platinum, 100 platinum = 1 mithril (a house rule: the books use 10 and stop at platinum).
 const COINS = ['mithril', 'platinum', 'gold', 'silver', 'copper'];
-const WORTH = { mithril: 10000, platinum: 1000, gold: 100, silver: 10, copper: 1 };
+const WORTH = { mithril: 100_000_000, platinum: 1_000_000, gold: 10_000, silver: 100, copper: 1 };
 
 const inCopper = money => COINS.reduce((sum, coin) => sum + (money[coin] || 0) * WORTH[coin], 0);
 

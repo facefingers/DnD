@@ -32,7 +32,7 @@ describe('longstoryshort import', () => {
         expect(result.character).toMatchObject({
             id: 'char-test', name: 'Тестовая Жрица', class: 'cleric', race: 'human', background: 'acolyte', level: 3, edition: '2014',
             str: 13, con: 14, wis: 16, hpMax: 24, ac: 12, spellcastingAbility: 'wis',
-            subclass: { id: null, name: 'Life Domain' }, money: { platinum: 1, gold: 15, silver: 18, copper: 0 }
+            subclass: { id: null, name: 'Life Domain' }, money: { platinum: 0, gold: 26, silver: 8, copper: 0 }
         });
         expect(result.character.skillProficiencies).toEqual(['Атлетика', 'Проницательность']);
         expect(result.character.expertiseSkills).toEqual(['Проницательность']);

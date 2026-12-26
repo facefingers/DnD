@@ -5,11 +5,11 @@ const wallet = { platinum: 0, gold: 2, silver: 0, copper: 5 };
 
 describe('applyMoney', () => {
     it('adds and exchanges small coins for big ones', () => {
-        expect(applyMoney(wallet, { gold: 8, copper: 7 }, 'add')).toEqual({ mithril: 0, platinum: 1, gold: 0, silver: 1, copper: 2 });
+        expect(applyMoney(wallet, { gold: 98, copper: 107 }, 'add')).toEqual({ mithril: 0, platinum: 1, gold: 0, silver: 1, copper: 12 });
     });
 
     it('spends by breaking a bigger coin', () => {
-        expect(applyMoney(wallet, { silver: 3 }, 'subtract')).toEqual({ mithril: 0, platinum: 0, gold: 1, silver: 7, copper: 5 });
+        expect(applyMoney(wallet, { silver: 3 }, 'subtract')).toEqual({ mithril: 0, platinum: 0, gold: 1, silver: 97, copper: 5 });
     });
 
     it('refuses to spend more than there is', () => {
@@ -18,8 +18,8 @@ describe('applyMoney', () => {
 });
 
 describe('dearer coins', () => {
-    it('turns ten platinum into one mithril', () => {
-        expect(applyMoney({ platinum: 9 }, { gold: 12 }, 'add')).toMatchObject({ mithril: 1, platinum: 0, gold: 2 });
+    it('turns a hundred platinum into one mithril', () => {
+        expect(applyMoney({ platinum: 99 }, { gold: 102 }, 'add')).toMatchObject({ mithril: 1, platinum: 0, gold: 2 });
     });
 
     it('shows platinum and mithril only when there are some', () => {
