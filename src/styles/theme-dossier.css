@@ -438,7 +438,7 @@ html[data-theme="dossier"]:root {
         & #combat:not([hidden]) { grid-column: 3; grid-row: 1; }
         & #inventory:not([hidden]) { grid-column: 1 / 3; grid-row: 2; border-right: 2px solid var(--rule) !important; }
         & #spells:not([hidden]) { grid-column: 3; grid-row: 2; }
-        & #guide:not([hidden]), & #notes:not([hidden]), & #journal:not([hidden]) { grid-column: 1 / -1; border-top: 4px solid var(--rule) !important; }
+        & #guide:not([hidden]), & #notes:not([hidden]), & #journal:not([hidden]) { grid-column: 1 / -1; border-top: 2px solid var(--rule) !important; }
         & .skills-section { columns: 1; }
     }
 }
@@ -479,7 +479,7 @@ html[data-theme="dossier"]:root {
 @media (min-width: 1100px) {
     html[data-theme="dossier"]:root {
         & #combat:not([hidden]) { grid-row: 1 / span 2; border-left: 0; }
-        & #spells:not([hidden]) { grid-column: 1 / -1; grid-row: 3; border-top: 4px solid var(--rule) !important; }
+        & #spells:not([hidden]) { grid-column: 1 / -1; grid-row: 3; border-top: 2px solid var(--rule) !important; }
         & #guide:not([hidden]), & #notes:not([hidden]), & #journal:not([hidden]) { grid-row: auto; }
     }
 }
@@ -678,7 +678,7 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
         & .app { max-width: none !important; width: 100% !important; border: 0 !important; background: var(--sheet) !important; padding-bottom: 0 !important; }
         & .header {
             position: static !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: none !important; gap: 8px 12px !important;
-            padding: 14px 16px 12px !important; border-bottom: 4px solid var(--rule) !important; background: var(--sheet) !important; box-shadow: none !important;
+            padding: 14px 16px 12px !important; border-bottom: 2px solid var(--rule) !important; background: var(--sheet) !important; box-shadow: none !important;
         }
         & .header .character-name { grid-area: auto !important; grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; }
         & .mobile-character-name, & .mobile-character-name-line, & .mobile-character-name-line > span {
