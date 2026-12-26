@@ -534,7 +534,7 @@ function syncMobileHUD() {
     if (fill) fill.style.width = `${Math.max(0, Math.min(100, currentHP / maxHP * 100))}%`;
     setText('mobile-status-hp-value', `${currentHP}/${maxHP}`);
     const hpChip = document.querySelector('.mobile-status-hp');
-    if (hpChip) hpChip.classList.toggle('low', currentHP / maxHP <= 0.25);
+    if (hpChip) hpChip.classList.toggle('low', currentHP * 3 < maxHP);
     const conditionCount = parseInt(document.getElementById('conditions-count')?.textContent, 10) || 0;
     setText('mobile-status-condition-count', conditionCount);
     document.querySelector('.mobile-status-condition')?.classList.toggle('has-status', conditionCount > 0);

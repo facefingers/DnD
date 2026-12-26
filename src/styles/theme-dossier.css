@@ -191,7 +191,7 @@ html[data-theme="dossier"]:root {
         background: transparent !important; color: var(--ink) !important; font: 600 15px var(--f-body) !important;
     }
     & .tabs .tab:last-child { border-right: 0 !important; }
-    & .tabs .tab:hover { background: var(--soft-red) !important; color: var(--ink) !important; }
+    & .tabs .tab:hover { background: var(--red) !important; color: var(--sheet) !important; }
     & .tabs .tab.active { background: var(--ink) !important; color: var(--sheet) !important; border-color: var(--rule) !important; }
 
     /* ---------- content & panels ---------- */
@@ -690,7 +690,7 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
         & .mobile-status-chip {
             border: 2px solid var(--rule) !important; border-radius: 0 !important; background: transparent !important; color: var(--ink) !important; font: 500 14px var(--f-mono) !important; min-height: 36px;
         }
-        & .mobile-status-hp, & .mobile-status-hp span { color: var(--red) !important; }
+        & .mobile-status-hp.low, & .mobile-status-hp.low span { color: var(--red) !important; }
         & .mobile-status-divider { color: var(--mute) !important; }
 
         /* bottom tab bar */

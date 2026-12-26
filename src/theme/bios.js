@@ -26,7 +26,7 @@ if (current && max) {
             scale.textContent = `▮ = ${step}`;
             gauge.append(scale);
         }
-        gauge.classList.toggle('low', hp / total <= .25);
+        gauge.classList.toggle('low', hp * 3 < total);
     };
     const observer = new MutationObserver(draw);
     for (const node of [current, max]) observer.observe(node, { childList: true, characterData: true, subtree: true });
