@@ -8,7 +8,7 @@ import { printCharacter, printSheet } from './export/print-download.js';
 import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields, toggleWeaponFields } from './inventory/inventory.js';
 import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
-import { closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
+import { closeConvertModal, closeTrainingModal, openTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal, switchMoneyMode, updateMoneyPreview } from './money/money.js';
 import { longRest, shortRest } from './rest/rest.js';
 import { rollPlainD20, rollSneakAttack, toggleD20Mode } from './rolls/rolls.js';
@@ -18,7 +18,7 @@ import { applyChoices, closeChoicesDialog } from './level-up/choices-dialog.js';
 import { closeCustomRulesDialog, openCustomRulesDialog } from './custom-rules/custom-rules-dialog.js';
 import { closeLevelUpDialog, confirmLevelUp, rollLevelUpDie, setLevelUpClass, setLevelUpMethod, setLevelUpRoll } from './level-up/level-up.js';
 import { addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, setTempHP, levelUp, openHPModal, openSkillBonusModal, openStatsModal, openStatsFromGrid, saveCharacterStats, toggleSkillsFilter, toggleSkillsGrouping } from './sheet/sheet.js';
-import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency } from './spells/custom-content.js';
+import { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, onSlotToggle, openSpellForm, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm } from './spells/custom-content.js';
 import { rollSpell } from './spells/spells.js';
 import { changeExhaustion, closeConditionsModal, closeExhaustionModal, openConditionsModal, openExhaustionModal, pickExhaustion, toggleInspirationDM, toggleInspirationPlayer, updateConditions } from './status/status.js';
 
@@ -94,6 +94,7 @@ Object.assign(window, {
   saveAbility,
   saveCharacterStats,
   saveProgress,
+  openTrainingModal,
   setStatsMode,
   toggleAddItemForm,
   toggleClassSkill,
@@ -137,7 +138,7 @@ Object.assign(window, {
   rollUnarmedDamage,
   saveSpell,
   toggleSpellForm,
-  toggleWeaponProficiency,
+  
 
   exportCharacter,
   downloadCharacterLss,

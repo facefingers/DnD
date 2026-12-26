@@ -67,6 +67,7 @@ export default {
     'spells.slots.title': 'Ячейки заклинаний',
     'spells.custom.title': 'Заклинания',
     'spells.custom.add': '+ Заклинание',
+    'spells.form.dialog': 'Заклинание',
     'spells.form.name': 'Название заклинания',
     'spells.form.cantrip': 'Заговор',
     'spells.form.level1': '1 уровень',

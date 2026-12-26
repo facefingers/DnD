@@ -2114,3 +2114,8 @@ html[data-theme]:root body #inventory .item-main-row { align-items: center; }
 html[data-theme]:root body #inventory .item-main-row > :is(.inventory-item-drag-handle, .item-name-wrapper, .item-actions) { align-self: center; margin-top: 0; margin-bottom: 0; }
 /* The counter stays on the name's line while the name has room for a short word or two. */
 html[data-theme]:root body #inventory #inventory-container .item-main-row:has(.item-counter) > .item-name-wrapper { flex-basis: 70px !important; }
+
+/* Adding and editing happen in dialogs: the dialog is the frame, so the form inside draws none of its own. */
+html[data-theme]:root body .form-modal .add-item-form { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+html[data-theme]:root body .form-modal #item-damage-fields .form-row { display: flex; gap: 8px; }
+html[data-theme]:root body .form-modal #item-damage-fields .form-row > * { flex: 1 1 0; width: auto !important; min-width: 0; }

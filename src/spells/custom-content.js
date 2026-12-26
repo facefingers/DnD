@@ -146,10 +146,6 @@ function renderWeaponAttacks() {
             ${hasDamage
                 ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: iconHtml(damageType(info.dmgType)) + escHtml(info.dmgType) })}</p>`
                 : `<p class="action-desc">${t('combat.weapon.damageUnknown')}</p>`}
-            <label class="checkbox-label">
-                <input type="checkbox" ${info.proficient ? 'checked' : ''} onchange="toggleWeaponProficiency(${i}, this.checked)">
-                ${t('combat.weapon.proficient')}
-            </label>
         </div>`;
     });
 
@@ -159,16 +155,6 @@ function renderWeaponAttacks() {
 
     box.innerHTML = html;
     if (typeof setupContentCardDragAndDrop === 'function') setupContentCardDragAndDrop();
-}
-
-function toggleWeaponProficiency(index, checked) {
-    const key = `${activeCharacterId}-inventory`;
-    const inventory = JSON.parse(storage.getItem(key)) || getDefaultInventory(activeCharacterId);
-    if (!inventory.weapon || !inventory.weapon[index]) return;
-
-    inventory.weapon[index].proficient = checked;
-    storage.setItem(key, JSON.stringify(inventory));
-    renderWeaponAttacks();
 }
 
 function rollUnarmedAttack() {
@@ -298,19 +284,17 @@ function openSpellForm(id) {
     document.getElementById('spell-roll-input').value = s ? (s.roll || '') : '';
     document.getElementById('spell-desc-input').value = s ? (s.description || '') : '';
 
-    const form = document.getElementById('spell-form');
-    form.style.display = 'block';
+    document.getElementById('spell-modal').classList.add('active');
     document.getElementById('spell-name-input').focus();
-    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function closeSpellForm() {
     editingSpellId = null;
-    document.getElementById('spell-form').style.display = 'none';
+    document.getElementById('spell-modal').classList.remove('active');
 }
 
 function toggleSpellForm() {
-    if (document.getElementById('spell-form').style.display === 'none') openSpellForm();
+    if (!document.getElementById('spell-modal').classList.contains('active')) openSpellForm();
     else closeSpellForm();
 }
 
@@ -472,4 +456,4 @@ onLocaleChange(() => { if (character) renderWeaponAttacks(); });
 // so the spell list is drawn again when they are ready, or a sheet opened in English would keep its Russian spells (#109).
 onTextIndexReady(() => { if (character) { renderWeaponAttacks(); renderCustomSpells(); } });
 
-export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, getInventoryWeapons, getWeaponInfo, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm, toggleWeaponProficiency };
+export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, getInventoryWeapons, getWeaponInfo, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm };

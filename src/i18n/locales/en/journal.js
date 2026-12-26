@@ -2,6 +2,7 @@
 export default {
     'journal.title': 'Adventure Journal',
     'journal.add': '+ Entry',
+    'journal.form.dialog': 'Entry',
     'journal.form.title': 'Title (for example: Session 5 — The Tavern)',
     'journal.voice.start': 'Dictate',
     'journal.form.text': 'What happened during the session...',
@@ -9,6 +10,7 @@ export default {
     'journal.form.cancel': 'Cancel',
     'journal.events.title': 'Event Tracker',
     'journal.events.add': '+ Event',
+    'journal.events.dialog': 'Event',
     'journal.events.formName': 'Event name',
     'journal.events.formLocation': 'Location (optional)',
     'journal.events.formDays': 'In how many days',

@@ -13,6 +13,7 @@ export default {
     'learned.modal.title': 'Обучение предметам',
     'learned.modal.description': 'Длительный отдых завершён! Вы можете потренироваться с изучаемыми предметами.',
     'learned.modal.trainAll': 'Тренировать все',
+    'learned.training.edit': 'Изменить',
     'learned.training.save': 'Сохранить',
     'learned.training.train': 'Тренировать',
     'learned.training.notStarted': 'Не начато',

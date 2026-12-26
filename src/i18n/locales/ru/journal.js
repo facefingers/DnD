@@ -2,6 +2,7 @@
 export default {
     'journal.title': 'Дневник приключений',
     'journal.add': '+ Запись',
+    'journal.form.dialog': 'Запись',
     'journal.form.title': 'Заголовок (например: Сессия 5 — Таверна)',
     'journal.voice.start': 'Надиктовать',
     'journal.form.text': 'Что произошло на сессии...',
@@ -9,6 +10,7 @@ export default {
     'journal.form.cancel': 'Отмена',
     'journal.events.title': 'Трекер событий',
     'journal.events.add': '+ Событие',
+    'journal.events.dialog': 'Событие',
     'journal.events.formName': 'Название события',
     'journal.events.formLocation': 'Место (необязательно)',
     'journal.events.formDays': 'Через дней',

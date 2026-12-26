@@ -181,16 +181,12 @@ function moveInventoryCategory(fromType, toType, after = false) {
 
 
 function renderInventory() {
-    const form = document.getElementById('add-item-form');
-    // Redrawing the list would destroy the form standing inside it, so it steps out meanwhile.
-    if (form && itemFormHome) itemFormHome.after(form);
     // The item being edited was deleted or moved: saving would overwrite a different one.
     if (editingItem) {
         const now = getCharacterInventory()[editingItem.type]?.[editingItem.index];
         if (now?.name !== editingItem.name) toggleAddItemForm();
     }
     renderInventoryList();
-    placeItemForm();
 }
 
 
@@ -288,10 +284,7 @@ function renderInventoryList() {
                         <span class="learn-text">${progressText} ${inLook(`(${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)})`)}</span>
                         <div class="learn-buttons">
                             ${!isCompleted ? `
-                                <span class="progress-edit dice-offline-only">
-                                    <input type="number" class="progress-input" value="${item.progress}" min="0" max="${item.target}" aria-label="${t('learned.training.manual')}">
-                                    <button class="btn-add-progress" onclick='saveProgress("${type}", ${index}, this.previousElementSibling.value)'>${t('learned.training.save')}</button>
-                                </span>
+                                <button class="btn-add-progress dice-offline-only" onclick="openTrainingModal()">${t('learned.training.edit')}</button>
                             ` : `
                                 <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><span class="flat-icon ability-ready-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span> ${t('inventory.item.convert')}</button>
                             `}
@@ -387,27 +380,33 @@ function renderInventoryList() {
 // Переменная для отслеживания режима редактирования
 let editingItem = null;
 
-// The one form serves both: a new item is typed at the top of the tab, an edited one right above itself.
-let itemFormHome = null;
-
-function placeItemForm() {
-    const form = document.getElementById('add-item-form');
-    if (!form) return;
-    itemFormHome ??= form.parentElement.insertBefore(document.createComment('item form'), form);
-    const item = editingItem && document.querySelector(`.inventory-item[data-category="${editingItem.type}"][data-inventory-index="${editingItem.index}"]`);
-    if (item) item.before(form);
-    else itemFormHome.after(form);
+// The one dialog serves both a new item and an edited one.
+function setItemModal(open) {
+    document.getElementById('item-modal').classList.toggle('active', open);
 }
+
+// Unless the player ticks it themselves, the box follows what the class is proficient with.
+function syncProficiencyBox(item) {
+    const box = document.getElementById('item-proficient-input');
+    delete box.dataset.touched;
+    box.checked = getWeaponProficiencyStatus(item);
+}
+
+globalThis.document?.addEventListener('input', event => {
+    if (event.target.id === 'item-proficient-input') event.target.dataset.touched = 'yes';
+    if (event.target.id === 'item-name-input' && !editingItem) {
+        const box = document.getElementById('item-proficient-input');
+        if (!box.dataset.touched) box.checked = getWeaponProficiencyStatus({ name: event.target.value });
+    }
+});
 
 
 function toggleAddItemForm() {
-    const form = document.getElementById('add-item-form');
-    const isVisible = form.style.display !== 'none';
+    const isVisible = document.getElementById('item-modal').classList.contains('active');
 
     if (isVisible) {
-        form.style.display = 'none';
+        setItemModal(false);
         editingItem = null;
-        placeItemForm();
         document.getElementById('item-name-input').value = '';
         document.getElementById('item-detail-input').value = '';
         document.getElementById('item-count-input').value = '1';
@@ -422,7 +421,8 @@ function toggleAddItemForm() {
     } else {
         fillDamageFields('');
         toggleWeaponFields();
-        form.style.display = 'block';
+        syncProficiencyBox({ name: '' });
+        setItemModal(true);
         document.getElementById('item-name-input').focus();
     }
 }
@@ -498,8 +498,8 @@ function editItem(type, index) {
     document.getElementById('learnable-fields').style.display = item.learnable ? 'block' : 'none';
     fillDamageFields(item.detail);
     toggleWeaponFields();
-    placeItemForm();
-    document.getElementById('add-item-form').style.display = 'block';
+    syncProficiencyBox(item);
+    setItemModal(true);
     document.getElementById('item-name-input').focus();
 }
 
@@ -539,6 +539,9 @@ function addInventoryItem() {
     for (const key of ['description', 'proficient', 'attackAbility', 'damageAbility']) {
         if (edited?.[key] !== undefined) item[key] = edited[key];
     }
+
+    const proficientBox = document.getElementById('item-proficient-input');
+    if (type === 'weapon' && proficientBox.dataset.touched) item.proficient = proficientBox.checked;
 
     // Если можно изучать - добавляем параметры
     if (learnable) {

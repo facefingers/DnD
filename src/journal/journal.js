@@ -81,19 +81,18 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
         $('journal-title-input').value = entry ? entry.title : '';
         $('journal-date-input').value = entry ? entry.date : todayISO();
         $('journal-text-input').value = entry ? entry.text : '';
-        $('journal-form').style.display = 'block';
+        $('journal-modal').classList.add('active');
         $('journal-text-input').focus();
-        $('journal-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function closeJournalForm() {
         stopVoice();
         editingJournalId = null;
-        $('journal-form').style.display = 'none';
+        $('journal-modal').classList.remove('active');
     }
 
     function toggleJournalForm() {
-        if ($('journal-form').style.display === 'none') openJournalForm();
+        if (!$('journal-modal').classList.contains('active')) openJournalForm();
         else closeJournalForm();
     }
 

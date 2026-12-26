@@ -6,8 +6,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
 
 // === ТРЕКЕР СОБЫТИЙ ===
 function toggleEventForm() {
-    const form = document.getElementById('event-form');
-    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    document.getElementById('event-modal').classList.toggle('active');
 }
 
 

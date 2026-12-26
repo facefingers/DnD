@@ -67,6 +67,7 @@ export default {
     'spells.slots.title': 'Spell Slots',
     'spells.custom.title': 'Spells',
     'spells.custom.add': '+ Spell',
+    'spells.form.dialog': 'Spell',
     'spells.form.name': 'Spell name',
     'spells.form.cantrip': 'Cantrip',
     'spells.form.level1': '1st level',

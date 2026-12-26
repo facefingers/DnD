@@ -4,6 +4,7 @@ export default {
     'inventory.add': 'Добавить',
     'inventory.dragHint': 'Перетаскивайте заголовок категории или значок ⠿ у предмета, чтобы изменить порядок или переместить предмет.',
     'inventory.learnableLegend': 'Значок на предмете означает, что его можно изучать.',
+    'inventory.form.dialog': 'Предмет',
     'inventory.form.name': 'Название предмета',
     'inventory.category.weapon': 'Оружие',
     'inventory.category.armor': 'Броня',
