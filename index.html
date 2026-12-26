@@ -138,7 +138,7 @@
                     <div class="mobile-skills-actions">
                         <button type="button" onclick="toggleSkillsFilter(document.getElementById('skills-only-prof').getAttribute('aria-pressed') !== 'true')" aria-label="Показывать только навыки с бонусом" data-i18n-aria-label="sheet.skills.filterAria">☷</button>
                         <button type="button" onclick="toggleSkillsGrouping(document.getElementById('skills-grouped').getAttribute('aria-pressed') !== 'true')" aria-label="Группировать по характеристикам" data-i18n-aria-label="sheet.skills.grouped">⇅</button>
-                        <button type="button" onclick="openSkillBonusModal()" aria-label="Добавить источник бонуса" data-i18n-aria-label="sheet.skills.addSourceAria">＋</button>
+                        <button type="button" class="stats-pencil" onclick="openSkillBonusModal()" title="Редактировать навыки" data-i18n-title="sheet.skills.editTitle" aria-label="Редактировать навыки" data-i18n-aria-label="sheet.skills.editTitle">✎</button>
                     </div>
                 </div>
                 <div class="mobile-card mobile-skills-card" id="mobile-skills"></div>
@@ -251,9 +251,11 @@
 
                 <!-- Навыки -->
                 <div class="skills-toolbar">
-                    <h3 class="subsection-title" data-i18n="sheet.skills.title">Навыки</h3>
+                    <div class="skills-title-row">
+                        <h3 class="subsection-title" data-i18n="sheet.skills.title">Навыки</h3>
+                        <button type="button" class="stats-pencil" onclick="openSkillBonusModal()" title="Редактировать навыки" data-i18n-title="sheet.skills.editTitle" aria-label="Редактировать навыки" data-i18n-aria-label="sheet.skills.editTitle">✎</button>
+                    </div>
                     <div class="skills-toolbar-actions">
-                        <button class="skills-manage-btn" type="button" onclick="openSkillBonusModal()" data-i18n="sheet.skills.addSource">＋ Источник</button>
                         <button class="skills-manage-btn" type="button" id="skills-only-prof" aria-pressed="false" onclick="toggleSkillsFilter(this.getAttribute('aria-pressed') !== 'true')" data-i18n="sheet.skills.onlyProficient">Только владения</button>
                         <button class="skills-manage-btn" type="button" id="skills-grouped" aria-pressed="false" onclick="toggleSkillsGrouping(this.getAttribute('aria-pressed') !== 'true')" data-i18n="sheet.skills.grouped">По статам</button>
                     </div>
@@ -276,7 +278,6 @@
                             <span class="component-text" data-i18n-html="sheet.skills.guideSource"><strong>Предметы и способности</strong> — добавьте источник кнопкой «＋ Источник» и укажите навык и множитель. Для одного броска применяется только один множитель БМ.</span>
                         </div>
                     </div>
-                    <div id="skill-bonus-source-list" class="skill-source-list"></div>
                 </div>
                 <div class="skills-section" id="skills-list">
                     <!-- Заполняется JS -->
@@ -1578,10 +1579,15 @@
         <div id="skill-bonus-modal" class="modal" onclick="if(event.target === this) closeSkillBonusModal()">
             <div class="modal-content skill-bonus-modal-content">
                 <div class="modal-header">
-                    <h2 data-i18n="sheet.skills.modalTitle">Источник бонуса навыка</h2>
+                    <h2 data-i18n="sheet.skills.editTitle">Редактировать навыки</h2>
                     <button class="close-btn" type="button" onclick="closeSkillBonusModal()">×</button>
                 </div>
                 <div class="modal-body skill-bonus-form">
+                    <div id="skill-proficiency-list" class="skill-proficiency-list"></div>
+                    <div id="skill-bonus-source-list" class="skill-source-list"></div>
+
+                    <details id="skill-bonus-add" class="skill-bonus-add">
+                    <summary data-i18n="sheet.skills.addSource">＋ Источник</summary>
                     <label for="skill-bonus-skill" data-i18n="sheet.skills.skill">Навык</label>
                     <select id="skill-bonus-skill" class="form-input"></select>
 
@@ -1607,9 +1613,11 @@
                     </select>
                     <p class="field-hint" data-i18n="sheet.skills.multiplierHint">Если к одному навыку подходят несколько множителей, в расчёт берётся только наибольший.</p>
 
+                    <button class="btn-cancel" type="button" id="skill-bonus-submit" onclick="addSkillBonusSource()" data-i18n="sheet.skills.add">Добавить источник</button>
+                    </details>
+
                     <div class="form-buttons">
-                        <button class="btn-save" type="button" onclick="addSkillBonusSource()" data-i18n="sheet.skills.add">Добавить источник</button>
-                        <button class="btn-cancel" type="button" onclick="closeSkillBonusModal()" data-i18n="sheet.skills.cancel">Отмена</button>
+                        <button class="btn-save" type="button" onclick="closeSkillBonusModal()" data-i18n="sheet.skills.done">Готово</button>
                     </div>
                 </div>
             </div>

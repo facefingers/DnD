@@ -259,7 +259,10 @@ function renderSkillBonusSources() {
                     <input type="checkbox" data-skill-source-toggle="${safeId}" ${isActive ? 'checked' : ''}>
                     <span><strong>${escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type))}:</strong> ${name} — ${skillName} <span class="skill-source-multiplier">×${formatSkillMultiplier(multiplier)}</span></span>
                 </label>
-                <button class="skill-source-remove" type="button" data-skill-source-remove="${safeId}" aria-label="${escapeSkillBonusText(t('sheet.skills.removeSourceAria', { name: source.name || t('sheet.skills.sourceUnnamed') }))}" title="${escapeSkillBonusText(t('sheet.skills.removeSource'))}">×</button>
+                <span class="skill-source-actions">
+                    <button class="skill-source-edit" type="button" data-skill-source-edit="${safeId}" aria-label="${escapeSkillBonusText(t('sheet.skills.editSource'))}" title="${escapeSkillBonusText(t('sheet.skills.editSource'))}">✎</button>
+                    <button class="skill-source-remove" type="button" data-skill-source-remove="${safeId}" aria-label="${escapeSkillBonusText(t('sheet.skills.removeSourceAria', { name: source.name || t('sheet.skills.sourceUnnamed') }))}" title="${escapeSkillBonusText(t('sheet.skills.removeSource'))}">×</button>
+                </span>
             </div>
         `;
     }).join('');
@@ -267,9 +270,47 @@ function renderSkillBonusSources() {
     list.querySelectorAll('[data-skill-source-toggle]').forEach(input => {
         input.addEventListener('change', () => toggleSkillBonusSource(input.dataset.skillSourceToggle, input.checked));
     });
+    list.querySelectorAll('[data-skill-source-edit]').forEach(button => {
+        button.addEventListener('click', () => editSkillBonusSource(button.dataset.skillSourceEdit));
+    });
     list.querySelectorAll('[data-skill-source-remove]').forEach(button => {
         button.addEventListener('click', () => removeSkillBonusSource(button.dataset.skillSourceRemove));
     });
+}
+
+
+// The one form both adds a source and changes one; this is the source being changed.
+let editingSkillSourceId = null;
+
+function setEditedSkillSource(source) {
+    editingSkillSourceId = source ? String(source.id) : null;
+    const button = document.getElementById('skill-bonus-submit');
+    if (!button) return;
+    button.dataset.i18n = source ? 'sheet.skills.saveSource' : 'sheet.skills.add';
+    button.textContent = t(button.dataset.i18n);
+}
+
+
+function resetSkillBonusForm() {
+    setEditedSkillSource(null);
+    document.getElementById('skill-bonus-name').value = '';
+    document.getElementById('skill-bonus-type').value = 'item';
+    document.getElementById('skill-bonus-multiplier').value = '2';
+    document.getElementById('skill-bonus-add').open = false;
+}
+
+
+function editSkillBonusSource(sourceId) {
+    const source = (character.skillBonusSources || []).find(item => String(item.id) === String(sourceId));
+    if (!source) return;
+    document.getElementById('skill-bonus-skill').value = source.skill;
+    document.getElementById('skill-bonus-type').value = source.type || 'other';
+    document.getElementById('skill-bonus-name').value = source.name || '';
+    document.getElementById('skill-bonus-multiplier').value = String(Number(source.multiplier) || 1);
+    setEditedSkillSource(source);
+    const form = document.getElementById('skill-bonus-add');
+    form.open = true;
+    form.scrollIntoView?.({ block: 'nearest' });
 }
 
 
@@ -283,6 +324,47 @@ function renderSkillBonusSkillOptions() {
 }
 
 
+// One row a skill: none, proficient or expert. A change is kept at once.
+function renderSkillProficiencyList() {
+    const list = document.getElementById('skill-proficiency-list');
+    if (!list) return;
+    list.replaceChildren(...skills.map(skill => {
+        const row = document.createElement('label');
+        row.className = 'skill-proficiency-row';
+        const name = document.createElement('span');
+        name.textContent = skillLabel(skill.name);
+        const select = document.createElement('select');
+        select.className = 'form-input';
+        select.dataset.skill = skill.name;
+        select.append(
+            new Option('—', ''),
+            new Option(t('sheet.skills.levelProficient'), 'proficient'),
+            new Option(t('sheet.skills.levelExpert'), 'expert'),
+        );
+        select.value = ownSkills('expertiseSkills').includes(skill.name) ? 'expert'
+            : ownSkills('skillProficiencies').includes(skill.name) ? 'proficient' : '';
+        select.addEventListener('change', () => setSkillLevel(skill.name, select.value));
+        row.append(name, select);
+        return row;
+    }));
+}
+
+
+// Expertise stands on top of proficiency, so an expert skill is in both lists.
+function setSkillLevel(name, level) {
+    const withName = (key, on) => {
+        const others = ownSkills(key).filter(item => item !== name);
+        return on ? [...others, name] : others;
+    };
+    const proficient = withName('skillProficiencies', level !== '');
+    const expert = withName('expertiseSkills', level === 'expert');
+    character.skillProficiencies = proficient;
+    character.expertiseSkills = expert;
+    saveSkillBonusSources();
+    updateAllCalculations();
+}
+
+
 function openSkillBonusModal() {
     const modal = document.getElementById('skill-bonus-modal');
     const skillSelect = document.getElementById('skill-bonus-skill');
@@ -291,9 +373,7 @@ function openSkillBonusModal() {
     if (!modal || !skillSelect || !sourceName || !suggestions) return;
 
     renderSkillBonusSkillOptions();
-    sourceName.value = '';
-    document.getElementById('skill-bonus-type').value = 'item';
-    document.getElementById('skill-bonus-multiplier').value = '2';
+    resetSkillBonusForm();
 
     const inventory = getCharacterInventory();
     const abilities = JSON.parse(storage.getItem(`${activeCharacterId}-learned-abilities`)) || [];
@@ -303,8 +383,9 @@ function openSkillBonusModal() {
     ].filter(Boolean);
     suggestions.innerHTML = [...new Set(names)].map(name => `<option value="${escapeSkillBonusText(name)}"></option>`).join('');
 
+    renderSkillProficiencyList();
+    renderSkillBonusSources();
     modal.classList.add('active');
-    sourceName.focus();
 }
 
 
@@ -327,7 +408,9 @@ function addSkillBonusSource() {
     if (!skills.some(item => item.name === skill) || !Number.isFinite(multiplier) || multiplier <= 0) return;
 
     if (!Array.isArray(character.skillBonusSources)) character.skillBonusSources = [];
-    character.skillBonusSources.push({
+    const edited = character.skillBonusSources.find(item => String(item.id) === editingSkillSourceId);
+    if (edited) Object.assign(edited, { skill, type, name, multiplier });
+    else character.skillBonusSources.push({
         id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
         skill,
         type,
@@ -336,7 +419,7 @@ function addSkillBonusSource() {
         active: true
     });
     saveSkillBonusSources();
-    closeSkillBonusModal();
+    resetSkillBonusForm();
     updateAllCalculations();
 }
 

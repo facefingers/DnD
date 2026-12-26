@@ -2155,3 +2155,29 @@ html:root body .roll-results .roll-result { padding: 8px 12px; }
 html:root body .roll-results .roll-result-title { margin: 0; font-size: 12px; }
 html[data-theme]:root body .roll-results .roll-result-value.roll-result-value { font-size: 36px !important; line-height: 1.05 !important; }
 html:root body .roll-results .roll-result-detail { margin-top: 0; font-size: 12px !important; }
+
+/* Skills carry the same pencil as abilities, beside their heading. */
+.skills-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.skills-title-row .subsection-title { flex: 1 1 auto; margin: 0; }
+
+/* The roll popup: a large result with room between its lines. */
+html:root body .roll-results .roll-result { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; }
+html[data-theme]:root body .roll-results .roll-result-value.roll-result-value { font-size: 56px !important; line-height: 1 !important; }
+html:root body .roll-results .roll-result-title { font-size: 14px; }
+html:root body .roll-results .roll-result-detail { font-size: 14px !important; }
+html[data-theme="dossier"]:root body .skills-title-row { border-bottom: 2px solid var(--rule); }
+html[data-theme="dossier"]:root body .skills-title-row .subsection-title { border: 0 !important; padding-bottom: 0; }
+html[data-theme]:root body #mobile-hud#mobile-hud .mobile-skills-actions button.stats-pencil { border: 0 !important; background: transparent !important; }
+
+/* The skill editing dialog: a level for each skill, then the bonus sources. */
+.skill-proficiency-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.skill-proficiency-row > span { flex: 1 1 auto; min-width: 0; }
+html:root body #skill-bonus-modal .skill-proficiency-row select { flex: 0 0 150px; width: 150px; margin: 0; }
+.skill-proficiency-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.skill-bonus-add { margin: 10px 0 14px; }
+.skill-bonus-add > summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+html:root body #skill-bonus-modal label.skill-proficiency-row { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; margin: 0; }
+
+.skill-source-item { align-items: center; }
+.skill-source-actions { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 2px; }
+html:root body .skill-source-actions button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
