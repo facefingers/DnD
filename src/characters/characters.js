@@ -184,7 +184,12 @@ function getRaceName(race, edition = '2014') {
         dwarf: 'Дварф',
         halfling: 'Полурослик',
         dragonborn: 'Драконорождённый',
-        tiefling: 'Тифлинг'
+        tiefling: 'Тифлинг',
+        gnome: 'Гном',
+        'half-elf': 'Полуэльф',
+        'half-orc': 'Полуорк',
+        goliath: 'Голиаф',
+        orc: 'Орк'
     };
     return races[race] || race;
 }

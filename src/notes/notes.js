@@ -17,54 +17,100 @@ function getNotes() {
 
 const saveNotes = notes => storage.setItem(storageKey(), JSON.stringify(notes));
 
+// A note reads like an inventory item: its first line is the name, the rest is the detail under it.
+// Writing and changing happen in the dialog.
+let editingIndex = null;
+
+const byId = id => document.getElementById(id);
+
+function button(className, symbol, label, onClick) {
+    const element = document.createElement('button');
+    element.type = 'button';
+    element.className = className;
+    element.textContent = symbol;
+    element.title = label;
+    element.setAttribute('aria-label', label);
+    element.addEventListener('click', onClick);
+    return element;
+}
+
+function line(className, text) {
+    const element = document.createElement('span');
+    element.className = className;
+    element.textContent = text;
+    return element;
+}
+
 function noteRow(note, index) {
+    let [first, ...rest] = String(note.text || '').trim().split('\n');
+    // A one-line "Label: text" note, as the Character creator writes them, reads as a name with its detail.
+    const labelled = !rest.length && first.match(/^([^:]{1,40}):\s+(.+)$/);
+    if (labelled) [first, rest] = [labelled[1], [labelled[2]]];
     const row = document.createElement('div');
-    row.className = 'note-row';
+    row.className = 'note-item';
 
-    const field = document.createElement('textarea');
-    field.className = 'form-input note-text';
-    field.value = note.text || '';
-    field.rows = Math.min(8, Math.max(2, field.value.split('\n').length));
-    field.placeholder = t('learned.freeNotes.placeholder');
-    field.setAttribute('aria-label', t('learned.freeNotes.title'));
-    field.addEventListener('input', () => {
-        const notes = getNotes();
-        if (!notes[index]) return;
-        notes[index].text = field.value;
-        saveNotes(notes);
-    });
+    const body = document.createElement('div');
+    body.className = 'note-body';
+    body.append(line('item-name', first || t('learned.freeNotes.placeholder')));
+    const detail = rest.join('\n').trim();
+    if (detail) body.append(line('item-detail', detail));
 
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'note-delete';
-    remove.textContent = '×';
-    remove.title = t('learned.freeNotes.delete');
-    remove.setAttribute('aria-label', t('learned.freeNotes.delete'));
-    remove.addEventListener('click', () => {
-        if (field.value.trim() && !confirm(t('learned.freeNotes.confirmDelete'))) return;
-        const notes = getNotes();
-        notes.splice(index, 1);
-        saveNotes(notes);
-        renderNotes();
-    });
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    actions.append(
+        button('item-edit', '✎', t('learned.freeNotes.edit'), () => openNote(index)),
+        button('item-delete desktop-only', '×', t('learned.freeNotes.delete'), () => removeNote(index)),
+    );
 
-    row.append(field, remove);
+    row.append(body, actions);
     return row;
 }
 
 function renderNotes() {
-    const container = document.getElementById('free-notes-container');
+    const container = byId('free-notes-container');
     if (!container || !activeCharacterId) return;
     container.replaceChildren(...getNotes().map(noteRow));
 }
 
-function addNote() {
-    saveNotes([...getNotes(), { text: '', timestamp: Date.now() }]);
-    renderNotes();
-    document.querySelector('#free-notes-container .note-row:last-child textarea')?.focus();
+function openNote(index = null) {
+    editingIndex = index;
+    byId('note-text-input').value = index === null ? '' : getNotes()[index]?.text || '';
+    byId('note-remove').hidden = index === null;
+    byId('note-modal').classList.add('active');
+    byId('note-text-input').focus();
 }
 
-document.getElementById('add-note-button')?.addEventListener('click', addNote);
+function closeNote() {
+    editingIndex = null;
+    byId('note-modal').classList.remove('active');
+}
+
+function saveNote() {
+    const text = byId('note-text-input').value.trim();
+    if (!text) return byId('note-text-input').focus();
+    const notes = getNotes();
+    if (editingIndex === null) notes.push({ text, timestamp: Date.now() });
+    else if (notes[editingIndex]) notes[editingIndex].text = text;
+    saveNotes(notes);
+    closeNote();
+    renderNotes();
+}
+
+function removeNote(index) {
+    if (!confirm(t('learned.freeNotes.confirmDelete'))) return;
+    const notes = getNotes();
+    notes.splice(index, 1);
+    saveNotes(notes);
+    closeNote();
+    renderNotes();
+}
+
+const on = (id, handler) => globalThis.document?.getElementById(id)?.addEventListener('click', handler);
+on('add-note-button', () => openNote());
+on('note-save', saveNote);
+on('note-cancel', closeNote);
+on('note-close', closeNote);
+on('note-remove', () => removeNote(editingIndex));
 onLocaleChange(() => renderNotes());
 
 export { renderNotes };
