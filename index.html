@@ -41,12 +41,14 @@
                 <button class="mobile-status-chip mobile-status-inspiration" id="mobile-inspiration-dm" type="button" onclick="toggleInspirationDM(event)" title="Вдохновение мастера" data-i18n-title="sheet.inspiration.dm" aria-label="Вдохновение мастера" data-i18n-aria-label="sheet.inspiration.dm" aria-pressed="false">
                     <span class="flat-icon ui-glyph ui-icon-inspiration-dm" aria-hidden="true"></span>
                 </button>
-                <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
-                    <span class="flat-icon ui-glyph ui-icon-status-conditions" aria-hidden="true"></span><span id="mobile-status-condition-count">0</span>
-                </button>
-                <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
-                    <span class="flat-icon ui-glyph ui-icon-status-exhaustion" aria-hidden="true"></span><span id="mobile-status-exhaustion-level">0</span>
-                </button>
+                <div class="mobile-status-pair">
+                    <button class="mobile-status-chip mobile-status-condition" type="button" onclick="openConditionsModal()" title="Состояния" data-i18n-title="sheet.conditions.title">
+                        <span class="flat-icon ui-glyph ui-icon-status-conditions" aria-hidden="true"></span><span id="mobile-status-condition-count">0</span>
+                    </button>
+                    <button class="mobile-status-chip mobile-status-exhaustion" id="mobile-status-exhaustion" type="button" onclick="openExhaustionModal()" title="Истощение" data-i18n-title="sheet.exhaustion.title" aria-label="Истощение" data-i18n-aria-label="sheet.exhaustion.title">
+                        <span class="flat-icon ui-glyph ui-icon-status-exhaustion" aria-hidden="true"></span><span id="mobile-status-exhaustion-level">0</span>
+                    </button>
+                </div>
             </div>
             <button class="header-level clickable" onclick="levelUp()">LVL <span id="level-display">3</span></button>
             <span id="character-edition-display" class="edition-tag">5e · 2014</span>

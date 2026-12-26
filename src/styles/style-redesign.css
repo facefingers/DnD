@@ -2095,3 +2095,10 @@ html[data-theme]:root body :is(.money-card, .money-modal-row)[hidden] { display:
 html[data-theme]:root body #inventory .section-header { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; margin-bottom: 16px; }
 html[data-theme]:root body #inventory .section-header .section-title { margin: 0; }
 html[data-theme]:root body #inventory .inventory-add-btn { flex: 0 0 auto; width: auto; min-height: 40px !important; margin: 0; padding: 6px 14px !important; font-size: 16px !important; white-space: nowrap; }
+
+/* Conditions and exhaustion wrap together: when the chips do not fit one line, both move down. */
+.mobile-status-pair { display: contents; }
+@media (max-width: 680px) {
+    html[data-theme]:root body .header .mobile-status-icons .mobile-status-pair { display: flex; flex: 2 0 auto; gap: 3px; }
+    html[data-theme="dossier"]:root body .header .mobile-status-pair .mobile-status-chip { flex: 1 0 auto; }
+}
