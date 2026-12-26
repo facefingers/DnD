@@ -6,7 +6,7 @@ import { exportCharacter, handleCharacterImportFile, triggerCharacterImport } fr
 import { downloadCharacterLss, downloadLss } from './export/lss-download.js';
 import { printCharacter, printSheet } from './export/print-download.js';
 import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
-import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields } from './inventory/inventory.js';
+import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields, toggleWeaponFields } from './inventory/inventory.js';
 import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
 import { closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal, switchMoneyMode, updateMoneyPreview } from './money/money.js';
@@ -102,6 +102,7 @@ Object.assign(window, {
   toggleInspirationPlayer,
   toggleRollPanel,
   toggleLearnableFields,
+  toggleWeaponFields,
   toggleOnlineMode,
   toggleSkillsFilter,
   toggleSkillsGrouping,

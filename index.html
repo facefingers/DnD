@@ -489,7 +489,7 @@
                 <!-- Форма добавления -->
                 <div id="add-item-form" class="add-item-form" style="display: none;">
                     <input type="text" id="item-name-input" placeholder="Название предмета" data-i18n-placeholder="inventory.form.name" class="form-input">
-                    <select id="item-type-input" class="form-input">
+                    <select id="item-type-input" class="form-input" onchange="toggleWeaponFields()">
                         <option value="weapon" data-i18n="inventory.category.weapon">Оружие</option>
                         <option value="armor" data-i18n="inventory.category.armor">Броня</option>
                         <option value="tool" data-i18n="inventory.category.tool">Инструменты</option>
@@ -501,6 +501,21 @@
                         <input type="text" id="item-detail-input" placeholder="Описание" data-i18n-placeholder="inventory.form.detail" class="form-input">
                         <input type="number" id="item-count-input" placeholder="×" class="form-input small" min="1" value="1">
                     </div>
+                    <div id="item-damage-fields" style="display: none;">
+                        <label for="item-damage-count-input" data-i18n="inventory.form.damage">Кубы урона:</label>
+                        <div class="form-row">
+                            <input type="number" id="item-damage-count-input" class="form-input small" min="1" value="1">
+                            <select id="item-damage-sides-input" class="form-input">
+                                <option value="0" data-i18n="inventory.form.damage.none">Без урона</option>
+                                <option value="4" data-i18n="inventory.form.damage.d4">к4</option>
+                                <option value="6" data-i18n="inventory.form.damage.d6">к6</option>
+                                <option value="8" data-i18n="inventory.form.damage.d8">к8</option>
+                                <option value="10" data-i18n="inventory.form.damage.d10">к10</option>
+                                <option value="12" data-i18n="inventory.form.damage.d12">к12</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <label class="checkbox-label">
                         <input type="checkbox" id="item-equipped-input">
                         <span data-i18n="inventory.form.equipped">Экипировано</span>

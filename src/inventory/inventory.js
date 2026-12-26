@@ -1,4 +1,6 @@
 import { getDefaultInventory } from '../seed/seeds.js';
+import { getLocale } from '../i18n/i18n.js';
+import { readDamage, writeDamage } from './weapon-damage.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedDetail, localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
@@ -418,9 +420,32 @@ function toggleAddItemForm() {
         document.getElementById('item-reward-uses-input').value = '1';
         document.getElementById('item-reward-recharge-input').value = 'long';
     } else {
+        fillDamageFields('');
+        toggleWeaponFields();
         form.style.display = 'block';
         document.getElementById('item-name-input').focus();
     }
+}
+
+
+// What the damage fields showed when the form opened; untouched fields leave the description as typed.
+let shownDamage = '1:0';
+const damageCount = () => document.getElementById('item-damage-count-input');
+const damageSides = () => document.getElementById('item-damage-sides-input');
+const typedDamage = () => `${parseInt(damageCount().value, 10) || 1}:${damageSides().value}`;
+
+function fillDamageFields(detail) {
+    const { count, sides } = readDamage(detail);
+    damageCount().value = count || 1;
+    // A die the list lacks (d100) shows as none, and stays in the description.
+    damageSides().value = [4, 6, 8, 10, 12].includes(sides) ? sides : 0;
+    shownDamage = typedDamage();
+}
+
+
+function toggleWeaponFields() {
+    const isWeapon = document.getElementById('item-type-input').value === 'weapon';
+    document.getElementById('item-damage-fields').style.display = isWeapon ? 'block' : 'none';
 }
 
 
@@ -471,6 +496,8 @@ function editItem(type, index) {
 
     // Открываем форму
     document.getElementById('learnable-fields').style.display = item.learnable ? 'block' : 'none';
+    fillDamageFields(item.detail);
+    toggleWeaponFields();
     placeItemForm();
     document.getElementById('add-item-form').style.display = 'block';
     document.getElementById('item-name-input').focus();
@@ -500,6 +527,11 @@ function addInventoryItem() {
     const renamed = !edited || name !== localizedItemName(character, edited);
     if (!renamed) name = edited.name;
     if (edited && detail === localizedDetail(character, edited.detail || '')) detail = edited.detail || '';
+
+    if (type === 'weapon' && typedDamage() !== shownDamage) {
+        const [dice, sides] = typedDamage().split(':').map(Number);
+        detail = writeDamage(detail, dice, sides, getLocale() === 'ru' ? 'к' : 'd');
+    }
 
     const item = { name, detail, count, equipped };
     // Editing keeps what the form does not show. A renamed item is no longer the catalog's.
@@ -593,4 +625,4 @@ function deleteItem(type, index) {
 onLocaleChange(renderInventory);
 onTextIndexReady(renderInventory);
 
-export { addInventoryItem, changeItemCount, deleteItem, editItem, getCharacterInventory, renderInventory, toggleAddItemForm, toggleLearnableFields };
+export { addInventoryItem, changeItemCount, deleteItem, editItem, getCharacterInventory, renderInventory, toggleAddItemForm, toggleLearnableFields, toggleWeaponFields };
