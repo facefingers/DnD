@@ -109,7 +109,7 @@ function showRollResult(title, total, detail = '') {
         resultElement.style.transform = 'translateY(-20px)';
         resultElement.style.transition = 'all 0.3s ease';
         setTimeout(() => resultElement.remove(), 300);
-    }, 4000);
+    }, 2500);
 }
 
 export { rollDice, rollPlainD20, rollTheD20, syncD20Controls, toggleD20Mode, rollMultipleDice, rollSneakAttack, showRollResult, updateSneakAttack };

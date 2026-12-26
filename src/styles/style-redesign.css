@@ -2142,3 +2142,16 @@ html[data-theme="dossier"]:root body .mobile-rest .flat-icon { color: var(--red)
 html[data-theme="dossier"]:root body .mobile-rest button:is(:hover, :active, :focus-visible) { background: var(--red) !important; color: var(--sheet) !important; }
 html[data-theme="dossier"]:root body .mobile-rest button:is(:hover, :active, :focus-visible) .flat-icon { color: inherit; }
 html[data-theme="dossier"]:root body .mobile-rest button span[data-i18n] { font: inherit !important; text-transform: inherit !important; letter-spacing: inherit; color: inherit !important; }
+
+/* Editing the abilities is a pencil beside their heading, on wide screens and on the phone. */
+html[data-theme]:root body .stats-pencil { display: inline-flex !important; flex: 0 0 auto; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 40px; min-height: 40px; margin: 0; padding: 0; border: 0 !important; background: transparent !important; color: inherit !important; font-size: 22px !important; line-height: 1; cursor: pointer; }
+html[data-theme="dossier"]:root body .stats-pencil:is(:hover, :focus-visible) { color: var(--red) !important; }
+.mobile-stats-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px 4px; }
+.mobile-stats-head .section-title { margin: 0; padding: 0; border: 0; font-size: 18px; }
+
+/* The roll popup stays small: it lies over the sheet for a moment. */
+html:root body .roll-results { max-width: 240px; gap: 6px; }
+html:root body .roll-results .roll-result { padding: 8px 12px; }
+html:root body .roll-results .roll-result-title { margin: 0; font-size: 12px; }
+html[data-theme]:root body .roll-results .roll-result-value.roll-result-value { font-size: 36px !important; line-height: 1.05 !important; }
+html:root body .roll-results .roll-result-detail { margin-top: 0; font-size: 12px !important; }

@@ -112,7 +112,10 @@
                     <span class="flat-icon ui-glyph ui-icon-bed" aria-hidden="true"></span><span data-i18n="sheet.rest.long">Длительный отдых</span>
                 </button>
             </div>
-            <button type="button" class="mobile-stats-edit" onclick="openStatsModal()" data-i18n="sheet.stats.editTitle">Изменить характеристики</button>
+            <div class="mobile-stats-head">
+                <h2 class="section-title" data-i18n="sheet.stats.abilities">Характеристики</h2>
+                <button type="button" class="mobile-stats-edit stats-pencil" onclick="openStatsModal()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle" aria-label="Изменить характеристики" data-i18n-aria-label="sheet.stats.editTitle">✎</button>
+            </div>
             <div class="mobile-ability-grid" id="mobile-ability-grid" onclick="openStatsFromGrid()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle">
                 <div class="mobile-card" data-mobile-ability="str" data-roll-check="str"><span class="mobile-label" data-i18n="sheet.ability.short.str">СЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
                 <div class="mobile-card" data-mobile-ability="dex" data-roll-check="dex"><span class="mobile-label" data-i18n="sheet.ability.short.dex">ЛВ</span><strong class="mobile-mono" data-mobile-mod>+3</strong><small data-mobile-score>16</small></div>
@@ -187,7 +190,7 @@
             <section id="stats" class="tab-content active">
                 <div class="section-header">
                     <h2 class="section-title" data-i18n="sheet.stats.abilities">Характеристики</h2>
-                    <button class="add-btn" onclick="openStatsModal()"><span data-i18n="sheet.stats.edit">Изменить</span></button>
+                    <button type="button" class="stats-pencil" onclick="openStatsModal()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle" aria-label="Изменить характеристики" data-i18n-aria-label="sheet.stats.editTitle">✎</button>
                 </div>
                 <!-- Таблица характеристик -->
                 <table class="abilities-table">
