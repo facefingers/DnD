@@ -2089,3 +2089,9 @@ html[data-theme]:root body :is(.money-card, .money-modal-row)[hidden] { display:
 #playtips-container > h3 { margin: 18px 0 0; font-size: 17px; }
 #playtips-container .playtip h4 { margin: 0 0 4px; font-size: 14px; }
 #playtips-container .playtip p { margin: 0; font-size: 13px; line-height: 1.5; }
+
+/* Phone: the add button is smaller and stays on the line of the Inventory heading. */
+@media (max-width: 680px) {
+    html[data-theme]:root body #inventory .section-header { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
+    html[data-theme]:root body #inventory .inventory-add-btn { flex: 0 0 auto; width: auto; min-height: 40px !important; padding: 6px 14px !important; font-size: 16px !important; white-space: nowrap; margin: 0; }
+}
