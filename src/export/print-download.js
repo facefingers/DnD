@@ -1,10 +1,10 @@
 // Reads the active Character off the sheet and opens the print dialog (where "Save as PDF" lives).
+import { hitDicePool } from '../level-up/multiclass.js';
 import { activeCharacterId, character, getRaceName, switchCharacter } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
 import { classData, classRules } from '../data/catalog/active-catalogs.js';
 import { renderFeats } from '../feats/sheet-feats.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
-import { parseHitDie } from '../level-up/hp.js';
 import { getLocale, t } from '../i18n/i18n.js';
 import { localizedItemName, localizedSpell } from '../i18n/stored-text-loader.js';
 import { getInventoryWeapons, getWeaponInfo } from '../spells/custom-content.js';
@@ -124,7 +124,7 @@ async function printSheet() {
             { label: t('sheet.stats.initiative'), value: onSheet('init-display', signed(getMod('dex'))) },
             { label: t('sheet.stats.speed'), value: onSheet('speed-display', 30) },
             { label: t('sheet.hp.title'), value: character.hpMax },
-            { label: t('print.hitDie'), value: `${character.level}${t('print.die')}${parseHitDie(classRules[character.class]?.hitDie) || 8}` },
+            { label: t('print.hitDie'), value: hitDicePool(character, classRules, t('print.die')) },
             { label: t('sheet.stats.proficiencyBonus'), value: signed(proficiency) },
             { label: t('sheet.stats.passiveShort'), value: onSheet('passive-perception', 10) }
         ],

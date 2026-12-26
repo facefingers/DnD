@@ -14,6 +14,7 @@ import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 import { calculateModifier, getProficiencyBonus, getSneakAttackDice } from '../domain/calculations.js';
 import { storage } from '../storage/storage.js';
+import { getSeed } from '../seed/seeds.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
 import { applyFeatAbility, featBonuses, featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
@@ -22,7 +23,7 @@ import { sheetArmorClass } from '../rules-engine/armor-class.js';
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { levelUpPreview } from '../level-up/progression.js';
 import { isCustomId } from '../custom-rules/custom-rules.js';
-import { classLevels, isMulticlassed, multiclassCheck, multiclassPreview, storedSlots } from '../level-up/multiclass.js';
+import { classLevels, hitDicePool, isMulticlassed, multiclassCheck, multiclassPreview, storedSlots } from '../level-up/multiclass.js';
 import { previewHtml } from '../level-up/preview-view.js';
 import { loadClassFeatures, loadClassProgression, loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
@@ -31,24 +32,24 @@ import { renderPlayTips } from '../playtips/playtips.js';
 
 // Навыки (отсортированы по алфавиту)
 const skills = [
-    { name: 'Акробатика', ability: 'dex', proficient: true, expert: false },
-    { name: 'Атлетика', ability: 'str', proficient: true, expert: false },
-    { name: 'Внимательность', ability: 'wis', proficient: true, expert: true },
-    { name: 'Выживание', ability: 'wis', proficient: false, expert: false },
-    { name: 'Выступление', ability: 'cha', proficient: false, expert: false },
-    { name: 'Запугивание', ability: 'cha', proficient: false, expert: false },
-    { name: 'История', ability: 'int', proficient: false, expert: false },
-    { name: 'Ловкость рук', ability: 'dex', proficient: false, expert: false },
-    { name: 'Магия', ability: 'int', proficient: false, expert: false },
-    { name: 'Медицина', ability: 'wis', proficient: false, expert: false },
-    { name: 'Обман', ability: 'cha', proficient: true, expert: false },
-    { name: 'Природа', ability: 'int', proficient: false, expert: false },
-    { name: 'Проницательность', ability: 'wis', proficient: true, expert: false },
-    { name: 'Расследование', ability: 'int', proficient: false, expert: false },
-    { name: 'Религия', ability: 'int', proficient: false, expert: false },
-    { name: 'Скрытность', ability: 'dex', proficient: true, expert: false },
-    { name: 'Убеждение', ability: 'cha', proficient: true, expert: true },
-    { name: 'Уход за животными', ability: 'wis', proficient: false, expert: false }
+    { name: 'Акробатика', ability: 'dex' },
+    { name: 'Атлетика', ability: 'str' },
+    { name: 'Внимательность', ability: 'wis' },
+    { name: 'Выживание', ability: 'wis' },
+    { name: 'Выступление', ability: 'cha' },
+    { name: 'Запугивание', ability: 'cha' },
+    { name: 'История', ability: 'int' },
+    { name: 'Ловкость рук', ability: 'dex' },
+    { name: 'Магия', ability: 'int' },
+    { name: 'Медицина', ability: 'wis' },
+    { name: 'Обман', ability: 'cha' },
+    { name: 'Природа', ability: 'int' },
+    { name: 'Проницательность', ability: 'wis' },
+    { name: 'Расследование', ability: 'int' },
+    { name: 'Религия', ability: 'int' },
+    { name: 'Скрытность', ability: 'dex' },
+    { name: 'Убеждение', ability: 'cha' },
+    { name: 'Уход за животными', ability: 'wis' }
 ];
 
 
@@ -75,13 +76,12 @@ function getMod(ability) {
 }
 
 
+// A Character's own list; the built-in Character saved before it had one takes the seed's. Nobody else borrows it.
+const ownSkills = key => character[key] ?? getSeed(character.id)?.character[key] ?? [];
+
 function getSkillBonusState(skill) {
-    const hasProficiency = Array.isArray(character.skillProficiencies)
-        ? character.skillProficiencies.includes(skill.name)
-        : skill.proficient;
-    const hasExpertise = Array.isArray(character.expertiseSkills)
-        ? character.expertiseSkills.includes(skill.name)
-        : skill.expert;
+    const hasProficiency = ownSkills('skillProficiencies').includes(skill.name);
+    const hasExpertise = ownSkills('expertiseSkills').includes(skill.name);
     const sources = (Array.isArray(character.skillBonusSources) ? character.skillBonusSources : [])
         .filter(source => source && source.skill === skill.name && Number(source.multiplier) > 0);
     const activeSources = sources.filter(source => source.active !== false);
@@ -935,7 +935,9 @@ function renderHitDieLabel() {
     const label = document.getElementById('hit-die-label');
     if (!label) return;
     const sides = parseInt(String(classRules[character?.class]?.hitDie || '').replace(/\D/g, '')) || 8;
-    label.textContent = t('sheet.hp.hitDie', { sides });
+    label.textContent = character && isMulticlassed(character)
+        ? t('sheet.hp.hitDicePool', { dice: hitDicePool(character, classRules, t('print.die')) })
+        : t('sheet.hp.hitDie', { sides });
 }
 
 

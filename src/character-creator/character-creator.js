@@ -1,3 +1,4 @@
+import { MAX, MIN, affordableScore, remainingPoints } from './point-buy.js';
 import { abilityShort, skillLabel, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
 import { characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
@@ -849,32 +850,8 @@ function validateWizardStep(step) {
 
 // Point Buy система
 function calculatePointBuy() {
-    const pointCosts = {
-        8: 0,
-        9: 1,
-        10: 2,
-        11: 3,
-        12: 4,
-        13: 5,
-        14: 7,
-        15: 9
-    };
-
-    const str = parseInt(document.getElementById('new-str').value) || 8;
-    const dex = parseInt(document.getElementById('new-dex').value) || 8;
-    const con = parseInt(document.getElementById('new-con').value) || 8;
-    const int = parseInt(document.getElementById('new-int').value) || 8;
-    const wis = parseInt(document.getElementById('new-wis').value) || 8;
-    const cha = parseInt(document.getElementById('new-cha').value) || 8;
-
-    const totalCost = (pointCosts[str] || 0) +
-                     (pointCosts[dex] || 0) +
-                     (pointCosts[con] || 0) +
-                     (pointCosts[int] || 0) +
-                     (pointCosts[wis] || 0) +
-                     (pointCosts[cha] || 0);
-
-    const remaining = 27 - totalCost;
+    const inputs = STAT_KEYS.map(k => document.getElementById(`new-${k}`));
+    const remaining = remainingPoints(inputs.map(input => input.value));
 
     const remainingEl = document.getElementById('points-remaining');
     if (remainingEl) {
@@ -882,7 +859,47 @@ function calculatePointBuy() {
         remainingEl.style.color = remaining === 0 ? '#22c55e' : (remaining < 0 ? '#ef4444' : 'white');
     }
 
+    // The − and + beside a score stop where the range or the points end.
+    inputs.forEach((input, index) => {
+        const stepper = input.parentElement;
+        if (!stepper.classList.contains('stat-stepper')) return;
+        const scores = inputs.map(other => other.value);
+        const value = parseInt(input.value, 10) || MIN;
+        stepper.querySelector('[data-step="-1"]').disabled = value <= MIN;
+        stepper.querySelector('[data-step="1"]').disabled = value >= MAX || affordableScore(scores, index, value + 1) <= value;
+    });
+
     return remaining;
+}
+
+// Phones show no arrows on a number field, so each score gets its own − and +.
+function addStatSteppers() {
+    STAT_KEYS.forEach(key => {
+        const input = document.getElementById(`new-${key}`);
+        if (input.parentElement.classList.contains('stat-stepper')) return;
+        const stepper = document.createElement('span');
+        stepper.className = 'stat-stepper';
+        input.replaceWith(stepper);
+        const button = step => {
+            const element = document.createElement('button');
+            element.type = 'button';
+            element.dataset.step = step;
+            element.textContent = step < 0 ? '−' : '+';
+            element.addEventListener('click', () => {
+                input.value = (parseInt(input.value, 10) || MIN) + step;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            return element;
+        };
+        stepper.append(button(-1), input, button(1));
+        // A typed score is pulled back to what the rules and the points allow.
+        input.addEventListener('change', () => {
+            if (statsMode === 'random') return;
+            const inputs = STAT_KEYS.map(k => document.getElementById(`new-${k}`));
+            input.value = affordableScore(inputs.map(other => other.value), STAT_KEYS.indexOf(key), input.value);
+            calculatePointBuy();
+        });
+    });
 }
 
 // === РЕЖИМЫ РАСПРЕДЕЛЕНИЯ ХАРАКТЕРИСТИК ===
@@ -940,6 +957,8 @@ function setStatsMode(mode) {
     if (radio) radio.checked = true;
 
     const isRandom = mode === 'random';
+    addStatSteppers();
+    document.querySelector('.stat-inputs').classList.toggle('is-random', isRandom);
     STAT_KEYS.forEach(k => {
         const el = document.getElementById(`new-${k}`);
         el.min = isRandom ? 3 : 8;

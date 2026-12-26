@@ -18,6 +18,8 @@ export const RIX_SEED = {
         cha: 15,
         hpMax: 13,
         ac: 14,
+        skillProficiencies: ['Акробатика', 'Атлетика', 'Внимательность', 'Обман', 'Проницательность', 'Скрытность', 'Убеждение'],
+        expertiseSkills: ['Внимательность', 'Убеждение'],
         money: {
             platinum: 0,
             gold: 0,

@@ -30,6 +30,16 @@ function classLevels(character) {
     return character.class ? { [character.class]: character.level } : {};
 }
 
+// "3к8 + 1к10": the hit dice of every class, equal dice counted together. `die` is the letter of the Locale.
+function hitDicePool(character, classRules, die) {
+    const counts = new Map();
+    for (const [classId, level] of Object.entries(classLevels(character))) {
+        const sides = parseInt(String(classRules[classId]?.hitDie || '').replace(/\D/g, ''), 10) || 8;
+        counts.set(sides, (counts.get(sides) || 0) + level);
+    }
+    return [...counts].map(([sides, count]) => `${count}${die}${sides}`).join(' + ');
+}
+
 const isMulticlassed = character => Object.keys(classLevels(character)).length > 1;
 
 // Can the Character take a level in `targetClass`? Needs the prerequisite in every class it has and in the target
@@ -94,4 +104,4 @@ function storedSlots(slots, existing = {}) {
     return result;
 }
 
-export { FULL_CASTERS, HALF_CASTERS, MULTICLASS_MINIMUM, MULTICLASS_PREREQ, MULTICLASS_SLOTS, casterLevel, classLevels, combinedSlots, isMulticlassed, multiclassCheck, multiclassPreview, proficiencyBonusFor, storedSlots };
+export { FULL_CASTERS, HALF_CASTERS, MULTICLASS_MINIMUM, MULTICLASS_PREREQ, MULTICLASS_SLOTS, casterLevel, classLevels, hitDicePool, combinedSlots, isMulticlassed, multiclassCheck, multiclassPreview, proficiencyBonusFor, storedSlots };

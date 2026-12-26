@@ -82,6 +82,7 @@ export default {
     'sheet.hp.damageOne': '1 damage',
     'sheet.hp.healOne': 'heal 1',
     'sheet.hp.hitDie': 'Hit Die d{sides}',
+    'sheet.hp.hitDicePool': 'Hit Dice {dice}',
     'sheet.rest.title': 'Rest',
     'sheet.hp.levelUpResultTitle': 'Level {level}',
     'sheet.hp.levelUpResultDetail': 'Congratulations',

@@ -552,3 +552,11 @@
 .custom-field { display: flex; flex-direction: column; gap: 0.2rem; }
 .custom-abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
 .custom-skills { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); }
+
+/* − score + in the Character Creator */
+.stat-inputs .stat-stepper { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.stat-inputs .stat-stepper input { flex: 1; min-width: 0; width: 100%; height: 44px; margin: 0 !important; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.stat-inputs .stat-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.stat-inputs .stat-stepper button { flex: 0 0 40px; height: 44px; padding: 0; border: 2px solid currentColor; background: transparent; color: inherit; font-size: 20px; cursor: pointer; }
+.stat-inputs .stat-stepper button:disabled { opacity: 0.3; cursor: default; }
+.stat-inputs.is-random .stat-stepper button { display: none; }

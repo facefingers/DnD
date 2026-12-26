@@ -82,6 +82,7 @@ export default {
     'sheet.hp.damageOne': 'урон 1',
     'sheet.hp.healOne': 'лечить 1',
     'sheet.hp.hitDie': 'Кость хитов к{sides}',
+    'sheet.hp.hitDicePool': 'Кости хитов {dice}',
     'sheet.rest.title': 'Отдых',
     'sheet.hp.levelUpResultTitle': 'Уровень {level}',
     'sheet.hp.levelUpResultDetail': 'Поздравляем',
