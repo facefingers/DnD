@@ -148,7 +148,8 @@ export const FEATURE_TEXT = {
     "spellcasting-bard": {
         "name": "Spellcasting: Bard",
         "description": [
-            "You have learned to untangle and reshape the fabric of reality in harmony with your wishes and music. Your spells are part of your vast repertoire, magic that you can tune to different situations."
+            "You have learned to untangle and reshape the fabric of reality in harmony with your wishes and music. Your spells are part of your vast repertoire, magic that you can tune to different situations.",
+            "Spellcasting Focus. You can use a musical instrument as a spellcasting focus for your bard spells. It replaces material components that have no listed cost and are not consumed."
         ]
     },
     "bardic-inspiration-d6": {
@@ -322,7 +323,8 @@ export const FEATURE_TEXT = {
     "spellcasting-cleric": {
         "name": "Spellcasting: Cleric",
         "description": [
-            "As a conduit for divine power, you can cast cleric spells."
+            "As a conduit for divine power, you can cast cleric spells.",
+            "Spellcasting Focus. You can use a holy symbol as a spellcasting focus for your cleric spells. It replaces material components that have no listed cost and are not consumed."
         ]
     },
     "divine-domain": {
@@ -501,7 +503,8 @@ export const FEATURE_TEXT = {
     "spellcasting-druid": {
         "name": "Spellcasting: Druid",
         "description": [
-            "Drawing on the divine essence of nature itself, you can cast spells to shape that essence to your will."
+            "Drawing on the divine essence of nature itself, you can cast spells to shape that essence to your will.",
+            "Spellcasting Focus. You can use a druidic focus as a spellcasting focus for your druid spells. It replaces material components that have no listed cost and are not consumed."
         ]
     },
     "druidic": {
@@ -978,7 +981,8 @@ export const FEATURE_TEXT = {
     "spellcasting-paladin": {
         "name": "Spellcasting: Paladin",
         "description": [
-            "By 2nd level, you have learned to draw on divine magic through meditation and prayer to cast spells as a cleric does."
+            "By 2nd level, you have learned to draw on divine magic through meditation and prayer to cast spells as a cleric does.",
+            "Spellcasting Focus. You can use a holy symbol as a spellcasting focus for your paladin spells. It replaces material components that have no listed cost and are not consumed."
         ]
     },
     "divine-smite": {
@@ -1429,7 +1433,8 @@ export const FEATURE_TEXT = {
     "spellcasting-sorcerer": {
         "name": "Spellcasting: Sorcerer",
         "description": [
-            "An event in your past, or in the life of a parent or ancestor, left an indelible mark on you, infusing you with arcane magic. This font of magic, whatever its origin, fuels your spells."
+            "An event in your past, or in the life of a parent or ancestor, left an indelible mark on you, infusing you with arcane magic. This font of magic, whatever its origin, fuels your spells.",
+            "Spellcasting Focus. You can use an arcane focus as a spellcasting focus for your sorcerer spells. It replaces material components that have no listed cost and are not consumed."
         ]
     },
     "sorcerous-origin": {
@@ -1547,7 +1552,8 @@ export const FEATURE_TEXT = {
     "pact-magic": {
         "name": "Pact Magic",
         "description": [
-            "Your arcane research and the magic bestowed on you by your patron have given you facility with spells."
+            "Your arcane research and the magic bestowed on you by your patron have given you facility with spells.",
+            "Spellcasting Focus. You can use an arcane focus as a spellcasting focus for your warlock spells. It replaces material components that have no listed cost and are not consumed."
         ]
     },
     "eldritch-invocations": {
@@ -1654,7 +1660,8 @@ export const FEATURE_TEXT = {
     "spellcasting-wizard": {
         "name": "Spellcasting: Wizard",
         "description": [
-            "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power."
+            "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power.",
+            "Spellcasting Focus. You can use an arcane focus as a spellcasting focus for your wizard spells. It replaces material components that have no listed cost and are not consumed."
         ]
     },
     "arcane-recovery": {

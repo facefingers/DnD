@@ -12,6 +12,7 @@
 // Content is from the SRD 5.2.1, (c) Wizards of the Coast, licensed CC-BY-4.0.
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { SPELLCASTING_FOCUS } from '../src/data/catalog/2014/spellcasting-focus.js';
 
 const API = 'https://www.dnd5eapi.co';
 const SPELLCASTING_CLASSES = ['bard', 'cleric', 'druid', 'paladin', 'ranger', 'sorcerer', 'warlock', 'wizard'];
@@ -214,6 +215,13 @@ async function buildClassProgression(edition, getJson = fetchJson) {
     return { progression, featureText };
 }
 
+// Appends the 2014 spellcasting focus paragraph, which the API's feature text lacks.
+function addSpellcastingFocus(features) {
+    for (const [index, feature] of features) {
+        if (SPELLCASTING_FOCUS.en[index]) feature.description.push(SPELLCASTING_FOCUS.en[index]);
+    }
+}
+
 const spellsFile = spells => `export const SPELLS = ${JSON.stringify(spells, null, 4)};\n`;
 
 // Spell details and equipment for both editions, as files next to the English catalogs.
@@ -223,8 +231,11 @@ async function buildReferenceFiles(getJson = fetchJson) {
     };
     for (const edition of ['2014', '2024']) {
         files[`${edition}/en/spell-details.js`] = `export const SPELL_DETAILS = ${JSON.stringify(await buildSpellDetails(edition, getJson), null, 4)};\n`;
-        files[`${edition}/en/class-features.js`] = `export const CLASS_FEATURES = ${JSON.stringify(await buildClassFeatures(edition, getJson), null, 4)};\n`;
+        const classFeatures = await buildClassFeatures(edition, getJson);
+        if (edition === '2014') addSpellcastingFocus(Object.values(classFeatures).flatMap(cls => cls.features.map(feature => [feature.index, feature])));
+        files[`${edition}/en/class-features.js`] = `export const CLASS_FEATURES = ${JSON.stringify(classFeatures, null, 4)};\n`;
         const { progression, featureText } = await buildClassProgression(edition, getJson);
+        if (edition === '2014') addSpellcastingFocus(Object.entries(featureText));
         files[`${edition}/class-progression.js`] = `export const CLASS_PROGRESSION = ${JSON.stringify(progression, null, 4)};\n`;
         files[`${edition}/en/class-feature-text.js`] = `export const FEATURE_TEXT = ${JSON.stringify(featureText, null, 4)};\n`;
         files[`${edition}/en/equipment.js`] = `export const EQUIPMENT = ${JSON.stringify(await buildEquipment(edition, getJson), null, 4)};\n`;
