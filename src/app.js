@@ -53,6 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
             fitMobileCharacterName();
         };
         new ResizeObserver(syncMobileHeaderHeight).observe(mobileHeader);
+        // The name is measured as drawn, so again once its typeface has arrived.
+        document.fonts?.addEventListener('loadingdone', fitMobileCharacterName);
         syncMobileHeaderHeight();
     }
 

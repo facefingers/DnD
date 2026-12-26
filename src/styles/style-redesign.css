@@ -2050,10 +2050,19 @@ html[data-theme="terminal"]:root body .mobile-skill-row.expert > span:first-chil
 html[data-theme]:root body .mobile-saves-card .mobile-saves > span.is-proficient > * { color: var(--prof) !important; }
 html[data-theme]:root body .header button.mobile-status-level { white-space: nowrap; font-weight: 700; }
 html[data-theme="dossier"]:root body .header button.mobile-status-level { color: var(--red) !important; border-color: var(--red) !important; }
-/* The level chip made the phone's chip row too long for the dice button beside it. */
+/* Every chip of the phone header stays whole: the dice button sits beside the settings button, so the
+   chips have the full width; on the narrowest phones they shrink, and wrap only as a last resort. */
 @media (max-width: 680px) {
-    html[data-theme="dossier"]:root body .header .mobile-status-icons { flex-wrap: nowrap; gap: 3px !important; padding-right: 0 !important; }
-    html[data-theme="dossier"]:root body .header .mobile-status-chip { min-width: 36px; padding: 0 3px !important; flex: 0 0 auto; }
+    html[data-theme="dossier"]:root body .header { grid-template-columns: minmax(0, 1fr) auto auto !important; }
+    html[data-theme="dossier"]:root body .header .character-name { min-width: 0; }
+    html[data-theme="dossier"]:root body .header .mobile-settings-btn { grid-column: 2 !important; grid-row: 1 !important; align-self: center; }
+    html[data-theme="dossier"]:root body .header .header-roll { grid-column: 3; grid-row: 1; }
+    html[data-theme="dossier"]:root body .header .mobile-status-icons { grid-column: 1 / -1 !important; flex-wrap: wrap; gap: 3px !important; padding-right: 0 !important; overflow: visible; }
+    html[data-theme="dossier"]:root body .header .mobile-status-chip { min-width: 36px; padding: 0 3px !important; flex: 1 0 auto; }
+}
+@media (max-width: 359px) {
+    html[data-theme="dossier"]:root body .header .mobile-status-chip { min-width: 30px; padding: 0 1px !important; gap: 2px !important; }
+    html[data-theme="dossier"]:root body .header .mobile-status-chip .flat-icon { width: 18px; height: 18px; flex-basis: 18px; }
 }
 
 /* Receive or spend, chosen inside the money window. */

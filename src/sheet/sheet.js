@@ -522,7 +522,6 @@ function syncMobileHUD() {
         const secondPart = nameParts ? nameParts[2].trim() : words.length ? words.join(' ') : '';
         nameElement.dataset.mobileNameFirst = firstPart;
         nameElement.dataset.mobileNameSecond = secondPart;
-        nameElement.dataset.mobileNameLayout = '';
         fitMobileCharacterName();
     }
 
@@ -627,56 +626,50 @@ function fitMobileCharacterName() {
     const nameElement = document.getElementById('mobile-character-name');
     const heading = nameElement?.parentElement;
     if (!nameElement || !heading || !window.matchMedia('(max-width: 680px)').matches) return;
-    const availableWidth = Math.max(0, heading.clientWidth - 2);
-    if (!availableWidth) return;
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    const fontFamily = getComputedStyle(nameElement).fontFamily;
+    if (!heading.clientWidth) return;
     const first = nameElement.dataset.mobileNameFirst || '';
     const second = nameElement.dataset.mobileNameSecond || '';
-    const singleLineText = second ? `${first} // ${second}` : first;
-    context.font = `700 26px ${fontFamily}`;
-    const isSingleLine = !second || context.measureText(singleLineText).width <= availableWidth;
-    const lines = isSingleLine ? [singleLineText] : [`${first} //`, second];
-    let size = 26;
-    for (; size >= 16; size--) {
-        context.font = `700 ${size}px ${fontFamily}`;
-        if (lines.every(line => context.measureText(line).width <= availableWidth)) break;
-    }
-    size = Math.max(16, size);
 
-    const layoutKey = `${isSingleLine ? 'single' : 'double'}:${first}\u001f${second}`;
-    if (nameElement.dataset.mobileNameLayout !== layoutKey) {
-        nameElement.replaceChildren();
-        const makeLine = (parts, className = '') => {
-            const line = document.createElement('span');
-            line.className = `mobile-character-name-line${className ? ` ${className}` : ''}`;
-            const name = document.createElement('span');
-            name.textContent = parts[0];
-            line.appendChild(name);
-            if (parts[1]) {
-                const separator = document.createElement('span');
-                separator.className = 'mobile-character-name-separator';
-                separator.textContent = ' //';
-                line.appendChild(separator);
-            }
-            if (parts[2]) {
-                line.appendChild(document.createTextNode(' '));
-                const nickname = document.createElement('span');
-                nickname.textContent = parts[2];
-                line.appendChild(nickname);
-            }
-            return line;
-        };
-        if (isSingleLine) {
-            nameElement.appendChild(makeLine(second ? [first, true, second] : [first]));
-        } else {
-            nameElement.append(makeLine([first, true]), makeLine([second], 'mobile-character-name-secondary'));
+    const makeLine = (parts, className = '') => {
+        const line = document.createElement('span');
+        line.className = `mobile-character-name-line${className ? ` ${className}` : ''}`;
+        const name = document.createElement('span');
+        name.textContent = parts[0];
+        line.appendChild(name);
+        if (parts[1]) {
+            const separator = document.createElement('span');
+            separator.className = 'mobile-character-name-separator';
+            separator.textContent = ' //';
+            line.appendChild(separator);
         }
-        nameElement.dataset.mobileNameLayout = layoutKey;
-    }
-    nameElement.style.setProperty('--mobile-name-size', `${size}px`);
+        if (parts[2]) {
+            line.appendChild(document.createTextNode(' '));
+            const nickname = document.createElement('span');
+            nickname.textContent = parts[2];
+            line.appendChild(nickname);
+        }
+        return line;
+    };
+
+    // The lines are measured as drawn: each look has its own typeface and size. While measuring a line may
+    // not break, so one that is too long shows as overflow; afterwards the look's own wrapping is back.
+    const fit = (lines, smallest) => {
+        nameElement.replaceChildren(...lines);
+        const parts = lines.flatMap(line => [line, ...line.querySelectorAll('span')]);
+        parts.forEach(part => part.style.setProperty('white-space', 'nowrap', 'important'));
+        let size = 26;
+        const fits = () => {
+            nameElement.style.setProperty('--mobile-name-size', `${size}px`);
+            return lines.every(line => line.scrollWidth <= line.clientWidth);
+        };
+        while (!fits() && size > smallest) size--;
+        const result = fits();
+        parts.forEach(part => part.style.removeProperty('white-space'));
+        return result;
+    };
+
+    if (!second) fit([makeLine([first])], 16);
+    else if (!fit([makeLine([first, true, second])], 22)) fit([makeLine([first, true]), makeLine([second], 'mobile-character-name-secondary')], 14);
 }
 
 
