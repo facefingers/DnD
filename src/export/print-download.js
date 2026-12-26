@@ -71,7 +71,7 @@ function attackList() {
     const strength = getMod('str');
     const unarmed = {
         name: t('combat.weapon.unarmed'), proficient: true,
-        hit: strength + getProficiencyBonus(character.level), damage: String(Math.max(0, 1 + strength))
+        hit: strength + getProficiencyBonus(character.level), damage: `${t('spells.roll.dice', { dice: 1, sides: 4 })}${strength ? signed(strength) : ''}`
     };
     return [unarmed, ...getInventoryWeapons().map(item => {
         const info = getWeaponInfo(item);

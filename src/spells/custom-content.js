@@ -95,7 +95,7 @@ function renderWeaponAttacks() {
     const prof = getProficiencyBonus(character.level);
     const strMod = getMod('str');
     const unarmedHit = strMod + prof;
-    const unarmedDmg = Math.max(0, 1 + strMod);
+    const unarmedDmg = t('spells.roll.dice', { dice: 1, sides: 4 }) + modText(strMod).replace(/ /g, '');
 
     let html = `
         <div class="action-card weapon" data-layout-id="unarmed">
@@ -107,7 +107,7 @@ function renderWeaponAttacks() {
                 </div>
             </div>
             <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityName('str'), mod: strMod, prof: t('combat.weapon.profPart', { prof }), total: signed(unarmedHit) })}</p>
-            <p class="action-desc">${t('combat.weapon.unarmedDamage', { ability: abilityName('str'), mod: strMod, total: unarmedDmg })}</p>
+            <p class="action-desc">${t('combat.weapon.unarmedDamage', { ability: abilityName('str'), mod: strMod, result: unarmedDmg })}</p>
         </div>`;
 
     const weapons = getInventoryWeapons()
@@ -178,8 +178,9 @@ function rollUnarmedAttack() {
 }
 
 function rollUnarmedDamage() {
-    const total = Math.max(0, 1 + getMod('str'));
-    showRollResult(t('combat.weapon.unarmedDamageTitle'), total, t('combat.weapon.unarmedDamageDetail', { mod: modText(getMod('str')) }));
+    const rolls = rollMultipleDice(1, 4);
+    const total = Math.max(0, rolls[0] + getMod('str'));
+    showRollResult(t('combat.weapon.unarmedDamageTitle'), total, t('combat.weapon.unarmedDamageDetail', { rolls: rolls.join(', '), mod: modText(getMod('str')) }));
 }
 
 function rollInventoryAttack(index) {
