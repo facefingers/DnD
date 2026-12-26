@@ -75,16 +75,12 @@ html[data-theme="terminal"]:root body :is(button, .btn-save, .add-btn), html[dat
 html[data-theme="terminal"]:root body .app .tabs button.tab.tab, html[data-theme="terminal"]:root body .app .tabs button.tab.tab * { font-weight: 400 !important; }
 
 /* "Proficiencies only": one plain square the size of the skill markers, filled when on. */
-html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof { width: 8px !important; height: 8px !important; min-width: 8px !important; min-height: 8px !important; flex: 0 0 8px; padding: 0 !important; border: 1px solid var(--a) !important; background: transparent !important; box-shadow: none !important; }
-html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof:checked { background: var(--a) !important; }
-html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof::before, html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof::after { content: none !important; }
 
 /* The square beside the proficiency bonus is the same size. */
 html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { width: 8px; height: 8px; }
 
 /* Every proficiency square is the same small size. */
 html[data-theme="terminal"]:root body #stats#stats .skill-row .skill-marker.skill-marker { width: 6px !important; min-width: 6px !important; height: 6px !important; }
-html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof { width: 6px !important; height: 6px !important; min-width: 6px !important; min-height: 6px !important; flex-basis: 6px; }
 html[data-theme="terminal"]:root body #stats#stats .abilities-table td.save-proficient::before { width: 6px !important; height: 6px !important; }
 html[data-theme="terminal"]:root body #stats#stats .legend-dot.legend-dot { width: 6px !important; height: 6px !important; }
 html[data-theme="terminal"]:root body :is([data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"])::before,
@@ -96,7 +92,6 @@ html[data-theme="terminal"]:root body :is(.prof-mark, .proficiency-state-indicat
 /* Footnote marks by the saving-throw note and the proficiency bonus are tiny, the first one raised; the filter box is bigger. */
 html[data-theme="terminal"]:root body #stats#stats .legend-dot.legend-dot.legend-dot { width: 5px !important; height: 5px !important; position: relative; top: -4px; }
 html[data-theme="terminal"]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { width: 5px; height: 5px; position: relative; top: -7px; }
-html[data-theme="terminal"]:root body #stats#stats input#skills-only-prof#skills-only-prof { width: 11px !important; height: 11px !important; min-width: 11px !important; min-height: 11px !important; flex-basis: 11px; }
 
 /* One typeface everywhere, digits included. */
 html[data-theme="terminal"]:root body *:not(#_), html[data-theme="terminal"]:root body *:not(#_)::before, html[data-theme="terminal"]:root body *:not(#_)::after { font-family: var(--tf) !important; }

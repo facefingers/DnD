@@ -2016,10 +2016,10 @@ html:root body .note-row .note-text { flex: 1; min-width: 0; min-height: 3.6em; 
 html[data-theme="terminal"] .skill-group { color: var(--a2); }
 .skills-toolbar-actions { flex-wrap: wrap; }
 body .skill-group, body .skill-group * { text-transform: uppercase !important; letter-spacing: .03em !important; }
-html[data-theme="dossier"]:root body #skills-grouped[aria-pressed="true"] { background: var(--ink) !important; color: var(--paper) !important; }
-html[data-theme="terminal"]:root body #skills-grouped[aria-pressed="true"],
-html[data-theme="terminal"]:root body #skills-grouped[aria-pressed="true"]::before,
-html[data-theme="terminal"]:root body #skills-grouped[aria-pressed="true"]::after { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme="dossier"]:root body :is(#skills-grouped, #skills-only-prof)[aria-pressed="true"] { background: var(--ink) !important; color: var(--paper) !important; }
+html[data-theme="terminal"]:root body :is(#skills-grouped, #skills-only-prof)[aria-pressed="true"],
+html[data-theme="terminal"]:root body :is(#skills-grouped, #skills-only-prof)[aria-pressed="true"]::before,
+html[data-theme="terminal"]:root body :is(#skills-grouped, #skills-only-prof)[aria-pressed="true"]::after { background: var(--a) !important; color: var(--bg) !important; }
 html[data-theme]:root body .character-pdf { font-size: 13px !important; font-weight: 700; }
 html[data-theme]:root body .character-card { display: flex !important; gap: 8px; align-items: center; }
 html[data-theme]:root body .character-card .character-info { flex: 1; min-width: 0; }
@@ -2090,8 +2090,8 @@ html[data-theme]:root body :is(.money-card, .money-modal-row)[hidden] { display:
 #playtips-container .playtip h4 { margin: 0 0 4px; font-size: 14px; }
 #playtips-container .playtip p { margin: 0; font-size: 13px; line-height: 1.5; }
 
-/* Phone: the add button is smaller and stays on the line of the Inventory heading. */
-@media (max-width: 680px) {
-    html[data-theme]:root body #inventory .section-header { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
-    html[data-theme]:root body #inventory .inventory-add-btn { flex: 0 0 auto; width: auto; min-height: 40px !important; padding: 6px 14px !important; font-size: 16px !important; white-space: nowrap; margin: 0; }
-}
+/* The Inventory heading and its add button: one line, title and button at the edges, with the same room
+   above and below them up to the rule, and a modest button. */
+html[data-theme]:root body #inventory .section-header { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; margin-bottom: 16px; }
+html[data-theme]:root body #inventory .section-header .section-title { margin: 0; }
+html[data-theme]:root body #inventory .inventory-add-btn { flex: 0 0 auto; width: auto; min-height: 40px !important; margin: 0; padding: 6px 14px !important; font-size: 16px !important; white-space: nowrap; }

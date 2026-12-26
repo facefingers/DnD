@@ -725,7 +725,7 @@ function updateSkillsList() {
     const skillsList = document.getElementById('skills-list');
     const onlyProf = storage.getItem('skillsOnlyProficient') === 'true';
     const filterBox = document.getElementById('skills-only-prof');
-    if (filterBox) filterBox.checked = onlyProf;
+    if (filterBox) filterBox.setAttribute('aria-pressed', String(onlyProf));
     skillsList.innerHTML = '';
     renderSkillBonusSources();
     const groupBox = document.getElementById('skills-grouped');

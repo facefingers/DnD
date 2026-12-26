@@ -123,7 +123,7 @@
                 <div class="mobile-skills-heading">
                     <h2 data-i18n="sheet.skills.title">Навыки</h2>
                     <div class="mobile-skills-actions">
-                        <button type="button" onclick="toggleSkillsFilter(!document.getElementById('skills-only-prof').checked)" aria-label="Показывать только навыки с бонусом" data-i18n-aria-label="sheet.skills.filterAria">☷</button>
+                        <button type="button" onclick="toggleSkillsFilter(document.getElementById('skills-only-prof').getAttribute('aria-pressed') !== 'true')" aria-label="Показывать только навыки с бонусом" data-i18n-aria-label="sheet.skills.filterAria">☷</button>
                         <button type="button" onclick="toggleSkillsGrouping(document.getElementById('skills-grouped').getAttribute('aria-pressed') !== 'true')" aria-label="Группировать по характеристикам" data-i18n-aria-label="sheet.skills.grouped">⇅</button>
                         <button type="button" onclick="openSkillBonusModal()" aria-label="Добавить источник бонуса" data-i18n-aria-label="sheet.skills.addSourceAria">＋</button>
                     </div>
@@ -241,10 +241,7 @@
                     <h3 class="subsection-title" data-i18n="sheet.skills.title">Навыки</h3>
                     <div class="skills-toolbar-actions">
                         <button class="skills-manage-btn" type="button" onclick="openSkillBonusModal()" data-i18n="sheet.skills.addSource">＋ Источник</button>
-                        <label class="skills-filter">
-                            <input type="checkbox" id="skills-only-prof" onchange="toggleSkillsFilter(this.checked)">
-                            <span data-i18n="sheet.skills.onlyProficient">Только владения</span>
-                        </label>
+                        <button class="skills-manage-btn" type="button" id="skills-only-prof" aria-pressed="false" onclick="toggleSkillsFilter(this.getAttribute('aria-pressed') !== 'true')" data-i18n="sheet.skills.onlyProficient">Только владения</button>
                         <button class="skills-manage-btn" type="button" id="skills-grouped" aria-pressed="false" onclick="toggleSkillsGrouping(this.getAttribute('aria-pressed') !== 'true')" data-i18n="sheet.skills.grouped">По статам</button>
                     </div>
                 </div>

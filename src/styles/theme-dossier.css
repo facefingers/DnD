@@ -230,7 +230,7 @@ html[data-theme="dossier"]:root {
     }
     & .abilities-table td { border: 0 !important; border-bottom: 1px dashed var(--mute) !important; text-align: center !important; padding: 6px 0; font: 500 15px var(--f-mono) !important; color: var(--mute) !important; background: transparent !important; }
     & .abilities-table td.row-label { text-align: left !important; font: 500 12px var(--f-body) !important; color: var(--mute) !important; width: 76px; }
-    & .abilities-table .modifier-row td { border-bottom: 2px solid var(--rule) !important; padding: 8px 0; }
+    & .abilities-table .modifier-row td { border-bottom: 1px dashed var(--mute) !important; padding: 8px 0; }
     & .abilities-table .modifier-row td:not(.row-label) { font: 700 34px/1 var(--f-disp) !important; color: var(--ink) !important; }
     & .abilities-table .modifier-row td.highlight { color: var(--red) !important; }
     & .abilities-table td.save-proficient { background: var(--ink) !important; color: var(--sheet) !important; position: relative; }
