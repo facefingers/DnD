@@ -2107,3 +2107,10 @@ html[data-theme]:root body #inventory .inventory-add-btn { flex: 0 0 auto; width
 .component-row .component-badge::before { content: "("; }
 .component-row .component-badge::after { content: ")"; }
 .component-row .component-badge::before, .component-row .component-badge::after { position: relative; top: -1px; }
+
+/* An item without details sits level with its controls; with details, the name and the details under it
+   are centred as one block. */
+html[data-theme]:root body #inventory .item-main-row { align-items: center; }
+html[data-theme]:root body #inventory .item-main-row > :is(.inventory-item-drag-handle, .item-name-wrapper, .item-actions) { align-self: center; margin-top: 0; margin-bottom: 0; }
+/* The counter stays on the name's line while the name has room for a short word or two. */
+html[data-theme]:root body #inventory #inventory-container .item-main-row:has(.item-counter) > .item-name-wrapper { flex-basis: 70px !important; }
