@@ -2056,7 +2056,9 @@ html[data-theme="dossier"]:root body .header button.mobile-status-level { color:
     html[data-theme="dossier"]:root body .header { grid-template-columns: minmax(0, 1fr) auto auto !important; }
     html[data-theme="dossier"]:root body .header .character-name { min-width: 0; }
     html[data-theme="dossier"]:root body .header .mobile-settings-btn { grid-column: 2 !important; grid-row: 1 !important; align-self: center; }
-    html[data-theme="dossier"]:root body .header .header-roll { grid-column: 3; grid-row: 1; }
+    /* The two buttons sit close together, near the edge of the screen. */
+    html[data-theme="dossier"]:root body .header .header-roll { grid-column: 3; grid-row: 1; margin: 0 -8px 0 -7px; }
+    html[data-theme="dossier"]:root body .header .mobile-character-name-secondary { margin-top: 8px; }
     html[data-theme="dossier"]:root body .header .mobile-status-icons { grid-column: 1 / -1 !important; flex-wrap: wrap; gap: 3px !important; padding-right: 0 !important; overflow: visible; }
     html[data-theme="dossier"]:root body .header .mobile-status-chip { min-width: 36px; padding: 0 3px !important; flex: 1 0 auto; }
 }
