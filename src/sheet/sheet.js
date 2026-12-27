@@ -83,12 +83,21 @@ function getSkillBonusState(skill) {
     const hasProficiency = ownSkills('skillProficiencies').includes(skill.name);
     const hasExpertise = ownSkills('expertiseSkills').includes(skill.name);
     const sources = (Array.isArray(character.skillBonusSources) ? character.skillBonusSources : [])
-        .filter(source => source && source.skill === skill.name && Number(source.multiplier) > 0);
+        .filter(source => source && source.skill === skill.name && (Number(source.multiplier) > 0 || Number(source.bonus)));
     const activeSources = sources.filter(source => source.active !== false);
     const baseMultiplier = hasExpertise ? 2 : (hasProficiency ? 1 : 0);
-    const multiplier = Math.max(baseMultiplier, ...activeSources.map(source => Number(source.multiplier)));
+    const multiplier = Math.max(baseMultiplier, ...activeSources.map(source => Number(source.multiplier) || 0));
 
     return { hasProficiency, hasExpertise, sources, activeSources, multiplier };
+}
+
+
+// What a source gives, as shown beside its name: "×2", "+1" or both.
+function skillSourceEffect(source) {
+    const multiplier = Number(source.multiplier) || 0;
+    const bonus = Number(source.bonus) || 0;
+    return [multiplier ? `×${formatSkillMultiplier(multiplier)}` : '', bonus ? `${bonus > 0 ? '+' : '−'}${Math.abs(bonus)}` : '']
+        .filter(Boolean).join(' ');
 }
 
 
@@ -125,6 +134,7 @@ function rollSkill(name) {
                 : parts.source.name || t('sheet.skills.sourceOther');
         detail.push(plusPart(parts.proficiency, `${label} ×${formatSkillMultiplier(parts.multiplier)}`));
     }
+    parts.bonuses.forEach(source => detail.push(plusPart(Number(source.bonus), source.name || t('sheet.skills.sourceOther'))));
     const mark = isCrit(roll) ? t('sheet.rolls.crit') : isFumble(roll) ? t('sheet.rolls.fail') : '';
     showRollResult(t('sheet.rolls.skillCheck', { name: skillLabel(name) }), roll + parts.total, detail.join(' ') + mark);
 }
@@ -251,13 +261,13 @@ function renderSkillBonusSources() {
         const safeId = escapeSkillBonusText(source.id);
         const name = escapeSkillBonusText(source.name || t('sheet.skills.sourceUnnamed'));
         const skillName = escapeSkillBonusText(source.skill ? skillLabel(source.skill) : t('sheet.skills.noSkill'));
-        const multiplier = Number(source.multiplier) || 1;
+        const effect = skillSourceEffect(source);
         const isActive = source.active !== false;
         return `
             <div class="skill-source-item ${isActive ? '' : 'inactive'}">
                 <label class="skill-source-toggle">
                     <input type="checkbox" data-skill-source-toggle="${safeId}" ${isActive ? 'checked' : ''}>
-                    <span><strong>${escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type))}:</strong> ${name} — ${skillName} <span class="skill-source-multiplier">×${formatSkillMultiplier(multiplier)}</span></span>
+                    <span><strong>${escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type))}:</strong> ${name} — ${skillName} <span class="skill-source-multiplier">${effect}</span></span>
                 </label>
                 <span class="skill-source-actions">
                     <button class="skill-source-edit" type="button" data-skill-source-edit="${safeId}" aria-label="${escapeSkillBonusText(t('sheet.skills.editSource'))}" title="${escapeSkillBonusText(t('sheet.skills.editSource'))}">✎</button>
@@ -295,7 +305,8 @@ function resetSkillBonusForm() {
     setEditedSkillSource(null);
     document.getElementById('skill-bonus-name').value = '';
     document.getElementById('skill-bonus-type').value = 'item';
-    document.getElementById('skill-bonus-multiplier').value = '2';
+    document.getElementById('skill-bonus-multiplier').value = '0';
+    document.getElementById('skill-bonus-flat').value = '';
     document.getElementById('skill-bonus-add').open = false;
 }
 
@@ -306,7 +317,8 @@ function editSkillBonusSource(sourceId) {
     document.getElementById('skill-bonus-skill').value = source.skill;
     document.getElementById('skill-bonus-type').value = source.type || 'other';
     document.getElementById('skill-bonus-name').value = source.name || '';
-    document.getElementById('skill-bonus-multiplier').value = String(Number(source.multiplier) || 1);
+    document.getElementById('skill-bonus-multiplier').value = String(Number(source.multiplier) || 0);
+    document.getElementById('skill-bonus-flat').value = Number(source.bonus) || '';
     setEditedSkillSource(source);
     const form = document.getElementById('skill-bonus-add');
     form.open = true;
@@ -400,22 +412,29 @@ function addSkillBonusSource() {
     const type = document.getElementById('skill-bonus-type').value;
     const name = document.getElementById('skill-bonus-name').value.trim();
     const multiplier = Number(document.getElementById('skill-bonus-multiplier').value);
+    const bonus = Math.trunc(Number(document.getElementById('skill-bonus-flat').value)) || 0;
     if (!name) {
         alert(t('sheet.skills.nameRequired'));
         document.getElementById('skill-bonus-name').focus();
         return;
     }
-    if (!skills.some(item => item.name === skill) || !Number.isFinite(multiplier) || multiplier <= 0) return;
+    if (!skills.some(item => item.name === skill) || !Number.isFinite(multiplier) || multiplier < 0) return;
+    if (!multiplier && !bonus) {
+        alert(t('sheet.skills.effectRequired'));
+        document.getElementById('skill-bonus-flat').focus();
+        return;
+    }
 
     if (!Array.isArray(character.skillBonusSources)) character.skillBonusSources = [];
     const edited = character.skillBonusSources.find(item => String(item.id) === editingSkillSourceId);
-    if (edited) Object.assign(edited, { skill, type, name, multiplier });
+    if (edited) Object.assign(edited, { skill, type, name, multiplier, bonus });
     else character.skillBonusSources.push({
         id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
         skill,
         type,
         name,
         multiplier,
+        bonus,
         active: true
     });
     saveSkillBonusSources();
@@ -693,6 +712,8 @@ function syncMobileHUD() {
             stateLabel.textContent = state.hasExpertise ? t('sheet.skills.stateExpertise') : state.hasProficiency ? t('sheet.skills.stateProficiency') : `×${formatSkillMultiplier(state.multiplier)}`;
             if (state.multiplier > baseMultiplier && baseMultiplier > 0) stateLabel.textContent += ` · ×${formatSkillMultiplier(state.multiplier)}`;
         }
+        const flat = state.activeSources.reduce((sum, source) => sum + (Number(source.bonus) || 0), 0);
+        if (flat) stateLabel.textContent = [stateLabel.textContent, skillSourceEffect({ bonus: flat })].filter(Boolean).join(' · ');
         const bonus = document.createElement('b');
         const value = getSkillTotalBonus(skill);
         bonus.textContent = `${value >= 0 ? '+' : ''}${value}`;
@@ -835,8 +856,8 @@ function updateSkillsList() {
             marker = state.multiplier > 0 ? (state.multiplier > 1 ? '◆' : '●') : marker;
             const sourceName = escapeSkillBonusText(source.name || t('sheet.skills.sourceOther'));
             const sourceType = escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type));
-            const sourceMultiplier = Number(source.multiplier) || 1;
-            badges.push(`<span class="skill-badge skill-source-badge" title="${sourceType}: ${sourceName} · ×${formatSkillMultiplier(sourceMultiplier)}">${sourceName} ×${formatSkillMultiplier(sourceMultiplier)}</span>`);
+            const effect = skillSourceEffect(source);
+            badges.push(`<span class="skill-badge skill-source-badge" title="${sourceType}: ${sourceName} · ${effect}">${sourceName} ${effect}</span>`);
         });
 
         const div = document.createElement('div');

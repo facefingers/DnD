@@ -142,6 +142,8 @@ export default {
     'sheet.skills.done': 'Готово',
     'sheet.skills.editSource': 'Изменить источник',
     'sheet.skills.saveSource': 'Сохранить источник',
+    'sheet.skills.flatLabel': 'Прибавка к проверке (+Х)',
+    'sheet.skills.effectRequired': 'Укажите прибавку +Х или множитель бонуса мастерства',
     'sheet.skills.modalTitle': 'Источник бонуса навыка',
     'sheet.skills.skill': 'Навык',
     'sheet.skills.sourceTypeLabel': 'Тип источника',

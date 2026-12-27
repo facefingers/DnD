@@ -143,6 +143,8 @@ function renderEditionHint() {
 function finalAbilityScores() {
     const read = id => parseInt(document.getElementById(id)?.value) || 8;
     const scores = { str: read('new-str'), dex: read('new-dex'), con: read('new-con'), int: read('new-int'), wis: read('new-wis'), cha: read('new-cha') };
+    // Scores copied from another sheet already carry every bonus.
+    if (statsMode === 'own') return scores;
     const race = getWizardRaces()[document.getElementById('new-char-race')?.value];
     const subrace = race?.subraces?.[document.getElementById('new-char-subrace')?.value];
     for (const bonus of [race?.abilityBonus, subrace?.abilityBonus]) for (const key in bonus || {}) if (key in scores) scores[key] += bonus[key];
@@ -894,7 +896,7 @@ function addStatSteppers() {
         stepper.append(button(-1), input, button(1));
         // A typed score is pulled back to what the rules and the points allow.
         input.addEventListener('change', () => {
-            if (statsMode === 'random') return;
+            if (statsMode === 'random' || statsMode === 'own') return;
             const inputs = STAT_KEYS.map(k => document.getElementById(`new-${k}`));
             input.value = affordableScore(inputs.map(other => other.value), STAT_KEYS.indexOf(key), input.value);
             calculatePointBuy();
@@ -922,7 +924,7 @@ const CLASS_STAT_PRIORITY = {
     wizard:    ['int', 'con', 'dex', 'wis', 'cha', 'str']
 };
 
-let statsMode = 'pointbuy'; // 'pointbuy' | 'optimized' | 'random'
+let statsMode = 'pointbuy'; // 'pointbuy' | 'optimized' | 'random' | 'own'
 let statsRolls = [];
 let lastStatsClass = null;
 
@@ -945,6 +947,8 @@ function updateStatsHint() {
         hint.textContent = t('creator.stats.hintOptimized', { className });
     } else if (statsMode === 'random') {
         hint.textContent = t('creator.stats.hintRandom');
+    } else if (statsMode === 'own') {
+        hint.textContent = t('creator.stats.hintOwn');
     } else {
         hint.textContent = t('creator.stats.hintPointBuy');
     }
@@ -958,14 +962,14 @@ function setStatsMode(mode) {
 
     const isRandom = mode === 'random';
     addStatSteppers();
-    document.querySelector('.stat-inputs').classList.toggle('is-random', isRandom);
+    document.querySelector('.stat-inputs').classList.toggle('is-random', isRandom || mode === 'own');
     STAT_KEYS.forEach(k => {
         const el = document.getElementById(`new-${k}`);
-        el.min = isRandom ? 3 : 8;
-        el.max = isRandom ? 18 : 15;
+        el.min = mode === 'own' ? 1 : isRandom ? 3 : 8;
+        el.max = mode === 'own' ? 30 : isRandom ? 18 : 15;
     });
 
-    document.getElementById('point-buy-info').style.display = isRandom ? 'none' : '';
+    document.getElementById('point-buy-info').style.display = isRandom || mode === 'own' ? 'none' : '';
     document.getElementById('random-stats-panel').style.display = isRandom ? 'block' : 'none';
 
     if (mode === 'pointbuy') {
@@ -974,7 +978,7 @@ function setStatsMode(mode) {
         setStatInputs(base);
     } else if (mode === 'optimized') {
         applyOptimizedStats();
-    } else {
+    } else if (mode === 'random') {
         rollStats();
     }
 
@@ -1065,6 +1069,15 @@ function validateStatsStep() {
         return true;
     }
 
+    if (statsMode === 'own') {
+        const bad = STAT_KEYS.some(k => {
+            const v = Number(document.getElementById(`new-${k}`).value);
+            return !Number.isInteger(v) || v < 1 || v > 30;
+        });
+        if (bad) alert(t('creator.alert.ownRange'));
+        return !bad;
+    }
+
     const remaining = calculatePointBuy();
     if (remaining !== 0) {
         alert(t('creator.alert.pointsLeft', { remaining }));
@@ -1113,7 +1126,7 @@ function renderCharacterSummary() {
     let finalStr = parseInt(str), finalDex = parseInt(dex), finalCon = parseInt(con);
     let finalInt = parseInt(int), finalWis = parseInt(wis), finalCha = parseInt(cha);
 
-    if (raceKey && getWizardRaces()[raceKey]) {
+    if (statsMode !== 'own' && raceKey && getWizardRaces()[raceKey]) {
         const race = getWizardRaces()[raceKey];
         if (race.abilityBonus.str) finalStr += race.abilityBonus.str;
         if (race.abilityBonus.dex) finalDex += race.abilityBonus.dex;
@@ -1132,7 +1145,7 @@ function renderCharacterSummary() {
             if (subrace.abilityBonus.cha) finalCha += subrace.abilityBonus.cha;
         }
     }
-    if (wizardEdition === '2024') {
+    if (statsMode !== 'own' && wizardEdition === '2024') {
         const bg = getWizardBackgrounds()[backgroundKey];
         const ability2 = document.getElementById('background-ability-2')?.value || bg?.abilityScores?.[0];
         const ability1 = document.getElementById('background-ability-1')?.value || bg?.abilityScores?.[1];
@@ -1147,7 +1160,7 @@ function renderCharacterSummary() {
 
     const summary = document.getElementById('character-summary');
     const abilitiesText = [['str', finalStr, str], ['dex', finalDex, dex], ['con', finalCon, con], ['int', finalInt, int], ['wis', finalWis, wis], ['cha', finalCha, cha]]
-        .map(([key, final, base]) => `${abilityShortName(key)} ${final} (${base})`).join(', ');
+        .map(([key, final, base]) => `${abilityShortName(key)} ${final}${statsMode === 'own' ? '' : ` (${base})`}`).join(', ');
     const skillsText = [...new Set([...(getWizardBackgrounds()[backgroundKey]?.skillProficiencies || []), ...wizardSelectedClassSkills])].map(skillLabel).join(', ') || '—';
     const equipmentText = document.getElementById('equipment-preview')?.textContent || '—';
     const spellsText = parseStartingSpellEntries().map(spell => `${spell.level === 0 ? t('creator.spells.cantripPrefix') : ''}${spell.name}`).join(', ') || '—';
@@ -1246,7 +1259,7 @@ async function createNewCharacter() {
         if (subrace.abilityBonus.cha) baseCha += subrace.abilityBonus.cha;
     }
 
-    if (wizardEdition === '2024') {
+    if (statsMode !== 'own' && wizardEdition === '2024') {
         const bg = getWizardBackgrounds()[backgroundKey];
         const ability2 = document.getElementById('background-ability-2')?.value || bg.abilityScores[0];
         const ability1 = document.getElementById('background-ability-1')?.value || bg.abilityScores[1];
@@ -1256,7 +1269,9 @@ async function createNewCharacter() {
         ({ str: baseStr, dex: baseDex, con: baseCon, int: baseInt, wis: baseWis, cha: baseCha } = scores);
     }
 
-    const creationRequest = { ...creationInput(), abilityScores: { str: baseStr, dex: baseDex, con: baseCon, int: baseInt, wis: baseWis, cha: baseCha } };
+    const abilityScores = statsMode === 'own' ? finalAbilityScores()
+        : { str: baseStr, dex: baseDex, con: baseCon, int: baseInt, wis: baseWis, cha: baseCha };
+    const creationRequest = { ...creationInput(), abilityScores };
     let created;
     try { created = await runCreation(creationRequest); } catch (error) { console.error(error); alert(t('creator.alert.creationFailed')); return; }
     const creation = created.result;
@@ -1275,12 +1290,7 @@ async function createNewCharacter() {
         level: parseInt(document.getElementById('new-char-level').value),
         skillProficiencies: creation.skills.map(id => SKILL_NAMES_RU[id] || id),
         startingSpells: document.getElementById('starting-spells').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
-        str: baseStr,
-        dex: baseDex,
-        con: baseCon,
-        int: baseInt,
-        wis: baseWis,
-        cha: baseCha,
+        ...abilityScores,
         // A value the player typed by hand wins; otherwise the engine's.
         ac: wizardManualCombatStats ? parseInt(document.getElementById('new-ac').value) : creation.armorClass,
         hpMax: wizardManualCombatStats ? parseInt(document.getElementById('new-hp-max').value) : creation.hitPoints,
@@ -1379,7 +1389,7 @@ async function createNewCharacter() {
     if (subrace && subrace.abilityBonus) {
         bonusText += ' + ' + formatAbilityBonus(subrace.abilityBonus);
     }
-    notes.push({
+    if (statsMode !== 'own') notes.push({
         text: bonusText,
         timestamp: Date.now() + 1
     });

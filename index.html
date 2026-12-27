@@ -725,6 +725,10 @@
                                 <input type="radio" name="stats-mode" value="random" onchange="setStatsMode('random')">
                                 <span data-i18n-html="creator.mode.random"><strong>Случайно</strong> — 4к6, меньший кубик отбрасывается</span>
                             </label>
+                            <label class="radio-option">
+                                <input type="radio" name="stats-mode" value="own" onchange="setStatsMode('own')">
+                                <span data-i18n-html="creator.mode.own"><strong>Свои значения</strong> — перенести готового персонажа</span>
+                            </label>
                         </div>
 
                         <p class="wizard-hint" id="stats-mode-hint"></p>
@@ -1602,12 +1606,16 @@
                     <input id="skill-bonus-name" class="form-input" type="text" list="skill-bonus-suggestions" placeholder="Например: Перчатки ловкости" data-i18n-placeholder="sheet.skills.namePlaceholder">
                     <datalist id="skill-bonus-suggestions"></datalist>
 
+                    <label for="skill-bonus-flat" data-i18n="sheet.skills.flatLabel">Прибавка к проверке (+Х)</label>
+                    <input id="skill-bonus-flat" class="form-input" type="number" min="-20" max="20" step="1" placeholder="+1">
+
                     <label for="skill-bonus-multiplier" data-i18n="sheet.skills.multiplierLabel">Множитель бонуса мастерства</label>
                     <select id="skill-bonus-multiplier" class="form-input">
+                        <option value="0" selected>—</option>
                         <option value="0.5" data-i18n="sheet.skills.multHalf">×0,5</option>
                         <option value="1">×1</option>
                         <option value="1.5" data-i18n="sheet.skills.multOneHalf">×1,5</option>
-                        <option value="2" selected>×2</option>
+                        <option value="2">×2</option>
                         <option value="3">×3</option>
                         <option value="4">×4</option>
                     </select>

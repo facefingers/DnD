@@ -142,6 +142,8 @@ export default {
     'sheet.skills.done': 'Done',
     'sheet.skills.editSource': 'Edit source',
     'sheet.skills.saveSource': 'Save source',
+    'sheet.skills.flatLabel': 'Flat bonus to the check (+X)',
+    'sheet.skills.effectRequired': 'Enter a +X bonus or a Proficiency Bonus multiplier',
     'sheet.skills.modalTitle': 'Skill bonus source',
     'sheet.skills.skill': 'Skill',
     'sheet.skills.sourceTypeLabel': 'Source type',
