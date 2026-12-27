@@ -2270,7 +2270,7 @@ html[data-theme]:root body #add-item-form .form-row:has(> .item-count-field) > #
 html[data-theme]:root body .modal select {
     appearance: none !important; -webkit-appearance: none !important; padding-right: 40px !important;
     background-image: linear-gradient(45deg, transparent 38%, currentColor 38% 62%, transparent 62%), linear-gradient(-45deg, transparent 38%, currentColor 38% 62%, transparent 62%) !important;
-    background-position: right 22px center, right 16px center !important; background-size: 6px 6px !important; background-repeat: no-repeat !important;
+    background-position: right 20px center, right 16px center !important; background-size: 4px 4px !important; background-repeat: no-repeat !important;
 }
 /* A proficiency is marked in red, in the item window too. */
 html[data-theme="dossier"]:root body input#item-proficient-input[type="checkbox"]:checked { background: var(--red) !important; border-color: var(--red) !important; }
