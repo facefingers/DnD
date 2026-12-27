@@ -27,6 +27,7 @@ import { isCustomId } from '../custom-rules/custom-rules.js';
 import { classLevels, hitDicePool, isMulticlassed, multiclassCheck, multiclassPreview, storedSlots } from '../level-up/multiclass.js';
 import { previewHtml } from '../level-up/preview-view.js';
 import { loadClassFeatures, loadClassProgression, loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
+import { subclassFeatures, withSubclassFeatures } from '../data/catalog/2014/subclass-features/index.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 import { classActionIds } from '../combat/class-actions.js';
 import { renderPlayTips } from '../playtips/playtips.js';
@@ -1121,7 +1122,9 @@ async function levelUp() {
         let preview = null;
         if (progression?.[classId] && classLevel <= 20) {
             const subclass = classId === character.class ? character.subclass : character.subclasses?.[classId];
-            preview = levelUpPreview({ edition, classId, level: classLevel, progression, featureText: text.data, subclassId: typeof subclass === 'string' ? subclass : subclass?.id || null, needsSubclass: !subclass });
+            const subclassId = typeof subclass === 'string' ? subclass : subclass?.id || null;
+            preview = levelUpPreview({ edition, classId, level: classLevel, progression, featureText: text.data, subclassId, needsSubclass: !subclass });
+            if (edition === '2014') preview = withSubclassFeatures(preview, subclassId, getLocale());
             if (Object.keys(after).length > 1) preview = multiclassPreview(preview, { edition, levelsBefore: levels, levelsAfter: after, progression });
         }
         const check = multiclassCheck(character, classId);
@@ -1184,6 +1187,18 @@ document.addEventListener('inventory-saved', () => { refreshArmorClass(); });
 
 const FEATURE_KINDS_FROM_CHOICES = new Set(['asi', 'epic-boon', 'subclass', 'subclassFeature']);
 
+// Puts class and subclass features on the sheet, each name once.
+function learnFeatures(features, classId, classLevel) {
+    const key = `${activeCharacterId}-learned-abilities`;
+    const abilities = JSON.parse(storage.getItem(key)) || [];
+    for (const feature of features) {
+        if (abilities.some(a => a.name === feature.name)) continue;
+        const source = t('levelUp.source', { name: classData[classId]?.name || classId, level: feature.level ?? classLevel });
+        abilities.push({ id: Date.now() + Math.random(), name: feature.name, description: feature.description.join('\n'), source, maxUses: 0, currentUses: 0, recharge: 'passive' });
+    }
+    storage.setItem(key, JSON.stringify(abilities));
+}
+
 // A Character created above level 1: take the levels one by one with average hit points (none are added
 // when the player typed the maximum in), the choices owed are left pending.
 async function raiseToLevel(target, { addHp = true } = {}) {
@@ -1225,14 +1240,7 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
     // Features, slots and choices. A Character with hand-kept features and slots (the pinned Seed Character) keeps them.
     let note = t('levelUp.applied', { gain });
     if (preview && !hasPinnedContent()) {
-        const abilitiesKey = `${activeCharacterId}-learned-abilities`;
-        const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
-        const source = t('levelUp.source', { name: classData[classId]?.name || classId, level: classLevel });
-        for (const feature of preview.features) {
-            if (FEATURE_KINDS_FROM_CHOICES.has(feature.kind) || abilities.some(a => a.name === feature.name)) continue;
-            abilities.push({ id: Date.now() + Math.random(), name: feature.name, description: feature.description.join('\n'), source, maxUses: 0, currentUses: 0, recharge: 'passive' });
-        }
-        storage.setItem(abilitiesKey, JSON.stringify(abilities));
+        learnFeatures(preview.features.filter(feature => !FEATURE_KINDS_FROM_CHOICES.has(feature.kind)), classId, classLevel);
         if (preview.slots.changed) {
             const existing = JSON.parse(storage.getItem(`${activeCharacterId}-custom-slots`)) || {};
             storage.setItem(`${activeCharacterId}-custom-slots`, JSON.stringify(storedSlots(preview.slots.to, existing)));
@@ -1308,6 +1316,12 @@ async function applyChoicesResult(result, edition, locale, classId, shown) {
         // Draconic Sorcerers get 1 hit point for every Sorcerer level taken so far (later levels add it as they come).
         if (classId === 'sorcerer' && isDraconic(result.subclass)) {
             changeMaxHp(classLevels(character).sorcerer ?? character.level);
+        }
+        // The subclass brings everything it gives up to the level the class already has.
+        if (edition === '2014') {
+            const classLevel = classLevels(character)[classId] ?? character.level;
+            learnFeatures(subclassFeatures(result.subclass.id, locale, classLevel, 1), classId, classLevel);
+            import('../learned-abilities/learned-abilities.js').then(module => module.renderLearnedAbilities());
         }
     }
     import('../feats/sheet-feats.js').then(module => module.renderFeats());
