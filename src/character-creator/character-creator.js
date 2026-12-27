@@ -419,7 +419,6 @@ function renderClassCards() {
     if (!grid) return;
 
     grid.innerHTML = '';
-    grid.insertAdjacentHTML('beforeend', `<div class="class-list-head" aria-hidden="true"><span>${t('creator.classes.head.die')}</span><span>${t('creator.classes.head.class')}</span><span>${t('creator.classes.head.stat')}</span></div>`);
 
     // Проверяем, доступен ли classData
     if (typeof classData === 'undefined') {
@@ -443,13 +442,16 @@ function renderClassCards() {
 
         const level = ['low', 'medium', 'high'].indexOf(complexityClass.slice('complexity-'.length)) + 1;
         card.innerHTML = `
-            <div class="class-hit-die">${classInfo.hitDie}</div>
-            <div class="class-main">
+            <div class="class-card-header">
                 <div class="class-name">${className}</div>
-                <div class="class-description">${classInfo.description}</div>
+                <div class="class-hit-die">${classInfo.hitDie}</div>
             </div>
+            <div class="class-description">${classInfo.description}</div>
             <div class="class-side" title="${t('creator.classes.primaryStat')}: ${classInfo.primaryStat}. ${t('creator.classes.complexity', { complexity: classInfo.complexity })}">
-                <span class="class-stat-value" aria-hidden="true">${classInfo.primaryStatShort}</span>
+                <span class="class-stat" aria-hidden="true">
+                    <span class="class-stat-label">${t('creator.classes.head.stat')}</span>
+                    <span class="class-stat-value">${classInfo.primaryStatShort}</span>
+                </span>
                 <span class="complexity-marks" aria-hidden="true">${[1, 2, 3].map(mark => `<i class="${mark <= level ? 'on' : ''}"></i>`).join('')}</span>
                 <span class="sr-only">${t('creator.classes.primaryStat')}: ${classInfo.primaryStat}. ${t('creator.classes.complexity', { complexity: classInfo.complexity })}</span>
             </div>
