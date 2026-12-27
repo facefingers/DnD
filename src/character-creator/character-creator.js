@@ -471,17 +471,20 @@ async function renderSubclassChoice() {
     const level = parseInt(document.getElementById('new-char-level').value, 10) || 1;
     const books = [...document.querySelectorAll('#new-char-books input:checked')].map(input => input.value);
     let list = [];
+    let first = null;
     if (classId) {
         const [progression, features] = await Promise.all([loadClassProgression(wizardEdition), loadClassFeatures(wizardEdition, getLocale(), books)]);
-        const first = progression[classId] && firstSubclassLevel(progression[classId], classId, wizardEdition);
-        if (first && level >= first) list = features.data[classId]?.subclasses || [];
+        first = progression[classId] && firstSubclassLevel(progression[classId], classId, wizardEdition);
+        // Offered at any level: a pick made early is kept, and its features arrive with the level that grants them.
+        if (first) list = features.data[classId]?.subclasses || [];
     }
     if (run !== subclassRun) return; // a later pick has already drawn
     const chosen = list.some(entry => entry.index === select.value) ? select.value : '';
     select.replaceChildren(new Option(t('creator.s1.subclass.later'), ''), ...list.map(entry => new Option(entry.name, entry.index)));
     select.value = chosen;
     box.hidden = !list.length;
-    document.getElementById('new-char-subclass-text').textContent = list.find(entry => entry.index === chosen)?.description?.[0] || '';
+    const early = list.length && level < first ? t('creator.s1.subclass.early', { level: first }) : '';
+    document.getElementById('new-char-subclass-text').textContent = [early, list.find(entry => entry.index === chosen)?.description?.[0]].filter(Boolean).join(' ');
 }
 for (const type of ['input', 'change']) {
     document.addEventListener(type, event => {
