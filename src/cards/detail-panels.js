@@ -2,8 +2,9 @@
 // (RuleSet, class features, spell details) and renders it with cards.js. Rendering is separate so
 // it can be tested; this file only fetches and writes into the DOM.
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
-import { loadClassFeatures, loadSpellDetails } from '../data/catalog/reference.js';
+import { loadClassFeatures, loadClassProgression, loadSpellDetails } from '../data/catalog/reference.js';
 import { classData } from '../data/catalog/active-catalogs.js';
+import { firstSubclassLevel } from '../level-up/progression.js';
 import { getLocale, t } from '../i18n/i18n.js';
 import { backgroundCardHtml, classCardHtml, speciesCardHtml, spellCardHtml } from './cards.js';
 
@@ -32,13 +33,15 @@ function clearPanel(panelId) {
 
 const byId = (list, id) => list.find(entry => entry.id === id);
 
-// The class card: level-1 features and the subclass.
-const showClassDetails = (panelId, edition, classId) => paint(panelId, async () => {
+// The class card: level-1 features, and the subclasses once the Character's level reaches the one that grants them.
+const showClassDetails = (panelId, edition, classId, level = 1) => paint(panelId, async () => {
     const locale = getLocale();
-    const [ruleSet, features] = await Promise.all([loadRuleSet(edition, locale), loadClassFeatures(edition, locale)]);
+    const [ruleSet, features, progression] = await Promise.all([loadRuleSet(edition, locale), loadClassFeatures(edition, locale), loadClassProgression(edition)]);
     const cls = byId(ruleSet.classes, classId);
     if (!cls) return '';
-    return classCardHtml(cls, features.data[classId], { locale, textLocale: features.locale, primaryStat: classData?.[classId]?.primaryStat });
+    const first = progression[classId] && firstSubclassLevel(progression[classId], classId, edition);
+    const entry = features.data[classId];
+    return classCardHtml(cls, first && level >= first ? entry : entry && { ...entry, subclasses: [] }, { locale, textLocale: features.locale, primaryStat: classData?.[classId]?.primaryStat });
 });
 
 const showSpeciesDetails = (panelId, edition, speciesId) => paint(panelId, async () => {

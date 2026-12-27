@@ -463,12 +463,14 @@ function renderClassCards() {
 
 // The subclass, asked here when the chosen level already has it (a 2014 Sorcerer, Cleric or Warlock from level 1).
 let subclassRun = 0;
+const creatorLevel = () => parseInt(document.getElementById('new-char-level').value, 10) || 1;
+
 async function renderSubclassChoice() {
     const run = ++subclassRun;
     const box = document.getElementById('creator-subclass');
     const select = document.getElementById('new-char-subclass');
     const classId = document.getElementById('new-char-class').value;
-    const level = parseInt(document.getElementById('new-char-level').value, 10) || 1;
+    const level = creatorLevel();
     const books = [...document.querySelectorAll('#new-char-books input:checked')].map(input => input.value);
     let list = [];
     if (classId) {
@@ -486,6 +488,7 @@ async function renderSubclassChoice() {
 for (const type of ['input', 'change']) {
     document.addEventListener(type, event => {
         if (event.target.matches?.('#new-char-level, #new-char-books input, #new-char-subclass, #new-char-edition')) renderSubclassChoice();
+        if (event.target.matches?.('#new-char-level') && selectedClass) showClassDetails('class-detail', wizardEdition, selectedClass, creatorLevel());
     });
 }
 
@@ -509,7 +512,7 @@ function selectClass(classKey) {
     renderClassSkillOptions();
     wizardManualCombatStats = false;
     updateWizardCombatStats();
-    showClassDetails('class-detail', wizardEdition, classKey);
+    showClassDetails('class-detail', wizardEdition, classKey, creatorLevel());
     renderSubclassChoice();
 }
 
