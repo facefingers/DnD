@@ -95,7 +95,7 @@ export default {
     'creator.skills.hint': 'Выберите {count} навыка класса. Навыки предыстории добавляются автоматически.',
     'creator.skills.hintWithBackground': 'Выберите {count} навыка класса. Навыки предыстории добавляются автоматически: {skills}.',
     'creator.classes.error': 'Ошибка: данные классов не загружены',
-    'creator.classes.head.stat': 'Осн. хар-ка',
+    'creator.classes.head.stat': 'Основная характеристика',
     'creator.classes.primaryStat': 'Основная характеристика',
     'creator.classes.complexity': 'Сложность: {complexity}',
     'creator.race.speedSize': '<strong>Скорость:</strong> {speed} фт • <strong>Размер:</strong> {size}',

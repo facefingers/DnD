@@ -2247,3 +2247,6 @@ html[data-theme]:root body #character-creator-modal .class-card .complexity-mark
 html[data-theme]:root body #character-creator-modal .class-card .complexity-marks i { width: 8px; height: 8px; border: 1px solid currentColor; }
 html[data-theme]:root body #character-creator-modal .class-card .complexity-marks i.on { background: currentColor; }
 html[data-theme]:root body #character-creator-modal .class-card .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-theme]:root body #character-creator-modal .class-card > .class-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; row-gap: 2px; }
+html[data-theme]:root body #character-creator-modal .class-card .class-stat { display: contents; }
+html[data-theme]:root body #character-creator-modal .class-card .class-stat-label { grid-column: 1 / -1; }
