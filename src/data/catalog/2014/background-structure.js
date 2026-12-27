@@ -19,7 +19,9 @@ const ARTISANS_TOOLS = [
 ];
 const GAMING_SETS = ['dice-set', 'playing-card-set'];
 
-export const TOOL_GROUPS = { 'artisans-tools': ARTISANS_TOOLS, 'gaming-set': GAMING_SETS };
+const INSTRUMENTS = ['bagpipes', 'drum', 'dulcimer', 'flute', 'lute', 'lyre', 'horn', 'pan-flute', 'shawm', 'viol'];
+
+export const TOOL_GROUPS = { 'artisans-tools': ARTISANS_TOOLS, 'gaming-set': GAMING_SETS, 'musical-instrument': INSTRUMENTS };
 
 export const BACKGROUND_STRUCTURE = {
     acolyte: {
@@ -70,6 +72,41 @@ export const BACKGROUND_STRUCTURE = {
         languages: 0,
         gold: 10,
         equipment: [null, null, { choice: GAMING_SETS }, { item: 'clothes-common' }]
+    },
+    entertainer: {
+        skills: ['acrobatics', 'performance'],
+        tools: [{ id: 'disguise-kit' }, { anyOf: 'musical-instrument' }],
+        languages: 0,
+        gold: 15,
+        equipment: [{ choice: INSTRUMENTS }, null, { item: 'clothes-costume' }]
+    },
+    'guild-artisan': {
+        skills: ['insight', 'persuasion'],
+        tools: [{ anyOf: 'artisans-tools' }],
+        languages: 1,
+        gold: 15,
+        equipment: [{ choice: ARTISANS_TOOLS }, null, { item: 'clothes-travelers' }]
+    },
+    hermit: {
+        skills: ['medicine', 'religion'],
+        tools: [{ id: 'herbalism-kit' }],
+        languages: 1,
+        gold: 5,
+        equipment: [{ item: 'case-map-or-scroll' }, { item: 'blanket' }, { item: 'clothes-common' }, { item: 'herbalism-kit' }]
+    },
+    outlander: {
+        skills: ['athletics', 'survival'],
+        tools: [{ anyOf: 'musical-instrument' }],
+        languages: 1,
+        gold: 10,
+        equipment: [{ item: 'staff' }, { item: 'hunting-trap' }, null, { item: 'clothes-travelers' }]
+    },
+    sailor: {
+        skills: ['athletics', 'perception'],
+        tools: [{ id: 'navigators-tools' }, { id: 'water-vehicles' }],
+        languages: 0,
+        gold: 10,
+        equipment: [{ item: 'club' }, { item: 'rope-silk-50-feet' }, null, { item: 'clothes-common' }]
     },
     urchin: {
         skills: ['sleight-of-hand', 'stealth'],

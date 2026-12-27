@@ -9,7 +9,7 @@ const SKILLS = [
 ];
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 // Proficiency ids that are not catalog items: armor and weapon groups, and the vehicle proficiency.
-const PROFICIENCY_GROUPS = ['light-armor', 'medium-armor', 'heavy-armor', 'all-armor', 'shields', 'simple-weapons', 'martial-weapons', 'land-vehicles'];
+const PROFICIENCY_GROUPS = ['light-armor', 'medium-armor', 'heavy-armor', 'all-armor', 'shields', 'simple-weapons', 'martial-weapons', 'land-vehicles', 'water-vehicles'];
 
 const LOCALES = ['ru', 'en'];
 

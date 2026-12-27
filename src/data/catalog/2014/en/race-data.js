@@ -577,6 +577,66 @@ export const backgrounds = {
             description: "Soldiers of the military organizations you once belonged to recognize your authority and influence. You can command soldiers of lower rank."
         }
     },
+    'entertainer': {
+        name: 'Entertainer',
+        description: 'You have performed for crowds and know how to hold them',
+        skillProficiencies: ['Acrobatics', 'Performance'],
+        toolProficiencies: ['Disguise kit', 'One musical instrument'],
+        languages: 0,
+        equipment: ['A musical instrument of your choice', 'A favour from an admirer', 'A costume', 'A belt pouch with 15 gp'],
+        feature: {
+            name: 'By Popular Demand',
+            description: 'Where there is an audience you can get a bed and a meal for a performance, and locals come to recognise you.'
+        }
+    },
+    'guild-artisan': {
+        name: 'Guild Artisan',
+        description: 'A skilled craftsperson and a member of a guild',
+        skillProficiencies: ['Insight', 'Persuasion'],
+        toolProficiencies: ['One type of artisan’s tools'],
+        languages: 1,
+        equipment: ['Artisan’s tools of your choice', 'A letter of introduction from your guild', 'Traveller’s clothes', 'A belt pouch with 15 gp'],
+        feature: {
+            name: 'Guild Membership',
+            description: 'Your guild offers lodging and contacts and speaks for you to the authorities, as long as you pay your dues.'
+        }
+    },
+    'hermit': {
+        name: 'Hermit',
+        description: 'You lived in seclusion for a long time and understood something there',
+        skillProficiencies: ['Medicine', 'Religion'],
+        toolProficiencies: ['Herbalism kit'],
+        languages: 1,
+        equipment: ['A scroll case of notes', 'A winter blanket', 'Common clothes', 'A herbalism kit', 'A belt pouch with 5 gp'],
+        feature: {
+            name: 'Discovery',
+            description: 'Your seclusion taught you something rare and important. Decide what with your GM.'
+        }
+    },
+    'outlander': {
+        name: 'Outlander',
+        description: 'You grew up far from towns, on the road and in the wild',
+        skillProficiencies: ['Athletics', 'Survival'],
+        toolProficiencies: ['One musical instrument'],
+        languages: 1,
+        equipment: ['A staff', 'A hunting trap', 'A trophy from an animal', 'Traveller’s clothes', 'A belt pouch with 10 gp'],
+        feature: {
+            name: 'Wanderer',
+            description: 'You remember maps and terrain well and can find food and water for yourself and your company in the wild.'
+        }
+    },
+    'sailor': {
+        name: 'Sailor',
+        description: 'You have sailed and you know the ports',
+        skillProficiencies: ['Athletics', 'Perception'],
+        toolProficiencies: ['Navigator’s tools', 'Water vehicles'],
+        languages: 0,
+        equipment: ['A belaying pin (club)', '50 feet of silk rope', 'A lucky charm', 'Common clothes', 'A belt pouch with 10 gp'],
+        feature: {
+            name: 'Ship’s Passage',
+            description: 'You can get free passage on a ship for yourself and your company in return for helping on the voyage.'
+        }
+    },
     urchin: {
         name: "Urchin",
         description: "You grew up poor on the streets",

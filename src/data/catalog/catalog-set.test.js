@@ -11,7 +11,7 @@ describe('loadCatalogSet', () => {
         expect(en.SPELLS_CATALOG['2014'].wizard.length).toBeGreaterThan(0);
         expect(en.SPELLS_CATALOG['2024'].wizard.length).toBeGreaterThan(0);
         expect(Object.keys(en.alignments)).toHaveLength(9);
-        expect(Object.keys(en.backgrounds)).toHaveLength(8);
+        expect(Object.keys(en.backgrounds)).toHaveLength(13);
     });
 
     it('differs between Locales but keeps the same ids', async () => {
