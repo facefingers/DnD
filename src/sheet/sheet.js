@@ -1199,6 +1199,19 @@ function learnFeatures(features, classId, classLevel) {
     storage.setItem(key, JSON.stringify(abilities));
 }
 
+// The class features a new Character starts with (level 1); the subclass, where one is due, is still a choice.
+async function learnStartingFeatures() {
+    const edition = character.edition || '2014';
+    const classId = character.class;
+    try {
+        const [progression, text] = await Promise.all([loadClassProgression(edition), loadFeatureText(edition, getLocale())]);
+        if (!progression[classId]) return;
+        const preview = levelUpPreview({ edition, classId, level: 1, progression, featureText: text.data });
+        learnFeatures(preview.features.filter(feature => !FEATURE_KINDS_FROM_CHOICES.has(feature.kind)), classId, 1);
+        (await import('../learned-abilities/learned-abilities.js')).renderLearnedAbilities();
+    } catch (error) { console.error(error); }
+}
+
 // A Character created above level 1: take the levels one by one with average hit points (none are added
 // when the player typed the maximum in), the choices owed are left pending.
 async function raiseToLevel(target, { addHp = true } = {}) {
@@ -1425,7 +1438,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { openPendingChoices, raiseToLevel, getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, toggleSkillsGrouping, updateAllCalculations };
+export { learnStartingFeatures, openPendingChoices, raiseToLevel, getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, toggleSkillsGrouping, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());

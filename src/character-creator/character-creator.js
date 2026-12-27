@@ -1,6 +1,6 @@
 import { LANGUAGES, fixedLanguages, languageChoices } from '../proficiencies/languages.js';
 import { MAX, MIN, affordableScore, remainingPoints } from './point-buy.js';
-import { abilityShort, openPendingChoices, raiseToLevel, skillLabel, skills } from '../sheet/sheet.js';
+import { abilityShort, learnStartingFeatures, openPendingChoices, raiseToLevel, skillLabel, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
 import { character, characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
@@ -1415,6 +1415,7 @@ async function createNewCharacter() {
     characters.push(newChar);
     saveCharacters();
     switchCharacter(newChar.id);
+    await learnStartingFeatures();
     const targetLevel = Math.min(20, Math.max(1, parseInt(document.getElementById('new-char-level').value, 10) || 1));
     if (targetLevel > 1) await raiseToLevel(targetLevel, { addHp: !wizardManualCombatStats });
     closeCharacterCreator();
