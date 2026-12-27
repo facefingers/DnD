@@ -12,6 +12,7 @@ export default {
     'inventory.category.consumable': 'Consumables',
     'inventory.category.ingredient': 'Ingredients',
     'inventory.category.misc': 'Miscellaneous',
+    'inventory.form.count': 'Quantity',
     'inventory.form.detail': 'Description',
     'inventory.form.equipped': 'Equipped',
     'inventory.form.learnable': 'Can be learned / trained',

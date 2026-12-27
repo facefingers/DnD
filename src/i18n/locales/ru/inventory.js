@@ -12,6 +12,7 @@ export default {
     'inventory.category.consumable': 'Расходники',
     'inventory.category.ingredient': 'Ингредиенты',
     'inventory.category.misc': 'Разное',
+    'inventory.form.count': 'Количество',
     'inventory.form.detail': 'Описание',
     'inventory.form.equipped': 'Экипировано',
     'inventory.form.learnable': 'Можно изучать/тренироваться',

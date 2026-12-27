@@ -2262,4 +2262,15 @@ html[data-theme]:root body #character-creator-modal .summary-row { gap: 10px; }
 /* Item window: the description takes the row, the count stays a small box. */
 html[data-theme]:root body #add-item-form .form-row { display: flex; gap: 10px; min-width: 0; }
 html[data-theme]:root body #add-item-form .form-row > #item-detail-input { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
-html[data-theme]:root body #add-item-form .form-row > #item-count-input { flex: 0 0 88px !important; width: 88px !important; min-width: 0 !important; }
+html[data-theme]:root body #add-item-form .form-row:has(> .item-count-field) { align-items: flex-end; }
+html[data-theme]:root body #add-item-form .form-row > .item-count-field { flex: 0 0 96px; display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 13px; }
+html[data-theme]:root body #add-item-form .form-row > .item-count-field > input { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+html[data-theme]:root body #add-item-form .form-row:has(> .item-count-field) > #item-detail-input { margin: 0 !important; }
+/* Lists in windows draw their own arrow, set in from the edge. */
+html[data-theme]:root body .modal select {
+    appearance: none !important; -webkit-appearance: none !important; padding-right: 40px !important;
+    background-image: linear-gradient(45deg, transparent 38%, currentColor 38% 62%, transparent 62%), linear-gradient(-45deg, transparent 38%, currentColor 38% 62%, transparent 62%) !important;
+    background-position: right 22px center, right 16px center !important; background-size: 6px 6px !important; background-repeat: no-repeat !important;
+}
+/* A proficiency is marked in red, in the item window too. */
+html[data-theme="dossier"]:root body input#item-proficient-input[type="checkbox"]:checked { background: var(--red) !important; border-color: var(--red) !important; }
