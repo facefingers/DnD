@@ -786,6 +786,12 @@ function goToWizardStep(step) {
     }
 }
 
+// The steps already passed open again from the progress bar; forward goes through "Next", which checks each step.
+document.addEventListener('click', event => {
+    const step = Number(event.target.closest?.('.wizard-step-indicator')?.dataset.step);
+    if (step && step < currentWizardStep) goToWizardStep(step);
+});
+
 function updateWizardProgress() {
     // Обновить круги прогресс-бара
     document.querySelectorAll('.wizard-step-circle').forEach((circle, index) => {

@@ -2229,3 +2229,5 @@ html[data-theme]:root body .roll-results .roll-result-message .roll-result-value
     html[data-theme]:root body #character-creator-modal .class-skill-option > span { grid-column: 2; min-width: 0; font-size: 13px !important; letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: auto; }
     html[data-theme]:root body #character-creator-modal .class-skill-option > small { grid-column: 2; margin: 0 !important; text-align: left; }
 }
+/* A passed creator step can be tapped to return to it. */
+#character-creator-modal .wizard-step-indicator:has(.wizard-step-circle.completed) { cursor: pointer; }
