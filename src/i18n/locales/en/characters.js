@@ -8,7 +8,6 @@ export default {
     'characters.transfer.readFailed': 'Could not read the file.',
     'characters.transfer.rejected': 'Import rejected: {error}\nNothing was changed.',
     'characters.transfer.confirmReplace': 'A character "{name}" with this id already exists. Replace it with the data from the file? The current data will be lost.',
-    'characters.list.cannotDeleteLast': 'You cannot delete the only character',
     'characters.list.confirmDelete': 'Delete this character?',
     'characters.list.levelEdition': 'Level {level} · 5e {edition}',
     'characters.list.exportJson': 'Backup file for this app',

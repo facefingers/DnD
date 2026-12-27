@@ -151,15 +151,16 @@ function switchCharacter(charId) {
 
 
 function deleteCharacter(charId) {
-    if (characters.length === 1) {
-        alert(t('characters.list.cannotDeleteLast'));
-        return;
-    }
-
     if (!confirm(t('characters.list.confirmDelete'))) return;
 
     characters = characters.filter(c => c.id !== charId);
     storage.deleteCharacter(charId);
+
+    // The last one gone: start over, with the welcome screen.
+    if (!characters.length) {
+        location.reload();
+        return;
+    }
 
     if (activeCharacterId === charId) {
         switchCharacter(characters[0].id);

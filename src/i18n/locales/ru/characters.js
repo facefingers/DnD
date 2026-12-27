@@ -8,7 +8,6 @@ export default {
     'characters.transfer.readFailed': 'Не удалось прочитать файл.',
     'characters.transfer.rejected': 'Импорт отклонён: {error}\nНичего не изменено.',
     'characters.transfer.confirmReplace': 'Персонаж «{name}» с таким id уже есть. Заменить его данными из файла? Текущие данные будут потеряны.',
-    'characters.list.cannotDeleteLast': 'Нельзя удалить единственного персонажа',
     'characters.list.confirmDelete': 'Удалить персонажа?',
     'characters.list.levelEdition': '{level} ур. · 5e {edition}',
     'characters.list.exportJson': 'Резервная копия для этого приложения',
