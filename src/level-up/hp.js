@@ -66,4 +66,4 @@ function levelUpHp({ die, method, roll, con, tough = false, extra = 0 }) {
 // When a Constitution change moves the modifier, every level already taken gains or loses the difference.
 const retroactiveConHp = (oldCon, newCon, level) => (modifier(newCon) - modifier(oldCon)) * level;
 
-export { DRACONIC_SUBCLASSES, MAX_LEVEL, averageRoll, extraHpPerLevel, featHpPerLevel, hasTough, isDraconic, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie, speciesHpPerLevel };
+export { DRACONIC_SUBCLASSES, MAX_LEVEL, averageRoll, extraHpPerLevel, featHpPerLevel, hasTough, isDraconic, levelUpHp, modifier, parseHitDie, retroactiveConHp, rollHitDie, speciesHpPerLevel, subclassHpPerLevel };

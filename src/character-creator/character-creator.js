@@ -7,10 +7,13 @@ import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { customSkillOptions, isCustomId, loadCustomRules } from '../custom-rules/custom-rules.js';
 import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
 import { storage } from '../storage/storage.js';
-import { t, onLocaleChange } from '../i18n/i18n.js';
+import { getLocale, t, onLocaleChange } from '../i18n/i18n.js';
 import { decisionField, inventoryFromResult, receiptHtml, runCreation } from './creation.js';
 import { SKILL_NAMES_RU } from '../rules-engine/engine.js';
 import { clearPanel, showBackgroundDetails, showClassDetails, showSpeciesDetails, spellCard } from '../cards/detail-panels.js';
+import { firstSubclassLevel } from '../level-up/progression.js';
+import { loadClassFeatures, loadClassProgression } from '../data/catalog/reference.js';
+import { subclassHpPerLevel } from '../level-up/hp.js';
 
 // Конструктор персонажа
 // === МАСТЕР СОЗДАНИЯ ПЕРСОНАЖА ===
@@ -369,6 +372,8 @@ function openCharacterCreator() {
     document.getElementById('new-char-race').value = '';
     document.getElementById('new-char-class').value = '';
     document.getElementById('new-char-level').value = '1';
+    document.getElementById('creator-subclass').hidden = true;
+    document.getElementById('new-char-subclass').replaceChildren();
     document.querySelectorAll('#new-char-books input').forEach(box => { box.checked = false; });
     document.getElementById('new-char-books').hidden = false;
     document.getElementById('starting-spells').value = '';
@@ -457,6 +462,34 @@ function renderClassCards() {
     });
 }
 
+// The subclass, asked here when the chosen level already has it (a 2014 Sorcerer, Cleric or Warlock from level 1).
+let subclassRun = 0;
+async function renderSubclassChoice() {
+    const run = ++subclassRun;
+    const box = document.getElementById('creator-subclass');
+    const select = document.getElementById('new-char-subclass');
+    const classId = document.getElementById('new-char-class').value;
+    const level = parseInt(document.getElementById('new-char-level').value, 10) || 1;
+    const books = [...document.querySelectorAll('#new-char-books input:checked')].map(input => input.value);
+    let list = [];
+    if (classId) {
+        const [progression, features] = await Promise.all([loadClassProgression(wizardEdition), loadClassFeatures(wizardEdition, getLocale(), books)]);
+        const first = progression[classId] && firstSubclassLevel(progression[classId], classId, wizardEdition);
+        if (first && level >= first) list = features.data[classId]?.subclasses || [];
+    }
+    if (run !== subclassRun) return; // a later pick has already drawn
+    const chosen = list.some(entry => entry.index === select.value) ? select.value : '';
+    select.replaceChildren(new Option(t('creator.s1.subclass.later'), ''), ...list.map(entry => new Option(entry.name, entry.index)));
+    select.value = chosen;
+    box.hidden = !list.length;
+    document.getElementById('new-char-subclass-text').textContent = list.find(entry => entry.index === chosen)?.description?.[0] || '';
+}
+for (const type of ['input', 'change']) {
+    document.addEventListener(type, event => {
+        if (event.target.matches?.('#new-char-level, #new-char-books input, #new-char-subclass, #new-char-edition')) renderSubclassChoice();
+    });
+}
+
 function selectClass(classKey) {
     // Spells picked for another class do not carry over.
     if (classKey !== selectedClass) document.getElementById('starting-spells').value = '';
@@ -478,6 +511,7 @@ function selectClass(classKey) {
     wizardManualCombatStats = false;
     updateWizardCombatStats();
     showClassDetails('class-detail', wizardEdition, classKey);
+    renderSubclassChoice();
 }
 
 // === РАСЫ, ПРОИСХОЖДЕНИЯ, МИРОВОЗЗРЕНИЯ ===
@@ -1411,6 +1445,13 @@ async function createNewCharacter() {
 
     storage.setItem(`${newChar.id}-learned-abilities`, JSON.stringify(raceAbilities));
 
+
+    const subclassSelect = document.getElementById('new-char-subclass');
+    if (!document.getElementById('creator-subclass').hidden && subclassSelect.value) {
+        newChar.subclass = { id: subclassSelect.value, name: subclassSelect.selectedOptions[0].textContent };
+        // Draconic Sorcerers have 1 hit point more for every level; later levels add their own.
+        if (!wizardManualCombatStats) newChar.hpMax += subclassHpPerLevel(newChar, newChar.class);
+    }
 
     characters.push(newChar);
     saveCharacters();

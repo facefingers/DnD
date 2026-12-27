@@ -1207,7 +1207,8 @@ async function learnStartingFeatures() {
         const [progression, text] = await Promise.all([loadClassProgression(edition), loadFeatureText(edition, getLocale())]);
         if (!progression[classId]) return;
         const preview = levelUpPreview({ edition, classId, level: 1, progression, featureText: text.data });
-        learnFeatures(preview.features.filter(feature => !FEATURE_KINDS_FROM_CHOICES.has(feature.kind)), classId, 1);
+        const granted = edition === '2014' ? subclassFeatures(character.subclass?.id, getLocale(), 1) : [];
+        learnFeatures([...preview.features.filter(feature => !FEATURE_KINDS_FROM_CHOICES.has(feature.kind)), ...granted], classId, 1);
         (await import('../learned-abilities/learned-abilities.js')).renderLearnedAbilities();
     } catch (error) { console.error(error); }
 }
@@ -1224,9 +1225,13 @@ async function raiseToLevel(target, { addHp = true } = {}) {
     } catch (error) { console.error(error); }
     const die = parseHitDie(classRules[classId]?.hitDie);
     for (let level = character.level + 1; level <= Math.min(target, MAX_LEVEL); level++) {
-        const preview = progression?.[classId]
-            ? levelUpPreview({ edition, classId, level, progression, featureText: text.data, subclassId: null, needsSubclass: true })
+        const subclassId = character.subclass?.id || null;
+        let preview = progression?.[classId]
+            ? levelUpPreview({ edition, classId, level, progression, featureText: text.data, subclassId, needsSubclass: !character.subclass })
             : null;
+        // A subclass picked in the creator is not asked again at the level that normally offers it.
+        if (preview && character.subclass) preview = { ...preview, choices: preview.choices.filter(choice => choice.type !== 'subclass') };
+        if (edition === '2014') preview = withSubclassFeatures(preview, subclassId, getLocale());
         const gain = addHp && die ? levelUpHp({ die, method: 'average', con: character.con, tough: hasTough(character), extra: extraHpPerLevel(character, classId) }).gain : 0;
         await applyLevelUp({ gain, level, classId, classLevel: level, preview, edition, quiet: true });
     }

@@ -177,6 +177,8 @@ export default {
     'creator.ability.sourceRace': '{name} (расовая черта)',
     'creator.ability.sourceSubrace': '{name} (родословная)',
     'creator.ability.sourceBackground': '{name} (происхождение)',
+    'creator.s1.subclass': 'Подкласс (происхождение, домен, покровитель):',
+    'creator.s1.subclass.later': 'Решить позже',
     'creator.s1.books': 'Дополнительные книги (подклассы)',
     'creator.s1.book.xge': 'Руководство Занатара обо всём',
     'creator.s1.book.tce': 'Котёл Таши со всем',

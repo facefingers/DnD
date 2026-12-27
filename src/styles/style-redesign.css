@@ -2212,3 +2212,9 @@ html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > stron
 html[data-theme="dossier"]:root body .mobile-saves-card > .mobile-label { font: 700 18px/1.2 var(--f-disp) !important; color: var(--ink) !important; }
 /* First-run welcome screen. */
 html[data-theme]:root body #welcome-modal .modal-body .btn-save { margin-top: 10px; }
+/* Phone, dossier: heading and pencil on one middle line; ability code, score and modifier in one typeface. */
+html[data-theme="dossier"]:root body .mobile-stats-head { align-items: center; padding: 6px 0; min-height: 56px; }
+html[data-theme="dossier"]:root body .mobile-stats-head .section-title { margin: 0 !important; padding: 0 !important; line-height: 1.2 !important; }
+html[data-theme="dossier"]:root body .mobile-stats-head .mobile-stats-edit { align-self: center !important; margin: 0 0 0 auto !important; padding: 0 0 0 14px !important; }
+html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > small { font-family: var(--f-disp) !important; font-weight: 400 !important; font-size: 18px !important; }
+html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > strong { font-family: var(--f-disp) !important; font-weight: 700 !important; }

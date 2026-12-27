@@ -177,6 +177,8 @@ export default {
     'creator.ability.sourceRace': '{name} (racial trait)',
     'creator.ability.sourceSubrace': '{name} (subrace)',
     'creator.ability.sourceBackground': '{name} (background)',
+    'creator.s1.subclass': 'Subclass (origin, domain, patron):',
+    'creator.s1.subclass.later': 'Decide later',
     'creator.s1.books': 'Extra books (subclasses)',
     'creator.s1.book.xge': 'Xanathar’s Guide to Everything',
     'creator.s1.book.tce': 'Tasha’s Cauldron of Everything',

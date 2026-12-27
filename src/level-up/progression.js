@@ -122,4 +122,4 @@ function slotsForLevel(progression, classId, level, existing = {}) {
     return result;
 }
 
-export { SUBCLASS_CHOICE_2014, featureKind, levelUpPreview, maxSpellLevel, slotsForLevel, thirdCasterRow };
+export { SUBCLASS_CHOICE_2014, featureKind, firstSubclassLevel, levelUpPreview, maxSpellLevel, slotsForLevel, thirdCasterRow };
