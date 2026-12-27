@@ -2231,20 +2231,19 @@ html[data-theme]:root body .roll-results .roll-result-message .roll-result-value
 }
 /* A passed creator step can be tapped to return to it. */
 #character-creator-modal .wizard-step-indicator:has(.wizard-step-circle.completed) { cursor: pointer; }
-/* Class cards: name and hit die on one line, the role, then the primary ability and complexity at the bottom. */
-html[data-theme]:root body #character-creator-modal .class-card { gap: 8px; align-items: stretch; }
-html[data-theme]:root body #character-creator-modal .class-card > .class-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid currentColor; }
-html[data-theme]:root body #character-creator-modal .class-card .class-name { min-width: 0; overflow-wrap: anywhere; margin: 0; }
-html[data-theme]:root body #character-creator-modal .class-card .class-hit-die { flex: 0 0 auto; margin: 0; }
-html[data-theme]:root body #character-creator-modal .class-card > .class-description { margin: 0; font-size: 14px !important; line-height: 1.35; }
-html[data-theme]:root body #character-creator-modal .class-card:not(.selected) > .class-description { color: inherit !important; }
-html[data-theme]:root body #character-creator-modal .class-card > .class-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: auto 0 0; padding: 0; border: 0; background: transparent; }
-html[data-theme]:root body #character-creator-modal .class-card .class-stat-label { font-size: 11px !important; line-height: 1.25; }
-html[data-theme]:root body #character-creator-modal .class-card .class-stat-value { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.25; }
-html[data-theme]:root body #character-creator-modal .class-card > .class-complexity { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 2px 6px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; font-size: 11px; }
-html[data-theme]:root body #character-creator-modal .class-card .complexity-marks { letter-spacing: 1px; font-size: 11px; }
-html[data-theme]:root body #character-creator-modal .class-card .complexity-marks { display: inline-flex; gap: 3px; border: 0 !important; background: transparent !important; padding: 0 !important; min-width: 0; width: auto; height: auto; }
+/* Class list: a row per class - hit die, name and role, then the primary ability and complexity squares. */
+html[data-theme]:root body #character-creator-modal .class-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) !important; gap: 8px !important; }
+html[data-theme]:root body #character-creator-modal .class-list-head { grid-column: 1 / -1; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; padding: 0 12px; font-size: 11px; opacity: .7; }
+html[data-theme]:root body #character-creator-modal .class-card { display: grid !important; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px !important; min-height: 60px; }
+html[data-theme]:root body #character-creator-modal .class-card > .class-hit-die { align-self: stretch; display: flex; align-items: center; justify-content: flex-start; margin: 0; padding: 0 !important; border: 0 !important; border-right: 1px solid currentColor !important; border-radius: 0 !important; background: transparent !important; color: inherit !important; font-weight: 700; font-size: 14px !important; }
+html[data-theme]:root body #character-creator-modal .class-card > .class-main { min-width: 0; }
+html[data-theme]:root body #character-creator-modal .class-card .class-name { margin: 0; font-size: 18px !important; line-height: 1.2; }
+html[data-theme]:root body #character-creator-modal .class-card .class-description { margin: 2px 0 0; font-size: 13px !important; line-height: 1.3; }
+html[data-theme]:root body #character-creator-modal .class-card:not(.selected) .class-description { color: inherit !important; }
+html[data-theme]:root body #character-creator-modal .class-card > .class-side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+html[data-theme]:root body #character-creator-modal .class-card .class-side > * { text-align: right !important; }
+html[data-theme]:root body #character-creator-modal .class-card .class-stat-value { margin: 0; font-weight: 700 !important; font-size: 15px !important; white-space: nowrap; }
+html[data-theme]:root body #character-creator-modal .class-card .complexity-marks { display: inline-flex; gap: 5px; }
 html[data-theme]:root body #character-creator-modal .class-card .complexity-marks i { width: 8px; height: 8px; border: 1px solid currentColor; }
 html[data-theme]:root body #character-creator-modal .class-card .complexity-marks i.on { background: currentColor; }
-html[data-theme]:root body #character-creator-modal .class-card .class-stat-value { font-weight: 700 !important; }
-@media (max-width: 680px) { html[data-theme="dossier"]:root body #character-creator-modal .class-card { padding: 12px 10px !important; } html[data-theme="dossier"]:root body #character-creator-modal .class-card .class-name { font-size: 15.5px !important; letter-spacing: 0 !important; } html[data-theme="dossier"]:root body #character-creator-modal .class-card .class-hit-die { font-size: 11px !important; padding: 2px 5px !important; } }
+html[data-theme]:root body #character-creator-modal .class-card .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
