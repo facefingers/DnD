@@ -18,6 +18,8 @@ export default {
     'sheet.stats.ac': 'КБ',
     'sheet.stats.initiative': 'Иниц',
     'sheet.stats.speed': 'Скор',
+    'sheet.stats.initiativeFull': 'Инициатива',
+    'sheet.stats.speedFull': 'Скорость',
     'sheet.ability.short.str': 'СЛ',
     'sheet.ability.short.dex': 'ЛВ',
     'sheet.ability.short.con': 'ТЛ',

@@ -2195,3 +2195,5 @@ html[data-theme]:root body #wizard-step-5 #equipment-preview { margin: 0 0 8px; 
 .proficiencies-languages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
 #proficiencies-container p { margin: 0 0 6px; }
 html[data-theme]:root body #proficiencies-modal .proficiencies-languages label { display: flex; align-items: center; gap: 8px; min-height: 36px !important; margin: 0 !important; padding: 0 !important; }
+html[data-theme]:root body #stats-modal .save-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin: 0 0 12px; }
+html[data-theme]:root body #stats-modal .save-inputs label { display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0; }

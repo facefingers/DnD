@@ -18,6 +18,8 @@ export default {
     'sheet.stats.ac': 'AC',
     'sheet.stats.initiative': 'Init',
     'sheet.stats.speed': 'Speed',
+    'sheet.stats.initiativeFull': 'Initiative',
+    'sheet.stats.speedFull': 'Speed',
     'sheet.ability.short.str': 'STR',
     'sheet.ability.short.dex': 'DEX',
     'sheet.ability.short.con': 'CON',

@@ -984,6 +984,22 @@
                     <label data-i18n="sheet.stats.hpMaxLabel">Максимум хитов:</label>
                     <input type="number" id="hp-max-input" min="1" max="500" value="13" class="form-input">
 
+                    <label for="init-input" data-i18n="sheet.stats.initiativeFull">Инициатива</label>
+                    <input type="number" id="init-input" min="-10" max="30" class="form-input">
+
+                    <label for="speed-input" data-i18n="sheet.stats.speedFull">Скорость</label>
+                    <input type="number" id="speed-input" min="0" max="200" class="form-input">
+
+                    <label data-i18n="sheet.stats.saves">Спасброски</label>
+                    <div id="save-inputs" class="save-inputs">
+                        <label class="checkbox-label"><input type="checkbox" value="str"> <span data-i18n="creator.abilityName.str">str</span></label>
+                        <label class="checkbox-label"><input type="checkbox" value="dex"> <span data-i18n="creator.abilityName.dex">dex</span></label>
+                        <label class="checkbox-label"><input type="checkbox" value="con"> <span data-i18n="creator.abilityName.con">con</span></label>
+                        <label class="checkbox-label"><input type="checkbox" value="int"> <span data-i18n="creator.abilityName.int">int</span></label>
+                        <label class="checkbox-label"><input type="checkbox" value="wis"> <span data-i18n="creator.abilityName.wis">wis</span></label>
+                        <label class="checkbox-label"><input type="checkbox" value="cha"> <span data-i18n="creator.abilityName.cha">cha</span></label>
+                    </div>
+
                     <button class="btn-save full-width" onclick="saveCharacterStats()" data-i18n="sheet.stats.save">Сохранить</button>
                 </div>
             </div>

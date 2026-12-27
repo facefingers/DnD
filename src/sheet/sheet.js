@@ -562,7 +562,8 @@ function updateAllCalculations() {
     document.getElementById('hp-max-display').textContent = character.hpMax;
     document.getElementById('ac-display').textContent = character.ac;
     const feats = currentFeatBonuses();
-    const initiative = dexMod + feats.initiative;
+    // A number typed into the stats window stays; an empty field there hands it back to the sheet.
+    const initiative = character.initiativeOverride ?? dexMod + feats.initiative;
     const initText = initiative >= 0 ? `+${initiative}` : `${initiative}`;
     document.getElementById('init-display').textContent = initText;
     const initGuide = document.getElementById('init-bonus-guide');
@@ -570,7 +571,7 @@ function updateAllCalculations() {
 
     // Скорость по расе
     const raceInfo = character.edition === '2024' ? rules2024Species()[character.race] : ((typeof races !== 'undefined') ? races[character.race] : null);
-    const speed = (raceInfo ? raceInfo.speed + (character.subrace === 'wood-elf' ? 5 : 0) : 30) + feats.speed;
+    const speed = character.speedOverride ?? (raceInfo ? raceInfo.speed + (character.subrace === 'wood-elf' ? 5 : 0) : 30) + feats.speed;
     const speedEl = document.getElementById('speed-display');
     if (speedEl) speedEl.textContent = speed;
     const speedGuide = document.getElementById('speed-guide');
@@ -780,6 +781,7 @@ function fitMobileCharacterName() {
 
 // Спасброски, которыми владеет персонаж (по классу)
 function getSaveProficiencies() {
+    if (character.saveProficiencies) return character.saveProficiencies;
     const map = { 'Сила': 'str', 'Ловкость': 'dex', 'Телосложение': 'con', 'Интеллект': 'int', 'Мудрость': 'wis', 'Харизма': 'cha' };
     const info = classRules[character.class];
     const fromClass = info ? info.savingThrows.map(n => map[n]).filter(Boolean) : ['dex', 'int'];
@@ -1345,6 +1347,10 @@ function openStatsModal() {
     document.getElementById('cha-input').value = character.cha;
     document.getElementById('ac-input').value = character.ac;
     document.getElementById('hp-max-input').value = character.hpMax;
+    document.getElementById('init-input').value = parseInt(document.getElementById('init-display').textContent, 10) || 0;
+    document.getElementById('speed-input').value = parseInt(document.getElementById('speed-display').textContent, 10) || 0;
+    const saves = getSaveProficiencies();
+    document.querySelectorAll('#save-inputs input').forEach(box => { box.checked = saves.includes(box.value); });
     document.getElementById('stats-modal').classList.add('active');
 }
 
@@ -1363,6 +1369,15 @@ function saveCharacterStats() {
     const newCha = parseInt(document.getElementById('cha-input').value);
     const newAC = parseInt(document.getElementById('ac-input').value);
     const newHPMax = parseInt(document.getElementById('hp-max-input').value);
+
+    // Only what was actually changed here stops following the sheet's own numbers.
+    for (const [input, display, key] of [['init-input', 'init-display', 'initiativeOverride'], ['speed-input', 'speed-display', 'speedOverride']]) {
+        const typed = parseInt(document.getElementById(input).value, 10);
+        if (Number.isNaN(typed)) delete character[key];
+        else if (typed !== parseInt(document.getElementById(display).textContent, 10)) character[key] = typed;
+    }
+    const saves = [...document.querySelectorAll('#save-inputs input:checked')].map(box => box.value);
+    if (saves.sort().join() !== [...getSaveProficiencies()].sort().join()) character.saveProficiencies = saves;
 
     const oldCon = character.con;
     const hpTypedIn = newHPMax !== character.hpMax;
