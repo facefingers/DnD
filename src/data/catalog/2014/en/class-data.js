@@ -8,7 +8,7 @@ export const classData = {
         primaryStatShort: "CHA",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Wounds with a song, heals with one too",
+        description: "Support and social skill",
         savingThrows: [
             "Dexterity",
             "Charisma"
@@ -34,7 +34,7 @@ export const classData = {
         primaryStatShort: "STR",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Hits first, has no regrets",
+        description: "Damage and toughness",
         savingThrows: [
             "Strength",
             "Constitution"
@@ -59,7 +59,7 @@ export const classData = {
         primaryStatShort: "STR/DEX",
         complexity: "low",
         complexityColor: "#22c55e",
-        description: "At home with any blade or armour",
+        description: "Weapons and armour",
         savingThrows: [
             "Strength",
             "Constitution"
@@ -83,7 +83,7 @@ export const classData = {
         primaryStatShort: "INT",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Keeps every answer in a spellbook",
+        description: "Many different spells",
         savingThrows: [
             "Intelligence",
             "Wisdom"
@@ -109,7 +109,7 @@ export const classData = {
         primaryStatShort: "WIS",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Talks to beasts and turns into one",
+        description: "Nature and shapeshifting",
         savingThrows: [
             "Intelligence",
             "Wisdom"
@@ -142,7 +142,7 @@ export const classData = {
         primaryStatShort: "WIS",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Carries out a god’s will",
+        description: "Healing and protection",
         savingThrows: [
             "Wisdom",
             "Charisma"
@@ -166,7 +166,7 @@ export const classData = {
         primaryStatShort: "CHA",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Power by contract, mind the small print",
+        description: "Damage and clever tricks",
         savingThrows: [
             "Wisdom",
             "Charisma"
@@ -188,7 +188,7 @@ export const classData = {
         primaryStatShort: "DEX/WIS",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Fists faster than your sword",
+        description: "Speed and strikes",
         savingThrows: [
             "Strength",
             "Dexterity"
@@ -211,7 +211,7 @@ export const classData = {
         primaryStatShort: "STR/CHA",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Keeps an oath and shields allies",
+        description: "Defence and a heavy blow",
         savingThrows: [
             "Wisdom",
             "Charisma"
@@ -235,7 +235,7 @@ export const classData = {
         primaryStatShort: "DEX",
         complexity: "low",
         complexityColor: "#22c55e",
-        description: "Strikes from where nobody looks",
+        description: "Stealth and skills",
         savingThrows: [
             "Dexterity",
             "Intelligence"
@@ -261,7 +261,7 @@ export const classData = {
         primaryStatShort: "DEX/WIS",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Reads tracks and rarely misses",
+        description: "Archery and scouting",
         savingThrows: [
             "Strength",
             "Dexterity"
@@ -286,7 +286,7 @@ export const classData = {
         primaryStatShort: "CHA",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Magic in the blood, no textbooks needed",
+        description: "Inborn magic",
         savingThrows: [
             "Constitution",
             "Charisma"
