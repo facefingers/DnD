@@ -2242,7 +2242,7 @@ html[data-theme]:root body #character-creator-modal .class-card:not(.selected) >
 html[data-theme]:root body #character-creator-modal .class-card > .class-side { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid currentColor; }
 html[data-theme]:root body #character-creator-modal .class-card .class-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin: 0; padding: 0; border: 0; background: transparent; }
 html[data-theme]:root body #character-creator-modal .class-card .class-stat-label { font-size: 11px !important; line-height: 1.2; opacity: .75; }
-html[data-theme]:root body #character-creator-modal .class-card .class-stat-value { margin: 0; font-family: "Heading U", Oswald, Impact, sans-serif !important; font-weight: 700 !important; font-size: 17px !important; line-height: 1.2; white-space: nowrap; }
+html[data-theme]:root body #character-creator-modal .class-card .class-stat-value { margin: 0; opacity: .75; font-family: "Heading U", Oswald, Impact, sans-serif !important; font-weight: 700 !important; font-size: 17px !important; line-height: 1.2; white-space: nowrap; }
 html[data-theme]:root body #character-creator-modal .class-card .complexity-marks { display: inline-flex; gap: 4px; margin: 0 0 5px; border: 0 !important; background: transparent !important; padding: 0 !important; }
 html[data-theme]:root body #character-creator-modal .class-card .complexity-marks i { width: 8px; height: 8px; border: 1px solid currentColor; }
 html[data-theme]:root body #character-creator-modal .class-card .complexity-marks i.on { background: currentColor; }
