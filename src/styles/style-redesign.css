@@ -2259,3 +2259,7 @@ html[data-theme]:root body #character-creator-modal .summary-row { gap: 10px; }
     html[data-theme="dossier"]:root body #character-creator-modal .wizard-progress .wizard-step-label { max-width: 100% !important; font-size: 12.5px !important; letter-spacing: -0.01em !important; text-align: center !important; white-space: nowrap; }
 }
 @media (min-width: 681px) and (max-width: 860px) { html[data-theme="dossier"]:root body #character-creator-modal .wizard-progress .wizard-step-label { font-size: 11px !important; letter-spacing: -0.03em !important; } }
+/* Item window: the description takes the row, the count stays a small box. */
+html[data-theme]:root body #add-item-form .form-row { display: flex; gap: 10px; min-width: 0; }
+html[data-theme]:root body #add-item-form .form-row > #item-detail-input { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+html[data-theme]:root body #add-item-form .form-row > #item-count-input { flex: 0 0 88px !important; width: 88px !important; min-width: 0 !important; }
