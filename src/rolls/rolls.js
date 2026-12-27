@@ -96,7 +96,8 @@ function rollSneakAttack() {
 function showRollResult(title, total, detail = '') {
     const resultsContainer = document.getElementById('roll-results');
     const resultElement = document.createElement('div');
-    resultElement.className = 'roll-result';
+    // A sentence in place of a number ("... is ready for adventure") is set small, so it fits.
+    resultElement.className = String(total).length > 8 ? 'roll-result roll-result-message' : 'roll-result';
     resultElement.innerHTML = `
         <div class="roll-result-title">${escapeSkillBonusText(title)}</div>
         <div class="roll-result-value">${total}</div>

@@ -2218,3 +2218,5 @@ html[data-theme="dossier"]:root body .mobile-stats-head .section-title { margin:
 html[data-theme="dossier"]:root body .mobile-stats-head .mobile-stats-edit { align-self: center !important; margin: 0 0 0 auto !important; padding: 0 0 0 14px !important; }
 html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > small { font-family: var(--f-disp) !important; font-weight: 400 !important; font-size: 18px !important; }
 html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > strong { font-family: var(--f-disp) !important; font-weight: 700 !important; }
+/* A message toast: a sentence, not a rolled number. */
+html[data-theme]:root body .roll-results .roll-result-message .roll-result-value.roll-result-value { font-size: 20px !important; line-height: 1.2 !important; overflow-wrap: anywhere; }
