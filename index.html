@@ -26,8 +26,8 @@
         <header class="header">
             <button class="back-btn" onclick="openCharacterList()" aria-label="Персонажи" data-i18n-aria-label="sheet.header.characters"><span class="flat-icon ui-glyph ui-icon-characters" aria-hidden="true"></span></button>
             <h1 class="character-name" onclick="openCharacterList()" title="Сменить персонажа" data-i18n-title="sheet.header.switchCharacter">
-                <span id="character-name-display" class="desktop-character-name">Рикс (Крик Солнца)</span>
-                <span id="mobile-character-name" class="mobile-character-name">Рикс <i>//</i> Крик Солнца</span>
+                <span id="character-name-display" class="desktop-character-name"></span>
+                <span id="mobile-character-name" class="mobile-character-name"></span>
             </h1>
             <button class="mobile-settings-btn" type="button" onclick="openSettingsModal()" aria-label="Настройки" data-i18n-aria-label="sheet.header.settings" title="Настройки" data-i18n-title="sheet.header.settings"><span class="ui-icon ui-icon-settings" aria-hidden="true"></span></button>
             <div class="mobile-status-icons" aria-label="Состояние персонажа" data-i18n-aria-label="sheet.header.status">
@@ -596,6 +596,21 @@
         </main>
 
         <!-- Модальное окно списка персонажей -->
+        <!-- Первый запуск: персонажей ещё нет. Стоит раньше остальных окон, чтобы они открывались поверх. -->
+        <div id="welcome-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="characters.welcome.title">Лист персонажа</h2>
+                </div>
+                <div class="modal-body">
+                    <p data-i18n="characters.welcome.text">Здесь пока нет ни одного персонажа. Создайте нового или загрузите из файла.</p>
+                    <button class="btn-save full-width" onclick="openCharacterCreator()" data-i18n="characters.list.create">+ Создать нового персонажа</button>
+                    <button class="btn-save full-width" onclick="triggerCharacterImport()" data-i18n="characters.list.import">Импорт персонажа из файла</button>
+                    <button class="btn-save full-width" onclick="openSettingsModal()" data-i18n="sheet.header.settings">Настройки</button>
+                </div>
+            </div>
+        </div>
+
         <div id="character-list-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
@@ -672,7 +687,7 @@
                         <p class="wizard-hint" id="edition-rules-hint"></p>
 
                         <label data-i18n="creator.name.label">Имя персонажа:</label>
-                        <input type="text" id="new-char-name" class="form-input" placeholder="Например: Рикс (Крик Солнца)" data-i18n-placeholder="creator.name.placeholder">
+                        <input type="text" id="new-char-name" class="form-input" placeholder="Имя персонажа" data-i18n-placeholder="creator.name.placeholder">
 
                         <label class="class-grid-label" data-i18n="creator.class.label">Выберите класс:</label>
                         <div class="class-grid" id="class-grid">

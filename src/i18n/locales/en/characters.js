@@ -1,5 +1,7 @@
 // characters strings for the en Locale. Keys are 'characters.<name>'.
 export default {
+    'characters.welcome.title': 'Character sheet',
+    'characters.welcome.text': 'There are no characters here yet. Create a new one or load one from a file.',
     'characters.list.title': 'My Characters',
     'characters.list.create': '+ Create New Character',
     'characters.list.import': 'Import Character from File',

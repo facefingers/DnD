@@ -1,5 +1,7 @@
 // characters strings for the ru Locale. Keys are 'characters.<name>'.
 export default {
+    'characters.welcome.title': 'Лист персонажа',
+    'characters.welcome.text': 'Здесь пока нет ни одного персонажа. Создайте нового или загрузите из файла.',
     'characters.list.title': 'Мои персонажи',
     'characters.list.create': '+ Создать нового персонажа',
     'characters.list.import': 'Импорт персонажа из файла',

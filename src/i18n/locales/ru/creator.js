@@ -13,7 +13,7 @@ export default {
     'creator.s1.title': 'Шаг 1: Основы персонажа',
     'creator.edition.label': 'Редакция правил:',
     'creator.name.label': 'Имя персонажа:',
-    'creator.name.placeholder': 'Например: Рикс (Крик Солнца)',
+    'creator.name.placeholder': 'Имя персонажа',
     'creator.class.label': 'Выберите класс:',
     'creator.race.label': 'Выберите расу:',
     'creator.race.placeholder': '-- Выберите расу --',

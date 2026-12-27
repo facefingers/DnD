@@ -13,7 +13,7 @@ export default {
     'creator.s1.title': 'Step 1: Character Basics',
     'creator.edition.label': 'Rules Edition:',
     'creator.name.label': 'Character name:',
-    'creator.name.placeholder': 'For example: Rix (Cry of the Sun)',
+    'creator.name.placeholder': 'Character name',
     'creator.class.label': 'Choose a class:',
     'creator.race.label': 'Choose a race:',
     'creator.race.placeholder': '-- Choose a race --',

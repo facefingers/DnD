@@ -1,4 +1,4 @@
-import { createSeedCharacters, getConvertedSeeds } from '../seed/seeds.js';
+import { getConvertedSeeds } from '../seed/seeds.js';
 import { applyNotesModuleOrder, applyTabOrder, setupContentCardDragAndDrop } from '../layout/layout.js';
 import { syncMobileHUD, updateAllCalculations } from '../sheet/sheet.js';
 import { renderInventory } from '../inventory/inventory.js';
@@ -18,6 +18,13 @@ import { onLocaleChange, t, headingName } from '../i18n/i18n.js';
 
 // Система персонажей
 let characters = [];
+
+// What the sheet shows behind the welcome screen while there is no Character at all. Never stored.
+const NO_CHARACTER = {
+    id: 'none', name: '', race: 'human', class: 'fighter', level: 1,
+    str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10, hpMax: 0, ac: 10,
+    skillProficiencies: [], expertiseSkills: [], money: { platinum: 0, gold: 0, silver: 0, copper: 0 }
+};
 
 let activeCharacterId = null;
 
@@ -46,25 +53,28 @@ function generateCharacterId() {
 // Управление персонажами
 function loadCharacters() {
     const saved = storage.loadCharacters();
-    if (saved) {
-        characters = saved;
-    } else {
-        // First run only: no Characters stored yet. A deleted seed is never re-created.
-        characters = createSeedCharacters();
-        storage.saveCharacters(characters);
-    }
+    // A new player starts with nothing: the welcome screen asks them to make or import a Character.
+    characters = saved || [];
 
     offerConvertedSeeds();
     moveCreatorNotesOut();
 
-    activeCharacterId = storage.loadActiveCharacterId() || characters[0].id;
-    character = getActiveCharacter();
+    activeCharacterId = storage.loadActiveCharacterId();
+    character = getActiveCharacter() || { ...NO_CHARACTER };
+    activeCharacterId = character.id;
+    showWelcome(!characters.length);
+}
+
+function showWelcome(visible) {
+    document.getElementById('welcome-modal')?.classList.toggle('active', visible);
 }
 
 
 // Adds each converted seed once per storage (also for browsers that already hold the original Rix).
 // The ids already offered are remembered, so a copy the owner deleted does not come back.
+// Only browsers that hold the original Rix get it: nobody else starts with a Character.
 function offerConvertedSeeds() {
+    if (!characters.some(c => c.id === 'rix-tabaxi')) return;
     let offered;
     try { offered = JSON.parse(storage.getItem('offeredSeeds')) || []; } catch (e) { offered = []; }
     const fresh = getConvertedSeeds().filter(seed => !offered.includes(seed.character.id));
@@ -135,6 +145,7 @@ function switchCharacter(charId) {
     document.getElementById('hp-current-display').textContent = currentHP;
     syncMobileHUD();
 
+    showWelcome(false);
     closeCharacterList();
 }
 
