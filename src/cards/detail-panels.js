@@ -3,6 +3,7 @@
 // it can be tested; this file only fetches and writes into the DOM.
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { loadClassFeatures, loadSpellDetails } from '../data/catalog/reference.js';
+import { classData } from '../data/catalog/active-catalogs.js';
 import { getLocale, t } from '../i18n/i18n.js';
 import { backgroundCardHtml, classCardHtml, speciesCardHtml, spellCardHtml } from './cards.js';
 
@@ -37,7 +38,7 @@ const showClassDetails = (panelId, edition, classId) => paint(panelId, async () 
     const [ruleSet, features] = await Promise.all([loadRuleSet(edition, locale), loadClassFeatures(edition, locale)]);
     const cls = byId(ruleSet.classes, classId);
     if (!cls) return '';
-    return classCardHtml(cls, features.data[classId], { locale, textLocale: features.locale });
+    return classCardHtml(cls, features.data[classId], { locale, textLocale: features.locale, primaryStat: classData?.[classId]?.primaryStat });
 });
 
 const showSpeciesDetails = (panelId, edition, speciesId) => paint(panelId, async () => {

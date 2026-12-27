@@ -443,17 +443,15 @@ function renderClassCards() {
         card.innerHTML = `
             <div class="class-card-header">
                 <div class="class-name">${className}</div>
-                <div class="class-name-en">${classInfo.nameEn}</div>
+                <div class="class-hit-die">${classInfo.hitDie}</div>
             </div>
-            <div class="class-hit-die">${classInfo.hitDie}</div>
             <div class="class-description">${classInfo.description}</div>
             <div class="class-stat">
-                <span class="class-stat-icon"></span>
                 <span class="class-stat-label">${t('creator.classes.primaryStat')}</span>
+                <span class="class-stat-value">${classInfo.primaryStat}</span>
             </div>
-            <div class="class-stat-value">${classInfo.primaryStat}</div>
             <div class="class-complexity ${complexityClass}">
-                <span class="complexity-dot"></span>
+                <span class="complexity-marks" aria-hidden="true">${[1, 2, 3].map(mark => `<i class="${mark <= { low: 1, medium: 2, high: 3 }[complexityClass.slice('complexity-'.length)] ? 'on' : ''}"></i>`).join('')}</span>
                 <span>${t('creator.classes.complexity', { complexity: classInfo.complexity })}</span>
             </div>
         `;

@@ -82,8 +82,9 @@ function featCardHtml(feat, { locale = 'ru', textLocale = locale } = {}) {
 }
 
 // A class of a RuleSet plus its CLASS_FEATURES entry ({ features[], subclasses[] }, may be undefined).
-function classCardHtml(cls, classFeatures, { locale = 'ru', textLocale = locale } = {}) {
-    const subtitle = escapeHtml(`${t('cards.class.hitDie', undefined, locale)}: d${cls.hitDie}`);
+function classCardHtml(cls, classFeatures, { locale = 'ru', textLocale = locale, primaryStat = '' } = {}) {
+    const subtitle = escapeHtml([`${t('cards.class.hitDie', undefined, locale)}: d${cls.hitDie}`,
+        primaryStat && `${t('creator.classes.primaryStat', undefined, locale)}: ${primaryStat}`].filter(Boolean).join(' · '));
     const features = classFeatures?.features || [];
     const subclasses = classFeatures?.subclasses || [];
     const featuresHtml = features.length

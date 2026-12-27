@@ -95,7 +95,7 @@ export default {
     'creator.skills.hint': 'Choose {count} class skills. Background skills are added automatically.',
     'creator.skills.hintWithBackground': 'Choose {count} class skills. Background skills are added automatically: {skills}.',
     'creator.classes.error': 'Error: class data is not loaded',
-    'creator.classes.primaryStat': 'Ability:',
+    'creator.classes.primaryStat': 'Primary ability',
     'creator.classes.complexity': 'Complexity: {complexity}',
     'creator.race.speedSize': '<strong>Speed:</strong> {speed} ft. • <strong>Size:</strong> {size}',
     'creator.race.languages': '<strong>Languages:</strong> {languages}',
