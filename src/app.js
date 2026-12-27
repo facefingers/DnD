@@ -11,6 +11,7 @@ import { loadConditions, loadInspiration, updateExhaustionDisplay } from './stat
 import { renderEvents } from './journal/events.js';
 import { renderNotes } from './notes/notes.js';
 import { renderPlayTips } from './playtips/playtips.js';
+import { renderProficiencies } from './proficiencies/proficiencies.js';
 import { renderFeats } from './feats/sheet-feats.js';
 import { applyNotesModuleOrder, applyTabOrder, setActiveTab, setupLayoutDragAndDrop } from './layout/layout.js';
 import { storage } from './storage/storage.js';
@@ -111,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderEvents();
     renderNotes();
     renderPlayTips();
+    renderProficiencies();
     renderFeats();
 
     // Переключение вкладок

@@ -6,7 +6,9 @@ import { renderLearnedAbilities } from '../learned-abilities/learned-abilities.j
 import { renderMoney } from '../money/money.js';
 import { renderEvents } from '../journal/events.js';
 import { renderNotes } from '../notes/notes.js';
+import { splitCreatorNotes } from '../proficiencies/creator-notes.js';
 import { renderPlayTips } from '../playtips/playtips.js';
+import { renderProficiencies } from '../proficiencies/proficiencies.js';
 import { renderFeats } from '../feats/sheet-feats.js';
 import { RULES_2024_RU } from '../character-creator/character-creator.js';
 import { RULES_2024, catalogLocales, races as catalogRaces } from '../data/catalog/active-catalogs.js';
@@ -53,6 +55,7 @@ function loadCharacters() {
     }
 
     offerConvertedSeeds();
+    moveCreatorNotesOut();
 
     activeCharacterId = storage.loadActiveCharacterId() || characters[0].id;
     character = getActiveCharacter();
@@ -75,6 +78,27 @@ function offerConvertedSeeds() {
         if (storage.getItem(`${seed.character.id}-${suffix}`) === null) storage.setItem(`${seed.character.id}-${suffix}`, value);
     }));
     storage.setItem('offeredSeeds', JSON.stringify([...offered, ...fresh.map(seed => seed.character.id)]));
+}
+
+
+// Once per Character: the creator's copies of race, class and background facts leave the notes.
+// What is removed stays under "<id>-notes-removed".
+function moveCreatorNotesOut() {
+    let changed = false;
+    for (const one of characters) {
+        if (one.notesCleaned) continue;
+        let notes = [];
+        try { notes = JSON.parse(storage.getItem(`${one.id}-notes`)) || []; } catch (e) { /* unreadable notes stay as they are */ }
+        const { kept, removed, tools } = splitCreatorNotes(Array.isArray(notes) ? notes : []);
+        if (removed.length) {
+            storage.setItem(`${one.id}-notes-removed`, JSON.stringify(removed));
+            storage.setItem(`${one.id}-notes`, JSON.stringify(kept));
+            if (tools.length && !one.toolProficiencies) one.toolProficiencies = tools;
+        }
+        one.notesCleaned = true;
+        changed = true;
+    }
+    if (changed) storage.saveCharacters(characters);
 }
 
 
@@ -102,6 +126,7 @@ function switchCharacter(charId) {
     renderEvents();
     renderNotes();
     renderPlayTips();
+    renderProficiencies();
     renderFeats();
 
     // Загружаем хиты персонажа

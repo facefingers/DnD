@@ -13,6 +13,7 @@ import levelup from './ru/levelup.js';
 import choices from './ru/choices.js';
 import customRules from './ru/custom-rules.js';
 import playtips from './ru/playtips.js';
+import proficiencies from './ru/proficiencies.js';
 
 // Russian is the default Locale and the fallback for any key missing elsewhere.
 export const ru = {
@@ -31,4 +32,5 @@ export const ru = {
     ...choices,
     ...customRules,
     ...playtips,
+    ...proficiencies,
 };

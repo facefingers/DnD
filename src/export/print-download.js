@@ -47,9 +47,9 @@ const domCards = selector => [...document.querySelectorAll(selector)]
 // The "general information" block: proficiencies and languages under small headings.
 function infoCards() {
     const found = [];
-    document.querySelectorAll('#notes [data-notes-module="info"] :is(h3, h4, p, li)').forEach(element => {
+    document.querySelectorAll('#notes [data-notes-module="info"] :is(h3, h4, p, li), #notes [data-notes-module="proficiencies"] :is(h2 [data-i18n], p)').forEach(element => {
         if (element.closest('.pinned-inactive, [hidden]')) return;
-        if (element.matches('h3, h4')) found.push({ title: plain(element), lines: [] });
+        if (element.matches('h3, h4, span')) found.push({ title: plain(element), lines: [] });
         else if (found.length) found[found.length - 1].lines.push(plain(element));
     });
     return found.filter(card => card.lines.length);

@@ -1,3 +1,4 @@
+import { LANGUAGES, fixedLanguages, languageChoices } from '../proficiencies/languages.js';
 import { MAX, MIN, affordableScore, remainingPoints } from './point-buy.js';
 import { abilityShort, skillLabel, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
@@ -290,6 +291,38 @@ function renderClassSkillOptions() {
     container.innerHTML = skills.filter(s => eligible.includes(SKILL_LABELS_EN[s.name]) && !backgroundSet.has(s.name)).map(skill => `
         <label class="class-skill-option"><input type="checkbox" value="${skill.name}" ${wizardSelectedClassSkills.has(skill.name) ? 'checked' : ''} onchange="toggleClassSkill(this)"><span>${skillLabel(skill.name)}</span><small>${abilityShort[skill.ability]}</small></label>
     `).join('');
+}
+
+// Step 3, under the skills: one list per language the race and background let the player pick.
+function renderLanguageChoices() {
+    const container = document.getElementById('creator-languages');
+    if (!container) return;
+    const race = document.getElementById('new-char-race').value;
+    const background = document.getElementById('new-char-background').value;
+    const fixed = fixedLanguages(wizardEdition, race);
+    const count = languageChoices(wizardEdition, race, background);
+    const picked = [...container.querySelectorAll('select')].map(select => select.value);
+    const known = document.createElement('p');
+    known.className = 'wizard-hint';
+    known.textContent = t('proficiencies.known', { list: fixed.map(id => t(`proficiencies.language.${id}`)).join(', ') });
+    const selects = Array.from({ length: count }, (_, index) => {
+        const select = document.createElement('select');
+        select.className = 'form-input';
+        select.setAttribute('aria-label', t('proficiencies.pick', { number: index + 1 }));
+        select.add(new Option(t('proficiencies.pick', { number: index + 1 }), ''));
+        for (const id of LANGUAGES.filter(one => !fixed.includes(one))) select.add(new Option(t(`proficiencies.language.${id}`), id));
+        select.value = picked[index] || '';
+        return select;
+    });
+    const title = document.createElement('h4');
+    title.textContent = t('proficiencies.languages');
+    container.replaceChildren(title, known, ...selects);
+}
+
+function chosenLanguages(race, background) {
+    const picked = [...document.querySelectorAll('#creator-languages select')].map(select => select.value)
+        .filter(Boolean).slice(0, languageChoices(wizardEdition, race, background));
+    return [...new Set([...fixedLanguages(wizardEdition, race), ...picked])];
 }
 
 function toggleClassSkill(input) {
@@ -703,7 +736,7 @@ function goToWizardStep(step) {
     }
 
     // Если шаг 5 - заполнить сводку
-    if (step === 3) renderClassSkillOptions();
+    if (step === 3) { renderClassSkillOptions(); renderLanguageChoices(); }
     if (step === 4) updateWizardCombatStats();
     if (step === 5) renderEquipmentStep();
     if (step === 6) {
@@ -1296,7 +1329,9 @@ async function createNewCharacter() {
         hpMax: wizardManualCombatStats ? parseInt(document.getElementById('new-hp-max').value) : creation.hitPoints,
         // The sheet keeps the armor class current from armor and ability scores until the player types one in.
         acAuto: !wizardManualCombatStats,
-        money: { gold: 0, silver: 0, copper: 0 }
+        money: { gold: 0, silver: 0, copper: 0 },
+        languages: chosenLanguages(raceKey, backgroundKey),
+        toolProficiencies: [...getWizardBackgrounds()[backgroundKey].toolProficiencies]
     };
 
     const background = getWizardBackgrounds()[backgroundKey];
@@ -1372,81 +1407,6 @@ async function createNewCharacter() {
 
     storage.setItem(`${newChar.id}-learned-abilities`, JSON.stringify(raceAbilities));
 
-    // Сохраняем заметки о персонаже
-    const notes = [];
-
-    // Информация о расе и родословной
-    const raceText = subrace
-        ? t('creator.note.raceWithSubrace', { race: race.name, subrace: subrace.name, speed: race.speed, languages: race.languages.join(', ') })
-        : t('creator.note.race', { race: race.name, speed: race.speed, languages: race.languages.join(', ') });
-    notes.push({
-        text: raceText,
-        timestamp: Date.now()
-    });
-
-    // Бонусы к характеристикам
-    let bonusText = t('creator.note.racialBonuses', { bonus: formatAbilityBonus(race.abilityBonus) });
-    if (subrace && subrace.abilityBonus) {
-        bonusText += ' + ' + formatAbilityBonus(subrace.abilityBonus);
-    }
-    if (statsMode !== 'own') notes.push({
-        text: bonusText,
-        timestamp: Date.now() + 1
-    });
-
-    // Мировоззрение
-    if (alignmentKey && alignments[alignmentKey]) {
-        const align = alignments[alignmentKey];
-        notes.push({
-            text: t('creator.note.alignment', { name: align.name, short: align.short, description: align.description }),
-            timestamp: Date.now() + 2
-        });
-    }
-
-    // Навыки от происхождения
-    const bgSkills = background.skillProficiencies.map(skillLabel).join(', ');
-    notes.push({
-        text: t('creator.note.backgroundSkills', { name: background.name, skills: bgSkills }),
-        timestamp: Date.now() + 3
-    });
-
-    const classInfo = classData[newChar.class];
-    if (classInfo) {
-        notes.push({
-            text: t('creator.note.class', { name: classInfo.name, saves: classInfo.savingThrows.join(', '), armor: classInfo.armorProficiency.join(', '), weapons: classInfo.weaponProficiency.join(', ') }),
-            timestamp: Date.now() + 8
-        });
-    }
-    if (wizardSelectedClassSkills.size) {
-        notes.push({ text: t('creator.note.classSkills', { skills: [...wizardSelectedClassSkills].map(skillLabel).join(', ') }), timestamp: Date.now() + 9 });
-    }
-    if (newChar.startingSpells.length) {
-        notes.push({ text: t('creator.note.startingSpells', { spells: parseStartingSpellEntries().map(spell => `${spell.level === 0 ? t('creator.spells.cantripPrefix') : ''}${spell.name}`).join(', ') }), timestamp: Date.now() + 10 });
-    }
-
-    // Инструменты от происхождения
-    if (background.toolProficiencies.length > 0) {
-        notes.push({
-            text: t('creator.note.tools', { tools: background.toolProficiencies.join(', ') }),
-            timestamp: Date.now() + 4
-        });
-    }
-
-    // Языки от происхождения
-    if (background.languages > 0) {
-        notes.push({
-            text: t('creator.note.languages', { count: background.languages }),
-            timestamp: Date.now() + 5
-        });
-    }
-
-    // Особенность происхождения
-    notes.push({
-        text: t('creator.note.feature', { name: background.feature.name, description: background.feature.description }),
-        timestamp: Date.now() + 6
-    });
-
-    storage.setItem(`${newChar.id}-notes`, JSON.stringify(notes));
 
     characters.push(newChar);
     saveCharacters();

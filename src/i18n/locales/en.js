@@ -13,6 +13,7 @@ import levelup from './en/levelup.js';
 import choices from './en/choices.js';
 import customRules from './en/custom-rules.js';
 import playtips from './en/playtips.js';
+import proficiencies from './en/proficiencies.js';
 
 export const en = {
     ...common,
@@ -30,4 +31,5 @@ export const en = {
     ...choices,
     ...customRules,
     ...playtips,
+    ...proficiencies,
 };

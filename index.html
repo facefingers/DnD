@@ -554,6 +554,14 @@
                 <div id="source-background-container"></div>
                 </div>
 
+                <div class="notes-module" data-notes-module="proficiencies">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="proficiencies" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="proficiencies.title">Владения и языки</span></h2>
+                    <button type="button" class="add-btn" id="proficiencies-edit" data-i18n="proficiencies.edit">Изменить</button>
+                </div>
+                <div id="proficiencies-container"></div>
+                </div>
+
                 <div class="notes-module" data-notes-module="learned">
                 <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="learned.notes.title">Изученные способности</span></h2>
                 <div id="learned-abilities-container">
@@ -761,6 +769,7 @@
                         <h3 class="wizard-step-title" data-i18n="creator.s3.title">Шаг 3: Владение навыками</h3>
                         <p class="wizard-hint" id="skill-choice-hint"></p>
                         <div id="class-skill-options" class="class-skill-options"></div>
+                        <div id="creator-languages" class="creator-languages"></div>
                     </div>
 
                     <!-- Шаг 4: Расчётные параметры -->
@@ -1405,6 +1414,27 @@
                         <div class="form-row">
                             <input type="number" id="event-days" class="form-input" placeholder="Через дней" data-i18n-placeholder="journal.events.formDays" min="0">
                             <button class="btn-save" onclick="addEvent()" data-i18n="journal.events.formAdd">Добавить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="proficiencies-modal" class="modal form-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="proficiencies.title">Владения и языки</h2>
+                    <button class="close-btn" type="button" id="proficiencies-close" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="add-item-form">
+                        <label data-i18n="proficiencies.languages">Языки</label>
+                        <div id="proficiencies-languages" class="proficiencies-languages"></div>
+                        <label for="proficiencies-tools" data-i18n="proficiencies.tools">Инструменты</label>
+                        <input type="text" id="proficiencies-tools" class="form-input" placeholder="Через запятую" data-i18n-placeholder="proficiencies.toolsHint">
+                        <div class="form-buttons">
+                            <button class="btn-save" type="button" id="proficiencies-save" data-i18n="proficiencies.save">Сохранить</button>
+                            <button class="btn-cancel" type="button" id="proficiencies-cancel" data-i18n="proficiencies.cancel">Отмена</button>
                         </div>
                     </div>
                 </div>
