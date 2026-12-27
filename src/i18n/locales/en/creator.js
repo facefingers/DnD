@@ -179,7 +179,6 @@ export default {
     'creator.ability.sourceSubrace': '{name} (subrace)',
     'creator.ability.sourceBackground': '{name} (background)',
     'creator.s1.subclass': 'Subclass (origin, domain, patron):',
-    'creator.s1.subclass.early': 'By the rules a subclass is taken at level {level}: your pick is kept and its features arrive then.',
     'creator.s1.subclass.later': 'Decide later',
     'creator.s1.books': 'Extra books (subclasses)',
     'creator.s1.book.xge': 'Xanathar’s Guide to Everything',

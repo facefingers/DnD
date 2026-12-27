@@ -179,7 +179,6 @@ export default {
     'creator.ability.sourceSubrace': '{name} (родословная)',
     'creator.ability.sourceBackground': '{name} (происхождение)',
     'creator.s1.subclass': 'Подкласс (происхождение, домен, покровитель):',
-    'creator.s1.subclass.early': 'По правилам подкласс берут на {level} уровне: выбор сохранится, умения появятся на этом уровне.',
     'creator.s1.subclass.later': 'Решить позже',
     'creator.s1.books': 'Дополнительные книги (подклассы)',
     'creator.s1.book.xge': 'Руководство Занатара обо всём',
