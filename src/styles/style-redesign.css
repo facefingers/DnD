@@ -2181,3 +2181,10 @@ html:root body #skill-bonus-modal label.skill-proficiency-row { display: flex !i
 .skill-source-item { align-items: center; }
 .skill-source-actions { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 2px; }
 html:root body .skill-source-actions button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+/* Creator, step 5: one rhythm for the two modes, the choices under them and the list of what you get. */
+html[data-theme]:root body #wizard-step-5 .equipment-choice { display: grid; gap: 8px; margin: 12px 0 16px; padding: 0; border: 0 !important; }
+html[data-theme]:root body #wizard-step-5 .radio-option { margin: 0 !important; }
+html[data-theme]:root body #wizard-step-5 .equipment-rule-choices { gap: 8px; margin: 0 0 16px; }
+html[data-theme]:root body #wizard-step-5 .equipment-rule-choice { gap: 8px; margin: 0 !important; padding: 12px !important; }
+html[data-theme]:root body #wizard-step-5 .equipment-rule-choice > * { margin: 0 !important; }
+html[data-theme]:root body #wizard-step-5 #equipment-preview { margin: 0 0 8px; }
