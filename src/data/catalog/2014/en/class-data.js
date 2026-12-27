@@ -8,7 +8,7 @@ export const classData = {
         primaryStatShort: "CHA",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Loves performing",
+        description: "Wounds with a song, heals with one too",
         savingThrows: [
             "Dexterity",
             "Charisma"
@@ -34,7 +34,7 @@ export const classData = {
         primaryStatShort: "STR",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Loves battle",
+        description: "Hits first, has no regrets",
         savingThrows: [
             "Strength",
             "Constitution"
@@ -59,7 +59,7 @@ export const classData = {
         primaryStatShort: "STR/DEX",
         complexity: "low",
         complexityColor: "#22c55e",
-        description: "Loves weapons",
+        description: "At home with any blade or armour",
         savingThrows: [
             "Strength",
             "Constitution"
@@ -83,7 +83,7 @@ export const classData = {
         primaryStatShort: "INT",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Loves spellbooks",
+        description: "Keeps every answer in a spellbook",
         savingThrows: [
             "Intelligence",
             "Wisdom"
@@ -109,7 +109,7 @@ export const classData = {
         primaryStatShort: "WIS",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Loves nature",
+        description: "Talks to beasts and turns into one",
         savingThrows: [
             "Intelligence",
             "Wisdom"
@@ -142,7 +142,7 @@ export const classData = {
         primaryStatShort: "WIS",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Loves the gods",
+        description: "Carries out a god’s will",
         savingThrows: [
             "Wisdom",
             "Charisma"
@@ -166,7 +166,7 @@ export const classData = {
         primaryStatShort: "CHA",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Loves forbidden knowledge",
+        description: "Power by contract, mind the small print",
         savingThrows: [
             "Wisdom",
             "Charisma"
@@ -188,7 +188,7 @@ export const classData = {
         primaryStatShort: "DEX/WIS",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Loves close combat",
+        description: "Fists faster than your sword",
         savingThrows: [
             "Strength",
             "Dexterity"
@@ -211,7 +211,7 @@ export const classData = {
         primaryStatShort: "STR/CHA",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Loves protecting others",
+        description: "Keeps an oath and shields allies",
         savingThrows: [
             "Wisdom",
             "Charisma"
@@ -235,7 +235,7 @@ export const classData = {
         primaryStatShort: "DEX",
         complexity: "low",
         complexityColor: "#22c55e",
-        description: "Loves stealth",
+        description: "Strikes from where nobody looks",
         savingThrows: [
             "Dexterity",
             "Intelligence"
@@ -261,7 +261,7 @@ export const classData = {
         primaryStatShort: "DEX/WIS",
         complexity: "medium",
         complexityColor: "#f59e0b",
-        description: "Loves survival",
+        description: "Reads tracks and rarely misses",
         savingThrows: [
             "Strength",
             "Dexterity"
@@ -286,7 +286,7 @@ export const classData = {
         primaryStatShort: "CHA",
         complexity: "high",
         complexityColor: "#ef4444",
-        description: "Loves raw power",
+        description: "Magic in the blood, no textbooks needed",
         savingThrows: [
             "Constitution",
             "Charisma"
