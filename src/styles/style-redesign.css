@@ -2274,3 +2274,6 @@ html[data-theme]:root body .modal select {
 }
 /* A proficiency is marked in red, in the item window too. */
 html[data-theme="dossier"]:root body input#item-proficient-input[type="checkbox"]:checked { background: var(--red) !important; border-color: var(--red) !important; }
+/* Wallet: the lines between coins are as thick as the frame, and none is drawn twice against it. */
+html[data-theme="dossier"]:root body .money-bar .money-grid > .money-card:not([hidden]) { border-left: 0 !important; }
+html[data-theme="dossier"]:root body .money-bar .money-grid > .money-card:not([hidden]) ~ .money-card:not([hidden]) { border-left: 2px solid var(--ink) !important; }
