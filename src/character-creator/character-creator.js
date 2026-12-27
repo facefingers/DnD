@@ -10,7 +10,8 @@ import { storage } from '../storage/storage.js';
 import { getLocale, t, onLocaleChange } from '../i18n/i18n.js';
 import { decisionField, inventoryFromResult, receiptHtml, runCreation } from './creation.js';
 import { SKILL_NAMES_RU } from '../rules-engine/engine.js';
-import { clearPanel, showBackgroundDetails, showClassDetails, showSpeciesDetails, spellCard } from '../cards/detail-panels.js';
+import { bodyHtml } from '../cards/cards.js';
+import { clearPanel, showClassDetails, spellCard } from '../cards/detail-panels.js';
 import { firstSubclassLevel } from '../level-up/progression.js';
 import { loadClassFeatures, loadClassProgression } from '../data/catalog/reference.js';
 import { subclassHpPerLevel } from '../level-up/hp.js';
@@ -546,7 +547,6 @@ function updateSubraceOptions() {
     if (!raceKey || !wizardRaces[raceKey]) {
         subraceContainer.style.display = 'none';
         raceInfo.innerHTML = '';
-        clearPanel('race-detail');
         return;
     }
 
@@ -586,7 +586,6 @@ function updateSubraceOptions() {
     `;
 
     raceInfo.innerHTML = info;
-    showSpeciesDetails('race-detail', wizardEdition, raceKey);
 }
 
 function updateSubraceInfo() {
@@ -668,7 +667,6 @@ function updateBackgroundInfo() {
     const wizardBackgrounds = getWizardBackgrounds();
     if (!bgKey || !wizardBackgrounds[bgKey]) {
         bgInfo.innerHTML = '';
-        clearPanel('background-detail');
         document.getElementById('background-ability-choice').innerHTML = '';
         return;
     }
@@ -686,7 +684,10 @@ function updateBackgroundInfo() {
         <p>${t('creator.background.skills', { skills: bg.skillProficiencies.map(skillLabel).join(', ') })}</p>
         ${bg.toolProficiencies.length > 0 ? `<p>${t('creator.background.tools', { tools: bg.toolProficiencies.join(', ') })}</p>` : ''}
         ${bg.languages > 0 ? `<p>${t('creator.background.languages', { count: bg.languages })}</p>` : ''}
-        <p>${t('creator.background.feature', { name: bg.feature.name, description: bg.feature.description })}</p>
+        ${wizardEdition === '2024'
+            // A 2024 feature is the origin feat, whose text has headings and lists of its own.
+            ? `<p>${t('creator.background.feature', { name: bg.feature.name, description: '' })}</p>${bodyHtml(bg.feature.description)}`
+            : `<p>${t('creator.background.feature', { name: bg.feature.name, description: bg.feature.description })}</p>`}
         <p>${t('creator.background.equipment')}</p>
         <ul>
             ${bg.equipment.map(item => `<li>${item}</li>`).join('')}
@@ -694,7 +695,6 @@ function updateBackgroundInfo() {
     `;
 
     bgInfo.innerHTML = info;
-    showBackgroundDetails('background-detail', wizardEdition, bgKey);
 }
 
 function loadAlignments() {

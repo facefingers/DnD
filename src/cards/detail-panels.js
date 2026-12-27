@@ -6,7 +6,7 @@ import { loadClassFeatures, loadClassProgression, loadSpellDetails } from '../da
 import { classData } from '../data/catalog/active-catalogs.js';
 import { firstSubclassLevel } from '../level-up/progression.js';
 import { getLocale, t } from '../i18n/i18n.js';
-import { backgroundCardHtml, classCardHtml, speciesCardHtml, spellCardHtml } from './cards.js';
+import { classCardHtml, spellCardHtml } from './cards.js';
 
 // Ignores a slow answer that arrives after the player already picked something else.
 const latest = new Map();
@@ -44,22 +44,6 @@ const showClassDetails = (panelId, edition, classId, level = 1) => paint(panelId
     return classCardHtml(cls, first && level >= first ? entry : entry && { ...entry, subclasses: [] }, { locale, textLocale: features.locale, primaryStat: classData?.[classId]?.primaryStat });
 });
 
-const showSpeciesDetails = (panelId, edition, speciesId) => paint(panelId, async () => {
-    const locale = getLocale();
-    const species = byId((await loadRuleSet(edition, locale)).species, speciesId);
-    return species ? speciesCardHtml(species, { locale }) : '';
-});
-
-// 2024 backgrounds carry no text of their own; what they give is the feat, so the card shows it.
-const showBackgroundDetails = (panelId, edition, backgroundId) => paint(panelId, async () => {
-    const locale = getLocale();
-    const ruleSet = await loadRuleSet(edition, locale);
-    const background = byId(ruleSet.backgrounds, backgroundId);
-    if (!background) return '';
-    const feat = background.feat ? byId(ruleSet.feats, background.feat.id) : null;
-    return backgroundCardHtml(background, feat, { locale });
-});
-
 // One spell card, or '' when the SRD has no such spell.
 async function spellCard(edition, spellIndex) {
     const locale = getLocale();
@@ -68,4 +52,4 @@ async function spellCard(edition, spellIndex) {
     return spell ? spellCardHtml(spell, { locale, textLocale }) : '';
 }
 
-export { clearPanel, showBackgroundDetails, showClassDetails, showSpeciesDetails, spellCard };
+export { clearPanel, showClassDetails, spellCard };
