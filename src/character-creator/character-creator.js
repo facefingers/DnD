@@ -1,8 +1,8 @@
 import { LANGUAGES, fixedLanguages, languageChoices } from '../proficiencies/languages.js';
 import { MAX, MIN, affordableScore, remainingPoints } from './point-buy.js';
-import { abilityShort, skillLabel, skills } from '../sheet/sheet.js';
+import { abilityShort, openPendingChoices, raiseToLevel, skillLabel, skills } from '../sheet/sheet.js';
 import { calculateModifier } from '../domain/calculations.js';
-import { characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
+import { character, characters, closeCharacterList, generateCharacterId, saveCharacters, switchCharacter } from '../characters/characters.js';
 import { rollMultipleDice, showRollResult } from '../rolls/rolls.js';
 import { customSkillOptions, isCustomId, loadCustomRules } from '../custom-rules/custom-rules.js';
 import { RULES_2024, SPELLS_CATALOG, alignments, backgrounds, catalogLocales, classData, races } from '../data/catalog/active-catalogs.js';
@@ -1320,7 +1320,7 @@ async function createNewCharacter() {
         abilityScoreBonuses: wizardEdition === '2024' ? { [document.getElementById('background-ability-2').value]: 2, [document.getElementById('background-ability-1').value]: 1 } : {},
         alignment: alignmentKey || '',
         class: document.getElementById('new-char-class').value,
-        level: parseInt(document.getElementById('new-char-level').value),
+        level: 1,
         skillProficiencies: creation.skills.map(id => SKILL_NAMES_RU[id] || id),
         startingSpells: document.getElementById('starting-spells').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
         ...abilityScores,
@@ -1411,6 +1411,8 @@ async function createNewCharacter() {
     characters.push(newChar);
     saveCharacters();
     switchCharacter(newChar.id);
+    const targetLevel = Math.min(20, Math.max(1, parseInt(document.getElementById('new-char-level').value, 10) || 1));
+    if (targetLevel > 1) await raiseToLevel(targetLevel, { addHp: !wizardManualCombatStats });
     closeCharacterCreator();
 
     // Показываем уведомление
@@ -1427,7 +1429,11 @@ function showReceipt(creation, namesById) {
     body.innerHTML = receiptHtml(creation, { skillLabel, abilityName, namesById });
     document.getElementById('receipt-modal').classList.add('active');
 }
-function closeReceipt() { document.getElementById('receipt-modal')?.classList.remove('active'); }
+// The choices owed by a Character created above level 1 open once the receipt is read.
+function closeReceipt() {
+    document.getElementById('receipt-modal')?.classList.remove('active');
+    if (character?.pendingChoices?.length) openPendingChoices();
+}
 
 // Inline handlers in index.html cannot assign module-scoped variables, so they call these.
 function setWizardManualCombatStats(value) { wizardManualCombatStats = value; }

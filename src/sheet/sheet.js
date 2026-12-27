@@ -18,7 +18,8 @@ import { getSeed } from '../seed/seeds.js';
 import { openLevelUpDialog } from '../level-up/level-up.js';
 import { openChoicesDialog } from '../level-up/choices-dialog.js';
 import { applyFeatAbility, featBonuses, featHitPoints, spellRules as getSpellRules } from '../level-up/choices.js';
-import { isDraconic, retroactiveConHp } from '../level-up/hp.js';
+import { MAX_LEVEL, extraHpPerLevel, hasTough, isDraconic, levelUpHp, parseHitDie, retroactiveConHp } from '../level-up/hp.js';
+import { mergeChoices } from '../level-up/raise.js';
 import { sheetArmorClass } from '../rules-engine/armor-class.js';
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { levelUpPreview } from '../level-up/progression.js';
@@ -1181,7 +1182,32 @@ document.addEventListener('inventory-saved', () => { refreshArmorClass(); });
 
 const FEATURE_KINDS_FROM_CHOICES = new Set(['asi', 'epic-boon', 'subclass', 'subclassFeature']);
 
-async function applyLevelUp({ gain, level, classId = character.class, classLevel = level, preview, edition }) {
+// A Character created above level 1: take the levels one by one with average hit points (none are added
+// when the player typed the maximum in), the choices owed are left pending.
+async function raiseToLevel(target, { addHp = true } = {}) {
+    const edition = character.edition || '2014';
+    const classId = character.class;
+    let progression = null;
+    let text = { data: {}, locale: getLocale() };
+    try {
+        [progression, text] = await Promise.all([loadClassProgression(edition), loadFeatureText(edition, getLocale())]);
+    } catch (error) { console.error(error); }
+    const die = parseHitDie(classRules[classId]?.hitDie);
+    for (let level = character.level + 1; level <= Math.min(target, MAX_LEVEL); level++) {
+        const preview = progression?.[classId]
+            ? levelUpPreview({ edition, classId, level, progression, featureText: text.data, subclassId: null, needsSubclass: true })
+            : null;
+        const gain = addHp && die ? levelUpHp({ die, method: 'average', con: character.con, tough: hasTough(character), extra: extraHpPerLevel(character, classId) }).gain : 0;
+        await applyLevelUp({ gain, level, classId, classLevel: level, preview, edition, quiet: true });
+    }
+    character.pendingChoices = mergeChoices(character.pendingChoices || []);
+    const index = characters.findIndex(c => c.id === activeCharacterId);
+    if (index !== -1) characters[index] = { ...character };
+    saveCharacters();
+    updateAllCalculations();
+}
+
+async function applyLevelUp({ gain, level, classId = character.class, classLevel = level, preview, edition, quiet = false }) {
     const classesNow = { ...classLevels(character), [classId]: classLevel }; // before the total level changes
     character.level = level;
     if (Object.keys(classesNow).length > 1) character.classLevels = classesNow;
@@ -1224,8 +1250,10 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
     updateAllCalculations();
     import('../learned-abilities/learned-abilities.js').then(module => module.renderLearnedAbilities());
     import('../spells/custom-content.js').then(module => module.renderCustomSpells?.());
-    showRollResult('', t('sheet.hp.levelUpResultTitle', { level }), note);
-    if (character.pendingChoices?.length) openPendingChoices();
+    if (!quiet) {
+        showRollResult('', t('sheet.hp.levelUpResultTitle', { level }), note);
+        if (character.pendingChoices?.length) openPendingChoices();
+    }
     renderPlayTips();
 }
 
@@ -1237,7 +1265,7 @@ async function openPendingChoices() {
     // One class at a time: the first pending choice names the class, the others wait.
     const classId = character.pendingChoices[0].classId || character.class;
     const shown = character.pendingChoices.filter(choice => (choice.classId || character.class) === classId);
-    const level = shown[0].classLevel ?? character.level;
+    const level = classLevels(character)[classId] ?? character.level;
     const spellRules = getSpellRules({ edition, classId, level, abilityScores: character, row: progression[classId]?.[level - 1] });
     openChoicesDialog({
         character, edition, level, ruleSet, spellRules,
@@ -1277,7 +1305,7 @@ async function applyChoicesResult(result, edition, locale, classId, shown) {
         else character.subclasses = { ...(character.subclasses || {}), [classId]: result.subclass };
         // Draconic Sorcerers get 1 hit point for every Sorcerer level taken so far (later levels add it as they come).
         if (classId === 'sorcerer' && isDraconic(result.subclass)) {
-            changeMaxHp(shown.find(choice => choice.type === 'subclass')?.classLevel ?? classLevels(character).sorcerer ?? character.level);
+            changeMaxHp(classLevels(character).sorcerer ?? character.level);
         }
     }
     import('../feats/sheet-feats.js').then(module => module.renderFeats());
@@ -1368,7 +1396,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, toggleSkillsGrouping, updateAllCalculations };
+export { openPendingChoices, raiseToLevel, getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, toggleSkillsGrouping, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());

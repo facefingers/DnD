@@ -177,6 +177,7 @@ export default {
     'creator.ability.sourceRace': '{name} (racial trait)',
     'creator.ability.sourceSubrace': '{name} (subrace)',
     'creator.ability.sourceBackground': '{name} (background)',
+    'creator.s1.level': 'Character level',
     'creator.note.race': 'Race: {race} • Speed: {speed} ft. • Languages: {languages}',
     'creator.note.raceWithSubrace': 'Race: {race} ({subrace}) • Speed: {speed} ft. • Languages: {languages}',
     'creator.note.racialBonuses': 'Racial bonuses: {bonus}',

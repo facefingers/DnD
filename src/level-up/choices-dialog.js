@@ -263,11 +263,13 @@ function applyChoices() {
     if (!ctx) return;
     const result = { resolved: [], scores: null, feats: [], subclass: null, spells: [] };
     try {
+        // Several improvements add up: each one starts from the scores the one before left.
+        ctx = { ...ctx, character: { ...ctx.character } };
         for (const section of $$('.choice-section')) {
             const answer = readSection(section);
             if (!answer) continue;
             result.resolved.push(Number(section.dataset.index));
-            if (answer.scores) result.scores = answer.scores;
+            if (answer.scores) { result.scores = answer.scores; Object.assign(ctx.character, answer.scores); }
             if (answer.feat) result.feats.push(answer.feat);
             if (answer.subclass) result.subclass = answer.subclass;
             if (answer.spells) result.spells.push(...answer.spells);
