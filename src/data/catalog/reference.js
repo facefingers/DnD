@@ -3,6 +3,8 @@
 //
 // Russian and English exist. A request for any other Locale is served English, and the result's
 // `locale` says so, so the UI never pretends a text is in the player's language.
+import { withExtraSubclasses } from './2014/extra-subclasses.js';
+
 const LOADERS = {
     spellDetails: {
         '2014': {
@@ -68,7 +70,9 @@ const loadEquipment = (edition, locale) => loadReference('equipment', edition, l
 
 // { locale, data } with data = { [class index]: { features: [{ index, name, description[] }], subclasses: [{ index, name, summary, description[] }] } }:
 // the class's level-1 features and a description of its SRD subclass(es).
-const loadClassFeatures = (edition, locale) => loadReference('classFeatures', edition, locale);
+// `books` names the extra books a 2014 Character allows ('xge', 'tce').
+const loadClassFeatures = (edition, locale, books = []) => loadReference('classFeatures', edition, locale)
+    .then(result => (edition === '2014' ? { ...result, data: withExtraSubclasses(result.data, result.locale, books) } : result));
 
 // { locale, data } with data = { [feature index]: { name, description[] } }: the text of every class feature of levels 1-20.
 const loadFeatureText = (edition, locale) => loadReference('featureText', edition, locale);

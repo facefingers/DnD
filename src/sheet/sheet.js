@@ -1263,7 +1263,7 @@ async function applyLevelUp({ gain, level, classId = character.class, classLevel
 async function openPendingChoices() {
     const edition = character.edition || '2014';
     const locale = getLocale();
-    const [ruleSet, features, progression] = await Promise.all([loadRuleSet(edition, locale), loadClassFeatures(edition, locale), loadClassProgression(edition)]);
+    const [ruleSet, features, progression] = await Promise.all([loadRuleSet(edition, locale), loadClassFeatures(edition, locale, character.books), loadClassProgression(edition)]);
     // One class at a time: the first pending choice names the class, the others wait.
     const classId = character.pendingChoices[0].classId || character.class;
     const shown = character.pendingChoices.filter(choice => (choice.classId || character.class) === classId);

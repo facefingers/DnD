@@ -228,6 +228,7 @@ function renderSpellcastingNote() {
 }
 function changeWizardEdition() {
     wizardEdition = document.getElementById('new-char-edition').value;
+    document.getElementById('new-char-books').hidden = wizardEdition !== '2014';
     renderEditionHint();
     document.getElementById('new-char-race').value = '';
     document.getElementById('new-char-background').value = '';
@@ -368,6 +369,8 @@ function openCharacterCreator() {
     document.getElementById('new-char-race').value = '';
     document.getElementById('new-char-class').value = '';
     document.getElementById('new-char-level').value = '1';
+    document.querySelectorAll('#new-char-books input').forEach(box => { box.checked = false; });
+    document.getElementById('new-char-books').hidden = false;
     document.getElementById('starting-spells').value = '';
     document.querySelector('input[name="starting-equipment"][value="selected"]').checked = true;
     wizardSelectedClassSkills = new Set();
@@ -1321,6 +1324,7 @@ async function createNewCharacter() {
         alignment: alignmentKey || '',
         class: document.getElementById('new-char-class').value,
         level: 1,
+        books: wizardEdition === '2014' ? [...document.querySelectorAll('#new-char-books input:checked')].map(box => box.value) : [],
         skillProficiencies: creation.skills.map(id => SKILL_NAMES_RU[id] || id),
         startingSpells: document.getElementById('starting-spells').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
         ...abilityScores,
