@@ -2250,3 +2250,5 @@ html[data-theme]:root body #character-creator-modal .class-card .sr-only { posit
 html[data-theme]:root body #character-creator-modal .class-card > .class-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; row-gap: 2px; }
 html[data-theme]:root body #character-creator-modal .class-card .class-stat { display: contents; }
 html[data-theme]:root body #character-creator-modal .class-card .class-stat-label { grid-column: 1 / -1; }
+/* Creator summary: a long value must not run into its label's colon. */
+html[data-theme]:root body #character-creator-modal .summary-row { gap: 10px; }
