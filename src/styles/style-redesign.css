@@ -2201,3 +2201,12 @@ html[data-theme]:root body #stats-modal .save-inputs label { display: flex; alig
 #character-creator-modal .creator-books { display: grid; gap: 6px; margin: 12px 0; padding: 10px 12px; border: 1px solid currentColor; }
 #character-creator-modal .creator-books label { display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0; }
 #character-creator-modal .creator-books[hidden] { display: none; }
+/* Phone, dossier: the heading rule runs the whole width; code, score and modifier share one line; a bigger saves caption. */
+html[data-theme="dossier"]:root body .mobile-stats-head { margin: 0 16px; padding: 8px 0 0; border-bottom: 2px solid var(--rule); }
+html[data-theme="dossier"]:root body .mobile-stats-head .section-title { border: 0 !important; box-shadow: none !important; }
+html[data-theme="dossier"]:root body .mobile-stats-head .section-title::after { display: none !important; }
+html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card { grid-template-columns: auto auto 1fr !important; align-items: baseline !important; }
+html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > .mobile-label { grid-area: 1 / 1 !important; }
+html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > small { grid-area: 1 / 2 !important; font-size: 15px !important; }
+html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > strong { grid-area: 1 / 3 !important; justify-self: end; }
+html[data-theme="dossier"]:root body .mobile-saves-card > .mobile-label { font: 700 18px/1.2 var(--f-disp) !important; color: var(--ink) !important; }
