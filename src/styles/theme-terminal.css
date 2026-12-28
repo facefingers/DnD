@@ -1028,3 +1028,5 @@ html[data-theme="terminal"]:root body #character-creator-modal#character-creator
 /* Both light up the same way under the pointer */
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .wizard-navigation > button:is(:hover, :focus-visible):not(:disabled) { background: var(--a) !important; color: var(--bg) !important; opacity: 1 !important; }
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .wizard-navigation > button:is(:hover, :focus-visible):not(:disabled):is(::before, ::after) { color: var(--bg) !important; }
+/* [x] sits in the middle of its square */
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .close-btn { display: inline-flex !important; align-items: center; justify-content: center; padding: 0 !important; }
