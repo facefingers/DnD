@@ -4,6 +4,7 @@ import { getDefaultInventory } from '../seed/seeds.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { weaponNameKey } from '../sheet/weapon-names.js';
+import { counterHtml, restsNote, updateCounter } from '../learned-abilities/uses.js';
 import { damageType, iconHtml, spellDamageType } from '../icons/icons.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
@@ -454,11 +455,11 @@ function renderCustomSlots() {
         for (let i = 0; i < total; i++) {
             boxes += `<label class="slot"><input type="checkbox" class="custom-slot-check" data-level="${level}" ${i < used ? 'checked' : ''} onchange="onSlotToggle(${level})"></label>`;
         }
-        html += `
-        <div class="custom-slot-row">
-            <strong class="custom-slot-level">${t('spells.custom.levelBadge', { level })}</strong>
-            <div class="custom-slot-boxes">${boxes}</div>
-        </div>`;
+        html += counterHtml({
+            max: total, spent: used, boxes,
+            title: t('learned.uses.slots', { level }),
+            note: restsNote(character.class === 'warlock' ? 'short' : 'long')
+        });
     });
 
     if (levels.length === 0) {
@@ -470,8 +471,10 @@ function renderCustomSlots() {
 function onSlotToggle(level) {
     const slots = getSlots();
     if (!slots[level]) return;
-    slots[level].used = document.querySelectorAll(`.custom-slot-check[data-level="${level}"]:checked`).length;
+    const checked = document.querySelectorAll(`.custom-slot-check[data-level="${level}"]:checked`);
+    slots[level].used = checked.length;
     saveSlots(slots);
+    updateCounter(document.querySelector(`.custom-slot-check[data-level="${level}"]`).closest('.feature-uses-row'));
 }
 
 // The slot window: how many slots the Character has of each level.

@@ -1,5 +1,6 @@
 import { activeCharacterId, getActiveCharacter } from '../characters/characters.js';
 import { openTrainingModal, restoreAbilities } from '../learned-abilities/learned-abilities.js';
+import { updateCounter } from '../learned-abilities/uses.js';
 import { restoreCustomSlots } from '../spells/custom-content.js';
 import { showRollResult } from '../rolls/rolls.js';
 import { syncMobileHUD } from '../sheet/sheet.js';
@@ -51,6 +52,7 @@ function longRest() {
         slot.checked = false;
         storage.setItem(`${activeCharacterId}-spell-slot-${index}`, 'unchecked');
     });
+    document.querySelectorAll('.slot-tracker .feature-uses-row').forEach(updateCounter);
 
     // Восстанавливаем кости хитов
     storage.setItem(`${activeCharacterId}-hit-dice`, character.level);

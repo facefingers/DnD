@@ -2398,13 +2398,20 @@ html[data-theme]:root body #notes .feature-learned > :last-child, html[data-them
 /* Uses of a feature: a ruled band with the number left in big figures and a square per use. */
 html[data-theme]:root body .feature-uses-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0 10px; padding: 8px 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
 html[data-theme]:root body .feature-uses-row .feature-uses-count { white-space: nowrap; line-height: 1; }
-html[data-theme]:root body .feature-uses-row .feature-uses-left { font-family: Oswald, var(--font-sans, sans-serif) !important; font-size: 34px !important; font-weight: 700 !important; color: var(--accent, #b02a14) !important; }
+html[data-theme]:root body .feature-uses-row .feature-uses-left { font-family: Oswald, var(--font-sans, sans-serif) !important; font-size: 34px !important; font-weight: 700 !important; color: inherit !important; }
 html[data-theme]:root body .feature-uses-row .feature-uses-max { font-size: 15px !important; opacity: 0.65; }
 html[data-theme]:root body .feature-uses-row .feature-uses-text { display: flex; flex-direction: column; flex: 1 1 150px; min-width: 0; line-height: 1.35; }
 html[data-theme]:root body .feature-uses-row .feature-uses-text span { font-weight: 700 !important; }
 html[data-theme]:root body .feature-uses-row .feature-uses-text small { font-size: 13px !important; opacity: 0.75; }
 html[data-theme]:root body .feature-uses-row .feature-uses { display: flex; flex-wrap: wrap; flex: 0 1 auto !important; width: auto !important; gap: 8px; margin: 0 0 0 auto !important; }
 html[data-theme]:root body .feature-uses-row .feature-uses .slot { margin: 0; }
-html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"].custom-slot-check { appearance: none !important; width: 22px !important; height: 22px !important; margin: 0 !important; border: 2px solid currentColor !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; cursor: pointer; }
-html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"].custom-slot-check:checked { border-color: var(--accent, #b02a14) !important; background: var(--accent, #b02a14) !important; }
-html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"].custom-slot-check::before, html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"].custom-slot-check::after { content: none !important; }
+html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"]:is(.custom-slot-check, .spell-slot-check) { appearance: none !important; width: 22px !important; height: 22px !important; margin: 0 !important; border: 2px solid currentColor !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; cursor: pointer; }
+html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"]:is(.custom-slot-check, .spell-slot-check):checked { border-color: var(--accent, #b02a14) !important; background: var(--accent, #b02a14) !important; }
+html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"]:is(.custom-slot-check, .spell-slot-check)::before, html[data-theme]:root body .feature-uses-row .feature-uses input[type="checkbox"]:is(.custom-slot-check, .spell-slot-check)::after { content: none !important; }
+html[data-theme]:root body .feature-uses-row.low .feature-uses-left { color: var(--accent, #b02a14) !important; }
+html[data-theme]:root body .feature-uses-row { flex-basis: 100%; width: 100%; box-sizing: border-box; }
+#custom-slots-container .feature-uses-row + .feature-uses-row, html[data-theme]:root body .slot-tracker .feature-uses-row + .feature-uses-row { margin-top: -10px; border-top: 0 !important; }
+/* The pinned slots are the same counter, so their old frame and caption go. */
+html[data-theme]:root body #spells .spell-slots { display: block !important; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+html[data-theme]:root body #spells .spell-slots > strong { display: none !important; }
+html[data-theme]:root body #spells .spell-slots .slot-tracker { display: block !important; width: 100%; }

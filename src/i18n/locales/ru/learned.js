@@ -19,6 +19,7 @@ export default {
     'learned.own.text': 'Что она даёт',
     'learned.own.uses': 'Сколько раз можно использовать (0 — всегда)',
     'learned.own.recharge': 'Восстанавливается после',
+    'learned.uses.slots': 'Ячейки {level}-го уровня',
     'learned.uses.title': 'Использования',
     'learned.uses.atLevel': 'На {level}-м уровне',
     'learned.uses.hint': 'Отметьте, когда используете',

@@ -19,6 +19,7 @@ export default {
     'learned.own.text': 'What it does',
     'learned.own.uses': 'Uses (0 — always on)',
     'learned.own.recharge': 'Restored after',
+    'learned.uses.slots': 'Level {level} slots',
     'learned.uses.title': 'Uses',
     'learned.uses.atLevel': 'At level {level}',
     'learned.uses.hint': 'Tick when you use it',

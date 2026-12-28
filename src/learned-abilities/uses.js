@@ -73,19 +73,35 @@ function restoreSpent(characterId, restType) {
 }
 
 const usesLeft = (max, spent) => Math.max(0, max - spent);
+// The figure turns red when a third or less is left.
+const isLow = (left, max) => left * 3 <= max;
 
-// The uses counter: how many are left in big figures, what gives them back, and a square box per use (as on spell
-// slots, a ticked one is spent).
-function usesRow(attribute, key, { max, spent, level, recharge }) {
-    const boxes = Array.from({ length: max }, (_, i) =>
-        `<label class="slot" title="${t('learned.uses.hint')}"><input type="checkbox" class="custom-slot-check" aria-label="${t('learned.uses.hint')}" ${attribute}="${key}" ${i < spent ? 'checked' : ''}></label>`).join('');
-    const restores = t('learned.own.restores', { recharge: t(`learned.card.recharge.${recharge}`).toLocaleLowerCase() });
-    const note = level ? `${t('learned.uses.atLevel', { level })} · ${restores}` : restores;
-    return `<div class="feature-uses-row">
-        <div class="feature-uses-count" aria-live="polite"><span class="feature-uses-left">${usesLeft(max, spent)}</span><span class="feature-uses-max"> / ${max}</span></div>
-        <div class="feature-uses-text"><span>${t('learned.uses.title')}</span><small>${note}</small></div>
+const restsNote = recharge => t('learned.own.restores', { recharge: t(`learned.card.recharge.${recharge}`).toLocaleLowerCase() });
+
+// The counter every limited thing shares: how many are left in big figures, a title with what gives them back,
+// and the boxes (a ticked one is spent).
+function counterHtml({ max, spent, title, note, boxes }) {
+    const left = usesLeft(max, spent);
+    return `<div class="feature-uses-row${isLow(left, max) ? ' low' : ''}">
+        <div class="feature-uses-count" aria-live="polite"><span class="feature-uses-left">${left}</span><span class="feature-uses-max"> / ${max}</span></div>
+        <div class="feature-uses-text"><span>${title}</span><small>${note}</small></div>
         <div class="custom-slot-boxes feature-uses">${boxes}</div>
     </div>`;
 }
 
-export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, usesLeft, usesRow };
+// Recounts a counter after its boxes were ticked or cleared.
+function updateCounter(row) {
+    const inputs = [...row.querySelectorAll('input')];
+    const left = usesLeft(inputs.length, inputs.filter(input => input.checked).length);
+    row.querySelector('.feature-uses-left').textContent = left;
+    row.classList.toggle('low', isLow(left, inputs.length));
+}
+
+function usesRow(attribute, key, { max, spent, level, recharge }) {
+    const boxes = Array.from({ length: max }, (_, i) =>
+        `<label class="slot" title="${t('learned.uses.hint')}"><input type="checkbox" class="custom-slot-check" aria-label="${t('learned.uses.hint')}" ${attribute}="${key}" ${i < spent ? 'checked' : ''}></label>`).join('');
+    const note = level ? `${t('learned.uses.atLevel', { level })} · ${restsNote(recharge)}` : restsNote(recharge);
+    return counterHtml({ max, spent, title: t('learned.uses.title'), note, boxes });
+}
+
+export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, isLow, restsNote, counterHtml, updateCounter, usesRow };

@@ -1,3 +1,4 @@
+import { counterHtml, restsNote, updateCounter } from '../learned-abilities/uses.js';
 import { centerEmptySpells, watchEmptySpells } from './empty-center.js';
 import { getPinned, hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod } from '../sheet/sheet.js';
@@ -88,48 +89,33 @@ function updateSpellCalculations() {
 }
 
 
-// Обновить UI слотов заклинаний. 1st-level circles come first; higher levels get a labelled row each.
+// Обновить UI слотов заклинаний: a counter per level.
 // A slot's storage index runs across all levels, so a rest can reset them in document order.
 function updateSpellSlotsUI(slotsByLevel) {
     const container = document.querySelector('.spell-slots .slot-tracker');
     if (!container) return;
 
-    container.innerHTML = '';
     let index = 0;
-    slotsByLevel.forEach((count, levelIndex) => {
-        if (!count) return;
-        const row = document.createElement('div');
-        row.className = 'slot-row';
-        if (levelIndex > 0) {
-            const heading = document.createElement('span');
-            heading.className = 'slot-row-label';
-            heading.textContent = t('spells.custom.levelHeading', { level: levelIndex + 1 });
-            row.appendChild(heading);
+    container.innerHTML = slotsByLevel.map((count, levelIndex) => {
+        if (!count) return '';
+        let spent = 0;
+        let boxes = '';
+        for (let i = 0; i < count; i++, index++) {
+            const checked = storage.getItem(`${activeCharacterId}-spell-slot-${index}`) === 'checked';
+            if (checked) spent++;
+            boxes += `<label class="slot"><input type="checkbox" class="spell-slot-check" data-slot="${index}" aria-label="${t('learned.uses.hint')}" ${checked ? 'checked' : ''}></label>`;
         }
-        for (let i = 0; i < count; i++) row.appendChild(slotCircle(index++, i + 1));
-        container.appendChild(row);
-    });
-}
+        return counterHtml({
+            max: count, spent, boxes,
+            title: t('learned.uses.slots', { level: levelIndex + 1 }),
+            note: restsNote(character.class === 'warlock' ? 'short' : 'long')
+        });
+    }).join('');
 
-
-function slotCircle(index, number) {
-    const label = document.createElement('label');
-    label.className = 'slot-checkbox';
-
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.className = 'spell-slot-check';
-    input.checked = storage.getItem(`${activeCharacterId}-spell-slot-${index}`) === 'checked';
-    input.addEventListener('change', () => {
-        storage.setItem(`${activeCharacterId}-spell-slot-${index}`, input.checked ? 'checked' : 'unchecked');
-    });
-
-    const span = document.createElement('span');
-    span.className = 'slot-box';
-    span.textContent = number;
-
-    label.append(input, span);
-    return label;
+    container.querySelectorAll('.spell-slot-check').forEach(input => input.addEventListener('change', () => {
+        storage.setItem(`${activeCharacterId}-spell-slot-${input.dataset.slot}`, input.checked ? 'checked' : 'unchecked');
+        updateCounter(input.closest('.feature-uses-row'));
+    }));
 }
 
 
