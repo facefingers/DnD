@@ -950,7 +950,7 @@ html[data-theme="dossier"]:root body .skills-title-row.skills-title-row, html[da
 /* Every name stands on one line: the columns are as wide as their names need */
 html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-stat { justify-content: space-between; padding-left: 8px !important; padding-right: 8px !important; }
 @media (min-width: 681px) {
-    html[data-theme="dossier"]:root body .main-stats.main-stats { grid-template-columns: repeat(6, auto) !important; }
+    html[data-theme="dossier"]:root body .main-stats.main-stats { grid-template-columns: repeat(6, auto) !important; justify-content: stretch !important; }
     html[data-theme="dossier"]:root body .main-stats.main-stats .stat-name { white-space: nowrap; }
 }
 /* Too narrow for the two long names */
