@@ -2395,3 +2395,8 @@ html[data-theme]:root body #notes .feature-learned { padding-top: 18px !importan
 html[data-theme]:root body #notes .feature-learned .ability-header { margin-bottom: 0 !important; }
 html[data-theme]:root body #notes .feature-learned > p, html[data-theme]:root body #notes .feature-learned .feat-text, html[data-theme]:root body #notes .feature-learned .feat-text > :first-child { margin-top: 2px !important; }
 html[data-theme]:root body #notes .feature-learned > :last-child, html[data-theme]:root body #notes .feature-learned .feat-text > :last-child, html[data-theme]:root body #notes .feature-learned > p:last-of-type { margin-bottom: 0 !important; }
+/* Uses of a feature: their own labelled row under the name, so they read as a counter. */
+html[data-theme]:root body .feature-uses-row { margin: 6px 0 8px; padding: 8px 10px; border: 1px solid currentColor; }
+html[data-theme]:root body .feature-uses-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+html[data-theme]:root body .feature-uses-row .feature-uses { display: flex; flex-wrap: wrap; flex: 0 1 auto !important; width: auto !important; gap: 6px; margin: 0 !important; }
+html[data-theme]:root body .feature-uses-limit { display: block; margin-top: 4px; opacity: 0.75; }

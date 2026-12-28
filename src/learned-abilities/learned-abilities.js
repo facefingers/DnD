@@ -11,7 +11,7 @@ import { abilitySource } from './ability-source.js';
 import { renderFeats } from '../feats/sheet-feats.js';
 import { classData } from '../data/catalog/active-catalogs.js';
 import { featureContext } from './feature-context.js';
-import { limitedUses, readSpent, restoreSpent, setSpent, usesBoxes, usesById } from './uses.js';
+import { leftText, limitedUses, readSpent, restoreSpent, setSpent, usesById, usesRow } from './uses.js';
 
 // Конвертация предметов в способности
 let convertingItem = null;
@@ -502,9 +502,9 @@ function renderLearnedAbilities() {
 
         let usesSection = '';
         if (limited) {
-            usesSection = usesBoxes('data-feature', limited.id, limited.max, readSpent(activeCharacterId)[limited.id]?.spent || 0);
+            usesSection = usesRow('data-feature', limited.id, { ...limited, spent: readSpent(activeCharacterId)[limited.id]?.spent || 0 });
         } else if (!isPassive) {
-            usesSection = usesBoxes('data-ability', escapeSkillBonusText(ability.id), ability.maxUses, ability.maxUses - ability.currentUses);
+            usesSection = usesRow('data-ability', escapeSkillBonusText(ability.id), { max: ability.maxUses, spent: ability.maxUses - ability.currentUses, recharge: rechargeKey });
         } else {
             usesSection = `
                 <div class="ability-uses">
@@ -517,20 +517,18 @@ function renderLearnedAbilities() {
         const grouped = sources.get(ability);
         if (grouped && isPassive) usesSection = '';
         const star = grouped ? '' : '<span class="flat-icon ability-title-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span>';
-        const meta = limited ? t('learned.own.restores', { recharge: t(`learned.card.recharge.${limited.recharge}`).toLocaleLowerCase() })
-            : !ability.source ? (isPassive ? '' : t('learned.own.restores', { recharge: rechargeText.toLocaleLowerCase() }))
-            : grouped ? (isPassive ? '' : rechargeText)
-            : !isPassive ? t('learned.card.sourceRecharge', { source: localizedSource(character, ability.source), recharge: rechargeText })
-                : t('learned.card.source', { source: localizedSource(character, ability.source) });
+        // The row of uses already says when they come back, so the meta line is only about the source.
+        const meta = ability.source && !grouped ? t('learned.card.source', { source: localizedSource(character, ability.source) }) : '';
 
         return `
             <div class="feature-card feature-learned ${!isAvailable && !isPassive ? 'depleted' : ''}" data-layout-id="ability-${escapeSkillBonusText(ability.id)}">
                 <div class="ability-header">
                     <h4>${star}${localizedText(character, ability.name)}</h4>
                     ${grouped ? '' : `<button type="button" class="ability-edit-btn" data-edit-ability="${escapeSkillBonusText(ability.id)}" aria-label="${t('learned.own.edit')}">✎</button>`}
-                    ${usesSection}
+                    ${isPassive ? usesSection : ''}
                     ${grouped ? '' : `<button type="button" class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>`}
                 </div>
+                ${isPassive ? '' : usesSection}
                 <p>${localizedText(character, ability.description)}</p>
                 ${meta ? `<p class="ability-meta"><small>${meta}</small></p>` : ''}
             </div>
@@ -610,6 +608,8 @@ globalThis.document?.addEventListener('change', event => {
     if (!box) return;
     const { feature, ability: id } = box.dataset;
     const spent = document.querySelectorAll(`input[${feature ? `data-feature="${feature}"` : `data-ability="${id}"`}]:checked`).length;
+    const row = box.closest('.feature-uses-row');
+    row.querySelector('.feature-uses-left').textContent = leftText(row.querySelectorAll('input').length, spent);
     if (feature) {
         const uses = usesById(feature, featureContext());
         if (uses) setSpent(activeCharacterId, uses, spent);

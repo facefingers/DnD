@@ -1,31 +1,32 @@
 // Features that can be used a limited number of times between rests (Player's Handbook), found by their name in
 // either locale. `classes`: class id → level; `modifiers`: ability modifiers; `proficiency`: the bonus.
 import { storage } from '../storage/storage.js';
+import { t } from '../i18n/i18n.js';
 
 const byLevel = (level, steps) => steps.reduce((uses, [from, value]) => level >= from ? value : uses, 0);
 const RAGE = [[1, 2], [3, 3], [6, 4], [12, 5], [17, 6], [20, 0]]; // 0: unlimited at 20
 
 const LIMITED = [
-    { id: 'rage', names: ['Ярость', 'Rage'], of: ({ classes, edition }) => edition === '2024'
+    { id: 'rage', from: ['barbarian'], names: ['Ярость', 'Rage'], of: ({ classes, edition }) => edition === '2024'
         ? { max: byLevel(classes.barbarian || 0, [[1, 2], [3, 3], [6, 4], [12, 5], [17, 6]]), recharge: 'long', oneOnShort: true }
         : { max: byLevel(classes.barbarian || 0, RAGE), recharge: 'long' } },
-    { id: 'second-wind', names: ['Второе дыхание', 'Second Wind'], of: ({ classes, edition }) => edition === '2024'
+    { id: 'second-wind', from: ['fighter'], names: ['Второе дыхание', 'Second Wind'], of: ({ classes, edition }) => edition === '2024'
         ? { max: byLevel(classes.fighter || 0, [[1, 2], [4, 3], [10, 4]]), recharge: 'long', oneOnShort: true }
         : { max: classes.fighter ? 1 : 0, recharge: 'short' } },
-    { id: 'action-surge', names: ['Всплеск действий', 'Action Surge'], of: ({ classes }) => ({ max: byLevel(classes.fighter || 0, [[2, 1], [17, 2]]), recharge: 'short' }) },
-    { id: 'indomitable', names: ['Непреклонность', 'Indomitable'], of: ({ classes }) => ({ max: byLevel(classes.fighter || 0, [[9, 1], [13, 2], [17, 3]]), recharge: 'long' }) },
-    { id: 'channel-divinity', names: ['Божественный канал', 'Channel Divinity'], of: ({ classes, edition }) => edition === '2024'
+    { id: 'action-surge', from: ['fighter'], names: ['Всплеск действий', 'Action Surge'], of: ({ classes }) => ({ max: byLevel(classes.fighter || 0, [[2, 1], [17, 2]]), recharge: 'short' }) },
+    { id: 'indomitable', from: ['fighter'], names: ['Непреклонность', 'Indomitable'], of: ({ classes }) => ({ max: byLevel(classes.fighter || 0, [[9, 1], [13, 2], [17, 3]]), recharge: 'long' }) },
+    { id: 'channel-divinity', from: ['cleric', 'paladin'], names: ['Божественный канал', 'Channel Divinity'], of: ({ classes, edition }) => edition === '2024'
         ? { max: classes.cleric ? byLevel(classes.cleric, [[2, 2], [6, 3], [18, 4]]) : byLevel(classes.paladin || 0, [[3, 2], [11, 3]]), recharge: 'long', oneOnShort: true }
         : { max: classes.cleric ? byLevel(classes.cleric, [[2, 1], [6, 2], [18, 3]]) : byLevel(classes.paladin || 0, [[3, 1]]), recharge: 'short' } },
-    { id: 'wild-shape', names: ['Дикий облик', 'Wild Shape'], of: ({ classes, edition }) => edition === '2024'
+    { id: 'wild-shape', from: ['druid'], names: ['Дикий облик', 'Wild Shape'], of: ({ classes, edition }) => edition === '2024'
         ? { max: byLevel(classes.druid || 0, [[2, 2], [6, 3], [17, 4]]), recharge: 'long', oneOnShort: true }
         : { max: byLevel(classes.druid || 0, [[2, 2], [20, 0]]), recharge: 'short' } }, // 0: unlimited at 20
-    { id: 'ki', names: ['Ки', 'Ki', 'Фокус монаха', "Monk's Focus"], of: ({ classes }) => ({ max: byLevel(classes.monk || 0, [[2, classes.monk]]), recharge: 'short' }) },
-    { id: 'sorcery-points', names: ['Источник магии', 'Font of Magic'], of: ({ classes }) => ({ max: byLevel(classes.sorcerer || 0, [[2, classes.sorcerer]]), recharge: 'long' }) },
-    { id: 'bardic-inspiration', names: ['Бардовское вдохновение', 'Вдохновение барда', 'Bardic Inspiration'], of: ({ classes, modifiers }) => ({
+    { id: 'ki', from: ['monk'], names: ['Ки', 'Ki', 'Фокус монаха', "Monk's Focus"], of: ({ classes }) => ({ max: byLevel(classes.monk || 0, [[2, classes.monk]]), recharge: 'short' }) },
+    { id: 'sorcery-points', from: ['sorcerer'], names: ['Источник магии', 'Font of Magic'], of: ({ classes }) => ({ max: byLevel(classes.sorcerer || 0, [[2, classes.sorcerer]]), recharge: 'long' }) },
+    { id: 'bardic-inspiration', from: ['bard'], names: ['Бардовское вдохновение', 'Вдохновение барда', 'Bardic Inspiration'], of: ({ classes, modifiers }) => ({
         max: classes.bard ? Math.max(1, modifiers.cha) : 0, recharge: classes.bard >= 5 ? 'short' : 'long' }) },
-    { id: 'divine-sense', names: ['Божественное чутьё', 'Divine Sense'], of: ({ classes, modifiers }) => ({ max: classes.paladin ? Math.max(1, 1 + modifiers.cha) : 0, recharge: 'long' }) },
-    { id: 'arcane-recovery', names: ['Магическое восстановление', 'Arcane Recovery'], of: ({ classes }) => ({ max: classes.wizard ? 1 : 0, recharge: 'long' }) },
+    { id: 'divine-sense', from: ['paladin'], names: ['Божественное чутьё', 'Divine Sense'], of: ({ classes, modifiers }) => ({ max: classes.paladin ? Math.max(1, 1 + modifiers.cha) : 0, recharge: 'long' }) },
+    { id: 'arcane-recovery', from: ['wizard'], names: ['Магическое восстановление', 'Arcane Recovery'], of: ({ classes }) => ({ max: classes.wizard ? 1 : 0, recharge: 'long' }) },
     { id: 'relentless-endurance', names: ['Непоколебимая стойкость', 'Relentless Endurance'], of: () => ({ max: 1, recharge: 'long' }) },
     { id: 'breath-weapon', names: ['Оружие дыхания', 'Breath Weapon'], of: ({ edition, proficiency }) => edition === '2024'
         ? { max: proficiency, recharge: 'long' } : { max: 1, recharge: 'short' } },
@@ -46,7 +47,9 @@ const usesById = (id, context) => usesOf(LIMITED.find(one => one.id === id), con
 function usesOf(feature, context) {
     if (!feature) return null;
     const uses = feature.of(context);
-    return uses.max > 0 ? { id: feature.id, ...uses } : null;
+    // The class level the limit comes from, for features that grow with it.
+    const level = feature.from?.map(id => context.classes[id]).find(Boolean);
+    return uses.max > 0 ? { id: feature.id, ...uses, ...(level && { level }) } : null;
 }
 
 // What has been spent, per Character: { featureId: { spent, recharge, oneOnShort } }.
@@ -69,11 +72,18 @@ function restoreSpent(characterId, restType) {
     storage.setItem(usesKey(characterId), JSON.stringify(restSpent(readSpent(characterId), restType)));
 }
 
-// The boxes, as on spell slots: a ticked one is a use spent.
-function usesBoxes(attribute, key, max, spent) {
+const leftText = (max, spent) => t('learned.uses.left', { left: Math.max(0, max - spent), max });
+
+// A labelled row: the boxes (as on spell slots, a ticked one is a use spent), how many are left, and the limit.
+function usesRow(attribute, key, { max, spent, level, recharge }) {
     const boxes = Array.from({ length: max }, (_, i) =>
-        `<label class="slot"><input type="checkbox" class="custom-slot-check" ${attribute}="${key}" ${i < spent ? 'checked' : ''}></label>`).join('');
-    return `<div class="custom-slot-boxes feature-uses">${boxes}</div>`;
+        `<label class="slot" title="${t('learned.uses.hint')}"><input type="checkbox" class="custom-slot-check" aria-label="${t('learned.uses.hint')}" ${attribute}="${key}" ${i < spent ? 'checked' : ''}></label>`).join('');
+    const limit = level ? t('learned.uses.limitAtLevel', { level, max }) : t('learned.uses.limit', { max });
+    const restores = t('learned.own.restores', { recharge: t(`learned.card.recharge.${recharge}`).toLocaleLowerCase() });
+    return `<div class="feature-uses-row">
+        <div class="feature-uses-line"><div class="custom-slot-boxes feature-uses">${boxes}</div><strong class="feature-uses-left">${leftText(max, spent)}</strong></div>
+        <small class="feature-uses-limit">${limit} · ${restores}</small>
+    </div>`;
 }
 
-export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, usesBoxes };
+export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, leftText, usesRow };
