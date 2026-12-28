@@ -2298,3 +2298,10 @@ html[data-theme="dossier"]:root body #spells .custom-slot-row { background: tran
 html[data-theme]:root body .section-title:has(+ .combat-guide) { margin-bottom: 0 !important; border-bottom: 0 !important; }
 html[data-theme]:root body .section-title + .combat-guide { position: relative; margin-top: 0 !important; padding-top: 0 !important; }
 html[data-theme="dossier"]:root body .section-title + .combat-guide::before { content: ''; position: absolute; top: 0; left: 0; right: 0; border-top: 2px solid var(--ink); }
+/* Two weights of rule: 3px between the big blocks of the sheet, 2px inside a block. A boundary is drawn once.
+   Dotted and dashed rules stand for a blank line and are not part of this. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body :is(.app > .main-stats, .app > .rest-bar, .content > #stats, .content > #combat, .content > #spells, .content > #inventory, .content > #guide, .content > #notes) { border-bottom: 3px solid var(--ink) !important; }
+    html[data-theme="dossier"]:root body .content > :is(#guide, #notes, #journal) { border-top: 0 !important; }
+    html[data-theme="dossier"]:root body .content > :is(#stats, #inventory) { border-right-width: 3px !important; }
+}
