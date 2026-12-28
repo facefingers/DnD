@@ -2460,3 +2460,11 @@ html[data-theme]:root body #inventory .item-name .item-name-tail { font: inherit
 html[data-theme]:root body #inventory .learn-progress .learn-controls { flex-direction: row !important; align-items: center !important; }
 /* The cards of the training window bring their own line, so the button above needs none. */
 html[data-theme]:root body #training-modal .section-header { border: 0 !important; margin: 0 0 12px !important; padding: 0 !important; }
+/* Editing and deleting are square outlined buttons, like the ones beside the feature headings. */
+html[data-theme="dossier"]:root body :is(.item-edit, .item-delete, .ability-delete-btn):not(#_) { display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 36px; width: 36px !important; min-width: 36px; height: 36px !important; min-height: 36px; padding: 0 !important; border: 1px solid var(--color-text, #141210) !important; border-radius: 0 !important; background: transparent !important; color: var(--color-text, #141210) !important; font-size: 17px !important; line-height: 1; opacity: 1 !important; }
+html[data-theme="dossier"]:root body :is(.item-edit, .item-delete, .ability-delete-btn):not(#_):is(:hover, :focus-visible) { border-color: var(--accent, #b02a14) !important; color: var(--accent, #b02a14) !important; }
+/* The item's buttons keep to its right edge. */
+html[data-theme]:root body #inventory .item-main-row .item-actions { margin-left: auto; justify-content: flex-end; gap: 8px; }
+/* The counter stands as tall as the buttons beside it. */
+html[data-theme="dossier"]:root body #inventory .item-actions .item-counter:not(#_) { height: 36px !important; min-height: 36px; box-sizing: border-box; }
+html[data-theme="dossier"]:root body #inventory .item-actions .item-counter :is(.item-counter-btn, .item-counter-value):not(#_) { height: 100% !important; min-height: 0 !important; }

@@ -369,7 +369,7 @@ function renderInventoryList() {
             }
 
             content += `<button class="item-edit" onclick="editItem('${type}', ${index})" aria-label="${t('inventory.item.edit')}">✎</button>
-            <button class="item-delete desktop-only" onclick="deleteItem('${type}', ${index})" aria-label="${t('inventory.item.delete')}">×</button>
+            <button class="item-delete" onclick="deleteItem('${type}', ${index})" aria-label="${t('inventory.item.delete')}">×</button>
             </div></div>`;
 
             if (item.learnable) {
@@ -417,7 +417,7 @@ function renderInventoryList() {
                     if (e.target.closest('button')) return;
 
                     currentX = e.touches[0].clientX;
-                    const diff = currentX - startX;
+                    const diff = Math.max(0, currentX - startX);
 
                     // Начинаем свайп только если сдвинули больше 10px
                     if (Math.abs(diff) > 10) {
@@ -439,23 +439,9 @@ function renderInventoryList() {
                     const duration = Date.now() - startTime;
                     div.style.transition = 'transform 0.3s ease';
 
-                    if (diff < -100 && duration < 500) {
-                        // Свайп влево - удалить
-                        div.style.transform = 'translateX(-100%)';
-                        setTimeout(() => {
-                            if (confirm(t('inventory.item.deleteConfirm', { name: item.name }))) {
-                                deleteItem(type, index);
-                            } else {
-                                div.style.transform = '';
-                            }
-                        }, 300);
-                    } else if (diff > 100 && duration < 500) {
-                        // Свайп вправо - добавить +1
-                        changeItemCount(type, index, 1);
-                        div.style.transform = '';
-                    } else {
-                        div.style.transform = '';
-                    }
+                    // Only the swipe right is left (one more of the item); deleting is the cross.
+                    if (diff > 100 && duration < 500) changeItemCount(type, index, 1);
+                    div.style.transform = '';
 
                     isSwiping = false;
                 });
