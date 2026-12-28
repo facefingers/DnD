@@ -2432,3 +2432,7 @@ html[data-theme]:root body #inventory .learn-progress .learn-text small { font-s
 html[data-theme]:root body #inventory .learn-progress .learn-buttons { margin-left: auto; }
 html[data-theme]:root body #inventory .learn-progress .learn-bar { height: 14px !important; margin: 8px 0 0 !important; padding: 0; border: 1px solid currentColor !important; border-radius: 0 !important; background: transparent !important; overflow: hidden; }
 html[data-theme]:root body #inventory .learn-progress .learn-bar-fill { height: 100%; border-radius: 0 !important; background: var(--accent, #b02a14) !important; }
+/* The slots sit midway between the heading's line and their own. */
+html[data-theme]:root body #spells .feature-uses-row { margin-top: -9px; }
+/* Study progress stands under its item: the same left edge as the name, no line between them. */
+html[data-theme]:root body #inventory .learn-progress { border-top: 0 !important; padding: 2px 0 8px 26px !important; margin-top: 0 !important; }
