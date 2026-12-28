@@ -962,5 +962,3 @@ html[data-theme="dossier"]:root body .mobile-bonus-grid.mobile-bonus-grid > .mob
 html[data-theme="dossier"]:root body .mobile-card .stat-name.stat-name { align-self: stretch; text-align: center !important; }
 /* The first letter of the name carries its own side space: pull it back to the line of the buttons and the table */
 html[data-theme="dossier"]:root body #character-name-display.desktop-character-name { margin-left: -0.05em !important; }
-/* The square hangs after the name, so the name itself stays centred over its figure */
-html[data-theme="dossier"]:root body .main-stats .main-stat-label[data-prof-label]::after { margin-right: -1.05em; }
