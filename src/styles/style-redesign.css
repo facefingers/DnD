@@ -2454,3 +2454,9 @@ html[data-theme]:root body #training-modal :is(.btn-add-points, .btn-train) { mi
 /* An item's marks stay on the line of its last word. */
 html[data-theme]:root body #inventory .item-name-tail { display: inline; white-space: nowrap; }
 html[data-theme]:root body #inventory .item-name .learnable-badge { display: inline-flex; margin-left: 5px; }
+/* The word kept with the marks reads like the rest of the name. */
+html[data-theme]:root body #inventory .item-name .item-name-tail { font: inherit !important; color: inherit !important; }
+/* On a phone the study figure and its caption stay side by side. */
+html[data-theme]:root body #inventory .learn-progress .learn-controls { flex-direction: row !important; align-items: center !important; }
+/* The cards of the training window bring their own line, so the button above needs none. */
+html[data-theme]:root body #training-modal .section-header { border: 0 !important; margin: 0 0 12px !important; padding: 0 !important; }
