@@ -2390,3 +2390,8 @@ html[data-theme]:root body .feature-learned .ability-header .ability-delete-btn 
 .trash-name { min-width: 0; overflow-wrap: anywhere; }
 .trash-name small { display: block; opacity: 0.65; }
 html[data-theme]:root body .trash-restore { flex: 0 0 auto; min-height: 34px; padding: 5px 12px; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+/* Within one feature the lines stay close to its name; the space goes between features. */
+html[data-theme]:root body #notes .feature-learned { padding-top: 18px !important; padding-bottom: 18px !important; }
+html[data-theme]:root body #notes .feature-learned .ability-header { margin-bottom: 0 !important; }
+html[data-theme]:root body #notes .feature-learned > p, html[data-theme]:root body #notes .feature-learned .feat-text, html[data-theme]:root body #notes .feature-learned .feat-text > :first-child { margin-top: 2px !important; }
+html[data-theme]:root body #notes .feature-learned > :last-child, html[data-theme]:root body #notes .feature-learned .feat-text > :last-child, html[data-theme]:root body #notes .feature-learned > p:last-of-type { margin-bottom: 0 !important; }
