@@ -1,3 +1,4 @@
+import { moveToTrash, registerRestore } from '../trash/trash.js';
 import { activeCharacterId } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
@@ -122,9 +123,16 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
 
     function deleteJournalEntry(id) {
         if (!confirm(t('journal.confirmDelete'))) return;
+        const entry = getJournal().find(e => e.id === id);
         saveJournal(getJournal().filter(e => e.id !== id));
         renderJournal();
+        if (entry) moveToTrash(activeCharacterId, 'journal', entry.title || entry.date || '…', { entry });
     }
+
+    registerRestore('journal', ({ entry }) => {
+        saveJournal([...getJournal(), entry]);
+        renderJournal();
+    });
 
     // --- Голосовой ввод ---
     function setVoiceUI(listening, hint) {

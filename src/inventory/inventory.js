@@ -1,3 +1,4 @@
+import { moveToTrash, registerRestore } from '../trash/trash.js';
 import { getDefaultInventory } from '../seed/seeds.js';
 import { getLocale } from '../i18n/i18n.js';
 import { readDamage, writeDamage } from './weapon-damage.js';
@@ -722,10 +723,18 @@ function deleteItem(type, index) {
 
     const inventoryKey = `${activeCharacterId}-inventory`;
     const inventory = getCharacterInventory();
-    inventory[type].splice(index, 1);
+    const [item] = inventory[type].splice(index, 1);
     saveInventory(inventory, inventoryKey);
     renderInventory();
+    if (item) moveToTrash(activeCharacterId, 'item', item.name, { type, index, item });
 }
+
+registerRestore('item', ({ type, index, item }) => {
+    const inventory = getCharacterInventory();
+    inventory[type].splice(index, 0, item);
+    saveInventory(inventory);
+    renderInventory();
+});
 
 onLocaleChange(renderInventory);
 onTextIndexReady(renderInventory);

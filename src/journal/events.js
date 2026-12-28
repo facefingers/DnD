@@ -1,3 +1,4 @@
+import { moveToTrash, registerRestore } from '../trash/trash.js';
 import { showRollResult } from '../rolls/rolls.js';
 import { activeCharacterId } from '../characters/characters.js';
 import { escHtml } from '../spells/custom-content.js';
@@ -118,7 +119,14 @@ function deleteEvent(eventId) {
     const filtered = events.filter(e => e.id !== eventId);
     storage.setItem(`${activeCharacterId}-events`, JSON.stringify(filtered));
     renderEvents();
+    const event = events.find(e => e.id === eventId);
+    if (event) moveToTrash(activeCharacterId, 'event', event.title || event.name || '…', { event });
 }
+
+registerRestore('event', ({ event }) => {
+    storage.setItem(`${activeCharacterId}-events`, JSON.stringify([...getEvents(), event]));
+    renderEvents();
+});
 
 
 export { addEvent, advanceEventDay, deleteEvent, getEvents, renderEvents, toggleEventForm };

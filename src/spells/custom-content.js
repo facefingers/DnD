@@ -1,3 +1,4 @@
+import { moveToTrash, registerRestore } from '../trash/trash.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { getDefaultInventory } from '../seed/seeds.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
@@ -396,10 +397,17 @@ function saveSpell() {
 
 function deleteSpell(id) {
     if (!confirm(t('spells.custom.confirmDelete'))) return false;
+    const spell = getSpells().find(s => s.id === id);
     saveSpells(getSpells().filter(s => s.id !== id));
     renderCustomSpells();
+    if (spell) moveToTrash(activeCharacterId, 'spell', spell.name, { spell });
     return true;
 }
+
+registerRestore('spell', ({ spell }) => {
+    saveSpells([...getSpells(), spell]);
+    renderCustomSpells();
+});
 
 // Бросок вида «8к6», «3к6+2», «2d8 - 1»
 function rollCustomSpell(id) {

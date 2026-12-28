@@ -1,5 +1,6 @@
 // Free-form notes on the "Notes and traits" tab. Stored per Character under "<id>-notes" as
 // [{ text, timestamp }]; the Character creator writes the starting ones.
+import { moveToTrash, registerRestore } from '../trash/trash.js';
 import { activeCharacterId } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
@@ -99,11 +100,19 @@ function saveNote() {
 function removeNote(index) {
     if (!confirm(t('learned.freeNotes.confirmDelete'))) return;
     const notes = getNotes();
-    notes.splice(index, 1);
+    const [note] = notes.splice(index, 1);
     saveNotes(notes);
     closeNote();
     renderNotes();
+    if (note) moveToTrash(activeCharacterId, 'note', String(note.text).trim().split('\n')[0].slice(0, 60), { index, note });
 }
+
+registerRestore('note', ({ index, note }) => {
+    const notes = getNotes();
+    notes.splice(index, 0, note);
+    saveNotes(notes);
+    renderNotes();
+});
 
 const on = (id, handler) => globalThis.document?.getElementById(id)?.addEventListener('click', handler);
 on('add-note-button', () => openNote());

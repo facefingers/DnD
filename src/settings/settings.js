@@ -1,3 +1,5 @@
+import { renderTrash } from '../trash/trash.js';
+import { activeCharacterId } from '../characters/characters.js';
 import { syncRollables } from '../sheet/sheet.js';
 import { applyTabPreferences } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
@@ -95,6 +97,7 @@ function toggleTheme() {
 
 
 function openSettingsModal() {
+    renderTrash(activeCharacterId);
     applyAppSettings();
     document.getElementById('settings-modal')?.classList.add('active');
 }

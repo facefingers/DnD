@@ -1,3 +1,4 @@
+import { moveToTrash, registerRestore } from '../trash/trash.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedItemName, localizedSource, localizedText, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getCharacterInventory, renderInventory } from '../inventory/inventory.js';
@@ -527,7 +528,7 @@ function renderLearnedAbilities() {
                 <div class="ability-header">
                     <h4>${star}${localizedText(character, ability.name)}</h4>
                     ${grouped ? '' : `<button type="button" class="ability-edit-btn" data-edit-ability="${escapeSkillBonusText(ability.id)}" aria-label="${t('learned.own.edit')}">✎</button>`}
-                    <button type="button" class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>
+                    ${grouped ? '' : `<button type="button" class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>`}
                     ${usesSection}
                 </div>
                 <p>${localizedText(character, ability.description)}</p>
@@ -586,11 +587,21 @@ function deleteAbility(id) {
     const abilitiesKey = `${activeCharacterId}-learned-abilities`;
     const abilities = JSON.parse(storage.getItem(abilitiesKey)) || [];
 
-    const filtered = abilities.filter(a => a.id !== id);
-    storage.setItem(abilitiesKey, JSON.stringify(filtered));
+    const index = abilities.findIndex(a => a.id === id);
+    if (index < 0) return;
+    const [ability] = abilities.splice(index, 1);
+    storage.setItem(abilitiesKey, JSON.stringify(abilities));
 
     renderLearnedAbilities();
+    moveToTrash(activeCharacterId, 'ability', localizedText(character, ability.name), { index, ability });
 }
+
+registerRestore('ability', ({ index, ability }) => {
+    const abilities = readAbilities();
+    abilities.splice(index, 0, ability);
+    storage.setItem(`${activeCharacterId}-learned-abilities`, JSON.stringify(abilities));
+    renderLearnedAbilities();
+});
 
 
 // A ticked box is a use spent, as on spell slots. Feats draw the same boxes.

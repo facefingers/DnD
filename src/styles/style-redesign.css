@@ -2381,3 +2381,11 @@ html[data-theme]:root body .modal .study-mark { display: inline-block !important
 /* The delete cross stands in the card's header, so it never lies over the boxes of uses. */
 html[data-theme]:root body .feature-learned .ability-header .ability-delete-btn { position: static !important; flex: 0 0 auto; margin: 0 0 0 auto !important; }
 html[data-theme]:root body .feature-learned .ability-header .ability-delete-btn ~ .feature-uses { flex: 0 1 auto !important; width: auto !important; margin-left: 10px; }
+/* Recently deleted: the notice with the way back, and the list in the settings. */
+.trash-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 12000; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px); padding: 10px 14px; background: var(--color-surface, #f7f3e8); color: var(--color-text, #141210); border: 2px solid currentColor; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+.trash-toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#trash-list { max-height: 220px; overflow: auto; }
+.trash-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed currentColor; }
+.trash-name { min-width: 0; overflow-wrap: anywhere; }
+.trash-name small { display: block; opacity: 0.65; }
+html[data-theme]:root body .trash-restore { flex: 0 0 auto; min-height: 34px; padding: 5px 12px; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
