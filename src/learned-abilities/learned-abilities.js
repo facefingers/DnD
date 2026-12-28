@@ -48,30 +48,13 @@ function renderTrainingModal() {
 
                 const progress = Math.min(100, (item.progress / item.target * 100));
 
-                let statusText = '';
-                let statusClass = '';
-                if (item.progress === 0) {
-                    statusText = t('learned.training.notStarted');
-                    statusClass = 'status-not-started';
-                } else {
-                    statusText = t('learned.training.progress', { progress: item.progress, target: item.target });
-                    statusClass = 'status-in-progress';
-                }
-
                 div.innerHTML = `
-                    <div class="training-header">
-                        <h4>${localizedItemName(character, item)}</h4>
-                        <span class="training-status ${statusClass}">${statusText}</span>
+                    <h4>${localizedItemName(character, item)}</h4>
+                    <div class="training-head">
+                        <div class="training-count"><span class="training-number">${item.progress}</span><span class="training-target"> / ${item.target}</span></div>
+                        <div class="training-text"><strong>${t('inventory.item.progressTitle')}</strong><small>${t('inventory.item.progressRoll', { roll: `${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)}` })}</small></div>
                     </div>
-                    <div class="training-progress">
-                        <div class="training-bar">
-                            <div class="training-bar-fill" style="width: ${progress}%"></div>
-                        </div>
-                        <div class="training-info">
-                            <span>${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)}</span>
-                            <span>${Math.floor(progress)}%</span>
-                        </div>
-                    </div>
+                    <div class="training-bar"><div class="training-bar-fill" style="width: ${progress}%"></div></div>
                     <div class="training-actions">
                         <button class="btn-train dice-online-only" onclick="trainItem('${type}', ${index}); renderTrainingModal()">${t('inventory.item.train')}</button>
                         <span class="progress-edit dice-offline-only">

@@ -2436,3 +2436,18 @@ html[data-theme]:root body #inventory .learn-progress .learn-bar-fill { height: 
 html[data-theme]:root body #spells .feature-uses-row { margin-top: -9px; }
 /* Study progress stands under its item: the same left edge as the name, no line between them. */
 html[data-theme]:root body #inventory .learn-progress { border-top: 0 !important; padding: 2px 0 8px 26px !important; margin-top: 0 !important; }
+/* The training window: each item reads like the counters, with a square bar and square controls. */
+html[data-theme]:root body #training-modal .training-card { margin: 0 !important; padding: 14px 0 !important; border: 0 !important; border-top: 1px solid currentColor !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html[data-theme]:root body #training-modal .training-card h4 { margin: 0 0 8px; }
+html[data-theme]:root body #training-modal .training-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+html[data-theme]:root body #training-modal .training-count { white-space: nowrap; line-height: 1; }
+html[data-theme]:root body #training-modal .training-number { font-family: Oswald, var(--font-sans, sans-serif) !important; font-size: 34px !important; font-weight: 700 !important; }
+html[data-theme]:root body #training-modal .training-target { font-size: 15px !important; opacity: 0.65; }
+html[data-theme]:root body #training-modal .training-text { display: flex; flex-direction: column; line-height: 1.35; }
+html[data-theme]:root body #training-modal .training-text small { font-size: 13px !important; opacity: 0.75; }
+html[data-theme]:root body #training-modal .training-bar { height: 14px !important; margin: 8px 0 12px !important; border: 1px solid currentColor !important; border-radius: 0 !important; background: transparent !important; overflow: hidden; }
+html[data-theme]:root body #training-modal .training-bar-fill { height: 100%; border-radius: 0 !important; background: var(--accent, #b02a14) !important; }
+html[data-theme]:root body #training-modal .training-actions { display: flex; align-items: center; gap: 10px; margin: 0; }
+html[data-theme]:root body #training-modal .progress-edit:not([hidden]) { align-items: center; gap: 10px; flex-wrap: wrap; }
+html[data-theme]:root body #training-modal .progress-input { width: 92px !important; min-height: 44px; margin: 0 !important; border-radius: 0 !important; text-align: center; }
+html[data-theme]:root body #training-modal :is(.btn-add-points, .btn-train) { min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent, #b02a14) !important; border-radius: 0 !important; background: var(--accent, #b02a14) !important; color: #fff !important; font: inherit; font-weight: 700; cursor: pointer; }
