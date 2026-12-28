@@ -97,7 +97,7 @@ function spellRow(spell, label, onClick) {
     return row;
 }
 
-function renderChosenSpells(list, chosen) {
+function renderChosenSpells(list, chosen, level) {
     const textarea = document.getElementById('starting-spells');
     if (!textarea || !terminalLook()) return;
     let box = document.getElementById('spell-chosen');
@@ -107,15 +107,35 @@ function renderChosenSpells(list, chosen) {
         box.className = 'spell-catalog-results';
         textarea.after(box);
         textarea.hidden = true;
-        const label = textarea.parentElement.querySelector('label[for="starting-spells"]');
-        label?.setAttribute('data-i18n', 'creator.s6.chosenList');
-        if (label) label.textContent = t('creator.s6.chosenList');
     }
-    box.replaceChildren(...chosen.map((entry, at) => {
-        const known = list.find(spell => spell.level === entry.level && spell.name.toLocaleLowerCase('ru') === entry.name.toLocaleLowerCase('ru'));
+    const rows = chosen.map((entry, at) => ({ entry, at })).filter(({ entry }) => entry.level === level).map(({ entry, at }) => {
+        const known = list.find(spell => spell.level === level && spell.name.toLocaleLowerCase('ru') === entry.name.toLocaleLowerCase('ru'));
         return spellRow(known || entry, entry.name, () => removeStartingSpell(at));
-    }));
-    if (!chosen.length) box.textContent = t('creator.s6.chosenEmpty');
+    });
+    box.replaceChildren(...rows);
+    if (!rows.length) box.textContent = t(`creator.spells.chosenEmpty${level}`);
+}
+
+// Every caption of the step speaks of what is picked: cantrips, or 1st-level spells.
+function relabelSpellStep(list, chosen, level, startsLater) {
+    if (!terminalLook()) return;
+    const picker = document.getElementById('spell-picker');
+    const set = (element, key, params) => {
+        if (!element) return;
+        element.removeAttribute('data-i18n');
+        element.textContent = t(key, params);
+    };
+    const count = chosen.filter(spell => spell.level === level).length;
+    const max = selectedClass === 'wizard' ? (level === 0 ? 3 : 6) : null;
+    set(picker?.querySelector('label[for="spell-search-input"]')?.nextElementSibling?.nextElementSibling, `creator.spells.available${level}`);
+    set(picker?.querySelector('label[for="starting-spells"]'), `creator.spells.chosen${level}`, { count: max ? `${count}/${max}` : count });
+    set(document.getElementById('spellcasting-hint'), `creator.spells.find${level}`);
+    const counter = document.getElementById('spell-choice-count');
+    if (counter) counter.hidden = true;
+    if (list.length && !(startsLater && level > 0)) {
+        const className = document.querySelector('.class-card.selected .class-name')?.textContent || '';
+        set(document.getElementById('spellcasting-step-note'), `creator.spells.note${level}`, { edition: wizardEdition, className });
+    }
 }
 
 function removeStartingSpell(at) {
@@ -145,15 +165,16 @@ function renderStartingSpellOptions() {
         ? t('creator.spells.counterWizard', { cantrips: chosen.filter(s => s.level === 0).length, spells: chosen.filter(s => s.level === 1).length })
         : t('creator.spells.counter', { count: chosen.length });
     results.innerHTML = '';
-    renderChosenSpells(list, chosen);
+    renderChosenSpells(list, chosen, level);
+    relabelSpellStep(list, chosen, level, spellcastingStartsAtLevelTwo);
     if (atLimit) {
-        results.textContent = t('creator.spells.limit', { max: maxCount });
+        results.textContent = t(terminalLook() ? `creator.spells.limit${level}` : 'creator.spells.limit', { max: maxCount });
         return;
     }
     choices.slice(0, 10).forEach(spell => {
         results.appendChild(spellRow(spell, terminalLook() ? spell.name : `${spell.name}  +`, () => addStartingSpell(spell.name, spell.level)));
     });
-    if (!choices.length) results.textContent = query ? t('creator.spells.notFound') : t('creator.spells.noneForClass');
+    if (!choices.length) results.textContent = query ? t('creator.spells.notFound') : t(terminalLook() ? `creator.spells.none${level}` : 'creator.spells.noneForClass');
     else if (choices.length > 10) {
         const more = document.createElement('p');
         more.className = 'spell-results-more';
@@ -256,7 +277,7 @@ function renderSpellcastingNote() {
     const className = classData[selectedClass]?.name || selectedClass;
     const startsLater = wizardEdition === '2014' && ['paladin', 'ranger'].includes(selectedClass);
     const canPick = !startsLater && Boolean(SPELLS_CATALOG[wizardEdition]?.[selectedClass]?.length);
-    note.textContent = canPick ? t(terminalLook() ? 'creator.spells.noteClick' : 'creator.spells.noteCatalog', { edition: wizardEdition, className })
+    note.textContent = canPick ? t('creator.spells.noteCatalog', { edition: wizardEdition, className })
         : startsLater ? t('creator.spells.noteLevelTwo', { className })
         : t('creator.spells.noteNoCaster');
     const hint = document.getElementById('spellcasting-hint');
