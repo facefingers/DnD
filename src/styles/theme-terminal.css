@@ -1025,3 +1025,6 @@ html[data-theme="terminal"]:root body #character-creator-modal#character-creator
 /* Back and Next are a pair of equal buttons; the spell lists show everything, the dialog itself scrolls */
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .wizard-navigation > button { flex: 1 1 0 !important; min-width: 0; }
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal #spell-picker .spell-catalog-results { max-height: none !important; overflow: visible !important; }
+/* Both light up the same way under the pointer */
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .wizard-navigation > button:is(:hover, :focus-visible):not(:disabled) { background: var(--a) !important; color: var(--bg) !important; opacity: 1 !important; }
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .wizard-navigation > button:is(:hover, :focus-visible):not(:disabled):is(::before, ::after) { color: var(--bg) !important; }
