@@ -97,7 +97,9 @@ function showRollResult(title, total, detail = '') {
     const resultsContainer = document.getElementById('roll-results');
     const resultElement = document.createElement('div');
     // A sentence in place of a number ("... is ready for adventure") is set small, so it fits.
-    resultElement.className = String(total).length > 8 ? 'roll-result roll-result-message' : 'roll-result';
+    // So is any word: an event's name at the size of a die roll runs off the notice.
+    const isText = String(total).length > 8 || /\p{L}{4}/u.test(String(total));
+    resultElement.className = isText ? 'roll-result roll-result-message' : 'roll-result';
     resultElement.innerHTML = `
         <div class="roll-result-title">${escapeSkillBonusText(title)}</div>
         <div class="roll-result-value">${total}</div>

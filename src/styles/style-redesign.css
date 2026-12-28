@@ -2468,3 +2468,7 @@ html[data-theme]:root body #inventory .item-main-row .item-actions { margin-left
 /* The counter stands as tall as the buttons beside it. */
 html[data-theme="dossier"]:root body #inventory .item-actions .item-counter:not(#_) { height: 36px !important; min-height: 36px; box-sizing: border-box; }
 html[data-theme="dossier"]:root body #inventory .item-actions .item-counter :is(.item-counter-btn, .item-counter-value):not(#_) { height: 100% !important; min-height: 0 !important; }
+/* Days left: a square outlined badge like the spell levels; filled on the day itself. */
+html[data-theme]:root body .event-card .event-countdown:not(#_) { padding: 4px 8px !important; border: 1px solid currentColor !important; border-radius: 0 !important; background: transparent !important; color: var(--accent, #b02a14) !important; font: 700 13px/1.2 "JetBrains Mono", Consolas, monospace !important; }
+html[data-theme]:root body .event-card.event-future .event-countdown:not(#_) { color: var(--color-text, #141210) !important; }
+html[data-theme]:root body .event-card.event-today .event-countdown:not(#_) { border-color: var(--accent, #b02a14) !important; background: var(--accent, #b02a14) !important; color: #fff !important; }

@@ -971,3 +971,6 @@ html[data-theme="terminal"]:root body .trash-toast .trash-restore { border: 0; c
 /* An event's buttons keep to one line, under its name when the line is short. */
 html[data-theme="terminal"]:root body .event-header { flex-wrap: wrap; }
 html[data-theme="terminal"]:root body .event-controls { flex-wrap: nowrap; margin-left: auto; }
+/* Days left in the terminal's ink, inverted on the day itself. */
+html[data-theme="terminal"]:root body .event-card .event-countdown:not(#_):not(#_) { border-color: var(--a2) !important; background: transparent !important; color: var(--a) !important; font-family: inherit !important; }
+html[data-theme="terminal"]:root body .event-card.event-today .event-countdown:not(#_):not(#_) { background: var(--a) !important; color: var(--bg) !important; }
