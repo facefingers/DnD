@@ -517,7 +517,8 @@ function renderLearnedAbilities() {
         const grouped = sources.get(ability);
         if (grouped && isPassive) usesSection = '';
         const star = grouped ? '' : '<span class="flat-icon ability-title-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span>';
-        const meta = grouped ? (isPassive ? '' : rechargeText)
+        const meta = !ability.source ? (isPassive ? '' : t('learned.own.restores', { recharge: rechargeText.toLocaleLowerCase() }))
+            : grouped ? (isPassive ? '' : rechargeText)
             : !isPassive ? t('learned.card.sourceRecharge', { source: localizedSource(character, ability.source), recharge: rechargeText })
                 : t('learned.card.source', { source: localizedSource(character, ability.source) });
 
@@ -525,6 +526,7 @@ function renderLearnedAbilities() {
             <div class="feature-card feature-learned ${!isAvailable && !isPassive ? 'depleted' : ''}" data-layout-id="ability-${escapeSkillBonusText(ability.id)}">
                 <div class="ability-header">
                     <h4>${star}${localizedText(character, ability.name)}</h4>
+                    ${grouped ? '' : `<button type="button" class="ability-edit-btn" data-edit-ability="${escapeSkillBonusText(ability.id)}" aria-label="${t('learned.own.edit')}">✎</button>`}
                     ${usesSection}
                 </div>
                 <p>${localizedText(character, ability.description)}</p>
@@ -589,6 +591,56 @@ function deleteAbility(id) {
 
     renderLearnedAbilities();
 }
+
+
+// === The player's own ability: added or edited by the pencil ===
+const field = id => document.getElementById(id);
+let editedAbility = null;
+
+const readAbilities = () => JSON.parse(storage.getItem(`${activeCharacterId}-learned-abilities`)) || [];
+const closeAbilityModal = () => field('ability-modal').classList.remove('active');
+
+function openAbilityModal(id = null) {
+    const ability = readAbilities().find(one => String(one.id) === String(id));
+    editedAbility = ability ? ability.id : null;
+    field('ability-name').value = ability ? localizedText(character, ability.name) : '';
+    field('ability-text').value = ability ? localizedText(character, ability.description) : '';
+    field('ability-uses').value = ability?.maxUses ?? 0;
+    field('ability-recharge').value = ['short', 'long', 'dawn'].includes(ability?.recharge) ? ability.recharge : 'long';
+    field('ability-modal').classList.add('active');
+    field('ability-name').focus();
+}
+
+function saveOwnAbility() {
+    const name = field('ability-name').value.trim();
+    if (!name) { alert(t('learned.own.nameRequired')); return; }
+    const abilities = readAbilities();
+    const old = abilities.find(one => one.id === editedAbility);
+    const maxUses = Math.max(0, parseInt(field('ability-uses').value, 10) || 0);
+    const ability = {
+        ...(old || { id: Date.now(), source: '' }),
+        name,
+        description: field('ability-text').value.trim(),
+        maxUses,
+        currentUses: old && old.maxUses === maxUses ? old.currentUses : maxUses,
+        recharge: maxUses ? field('ability-recharge').value : 'passive'
+    };
+    if (old) abilities[abilities.indexOf(old)] = ability;
+    else abilities.push(ability);
+    storage.setItem(`${activeCharacterId}-learned-abilities`, JSON.stringify(abilities));
+    closeAbilityModal();
+    renderLearnedAbilities();
+}
+
+const onClick = (id, handler) => globalThis.document?.getElementById(id)?.addEventListener('click', handler);
+onClick('ability-add', () => openAbilityModal());
+onClick('ability-save', saveOwnAbility);
+onClick('ability-cancel', closeAbilityModal);
+onClick('ability-close', closeAbilityModal);
+onClick('learned-abilities-container', event => {
+    const button = event.target.closest('[data-edit-ability]');
+    if (button) openAbilityModal(button.dataset.editAbility);
+});
 
 
 // Восстановить способности после отдыха

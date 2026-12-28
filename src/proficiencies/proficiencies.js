@@ -59,9 +59,6 @@ function openProficiencies() {
     byId('proficiencies-armor').replaceChildren(...ARMOR.map(id => checkbox(id, armorName(id), armor.includes(id))));
     byId('proficiencies-weapon-groups').replaceChildren(...Object.keys(WEAPON_GROUPS).map(id => checkbox(id, groupName(id), weapons.includes(WEAPON_GROUPS[id]))));
     byId('proficiencies-weapons').value = weapons.filter(entry => !groupOf(entry)).map(names().shown).join(', ');
-    const select = byId('proficiencies-alignment');
-    select.replaceChildren(new Option('—', ''), ...Object.entries(alignments).map(([id, one]) => new Option(one.name, id)));
-    select.value = character.alignment || '';
     byId('proficiencies-tools').value = (character.toolProficiencies || []).join(', ');
     byId('proficiencies-modal').classList.add('active');
 }
@@ -73,7 +70,6 @@ const closeProficiencies = () => byId('proficiencies-modal').classList.remove('a
 function saveProficiencies() {
     character.languages = checkedIn('proficiencies-languages');
     character.toolProficiencies = typedList('proficiencies-tools');
-    character.alignment = byId('proficiencies-alignment').value;
     setTraining(character, classRules[character.class], checkedIn('proficiencies-armor'),
         [...checkedIn('proficiencies-weapon-groups').map(id => WEAPON_GROUPS[id]), ...typedList('proficiencies-weapons').map(names().stored)]);
     const index = characters.findIndex(one => one.id === activeCharacterId);

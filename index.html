@@ -571,7 +571,10 @@
                 </div>
 
                 <div class="notes-module" data-notes-module="learned">
-                <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="learned.notes.title">Изученные способности</span></h2>
+                <div class="section-header">
+                    <h2 class="section-title title-learned"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="learned" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="learned.notes.title">Изученные способности</span></h2>
+                    <button type="button" class="stats-pencil" id="ability-add" title="Добавить способность" data-i18n-title="learned.own.add" aria-label="Добавить способность" data-i18n-aria-label="learned.own.add">✎</button>
+                </div>
                 <div id="learned-abilities-container">
                     <!-- Способности добавляются динамически -->
                 </div>
@@ -1512,11 +1515,36 @@
                         <label data-i18n="proficiencies.weapons">Оружие</label>
                         <div id="proficiencies-weapon-groups" class="proficiencies-languages"></div>
                         <input type="text" id="proficiencies-weapons" class="form-input" placeholder="Отдельное оружие, через запятую" data-i18n-placeholder="proficiencies.weaponsHint">
-                        <label for="proficiencies-alignment" data-i18n="proficiencies.alignment">Мировоззрение</label>
-                        <select id="proficiencies-alignment" class="form-input"></select>
                         <div class="form-buttons">
                             <button class="btn-save" type="button" id="proficiencies-save" data-i18n="proficiencies.save">Сохранить</button>
                             <button class="btn-cancel" type="button" id="proficiencies-cancel" data-i18n="proficiencies.cancel">Отмена</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ability-modal" class="modal form-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="learned.own.dialog">Способность</h2>
+                    <button class="close-btn" type="button" id="ability-close" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="add-item-form">
+                        <input type="text" id="ability-name" class="form-input" placeholder="Название" data-i18n-placeholder="learned.own.name">
+                        <textarea id="ability-text" class="form-input" rows="4" placeholder="Что она даёт" data-i18n-placeholder="learned.own.text"></textarea>
+                        <label for="ability-uses" data-i18n="learned.own.uses">Сколько раз можно использовать (0 — всегда)</label>
+                        <input type="number" id="ability-uses" class="form-input" min="0" value="0">
+                        <label for="ability-recharge" data-i18n="learned.own.recharge">Восстанавливается после</label>
+                        <select id="ability-recharge" class="form-input">
+                            <option value="long" data-i18n="learned.card.recharge.long">Длинный отдых</option>
+                            <option value="short" data-i18n="learned.card.recharge.short">Короткий отдых</option>
+                            <option value="dawn" data-i18n="learned.card.recharge.dawn">На рассвете</option>
+                        </select>
+                        <div class="form-buttons">
+                            <button class="btn-save" type="button" id="ability-save" data-i18n="learned.freeNotes.save">Сохранить</button>
+                            <button class="btn-cancel" type="button" id="ability-cancel" data-i18n="learned.freeNotes.cancel">Отмена</button>
                         </div>
                     </div>
                 </div>
