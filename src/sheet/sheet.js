@@ -1,3 +1,4 @@
+import { weaponNames, weaponTraining } from '../proficiencies/training.js';
 import { renderWeight } from '../inventory/inventory.js';
 import { applyPinnedVisibility } from '../characters/pinned-content.js';
 import { activeCharacterId, character, characters, saveCharacters } from '../characters/characters.js';
@@ -468,8 +469,10 @@ function renderWeaponProficiencySummary() {
     const container = document.getElementById('weapon-proficiency-list');
     if (!container) return;
 
-    const classInfo = typeof classData !== 'undefined' ? classData[character.class] : null;
-    const proficiencies = Array.isArray(classInfo?.weaponProficiency) ? classInfo.weaponProficiency : [];
+    const names = weaponNames(classRules[character.class], classData[character.class]);
+    const proficiencies = weaponTraining(character, classRules[character.class]).map(names.shown);
+    const byClass = document.querySelector('[data-i18n="combat.proficiency.byClass"]');
+    if (byClass) byClass.hidden = Boolean(character.weaponTraining); // edited by hand
     container.replaceChildren();
     if (!proficiencies.length) {
         const empty = document.createElement('span');
@@ -999,7 +1002,7 @@ function getWeaponTypeAndProperties(item) {
 
 function getWeaponProficiencyStatus(item) {
     if (typeof item.proficient === 'boolean') return item.proficient;
-    return weaponProficiency(item.name, classRules[character.class]?.weaponProficiency);
+    return weaponProficiency(item.name, weaponTraining(character, classRules[character.class]));
 }
 
 
