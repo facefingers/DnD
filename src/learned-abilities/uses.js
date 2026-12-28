@@ -72,18 +72,20 @@ function restoreSpent(characterId, restType) {
     storage.setItem(usesKey(characterId), JSON.stringify(restSpent(readSpent(characterId), restType)));
 }
 
-const leftText = (max, spent) => t('learned.uses.left', { left: Math.max(0, max - spent), max });
+const usesLeft = (max, spent) => Math.max(0, max - spent);
 
-// A labelled row: the boxes (as on spell slots, a ticked one is a use spent), how many are left, and the limit.
+// The uses counter: how many are left in big figures, what gives them back, and a square box per use (as on spell
+// slots, a ticked one is spent).
 function usesRow(attribute, key, { max, spent, level, recharge }) {
     const boxes = Array.from({ length: max }, (_, i) =>
         `<label class="slot" title="${t('learned.uses.hint')}"><input type="checkbox" class="custom-slot-check" aria-label="${t('learned.uses.hint')}" ${attribute}="${key}" ${i < spent ? 'checked' : ''}></label>`).join('');
-    const limit = level ? t('learned.uses.limitAtLevel', { level, max }) : t('learned.uses.limit', { max });
     const restores = t('learned.own.restores', { recharge: t(`learned.card.recharge.${recharge}`).toLocaleLowerCase() });
+    const note = level ? `${t('learned.uses.atLevel', { level })} · ${restores}` : restores;
     return `<div class="feature-uses-row">
-        <div class="feature-uses-line"><div class="custom-slot-boxes feature-uses">${boxes}</div><strong class="feature-uses-left">${leftText(max, spent)}</strong></div>
-        <small class="feature-uses-limit">${limit} · ${restores}</small>
+        <div class="feature-uses-count" aria-live="polite"><span class="feature-uses-left">${usesLeft(max, spent)}</span><span class="feature-uses-max"> / ${max}</span></div>
+        <div class="feature-uses-text"><span>${t('learned.uses.title')}</span><small>${note}</small></div>
+        <div class="custom-slot-boxes feature-uses">${boxes}</div>
     </div>`;
 }
 
-export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, leftText, usesRow };
+export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, usesLeft, usesRow };

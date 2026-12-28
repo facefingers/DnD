@@ -11,7 +11,7 @@ import { abilitySource } from './ability-source.js';
 import { renderFeats } from '../feats/sheet-feats.js';
 import { classData } from '../data/catalog/active-catalogs.js';
 import { featureContext } from './feature-context.js';
-import { leftText, limitedUses, readSpent, restoreSpent, setSpent, usesById, usesRow } from './uses.js';
+import { limitedUses, readSpent, restoreSpent, setSpent, usesById, usesLeft, usesRow } from './uses.js';
 
 // Конвертация предметов в способности
 let convertingItem = null;
@@ -609,7 +609,7 @@ globalThis.document?.addEventListener('change', event => {
     const { feature, ability: id } = box.dataset;
     const spent = document.querySelectorAll(`input[${feature ? `data-feature="${feature}"` : `data-ability="${id}"`}]:checked`).length;
     const row = box.closest('.feature-uses-row');
-    row.querySelector('.feature-uses-left').textContent = leftText(row.querySelectorAll('input').length, spent);
+    row.querySelector('.feature-uses-left').textContent = usesLeft(row.querySelectorAll('input').length, spent);
     if (feature) {
         const uses = usesById(feature, featureContext());
         if (uses) setSpent(activeCharacterId, uses, spent);
