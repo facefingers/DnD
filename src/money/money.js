@@ -2,6 +2,7 @@ import { activeCharacterId, character } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
 import { t } from '../i18n/i18n.js';
 import { COINS, applyMoney, isShown } from './wallet.js';
+import { renderWeight } from '../inventory/inventory.js';
 
 // === ДЕНЬГИ ===
 const moneyKey = () => `${activeCharacterId}-money`;
@@ -15,6 +16,7 @@ function renderMoney() {
         value.textContent = money[coin] || 0;
         value.closest('.money-card').hidden = !isShown(money, coin);
     }
+    renderWeight();
 }
 
 

@@ -2332,3 +2332,7 @@ html[data-theme]:root body #notes > .notes-title { grid-column: 1 / -1; column-s
 html[data-theme="dossier"]:root body #inventory-container .category-header { margin-bottom: 0 !important; }
 html[data-theme="dossier"]:root body #inventory-container .inventory-item.inventory-item { margin: 0 !important; padding-top: 9.5px !important; padding-bottom: 12px !important; }
 html[data-theme="dossier"]:root body #inventory-container .inventory-empty-dropzone.inventory-empty-dropzone { margin: 0 !important; padding-top: 12.5px !important; padding-bottom: 11.5px !important; }
+/* Inventory: carried weight against what Strength allows. */
+html[data-theme]:root body .inventory-weight { margin: 0 0 14px; font-weight: 600; }
+html[data-theme]:root body .inventory-weight.over { color: var(--color-primary); }
+html[data-theme="dossier"]:root body .inventory-weight.over { color: var(--red); }

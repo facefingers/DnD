@@ -1,3 +1,4 @@
+import { renderWeight } from '../inventory/inventory.js';
 import { applyPinnedVisibility } from '../characters/pinned-content.js';
 import { activeCharacterId, character, characters, saveCharacters } from '../characters/characters.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
@@ -538,6 +539,7 @@ function updateAllCalculations() {
     document.getElementById('int-score').textContent = character.int;
     document.getElementById('wis-score').textContent = character.wis;
     document.getElementById('cha-score').textContent = character.cha;
+    renderWeight(); // the carrying capacity follows Strength
 
     document.getElementById('str-mod').textContent = strMod >= 0 ? `+${strMod}` : strMod;
     document.getElementById('dex-mod').textContent = dexMod >= 0 ? `+${dexMod}` : dexMod;

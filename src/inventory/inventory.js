@@ -7,6 +7,7 @@ import { getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet
 import { localizedDice, inLook, t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
+import { carriedWeight, carryingCapacity, weightLookup } from './weight.js';
 
 // Начальный инвентарь с категориями
 
@@ -180,6 +181,36 @@ function moveInventoryCategory(fromType, toType, after = false) {
 }
 
 
+// The equipment lists of the character's edition, in both locales, so an item is found by whichever name it was saved.
+const EQUIPMENT_LISTS = {
+    '2014': [() => import('../data/catalog/2014/ru/equipment.js'), () => import('../data/catalog/2014/en/equipment.js')],
+    '2024': [() => import('../data/catalog/2024/ru/equipment.js'), () => import('../data/catalog/2024/en/equipment.js')]
+};
+const lookups = {};
+function weightsFor(edition) {
+    if (!(edition in lookups)) {
+        lookups[edition] = null;
+        Promise.all((EQUIPMENT_LISTS[edition] || EQUIPMENT_LISTS['2014']).map(load => load()))
+            .then(modules => { lookups[edition] = weightLookup(modules.map(module => module.EQUIPMENT)); renderWeight(); })
+            .catch(error => { console.error(error); delete lookups[edition]; });
+    }
+    return lookups[edition];
+}
+
+function renderWeight() {
+    const line = document.getElementById('inventory-weight');
+    if (!line || !character) return;
+    const lookup = weightsFor(character.edition || '2014');
+    if (!lookup) return;
+    const money = JSON.parse(storage.getItem(`${activeCharacterId}-money`)) || character.money;
+    const { total, unknown } = carriedWeight(getCharacterInventory(), money, lookup);
+    const max = carryingCapacity(character.str);
+    line.textContent = t('inventory.weight.line', { total, max });
+    if (unknown) line.textContent += ` · ${t('inventory.weight.unknown', { count: unknown })}`;
+    line.classList.toggle('over', total > max);
+}
+
+
 function renderInventory() {
     // The item being edited was deleted or moved: saving would overwrite a different one.
     if (editingItem) {
@@ -187,6 +218,7 @@ function renderInventory() {
         if (now?.name !== editingItem.name) toggleAddItemForm();
     }
     renderInventoryList();
+    renderWeight();
 }
 
 
@@ -410,6 +442,7 @@ function toggleAddItemForm() {
         document.getElementById('item-name-input').value = '';
         document.getElementById('item-detail-input').value = '';
         document.getElementById('item-count-input').value = '1';
+        document.getElementById('item-weight-input').value = '';
         document.getElementById('item-equipped-input').checked = false;
         document.getElementById('item-learnable-input').checked = false;
         document.getElementById('learnable-fields').style.display = 'none';
@@ -470,6 +503,7 @@ function editItem(type, index) {
     document.getElementById('item-type-input').value = type;
     document.getElementById('item-detail-input').value = localizedDetail(character, item.detail || '');
     document.getElementById('item-count-input').value = item.count || 1;
+    document.getElementById('item-weight-input').value = item.weight ?? '';
     document.getElementById('item-equipped-input').checked = item.equipped || false;
     document.getElementById('item-learnable-input').checked = item.learnable || false;
 
@@ -534,6 +568,8 @@ function addInventoryItem() {
     }
 
     const item = { name, detail, count, equipped };
+    const weight = parseFloat(document.getElementById('item-weight-input').value);
+    if (weight >= 0) item.weight = weight;
     // Editing keeps what the form does not show. A renamed item is no longer the catalog's.
     if (edited?.itemId && !renamed) item.itemId = edited.itemId;
     for (const key of ['description', 'proficient', 'attackAbility', 'damageAbility']) {
@@ -628,4 +664,4 @@ function deleteItem(type, index) {
 onLocaleChange(renderInventory);
 onTextIndexReady(renderInventory);
 
-export { addInventoryItem, changeItemCount, deleteItem, editItem, getCharacterInventory, renderInventory, toggleAddItemForm, toggleLearnableFields, toggleWeaponFields };
+export { addInventoryItem, changeItemCount, deleteItem, editItem, getCharacterInventory, renderInventory, renderWeight, toggleAddItemForm, toggleLearnableFields, toggleWeaponFields };
