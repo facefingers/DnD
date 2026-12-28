@@ -13,6 +13,7 @@ import { storage } from '../storage/storage.js';
 import { SPELLS_CATALOG } from '../data/catalog/active-catalogs.js';
 import { loadSpellDetails } from '../data/catalog/reference.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
+import { fillBlankSpells } from './spell-details.js';
 import { localizedDetail, localizedItemName, localizedSpell, onTextIndexReady } from '../i18n/stored-text-loader.js';
 
 // === АТАКИ ИЗ ИНВЕНТАРЯ, ЗАКЛИНАНИЯ И ЯЧЕЙКИ ВРУЧНУЮ ===
@@ -219,11 +220,24 @@ function spellBadgeClass(level) {
     return level <= 3 ? `badge-spell-${level}` : 'badge-high';
 }
 
+// Characters made before the creator stored descriptions have spells with only a name.
+async function fillSavedSpells() {
+    const storageKey = `${activeCharacterId}-spells`;
+    const edition = character?.edition || '2014';
+    const filled = await fillBlankSpells(getSpells(), SPELLS_CATALOG?.[edition], async () => (await loadSpellDetails(edition, getLocale())).data).catch(() => null);
+    // The player may have switched Character while the descriptions loaded.
+    if (!filled || storageKey !== `${activeCharacterId}-spells`) return;
+    storage.setItem(storageKey, JSON.stringify(filled));
+    renderCustomSpells();
+}
+
 function renderCustomSpells() {
     const box = document.getElementById('custom-spells-container');
     if (!box) return;
 
     renderCustomSlots();
+
+    fillSavedSpells();
 
     // Spells saved in another language are shown in the current one (the saved data is not changed).
     const spells = getSpells().map(spell => ({ ...localizedSpell(character, spell), id: spell.id }));

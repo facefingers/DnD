@@ -16,6 +16,8 @@ import { firstSubclassLevel } from '../level-up/progression.js';
 import { loadClassFeatures, loadClassProgression } from '../data/catalog/reference.js';
 import { bindSpellInfo } from './spell-info.js';
 import { subclassHpPerLevel } from '../level-up/hp.js';
+import { loadSpellDetails } from '../data/catalog/reference.js';
+import { fillBlankSpells } from '../spells/spell-details.js';
 
 // Конструктор персонажа
 // === МАСТЕР СОЗДАНИЯ ПЕРСОНАЖА ===
@@ -1447,7 +1449,9 @@ async function createNewCharacter() {
         const levelMatch = line.match(/^(?:([0-9])\s*[:—-]\s*)/);
         return { id: Date.now() + index, name: levelMatch ? line.slice(levelMatch[0].length).trim() : line, level: levelMatch ? parseInt(levelMatch[1], 10) : 1, time: '', range: '', duration: '', components: [], material: '', roll: '', description: '' };
     }).filter(spell => spell.name);
-    storage.setItem(`${newChar.id}-spells`, JSON.stringify(spellEntries));
+    // The picks are names and levels; their cards come from the catalog. Without it they stay name-only for now.
+    const withCards = await fillBlankSpells(spellEntries, SPELLS_CATALOG[wizardEdition], async () => (await loadSpellDetails(wizardEdition, getLocale())).data).catch(() => null);
+    storage.setItem(`${newChar.id}-spells`, JSON.stringify(withCards || spellEntries));
 
     // Инициализируем хиты для нового персонажа
     storage.setItem(`${newChar.id}-hp`, newChar.hpMax);
