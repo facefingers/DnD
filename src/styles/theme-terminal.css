@@ -1015,3 +1015,8 @@ html[data-theme="terminal"]:root body .modal .wizard-step-circle.completed::afte
     html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option > small { margin-left: auto !important; font-size: 14px; }
     html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-options { gap: 0 !important; }
 }
+/* A chosen class skill is a proficiency: the square fills yellow, the row only lifts a little */
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option:has(input:checked) { background: var(--hover2) !important; color: var(--a) !important; border: 0 !important; border-bottom: 1px dotted var(--a3) !important; }
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option:has(input:checked) > span { color: var(--a) !important; }
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option:has(input:checked) > small { color: var(--a2) !important; }
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option input[type="checkbox"]:checked { border-color: var(--a) !important; background: var(--a) !important; }
