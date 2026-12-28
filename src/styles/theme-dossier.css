@@ -997,3 +997,9 @@ html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat:first-c
     html[data-theme="dossier"]:root body .mobile-rest.mobile-rest > :first-child:not(:only-child) { border-right: 2px solid var(--rule) !important; }
     html[data-theme="dossier"]:root body .mobile-rest.mobile-rest > :first-child + * { border-left: 0 !important; }
 }
+/* Abilities | skills is a divider between sections: as heavy as the others, unbroken from the rule above */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body #stats#stats { position: relative; }
+    html[data-theme="dossier"]:root body #stats#stats > :is(.skills-toolbar, #skills-list) { border-left: 0 !important; }
+    html[data-theme="dossier"]:root body #stats#stats:not([hidden])::before { content: ""; display: block; position: absolute; grid-column: 2 / 3; top: 0; bottom: 0; left: 0; border-left: 3px solid var(--ink); pointer-events: none; }
+}
