@@ -992,3 +992,8 @@ html[data-theme="dossier"]:root body .main-stats.main-stats .main-stat-value { f
 }
 /* The maximum follows the hit points with no space between them */
 html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat:first-child .main-stat-value { display: flex !important; justify-content: center; align-items: baseline; gap: 2px; }
+/* Phone: the divider between the rests continues the one between the cards above */
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body .mobile-rest.mobile-rest > :first-child:not(:only-child) { border-right: 2px solid var(--rule) !important; }
+    html[data-theme="dossier"]:root body .mobile-rest.mobile-rest > :first-child + * { border-left: 0 !important; }
+}
