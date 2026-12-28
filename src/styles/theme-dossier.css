@@ -726,14 +726,6 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
         & .mobile-stat-grid strong, & .mobile-bonus-grid strong { font: 700 44px/1 var(--f-disp) !important; display: block; color: var(--ink) !important; text-align: left; }
         & .mobile-bonus-grid strong { font-size: 34px !important; }
         /* Two columns, physical abilities left and mental right: code and score on the left, the modifier beside them. */
-        & .mobile-ability-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 0 !important; border-bottom: 2px solid var(--rule); }
-        & .mobile-ability-grid > .mobile-card { display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: center; column-gap: 8px; min-height: 0; padding: 6px 16px !important; border-bottom: 1px dotted var(--mute) !important; }
-        & .mobile-ability-grid > .mobile-card:nth-child(-n+3) { border-right: 2px solid var(--rule) !important; }
-        & .mobile-ability-grid > .mobile-card:nth-child(3n) { border-bottom: 0 !important; }
-        & .mobile-ability-grid .mobile-label { grid-column: 1; grid-row: 1; font: 700 18px/1.1 var(--f-disp) !important; color: var(--ink) !important; }
-        & .mobile-ability-grid small { grid-column: 1; grid-row: 2; font: 400 13px/1.2 var(--f-mono) !important; color: var(--mute) !important; }
-        & .mobile-ability-grid strong { grid-column: 2; grid-row: 1 / span 2; font: 700 38px/1 var(--f-disp) !important; color: var(--ink) !important; }
-        & .mobile-saves { font: 500 14px var(--f-mono) !important; color: var(--ink) !important; }
         & .mobile-skills-section { padding: 16px 16px 0; }
         & .mobile-skills-heading { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 4px; }
         & .mobile-skills-heading h2 { font: 700 22px var(--f-disp) !important; text-transform: uppercase !important; letter-spacing: 0.03em !important; margin: 0; }
@@ -762,9 +754,6 @@ html[data-theme="dossier"]:root body #character-creator-modal :is(.equipment-cho
         & .mobile-card, & .mobile-card * { text-align: left !important; }
         & .mobile-label { display: block; }
         & .mobile-skills-heading h2 { color: var(--ink) !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
-        & .mobile-saves-card .mobile-saves { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; }
-        & .mobile-saves * { color: var(--ink) !important; }
-        & .mobile-saves .save-proficient, & .mobile-saves .proficient, & .mobile-saves [class*="prof"] { color: var(--red) !important; }
     }
 }
 html[data-theme="dossier"]:root body .action-header .equipped-badge { font-size: 0 !important; width: 9px; height: 9px; display: inline-block; background: var(--red) !important; border: 0 !important; margin-left: 8px; padding: 0 !important; vertical-align: middle; }
@@ -914,3 +903,18 @@ html[data-theme="dossier"]:root {
 @media (max-width: 680px) {
     html[data-theme="dossier"]:root body .header-status-btn { display: none; }
 }
+
+/* Ability scores: black header, ruled rows, one size for every number, the modifier in bold */
+html[data-theme="dossier"]:root body #stats .abilities-table th, html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities th { background: var(--ink) !important; color: var(--sheet) !important; padding: 7px 0 !important; }
+html[data-theme="dossier"]:root body #stats .abilities-table th:first-child, html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities th:first-child, html[data-theme="dossier"]:root body #stats .abilities-table td.row-label, html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities td.row-label { padding-left: 6px !important; }
+html[data-theme="dossier"]:root body #stats .abilities-table tbody td, html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody td { border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent) !important; padding: 9px 0 !important; }
+html[data-theme="dossier"]:root body #stats .abilities-table tbody td:not(.row-label), html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody td:not(.row-label) { font: 500 18px/1.2 var(--f-mono) !important; color: var(--ink) !important; }
+html[data-theme="dossier"]:root body #stats .abilities-table tbody .modifier-row td:not(.row-label), html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody .modifier-row td:not(.row-label) { font-weight: 700 !important; }
+html[data-theme="dossier"]:root body #stats .abilities-table tbody td.save-proficient, html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody td.save-proficient { background: transparent !important; color: var(--prof) !important; }
+html[data-theme="dossier"]:root body #stats .abilities-table tbody td.save-proficient::before, html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody td.save-proficient::before { display: none !important; }
+html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities { width: calc(100% - 32px); margin: 8px 16px 0; cursor: pointer; }
+html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities td.row-label { width: 84px; white-space: nowrap; text-align: left !important; font: 500 12px var(--f-body) !important; color: var(--mute) !important; }
+html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities th:first-child { width: 84px; }
+body .mobile-save-legend { margin: 6px 16px 8px; }
+html[data-theme="dossier"]:root body .mobile-save-legend .legend-dot { display: inline-block; width: 8px; height: 8px; overflow: hidden; font-size: 0; background: var(--prof); }
+html[data-theme="dossier"]:root body .mobile-save-legend .legend-dot::after { display: none; }

@@ -650,8 +650,6 @@ html[data-theme="terminal"] .header .character-name, html[data-theme="terminal"]
 html[data-theme="terminal"] body .header .character-name span, html[data-theme="terminal"] body .mobile-character-name-line { white-space: normal !important; max-width: 100%; }
 html[data-theme="terminal"] body .header .character-name { overflow: hidden; text-overflow: clip; }
 html[data-theme="terminal"] body .mobile-skill-row .mobile-skill-state { color: var(--a2) !important; font-size: 14px !important; }
-html[data-theme="terminal"] body :is(.mobile-saves, .mobile-saves *) { color: var(--a) !important; }
-html[data-theme="terminal"] body :is(.mobile-saves i, .mobile-saves .dot, .mobile-saves [class*=prof])::before { color: var(--a) !important; }
 @media (max-width: 680px) {
     html[data-theme="terminal"] body .app > .tabs { background: var(--bg) !important; }
 }
@@ -974,3 +972,18 @@ html[data-theme="terminal"]:root body .event-controls { flex-wrap: nowrap; margi
 /* Days left in the terminal's ink, inverted on the day itself. */
 html[data-theme="terminal"]:root body .event-card .event-countdown:not(#_):not(#_) { border-color: var(--a2) !important; background: transparent !important; color: var(--a) !important; font-family: inherit !important; }
 html[data-theme="terminal"]:root body .event-card.event-today .event-countdown:not(#_):not(#_) { background: var(--a) !important; color: var(--bg) !important; }
+
+/* Ability scores: inverted header, one size for every number, the modifier in bold */
+html[data-theme="terminal"]:root body #stats#stats .abilities-table th, html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities th { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme="terminal"]:root body #stats#stats .abilities-table th:first-child, html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities th:first-child, html[data-theme="terminal"]:root body #stats#stats .abilities-table td.row-label, html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities td.row-label { padding-left: 6px !important; }
+html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody td:not(.row-label), html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities tbody td:not(.row-label) { font-size: 20px !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody .modifier-row td:not(.row-label), html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities tbody .modifier-row td:not(.row-label) { font-weight: 700 !important; }
+html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities { table-layout: fixed; cursor: pointer; }
+html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities :is(th, td) { padding-left: 0 !important; padding-right: 0 !important; }
+html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities td.row-label { font-size: 13px !important; white-space: nowrap; }
+html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities th:first-child { width: 84px; }
+html[data-theme="terminal"]:root body .mobile-save-legend .legend-dot { display: inline-block; width: 6px; height: 6px; overflow: hidden; font-size: 0; background: var(--a); }
+html[data-theme="terminal"]:root body .mobile-save-legend .legend-dot::after { display: none; }
+html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities td.save-proficient { position: relative; }
+html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities td.save-proficient::after { content: none !important; }
+html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities td.save-proficient::before { content: '' !important; display: block !important; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border: 0 !important; transform: none !important; background: var(--a) !important; }

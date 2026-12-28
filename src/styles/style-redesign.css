@@ -36,7 +36,7 @@ body * {
 }
 
 body *:is(.mobile-mono, .mobile-level, .mobile-hp-top strong,
-    .mobile-stat-grid strong, .mobile-ability-grid strong,
+    .mobile-stat-grid strong,
     .mobile-bonus-grid strong, .mobile-skill-row b,
     .mobile-status-hp, .mobile-status-condition span:last-child,
     .main-stat-value, .info-box-value, .skill-value,
@@ -1337,9 +1337,9 @@ body #inventory-container .inventory-item.learnable-ready .ability-ready-icon {
         gap: 4px;
         text-align: center;
     }
-    body .mobile-stat-grid .mobile-label, body .mobile-ability-grid .mobile-label,
+    body .mobile-stat-grid .mobile-label,
     body .mobile-bonus-grid .mobile-label { font-size: 11px !important; font-weight: 500 !important; letter-spacing: .12em; }
-    body .mobile-stat-grid strong, body .mobile-ability-grid strong,
+    body .mobile-stat-grid strong,
     body .mobile-bonus-grid strong { font-size: 18px !important; font-weight: 500 !important; line-height: 1.15; }
     body .mobile-skills-card { height: auto; max-height: none; overflow: visible; }
     body:not(.dark-theme) .header { background: #ffffff !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important; }
@@ -1625,8 +1625,7 @@ html[data-theme]:root body [data-i18n="sheet.skills.badgeExpert"]::before { marg
 html[data-theme]:root body .mobile-skill-row > span:first-child::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border: 1.5px solid var(--color-border); }
 html[data-theme]:root body .mobile-skill-row.trained > span:first-child::before { border-color: var(--prof); background: var(--prof); }
 html[data-theme]:root body .mobile-skill-row.expert > span:first-child::before { outline: 1.5px solid var(--prof); outline-offset: 2px; }
-html[data-theme]:root body .mobile-skill-row.trained :is(b, .mobile-skill-state),
-html[data-theme]:root body .mobile-saves .is-proficient { color: var(--prof) !important; }
+html[data-theme]:root body .mobile-skill-row.trained :is(b, .mobile-skill-state) { color: var(--prof) !important; }
 
 /* Character Creator skill picker: the checkbox is the proficiency square itself, empty until picked. */
 html[data-theme]:root body #character-creator-modal .class-skill-option input[type="checkbox"] {
@@ -1654,7 +1653,6 @@ html[data-theme]:root body #character-creator-modal .class-skill-option input[ty
 /* Phone, online mode: a tap on an ability rolls it, so editing gets its own button. */
 .mobile-stats-edit { display: none; }
 body.online-mode .mobile-stats-edit { display: block; align-self: flex-end; min-height: 44px; margin: 4px 12px; padding: 0 14px; border: 1px solid var(--color-border); background: transparent; color: inherit; font: inherit; cursor: pointer; }
-body.online-mode .mobile-saves [data-roll-save] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 
 /* Weapon cards: the "proficient" checkbox is the proficiency square itself, empty until ticked. */
 html[data-theme]:root body .action-card.weapon .checkbox-label input[type="checkbox"] {
@@ -2032,10 +2030,6 @@ html[data-theme="dossier"]:root body #character-list-modal .character-card { gri
 }
 
 /* Saving throws on a phone: six equal columns, name over number, so they stay on one row in any language. */
-html[data-theme]:root body .mobile-saves-card .mobile-saves { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 !important; }
-html[data-theme]:root body .mobile-saves-card .mobile-saves > span { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; }
-html[data-theme]:root body .mobile-saves > span small { font-size: 12px; color: inherit; }
-html[data-theme]:root body .mobile-saves > span b { font-size: 18px; color: inherit; }
 
 /* Expertise: a ring drawn by border and padding on the square itself. An offset outline rendered unevenly. */
 html[data-theme]:root body #stats#stats .skill-row.expert .skill-marker.skill-marker,
@@ -2045,7 +2039,6 @@ html[data-theme="terminal"]:root body #stats#stats .skill-row.expert .skill-mark
 html[data-theme="terminal"]:root body .mobile-skill-row.expert > span:first-child::before { width: 10px !important; min-width: 10px !important; height: 10px !important; border-width: 1px !important; padding: 1px; }
 html[data-theme="terminal"]:root body #stats#stats .skill-row.expert:hover .skill-marker.skill-marker { border-color: currentColor !important; background: currentColor content-box !important; }
 html[data-theme="terminal"]:root body .mobile-skill-row.expert > span:first-child::before { margin-right: 6px; }
-html[data-theme]:root body .mobile-saves-card .mobile-saves > span.is-proficient > * { color: var(--prof) !important; }
 html[data-theme]:root body .header button.mobile-status-level { white-space: nowrap; font-weight: 700; }
 html[data-theme="dossier"]:root body .header button.mobile-status-level { color: var(--red) !important; border-color: var(--red) !important; }
 /* Every chip of the phone header stays whole: the dice button sits beside the settings button, so the
@@ -2205,19 +2198,12 @@ html[data-theme]:root body #stats-modal .save-inputs label { display: flex; alig
 html[data-theme="dossier"]:root body .mobile-stats-head { margin: 0 16px; padding: 8px 0 0; border-bottom: 2px solid var(--rule); }
 html[data-theme="dossier"]:root body .mobile-stats-head .section-title { border: 0 !important; box-shadow: none !important; }
 html[data-theme="dossier"]:root body .mobile-stats-head .section-title::after { display: none !important; }
-html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card { grid-template-columns: auto auto 1fr !important; align-items: baseline !important; }
-html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > .mobile-label { grid-area: 1 / 1 !important; }
-html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > small { grid-area: 1 / 2 !important; font-size: 15px !important; }
-html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > strong { grid-area: 1 / 3 !important; justify-self: end; }
-html[data-theme="dossier"]:root body .mobile-saves-card > .mobile-label { font: 700 18px/1.2 var(--f-disp) !important; color: var(--ink) !important; }
 /* First-run welcome screen. */
 html[data-theme]:root body #welcome-modal .modal-body .btn-save { margin-top: 10px; }
 /* Phone, dossier: heading and pencil on one middle line; ability code, score and modifier in one typeface. */
 html[data-theme="dossier"]:root body .mobile-stats-head { align-items: center; padding: 6px 0; min-height: 56px; }
 html[data-theme="dossier"]:root body .mobile-stats-head .section-title { margin: 0 !important; padding: 0 !important; line-height: 1.2 !important; }
 html[data-theme="dossier"]:root body .mobile-stats-head .mobile-stats-edit { align-self: center !important; margin: 0 0 0 auto !important; padding: 0 0 0 14px !important; }
-html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > small { font-family: var(--f-disp) !important; font-weight: 400 !important; font-size: 18px !important; }
-html[data-theme="dossier"]:root body .mobile-ability-grid > .mobile-card > strong { font-family: var(--f-disp) !important; font-weight: 700 !important; }
 /* A message toast: a sentence, not a rolled number. */
 html[data-theme]:root body .roll-results .roll-result-message .roll-result-value.roll-result-value { font-size: 20px !important; line-height: 1.2 !important; overflow-wrap: anywhere; }
 /* Creator on a phone: step marks centred in equal cells; a long skill name keeps its ability code under it. */

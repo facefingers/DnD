@@ -670,32 +670,15 @@ function syncMobileHUD() {
     setText('mobile-passive', document.getElementById('passive-perception')?.textContent || '10');
 
     const saves = getSaveProficiencies();
-    const savesContainer = document.getElementById('mobile-saves');
-    if (savesContainer) {
-        savesContainer.replaceChildren();
-        Object.entries(abilityShort).forEach(([key, shortName]) => {
-            const save = document.getElementById(`${key}-save`);
-            const item = document.createElement('span');
-            item.className = saves.includes(key) ? 'is-proficient' : '';
-            const name = document.createElement('small');
-            name.textContent = `${shortName}${saves.includes(key) ? ' ■' : ''}`;
-            const value = document.createElement('b');
-            value.textContent = save?.textContent || '+0';
-            item.append(name, value);
-            item.dataset.rollSave = key;
-            savesContainer.appendChild(item);
-        });
-    }
-
-    document.querySelectorAll('[data-mobile-ability]').forEach(card => {
-        const key = card.dataset.mobileAbility;
-        const score = document.getElementById(`${key}-score`);
-        const modifier = document.getElementById(`${key}-mod`);
-        const mobileScore = card.querySelector('[data-mobile-score]');
-        const mobileMod = card.querySelector('[data-mobile-mod]');
-        if (mobileScore && score) mobileScore.textContent = score.textContent;
-        if (mobileMod && modifier) mobileMod.textContent = modifier.textContent;
-        card.classList.toggle('is-primary', key === 'dex');
+    const copyCells = (attribute, suffix) => document.querySelectorAll(`[${attribute}]`).forEach(cell => {
+        const source = document.getElementById(`${cell.getAttribute(attribute)}-${suffix}`);
+        if (source) cell.textContent = source.textContent;
+    });
+    copyCells('data-mobile-score', 'score');
+    copyCells('data-mobile-mod', 'mod');
+    copyCells('data-mobile-save', 'save');
+    document.querySelectorAll('[data-mobile-save]').forEach(cell => {
+        cell.classList.toggle('save-proficient', saves.includes(cell.dataset.mobileSave));
     });
 
     const skillList = document.getElementById('mobile-skills');

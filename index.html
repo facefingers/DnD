@@ -116,18 +116,15 @@
                 <h2 class="section-title" data-i18n="sheet.stats.abilities">Характеристики</h2>
                 <button type="button" class="mobile-stats-edit stats-pencil" onclick="openStatsModal()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle" aria-label="Изменить характеристики" data-i18n-aria-label="sheet.stats.editTitle">✎</button>
             </div>
-            <div class="mobile-ability-grid" id="mobile-ability-grid" onclick="openStatsFromGrid()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle">
-                <div class="mobile-card" data-mobile-ability="str" data-roll-check="str"><span class="mobile-label" data-i18n="sheet.ability.short.str">СЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
-                <div class="mobile-card" data-mobile-ability="dex" data-roll-check="dex"><span class="mobile-label" data-i18n="sheet.ability.short.dex">ЛВ</span><strong class="mobile-mono" data-mobile-mod>+3</strong><small data-mobile-score>16</small></div>
-                <div class="mobile-card" data-mobile-ability="con" data-roll-check="con"><span class="mobile-label" data-i18n="sheet.ability.short.con">ТЛ</span><strong class="mobile-mono" data-mobile-mod>+0</strong><small data-mobile-score>10</small></div>
-                <div class="mobile-card" data-mobile-ability="int" data-roll-check="int"><span class="mobile-label" data-i18n="sheet.ability.short.int">ИН</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>12</small></div>
-                <div class="mobile-card" data-mobile-ability="wis" data-roll-check="wis"><span class="mobile-label" data-i18n="sheet.ability.short.wis">МД</span><strong class="mobile-mono" data-mobile-mod>+1</strong><small data-mobile-score>13</small></div>
-                <div class="mobile-card" data-mobile-ability="cha" data-roll-check="cha"><span class="mobile-label" data-i18n="sheet.ability.short.cha">ХР</span><strong class="mobile-mono" data-mobile-mod>+2</strong><small data-mobile-score>15</small></div>
-            </div>
-            <div class="mobile-card mobile-saves-card">
-                <span class="mobile-label" data-i18n="sheet.stats.saves">Спасброски</span>
-                <div class="mobile-saves mobile-mono" id="mobile-saves"></div>
-            </div>
+            <table class="abilities-table mobile-abilities" id="mobile-ability-grid" onclick="openStatsFromGrid()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle">
+                <thead><tr><th></th><th data-i18n="sheet.ability.short.str">СЛ</th><th data-i18n="sheet.ability.short.dex">ЛВ</th><th data-i18n="sheet.ability.short.con">ТЛ</th><th data-i18n="sheet.ability.short.int">ИН</th><th data-i18n="sheet.ability.short.wis">МД</th><th data-i18n="sheet.ability.short.cha">ХР</th></tr></thead>
+                <tbody>
+                    <tr><td class="row-label" data-i18n="sheet.stats.rowScore">Значение</td><td data-mobile-score="str"></td><td data-mobile-score="dex"></td><td data-mobile-score="con"></td><td data-mobile-score="int"></td><td data-mobile-score="wis"></td><td data-mobile-score="cha"></td></tr>
+                    <tr class="modifier-row"><td class="row-label" data-i18n="sheet.stats.rowModifier">Модиф.</td><td data-mobile-mod="str" data-roll-check="str"></td><td data-mobile-mod="dex" data-roll-check="dex"></td><td data-mobile-mod="con" data-roll-check="con"></td><td data-mobile-mod="int" data-roll-check="int"></td><td data-mobile-mod="wis" data-roll-check="wis"></td><td data-mobile-mod="cha" data-roll-check="cha"></td></tr>
+                    <tr><td class="row-label" data-i18n="sheet.stats.rowSave">Спасбросок</td><td data-mobile-save="str" data-roll-save="str"></td><td data-mobile-save="dex" data-roll-save="dex"></td><td data-mobile-save="con" data-roll-save="con"></td><td data-mobile-save="int" data-roll-save="int"></td><td data-mobile-save="wis" data-roll-save="wis"></td><td data-mobile-save="cha" data-roll-save="cha"></td></tr>
+                </tbody>
+            </table>
+            <p class="mobile-save-legend"><span class="legend-dot"></span> <span data-i18n="sheet.stats.saveLegend">— владение спасброском</span></p>
             <div class="mobile-bonus-grid">
                 <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.proficiency">Мастерство</span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
                 <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
@@ -218,7 +215,7 @@
                         <tr class="modifier-row">
                             <td class="row-label" data-i18n="sheet.stats.rowModifier">Модиф.</td>
                             <td id="str-mod" data-roll-check="str">0</td>
-                            <td class="highlight" id="dex-mod" data-roll-check="dex">+3</td>
+                            <td id="dex-mod" data-roll-check="dex">+3</td>
                             <td id="con-mod" data-roll-check="con">0</td>
                             <td id="int-mod" data-roll-check="int">+1</td>
                             <td id="wis-mod" data-roll-check="wis">+1</td>
@@ -227,9 +224,9 @@
                         <tr>
                             <td class="row-label" data-i18n="sheet.stats.rowSave">Спасбросок</td>
                             <td id="str-save" data-roll-save="str">0</td>
-                            <td class="highlight" id="dex-save" data-roll-save="dex">+5</td>
+                            <td id="dex-save" data-roll-save="dex">+5</td>
                             <td id="con-save" data-roll-save="con">0</td>
-                            <td class="highlight" id="int-save" data-roll-save="int">+3</td>
+                            <td id="int-save" data-roll-save="int">+3</td>
                             <td id="wis-save" data-roll-save="wis">+1</td>
                             <td id="cha-save" data-roll-save="cha">+2</td>
                         </tr>
