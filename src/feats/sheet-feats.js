@@ -5,6 +5,8 @@ import { loadRuleSetWithCustom } from '../custom-rules/custom-rules.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 import { takenFeats } from './taken-feats.js';
+import { featureContext } from '../learned-abilities/feature-context.js';
+import { limitedUses, readSpent, usesBoxes } from '../learned-abilities/uses.js';
 
 let latest = 0;
 
@@ -30,8 +32,10 @@ async function renderFeats() {
             feat.ability ? t('learned.feats.ability', { ability: t(`creator.abilityName.${feat.ability}`) }) : '',
             feat.hpPerLevel ? t('learned.feats.hpPerLevel', { value: feat.hpPerLevel }) : ''
         ].filter(Boolean).join(' · ');
+        const uses = limitedUses(feat.name, featureContext());
+        const boxes = uses ? usesBoxes('data-feature', uses.id, uses.max, readSpent(activeCharacterId)[uses.id]?.spent || 0) : '';
         return `<div class="feature-card feature-learned" data-layout-id="feat-${escapeHtml(feat.id || `${activeCharacterId}-${index}`)}">
-            <div class="ability-header"><h4>${escapeHtml(feat.name)}</h4></div>
+            <div class="ability-header"><h4>${escapeHtml(feat.name)}</h4>${boxes}</div>
             <div class="feat-text">${bodyHtml(feat.description)}</div>
             ${bonus ? `<p class="ability-meta"><small>${escapeHtml(bonus)}</small></p>` : ''}
         </div>`;

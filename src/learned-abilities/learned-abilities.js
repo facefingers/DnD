@@ -7,7 +7,10 @@ import { localizedDice, t, onLocaleChange } from '../i18n/i18n.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { storage } from '../storage/storage.js';
 import { abilitySource } from './ability-source.js';
+import { renderFeats } from '../feats/sheet-feats.js';
 import { classData } from '../data/catalog/active-catalogs.js';
+import { featureContext } from './feature-context.js';
+import { limitedUses, readSpent, restoreSpent, setSpent, usesBoxes, usesById } from './uses.js';
 
 // Конвертация предметов в способности
 let convertingItem = null;
@@ -491,20 +494,16 @@ function renderLearnedAbilities() {
         const rechargeKey = ['short', 'long', 'dawn', 'passive'].includes(ability.recharge) ? ability.recharge : 'other';
         const rechargeText = t(`learned.card.recharge.${rechargeKey}`);
 
-        const isPassive = ability.maxUses === 0;
-        const usesDisplay = isPassive ? '∞' : `${ability.currentUses}/${ability.maxUses}`;
-        const isAvailable = isPassive || ability.currentUses > 0;
+        // A feature the rules limit gets its boxes even though it was saved as passive.
+        const limited = ability.maxUses === 0 ? limitedUses(ability.name, featureContext()) : null;
+        const isPassive = ability.maxUses === 0 && !limited;
+        const isAvailable = isPassive || Boolean(limited) || ability.currentUses > 0;
 
         let usesSection = '';
-        if (!isPassive) {
-            usesSection = `
-                <div class="ability-uses">
-                    <span class="uses-count ${!isAvailable ? 'depleted' : ''}">${usesDisplay}</span>
-                    <button class="use-ability-btn" onclick="useAbility(${ability.id})" ${!isAvailable ? 'disabled' : ''}>
-                        ${isAvailable ? t('learned.card.use') : t('learned.card.unavailable')}
-                    </button>
-                </div>
-            `;
+        if (limited) {
+            usesSection = usesBoxes('data-feature', limited.id, limited.max, readSpent(activeCharacterId)[limited.id]?.spent || 0);
+        } else if (!isPassive) {
+            usesSection = usesBoxes('data-ability', escapeSkillBonusText(ability.id), ability.maxUses, ability.maxUses - ability.currentUses);
         } else {
             usesSection = `
                 <div class="ability-uses">
@@ -517,7 +516,8 @@ function renderLearnedAbilities() {
         const grouped = sources.get(ability);
         if (grouped && isPassive) usesSection = '';
         const star = grouped ? '' : '<span class="flat-icon ability-title-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span>';
-        const meta = !ability.source ? (isPassive ? '' : t('learned.own.restores', { recharge: rechargeText.toLocaleLowerCase() }))
+        const meta = limited ? t('learned.own.restores', { recharge: t(`learned.card.recharge.${limited.recharge}`).toLocaleLowerCase() })
+            : !ability.source ? (isPassive ? '' : t('learned.own.restores', { recharge: rechargeText.toLocaleLowerCase() }))
             : grouped ? (isPassive ? '' : rechargeText)
             : !isPassive ? t('learned.card.sourceRecharge', { source: localizedSource(character, ability.source), recharge: rechargeText })
                 : t('learned.card.source', { source: localizedSource(character, ability.source) });
@@ -593,6 +593,25 @@ function deleteAbility(id) {
 }
 
 
+// A ticked box is a use spent, as on spell slots. Feats draw the same boxes.
+globalThis.document?.addEventListener('change', event => {
+    const box = event.target.closest?.('input[data-feature], input[data-ability]');
+    if (!box) return;
+    const { feature, ability: id } = box.dataset;
+    const spent = document.querySelectorAll(`input[${feature ? `data-feature="${feature}"` : `data-ability="${id}"`}]:checked`).length;
+    if (feature) {
+        const uses = usesById(feature, featureContext());
+        if (uses) setSpent(activeCharacterId, uses, spent);
+        return;
+    }
+    const abilities = readAbilities();
+    const ability = abilities.find(one => String(one.id) === id);
+    if (!ability) return;
+    ability.currentUses = Math.max(0, ability.maxUses - spent);
+    storage.setItem(`${activeCharacterId}-learned-abilities`, JSON.stringify(abilities));
+});
+
+
 // === The player's own ability: added or edited by the pencil ===
 const field = id => document.getElementById(id);
 let editedAbility = null;
@@ -657,7 +676,9 @@ function restoreAbilities(restType) {
     });
 
     storage.setItem(abilitiesKey, JSON.stringify(abilities));
+    restoreSpent(activeCharacterId, restType);
     renderLearnedAbilities();
+    renderFeats();
 }
 
 onLocaleChange(renderLearnedAbilities);
