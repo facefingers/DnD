@@ -2337,3 +2337,12 @@ html[data-theme]:root body .inventory-weight { margin: 0 0 14px; font-weight: 60
 html[data-theme]:root body .inventory-weight.over { color: var(--color-primary); }
 html[data-theme="dossier"]:root body .inventory-weight.over { color: var(--red); }
 html[data-theme]:root body #add-item-form .form-row > .item-count-field:has(#item-weight-input) { flex-basis: 128px; white-space: nowrap; }
+/* The weight line stands as far from the wallet as from the category titles. */
+html[data-theme="dossier"]:root body #inventory > .money-bar { margin-bottom: 11px !important; }
+html[data-theme="dossier"]:root body #inventory > .inventory-weight { margin: 0 0 -10px !important; }
+/* Phone: the item description takes its own line, count and weight share the next one. */
+@media (max-width: 680px) {
+    html[data-theme]:root body #add-item-form .form-row:has(> .item-count-field) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    html[data-theme]:root body #add-item-form .form-row:has(> .item-count-field) > #item-detail-input { grid-column: 1 / -1; width: 100% !important; }
+    html[data-theme]:root body #add-item-form .form-row > .item-count-field.item-count-field:has(input) { min-width: 0; width: auto !important; }
+}
