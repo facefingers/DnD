@@ -14,6 +14,7 @@ import { bodyHtml } from '../cards/cards.js';
 import { clearPanel, showClassDetails, spellCard } from '../cards/detail-panels.js';
 import { firstSubclassLevel } from '../level-up/progression.js';
 import { loadClassFeatures, loadClassProgression } from '../data/catalog/reference.js';
+import { bindSpellInfo } from './spell-info.js';
 import { subclassHpPerLevel } from '../level-up/hp.js';
 
 // Конструктор персонажа
@@ -106,17 +107,9 @@ function renderStartingSpellOptions() {
         info.textContent = 'ⓘ';
         info.title = t('cards.details');
         info.setAttribute('aria-label', `${t('cards.details')}: ${spell.name}`);
-        info.setAttribute('aria-expanded', 'false');
-        const detail = document.createElement('div');
-        detail.className = 'spell-option-detail';
-        detail.hidden = true;
-        info.addEventListener('click', async () => {
-            const open = detail.hidden;
-            detail.hidden = !open;
-            info.setAttribute('aria-expanded', String(open));
-            if (open && !detail.innerHTML) detail.innerHTML = await spellCard(wizardEdition, spell.index) || `<p class="detail-card-note">${t('cards.unavailable')}</p>`;
-        });
-        row.append(button, info, detail);
+        info.setAttribute('aria-haspopup', 'dialog');
+        bindSpellInfo(info, spell.name, async () => await spellCard(wizardEdition, spell.index) || `<p class="detail-card-note">${t('cards.unavailable')}</p>`);
+        row.append(button, info);
         results.appendChild(row);
     });
     if (!choices.length) results.textContent = query ? t('creator.spells.notFound') : t('creator.spells.noneForClass');
