@@ -171,11 +171,13 @@ function renderStartingSpellOptions() {
         results.textContent = t(terminalLook() ? `creator.spells.limit${level}` : 'creator.spells.limit', { max: maxCount });
         return;
     }
-    choices.slice(0, 10).forEach(spell => {
+    // The Terminal look lists everything; the other stops at ten and asks to narrow the search.
+    const shown = terminalLook() ? choices : choices.slice(0, 10);
+    shown.forEach(spell => {
         results.appendChild(spellRow(spell, terminalLook() ? spell.name : `${spell.name}  +`, () => addStartingSpell(spell.name, spell.level)));
     });
     if (!choices.length) results.textContent = query ? t('creator.spells.notFound') : t(terminalLook() ? `creator.spells.none${level}` : 'creator.spells.noneForClass');
-    else if (choices.length > 10) {
+    else if (choices.length > shown.length) {
         const more = document.createElement('p');
         more.className = 'spell-results-more';
         more.textContent = t('creator.spells.more', { count: choices.length });

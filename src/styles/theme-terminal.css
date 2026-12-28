@@ -1022,3 +1022,6 @@ html[data-theme="terminal"]:root body #character-creator-modal#character-creator
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option input[type="checkbox"]:checked { border-color: var(--a) !important; background: var(--a) !important; }
 /* Chosen and available spells stand in columns of the same width */
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal #spell-picker .spell-catalog-results { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)) !important; }
+/* Back and Next are a pair of equal buttons; the spell lists show everything, the dialog itself scrolls */
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .wizard-navigation > button { flex: 1 1 0 !important; min-width: 0; }
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal #spell-picker .spell-catalog-results { max-height: none !important; overflow: visible !important; }
