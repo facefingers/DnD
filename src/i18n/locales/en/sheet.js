@@ -53,6 +53,7 @@ export default {
     'sheet.stats.rowModifier': 'Mod.',
     'sheet.stats.rowSave': 'Saving Throw',
     'sheet.stats.saveLegend': '— saving throw proficiency',
+    'sheet.stats.saveLegendColour': 'Red — saving throw proficiency',
     'sheet.stats.proficiencyBonus': 'Proficiency Bonus',
     'sheet.stats.passivePerception': 'Passive Perception',
     'sheet.skills.addSource': '＋ Source',

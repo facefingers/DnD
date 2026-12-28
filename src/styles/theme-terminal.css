@@ -225,8 +225,8 @@ html[data-theme="terminal"] .tab-drag-handle { display: none; }
         z-index: 2;
         margin-bottom: 0;
     }
-    html[data-theme="terminal"] .app > .main-stats { top: calc(12px + var(--tabs-h)); height: 258px; margin-top: 0; }
-    html[data-theme="terminal"] .app > .rest-bar { top: calc(296px + var(--tabs-h)); height: 142px; margin-top: 284px; }
+    html[data-theme="terminal"] .app > .main-stats { top: calc(12px + var(--tabs-h)); height: 334px; margin-top: 0; }
+    html[data-theme="terminal"] .app > .rest-bar { top: calc(372px + var(--tabs-h)); height: 142px; margin-top: 360px; }
 }
 @media (min-width: 1001px) and (max-height: 760px) {
     html[data-theme="terminal"] .app > :is(.main-stats, .rest-bar) { position: static; margin-top: 0; }
@@ -496,7 +496,7 @@ html[data-theme="terminal"] body .main-stat .main-stat-value > span:not(.hp-max)
 html[data-theme="terminal"] :is(.main-stats, .rest-bar)::before { line-height: 1.2; top: -11px; z-index: 3; }
 html[data-theme="terminal"] .abilities-table :is(td.save-proficient, td.save-proficient::after, td.save-proficient::before, .legend-dot, .table-legend *) { color: var(--a) !important; }
 @media (min-width: 1001px) {
-    html[data-theme="terminal"] .app > .rest-bar { top: calc(296px + var(--tabs-h)); margin-top: 284px; }
+    html[data-theme="terminal"] .app > .rest-bar { top: calc(372px + var(--tabs-h)); margin-top: 360px; }
 }
 html[data-theme="terminal"] body :is(.skill-badge, .component-badge, .combat-step-number, .tag, .badge, .item-badge, .spell-badge, .edition-tag, .equipped-badge) { font-size: 14px !important; }
 
@@ -990,3 +990,4 @@ html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities td.save
 /* Scores and saves are dim, the modifier is bright */
 html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody tr:not(.modifier-row) td:not(.row-label), html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities tbody tr:not(.modifier-row) td:not(.row-label) { color: var(--a2) !important; }
 html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody .modifier-row td:not(.row-label), html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities tbody .modifier-row td:not(.row-label) { font-size: 24px !important; }
+html[data-theme="terminal"]:root body :is(.table-legend, .mobile-save-legend) .legend-colour { display: none; }

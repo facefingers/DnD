@@ -129,7 +129,7 @@ html[data-theme="dossier"]:root {
         background: transparent !important;
         box-shadow: none !important;
     }
-    & .main-stats { grid-template-columns: 2.2fr 1fr 1fr 1fr; }
+    & .main-stats { grid-template-columns: 2.2fr repeat(5, minmax(0, 1fr)); }
     & .secondary-stats { grid-template-columns: repeat(2, 1fr); }
     & .main-stat, & .stat-card {
         padding: 12px 20px;
@@ -924,3 +924,4 @@ html[data-theme="dossier"]:root body #stats .abilities-table th:first-child, htm
 html[data-theme="dossier"]:root body #stats .abilities-table tbody .modifier-row td:not(.row-label), html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody .modifier-row td:not(.row-label) { font-size: 24px !important; }
 /* The black table header separates the heading by itself: no rule under it */
 html[data-theme="dossier"]:root body #stats#stats > .section-header, html[data-theme="dossier"]:root body .mobile-stats-head.mobile-stats-head { border-bottom: 0 !important; }
+html[data-theme="dossier"]:root body #stats .table-legend :is(.legend-dot, .legend-square), html[data-theme="dossier"]:root body .mobile-save-legend :is(.legend-dot.legend-dot, .legend-square) { display: none !important; }

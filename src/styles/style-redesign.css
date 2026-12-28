@@ -1614,7 +1614,7 @@ html[data-theme]:root body #stats .legend-dot { display: inline-block; width: 8p
 
 /* Proficiency Bonus */
 html[data-theme]:root body :is(#prof-bonus-display, #mobile-proficiency) { color: var(--prof) !important; }
-html[data-theme]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"])::after { content: ''; display: inline-block; width: .6em; height: .6em; margin-left: .45em; background: var(--prof); }
+html[data-theme]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"], .main-stat-label[data-i18n="sheet.stats.proficiency"])::after { content: ''; display: inline-block; width: .6em; height: .6em; margin-left: .45em; background: var(--prof); }
 
 /* Badges and the bonus key */
 html[data-theme]:root body :is(.skill-badge:not(.skill-source-badge), [data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"]) { color: var(--prof) !important; }

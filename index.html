@@ -104,6 +104,10 @@
                 <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.initiative">Иниц</span><strong class="mobile-mono" id="mobile-initiative">+3</strong></div>
                 <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.speed">Скор</span><strong class="mobile-mono" id="mobile-speed">30</strong></div>
             </div>
+            <div class="mobile-bonus-grid">
+                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.proficiency">Мастерство</span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
+                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
+            </div>
             <div class="mobile-rest">
                 <button type="button" onclick="shortRest()">
                     <span class="flat-icon ui-glyph ui-icon-cup" aria-hidden="true"></span><span data-i18n="sheet.rest.short">Короткий отдых</span>
@@ -124,11 +128,7 @@
                     <tr><td class="row-label" data-i18n="sheet.stats.rowSave">Спасбросок</td><td data-mobile-save="str" data-roll-save="str"></td><td data-mobile-save="dex" data-roll-save="dex"></td><td data-mobile-save="con" data-roll-save="con"></td><td data-mobile-save="int" data-roll-save="int"></td><td data-mobile-save="wis" data-roll-save="wis"></td><td data-mobile-save="cha" data-roll-save="cha"></td></tr>
                 </tbody>
             </table>
-            <p class="mobile-save-legend"><span class="legend-dot"></span> <span data-i18n="sheet.stats.saveLegend">— владение спасброском</span></p>
-            <div class="mobile-bonus-grid">
-                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.proficiency">Мастерство</span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
-                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
-            </div>
+            <p class="mobile-save-legend"><span class="legend-dot"></span> <span class="legend-square" data-i18n="sheet.stats.saveLegend">— владение спасброском</span><span class="legend-colour" data-i18n="sheet.stats.saveLegendColour">Красным — владение спасброском</span></p>
             <section class="mobile-skills-section">
                 <div class="mobile-skills-heading">
                     <h2 data-i18n="sheet.skills.title">Навыки</h2>
@@ -166,6 +166,14 @@
             <div class="main-stat">
                 <div class="main-stat-label" data-i18n="sheet.stats.speed">Скор</div>
                 <div class="main-stat-value" id="speed-display">30</div>
+            </div>
+            <div class="main-stat">
+                <div class="main-stat-label" data-i18n="sheet.stats.proficiency">Мастерство</div>
+                <div class="main-stat-value" id="prof-bonus-display">+2</div>
+            </div>
+            <div class="main-stat">
+                <div class="main-stat-label" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</div>
+                <div class="main-stat-value" id="passive-perception">15</div>
             </div>
         </div>
 
@@ -232,20 +240,9 @@
                         </tr>
                     </tbody>
                 </table>
-                <p class="table-legend"><span class="legend-dot">●</span> <span data-i18n="sheet.stats.saveLegend">— владение спасброском</span></p>
+                <p class="table-legend"><span class="legend-dot">●</span> <span class="legend-square" data-i18n="sheet.stats.saveLegend">— владение спасброском</span><span class="legend-colour" data-i18n="sheet.stats.saveLegendColour">Красным — владение спасброском</span></p>
 
                 <!-- Бонусы -->
-                <div class="info-boxes">
-                    <div class="info-box">
-                        <div class="info-box-value" id="prof-bonus-display">+2</div>
-                        <div class="info-box-label" data-i18n="sheet.stats.proficiencyBonus">Бонус мастерства</div>
-                    </div>
-                    <div class="info-box">
-                        <div class="info-box-value" id="passive-perception">15</div>
-                        <div class="info-box-label" data-i18n="sheet.stats.passivePerception">Пассивная внимательность</div>
-                    </div>
-                </div>
-
                 <!-- Навыки -->
                 <div class="skills-toolbar">
                     <div class="skills-title-row">
