@@ -918,3 +918,6 @@ html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities th:first
 body .mobile-save-legend { margin: 6px 16px 8px; }
 html[data-theme="dossier"]:root body .mobile-save-legend .legend-dot { display: inline-block; width: 8px; height: 8px; overflow: hidden; font-size: 0; background: var(--prof); }
 html[data-theme="dossier"]:root body .mobile-save-legend .legend-dot::after { display: none; }
+/* Scores and saves are grey, like the ability tag beside a skill; only the modifier is in ink */
+html[data-theme="dossier"]:root body #stats .abilities-table tbody tr:not(.modifier-row) td:not(.row-label):not(.save-proficient), html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody tr:not(.modifier-row) td:not(.row-label):not(.save-proficient) { color: color-mix(in srgb, var(--mute) 70%, var(--sheet)) !important; }
+html[data-theme="dossier"]:root body #stats .abilities-table th:first-child, html[data-theme="dossier"]:root body #stats .abilities-table td.row-label { width: 88px !important; white-space: nowrap; }
