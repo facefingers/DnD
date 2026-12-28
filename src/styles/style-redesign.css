@@ -2277,3 +2277,5 @@ html[data-theme="dossier"]:root body input#item-proficient-input[type="checkbox"
 /* Wallet: the lines between coins are as thick as the frame, and none is drawn twice against it. */
 html[data-theme="dossier"]:root body .money-bar .money-grid > .money-card:not([hidden]) { border-left: 0 !important; }
 html[data-theme="dossier"]:root body .money-bar .money-grid > .money-card:not([hidden]) ~ .money-card:not([hidden]) { border-left: 2px solid var(--ink) !important; }
+/* Combat tab: the class actions heading stands clear of the last weapon's rule. */
+html[data-theme]:root body #class-actions.combat-class-actions:not(:empty) { margin-top: 32px !important; }
