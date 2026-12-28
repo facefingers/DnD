@@ -990,3 +990,5 @@ html[data-theme="dossier"]:root body .main-stats.main-stats .main-stat-value { f
     html[data-theme="dossier"]:root body .main-stats.main-stats #hp-current-display { font-size: 44px !important; line-height: 56px !important; }
     html[data-theme="dossier"]:root body .main-stats.main-stats .main-stat-value .hp-max { font-size: 20px !important; }
 }
+/* The maximum follows the hit points with no space between them */
+html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat:first-child .main-stat-value { display: flex !important; justify-content: center; align-items: baseline; gap: 2px; }
