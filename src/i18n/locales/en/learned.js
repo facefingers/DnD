@@ -13,6 +13,7 @@ export default {
     'learned.freeNotes.delete': 'Delete note',
     'learned.freeNotes.confirmDelete': 'Delete this note?',
     'learned.notes.title': 'Learned Abilities',
+    'learned.notes.heading': 'Notes and traits',
     'learned.notes.dragTitle': 'Drag the block',
     'learned.modal.title': 'Item Training',
     'learned.modal.description': 'Long Rest complete! You can train with the items you are learning.',

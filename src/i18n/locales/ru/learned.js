@@ -13,6 +13,7 @@ export default {
     'learned.freeNotes.delete': 'Удалить заметку',
     'learned.freeNotes.confirmDelete': 'Удалить эту заметку?',
     'learned.notes.title': 'Изученные способности',
+    'learned.notes.heading': 'Заметки и черты',
     'learned.notes.dragTitle': 'Перетащите блок',
     'learned.modal.title': 'Обучение предметам',
     'learned.modal.description': 'Длительный отдых завершён! Вы можете потренироваться с изучаемыми предметами.',
