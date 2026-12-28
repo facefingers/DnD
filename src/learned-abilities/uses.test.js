@@ -11,6 +11,14 @@ describe('limited features', () => {
         expect(limitedUses('Везунчик', context({}))).toMatchObject({ max: 3, recharge: 'long' });
     });
 
+    it('follows the 2024 rules where they differ', () => {
+        const of = (name, classes) => limitedUses(name, context(classes, { edition: '2024' }));
+        expect(of('Rage', { barbarian: 20 })).toMatchObject({ max: 6, oneOnShort: true });
+        expect(of('Channel Divinity', { paladin: 11 })).toMatchObject({ max: 3, recharge: 'long', oneOnShort: true });
+        expect(of('Wild Shape', { druid: 6 })).toMatchObject({ max: 3, oneOnShort: true });
+        expect(of('Фокус монаха', { monk: 5 })).toMatchObject({ max: 5, recharge: 'short' });
+    });
+
     it('leaves passive features and the unlimited alone', () => {
         expect(limitedUses('Везучий', context({}))).toBeNull();
         expect(limitedUses('Ярость', context({ barbarian: 20 }))).toBeNull();

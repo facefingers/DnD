@@ -6,18 +6,21 @@ const byLevel = (level, steps) => steps.reduce((uses, [from, value]) => level >=
 const RAGE = [[1, 2], [3, 3], [6, 4], [12, 5], [17, 6], [20, 0]]; // 0: unlimited at 20
 
 const LIMITED = [
-    { id: 'rage', names: ['Ярость', 'Rage'], of: ({ classes }) => ({ max: byLevel(classes.barbarian || 0, RAGE), recharge: 'long' }) },
+    { id: 'rage', names: ['Ярость', 'Rage'], of: ({ classes, edition }) => edition === '2024'
+        ? { max: byLevel(classes.barbarian || 0, [[1, 2], [3, 3], [6, 4], [12, 5], [17, 6]]), recharge: 'long', oneOnShort: true }
+        : { max: byLevel(classes.barbarian || 0, RAGE), recharge: 'long' } },
     { id: 'second-wind', names: ['Второе дыхание', 'Second Wind'], of: ({ classes, edition }) => edition === '2024'
         ? { max: byLevel(classes.fighter || 0, [[1, 2], [4, 3], [10, 4]]), recharge: 'long', oneOnShort: true }
         : { max: classes.fighter ? 1 : 0, recharge: 'short' } },
     { id: 'action-surge', names: ['Всплеск действий', 'Action Surge'], of: ({ classes }) => ({ max: byLevel(classes.fighter || 0, [[2, 1], [17, 2]]), recharge: 'short' }) },
     { id: 'indomitable', names: ['Непреклонность', 'Indomitable'], of: ({ classes }) => ({ max: byLevel(classes.fighter || 0, [[9, 1], [13, 2], [17, 3]]), recharge: 'long' }) },
-    { id: 'channel-divinity', names: ['Божественный канал', 'Channel Divinity'], of: ({ classes, edition }) => ({
-        max: classes.cleric ? byLevel(classes.cleric, edition === '2024' ? [[2, 2], [6, 3], [18, 4]] : [[2, 1], [6, 2], [18, 3]])
-            : byLevel(classes.paladin || 0, edition === '2024' ? [[3, 2], [11, 3]] : [[3, 1]]),
-        recharge: 'short' }) },
-    { id: 'wild-shape', names: ['Дикий облик', 'Wild Shape'], of: ({ classes }) => ({ max: byLevel(classes.druid || 0, [[2, 2]]), recharge: 'short' }) },
-    { id: 'ki', names: ['Ки', 'Ki'], of: ({ classes }) => ({ max: byLevel(classes.monk || 0, [[2, classes.monk]]), recharge: 'short' }) },
+    { id: 'channel-divinity', names: ['Божественный канал', 'Channel Divinity'], of: ({ classes, edition }) => edition === '2024'
+        ? { max: classes.cleric ? byLevel(classes.cleric, [[2, 2], [6, 3], [18, 4]]) : byLevel(classes.paladin || 0, [[3, 2], [11, 3]]), recharge: 'long', oneOnShort: true }
+        : { max: classes.cleric ? byLevel(classes.cleric, [[2, 1], [6, 2], [18, 3]]) : byLevel(classes.paladin || 0, [[3, 1]]), recharge: 'short' } },
+    { id: 'wild-shape', names: ['Дикий облик', 'Wild Shape'], of: ({ classes, edition }) => edition === '2024'
+        ? { max: byLevel(classes.druid || 0, [[2, 2], [6, 3], [17, 4]]), recharge: 'long', oneOnShort: true }
+        : { max: byLevel(classes.druid || 0, [[2, 2], [20, 0]]), recharge: 'short' } }, // 0: unlimited at 20
+    { id: 'ki', names: ['Ки', 'Ki', 'Фокус монаха', "Monk's Focus"], of: ({ classes }) => ({ max: byLevel(classes.monk || 0, [[2, classes.monk]]), recharge: 'short' }) },
     { id: 'sorcery-points', names: ['Источник магии', 'Font of Magic'], of: ({ classes }) => ({ max: byLevel(classes.sorcerer || 0, [[2, classes.sorcerer]]), recharge: 'long' }) },
     { id: 'bardic-inspiration', names: ['Бардовское вдохновение', 'Вдохновение барда', 'Bardic Inspiration'], of: ({ classes, modifiers }) => ({
         max: classes.bard ? Math.max(1, modifiers.cha) : 0, recharge: classes.bard >= 5 ? 'short' : 'long' }) },
