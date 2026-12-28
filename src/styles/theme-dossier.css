@@ -962,17 +962,3 @@ html[data-theme="dossier"]:root body .mobile-bonus-grid.mobile-bonus-grid > .mob
 html[data-theme="dossier"]:root body .mobile-card .stat-name.stat-name { align-self: stretch; text-align: center !important; }
 /* The first letter of the name carries its own side space: pull it back to the line of the buttons and the table */
 html[data-theme="dossier"]:root body #character-name-display.desktop-character-name { margin-left: -0.05em !important; }
-
-/* Coffee left on the paper: rings where a cup stood. It lies over the sheet and takes no clicks */
-html[data-theme="dossier"] body { position: relative; }
-html[data-theme="dossier"] body::after {
-    content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: multiply; opacity: .8;
-    background:
-        url('../assets/coffee-ring.svg') right -70px top 330px / 290px no-repeat,
-        url('../assets/coffee-arc.svg') left -90px top 880px / 270px no-repeat,
-        url('../assets/coffee-ring.svg') right 14% top 1650px / 210px no-repeat;
-}
-@media (max-width: 680px) {
-    html[data-theme="dossier"] body::after { background-size: 200px, 180px, 150px; }
-}
-@media print { html[data-theme="dossier"] body::after { display: none; } }
