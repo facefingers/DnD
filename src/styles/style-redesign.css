@@ -2378,3 +2378,6 @@ html[data-theme]:root body #spells-empty .spells-empty-hint { font-size: 0.9em; 
 html[data-theme]:root body #spells-empty button { min-height: 36px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 /* The red book that marks a thing to study, next to its tick and title in the item form. */
 html[data-theme]:root body .modal .study-mark { display: inline-block !important; margin-left: 6px; vertical-align: -0.2em; color: var(--accent, #b02a14); }
+/* The delete cross stands in the card's header, so it never lies over the boxes of uses. */
+html[data-theme]:root body .feature-learned .ability-header .ability-delete-btn { position: static !important; flex: 0 0 auto; margin: 0 0 0 auto !important; }
+html[data-theme]:root body .feature-learned .ability-header .ability-delete-btn ~ .feature-uses { flex: 0 1 auto !important; width: auto !important; margin-left: 10px; }

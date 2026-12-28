@@ -527,11 +527,11 @@ function renderLearnedAbilities() {
                 <div class="ability-header">
                     <h4>${star}${localizedText(character, ability.name)}</h4>
                     ${grouped ? '' : `<button type="button" class="ability-edit-btn" data-edit-ability="${escapeSkillBonusText(ability.id)}" aria-label="${t('learned.own.edit')}">✎</button>`}
+                    <button type="button" class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>
                     ${usesSection}
                 </div>
                 <p>${localizedText(character, ability.description)}</p>
                 ${meta ? `<p class="ability-meta"><small>${meta}</small></p>` : ''}
-                <button class="ability-delete-btn" onclick="deleteAbility(${ability.id})">×</button>
             </div>
         `;
     };
