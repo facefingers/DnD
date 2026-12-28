@@ -950,11 +950,11 @@ html[data-theme="dossier"]:root body .skills-title-row.skills-title-row, html[da
 /* Every name stands on one line: the columns are as wide as their names need */
 html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-stat { justify-content: space-between; padding-left: 8px !important; padding-right: 8px !important; }
 @media (min-width: 681px) {
-    html[data-theme="dossier"]:root body .main-stats.main-stats { grid-template-columns: repeat(6, auto) !important; justify-content: stretch !important; }
+    html[data-theme="dossier"]:root body .main-stats.main-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1.3fr) !important; justify-content: stretch !important; }
     html[data-theme="dossier"]:root body .main-stats.main-stats .stat-name { white-space: nowrap; }
 }
 /* Too narrow for the two long names */
-@media (min-width: 681px) and (max-width: 819px) {
+@media (min-width: 681px) and (max-width: 939px) {
     .stat-name-passive .name-full, .stat-name-prof .name-full { display: none; }
     .stat-name.stat-name-passive .name-short, .stat-name.stat-name-prof .name-short { display: inline; }
 }
@@ -962,3 +962,5 @@ html[data-theme="dossier"]:root body .mobile-bonus-grid.mobile-bonus-grid > .mob
 html[data-theme="dossier"]:root body .mobile-card .stat-name.stat-name { align-self: stretch; text-align: center !important; }
 /* The first letter of the name carries its own side space: pull it back to the line of the buttons and the table */
 html[data-theme="dossier"]:root body #character-name-display.desktop-character-name { margin-left: -0.05em !important; }
+/* The square hangs after the name, so the name itself stays centred over its figure */
+html[data-theme="dossier"]:root body .main-stats .main-stat-label[data-prof-label]::after { margin-right: -1.05em; }
