@@ -2362,9 +2362,12 @@ html[data-theme]:root body .ability-header .feature-uses { display: flex; flex-w
     html[data-theme="dossier"]:root body #stats .skills-section .skill-row { padding-top: 3.5px !important; padding-bottom: 8.5px !important; }
     html[data-theme="dossier"]:root body #weapon-proficiency-summary { margin-top: 5px !important; margin-bottom: 0 !important; }
 }
-/* Inventory categories pack into two columns by their height, so a short one does not leave a hole beside a long one.
-   The order reads down the first column, then the second. */
+/* Inventory categories stand in two columns the player fills; a phone shows them as one list. */
+html[data-theme]:root body #inventory-container > .inventory-column { display: flex; flex-direction: column; min-width: 0; min-height: 120px; }
 @media (min-width: 681px) {
-    html[data-theme="dossier"]:root body #inventory #inventory-container { display: block !important; columns: 2; column-gap: 30px; }
-    html[data-theme="dossier"]:root body #inventory #inventory-container > .inventory-category-block { display: inline-block; width: 100%; break-inside: avoid; }
+    html[data-theme="dossier"]:root body #inventory #inventory-container { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; align-items: stretch; }
+}
+@media (max-width: 680px) {
+    html[data-theme]:root body #inventory #inventory-container { display: flex !important; flex-direction: column; }
+    html[data-theme]:root body #inventory-container > .inventory-column { display: contents; }
 }

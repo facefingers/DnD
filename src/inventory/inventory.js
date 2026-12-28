@@ -7,6 +7,7 @@ import { getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet
 import { localizedDice, inLook, t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
+import { inventoryColumns } from './columns.js';
 import { carriedWeight, carryingCapacity, weightLookup } from './weight.js';
 
 // Начальный инвентарь с категориями
@@ -57,6 +58,16 @@ function saveInventoryCategoryOrder(order) {
 }
 
 
+const columnsKey = () => `${activeCharacterId}-inventory-category-columns`;
+
+function getInventoryColumns(inventory = getCharacterInventory()) {
+    const counts = Object.fromEntries(Object.keys(INVENTORY_CATEGORIES).map(type => [type, inventory[type]?.length || 0]));
+    let saved;
+    try { saved = JSON.parse(storage.getItem(columnsKey())); } catch (error) { saved = null; }
+    return inventoryColumns(getInventoryCategoryOrder(), counts, saved);
+}
+
+
 // Инвентарь
 const INVENTORY_ITEM_DRAG_TYPE = 'application/x-dnd-inventory-item';
 
@@ -98,7 +109,11 @@ function bindInventoryDragAndDrop(container) {
 
     container.addEventListener('dragover', event => {
         const block = event.target.closest('.inventory-category-block');
-        if (!block) return;
+        if (!block) {
+            // A category may be dropped on the free space under a column.
+            if (event.target.closest('.inventory-column') && event.dataTransfer.types.includes(INVENTORY_CATEGORY_DRAG_TYPE)) event.preventDefault();
+            return;
+        }
         event.preventDefault();
         event.dataTransfer.dropEffect = 'move';
         block.classList.add('drop-target');
@@ -119,7 +134,14 @@ function bindInventoryDragAndDrop(container) {
 
     container.addEventListener('drop', event => {
         const block = event.target.closest('.inventory-category-block');
-        if (!block) return;
+        if (!block) {
+            const column = event.target.closest('.inventory-column');
+            const moved = event.dataTransfer.getData(INVENTORY_CATEGORY_DRAG_TYPE);
+            if (!column || !moved) return;
+            event.preventDefault();
+            moveInventoryCategoryToColumn(moved, Number(column.dataset.column));
+            return;
+        }
         event.preventDefault();
 
         const itemData = event.dataTransfer.getData(INVENTORY_ITEM_DRAG_TYPE);
@@ -171,12 +193,23 @@ function moveInventoryCategory(fromType, toType, after = false) {
     const fromIndex = order.indexOf(fromType);
     const toIndex = order.indexOf(toType);
     if (fromIndex < 0 || toIndex < 0) return;
+    // It joins the column of the category it is dropped on.
+    const columns = getInventoryColumns();
+    storage.setItem(columnsKey(), JSON.stringify({ ...columns, [fromType]: columns[toType] }));
 
     const [category] = order.splice(fromIndex, 1);
     let insertAt = toIndex + (after ? 1 : 0);
     if (fromIndex < insertAt) insertAt -= 1;
     order.splice(insertAt, 0, category);
     saveInventoryCategoryOrder(order);
+    renderInventory();
+}
+
+
+function moveInventoryCategoryToColumn(type, column) {
+    if (!INVENTORY_CATEGORIES[type]) return;
+    storage.setItem(columnsKey(), JSON.stringify({ ...getInventoryColumns(), [type]: column }));
+    saveInventoryCategoryOrder([...getInventoryCategoryOrder().filter(one => one !== type), type]);
     renderInventory();
 }
 
@@ -250,11 +283,21 @@ function renderInventoryList() {
     container.innerHTML = '';
     bindInventoryDragAndDrop(container);
 
-    getInventoryCategoryOrder().forEach(type => {
+    const places = getInventoryColumns(inventory);
+    const columns = [0, 1].map(column => {
+        const element = document.createElement('div');
+        element.className = 'inventory-column';
+        element.dataset.column = column;
+        container.appendChild(element);
+        return element;
+    });
+
+    getInventoryCategoryOrder().forEach((type, position) => {
         const items = inventory[type];
         const block = document.createElement('div');
         block.className = `inventory-category-block${items.length ? '' : ' empty'}`;
         block.dataset.categoryBlock = type;
+        block.style.order = position; // the one-column phone layout keeps the plain order
 
         const header = document.createElement('div');
         header.className = 'category-header';
@@ -423,7 +466,7 @@ function renderInventoryList() {
             emptyHint.textContent = t('inventory.item.emptyDropzone');
             block.appendChild(emptyHint);
         }
-        container.appendChild(block);
+        columns[places[type]].appendChild(block);
     });
 
     if (typeof renderWeaponAttacks === 'function') renderWeaponAttacks();
