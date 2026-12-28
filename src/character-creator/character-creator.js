@@ -69,6 +69,63 @@ function parseStartingSpellEntries() {
         return { level: match ? Number(match[1]) : 1, name: (match ? match[2] : line).trim() };
     });
 }
+// The Terminal look moves a spell between the two lists by clicking it, instead of "+" and a text box.
+const terminalLook = () => document.documentElement.dataset.theme === 'terminal';
+
+function spellRow(spell, label, onClick) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'spell-catalog-option';
+    button.setAttribute('role', 'option');
+    button.textContent = label;
+    button.addEventListener('click', onClick);
+    const row = document.createElement('div');
+    row.className = 'spell-option-row';
+    row.append(button);
+    // A spell typed in by hand has no description to show.
+    if (spell.index) {
+        const info = document.createElement('button');
+        info.type = 'button';
+        info.className = 'spell-option-info';
+        info.textContent = 'ⓘ';
+        info.title = t('cards.details');
+        info.setAttribute('aria-label', `${t('cards.details')}: ${spell.name}`);
+        info.setAttribute('aria-haspopup', 'dialog');
+        bindSpellInfo(info, spell.name, async () => await spellCard(wizardEdition, spell.index) || `<p class="detail-card-note">${t('cards.unavailable')}</p>`);
+        row.append(info);
+    }
+    return row;
+}
+
+function renderChosenSpells(list, chosen) {
+    const textarea = document.getElementById('starting-spells');
+    if (!textarea || !terminalLook()) return;
+    let box = document.getElementById('spell-chosen');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'spell-chosen';
+        box.className = 'spell-catalog-results';
+        textarea.after(box);
+        textarea.hidden = true;
+        const label = textarea.parentElement.querySelector('label[for="starting-spells"]');
+        label?.setAttribute('data-i18n', 'creator.s6.chosenList');
+        if (label) label.textContent = t('creator.s6.chosenList');
+    }
+    box.replaceChildren(...chosen.map((entry, at) => {
+        const known = list.find(spell => spell.level === entry.level && spell.name.toLocaleLowerCase('ru') === entry.name.toLocaleLowerCase('ru'));
+        return spellRow(known || entry, entry.name, () => removeStartingSpell(at));
+    }));
+    if (!chosen.length) box.textContent = t('creator.s6.chosenEmpty');
+}
+
+function removeStartingSpell(at) {
+    const textarea = document.getElementById('starting-spells');
+    const lines = textarea.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    lines.splice(at, 1);
+    textarea.value = lines.join('\n');
+    renderStartingSpellOptions();
+}
+
 function renderStartingSpellOptions() {
     const results = document.getElementById('spell-catalog-results');
     const filter = document.getElementById('spell-level-filter');
@@ -88,29 +145,13 @@ function renderStartingSpellOptions() {
         ? t('creator.spells.counterWizard', { cantrips: chosen.filter(s => s.level === 0).length, spells: chosen.filter(s => s.level === 1).length })
         : t('creator.spells.counter', { count: chosen.length });
     results.innerHTML = '';
+    renderChosenSpells(list, chosen);
     if (atLimit) {
         results.textContent = t('creator.spells.limit', { max: maxCount });
         return;
     }
     choices.slice(0, 10).forEach(spell => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'spell-catalog-option';
-        button.setAttribute('role', 'option');
-        button.textContent = `${spell.name}  +`;
-        button.addEventListener('click', () => addStartingSpell(spell.name, spell.level));
-        const row = document.createElement('div');
-        row.className = 'spell-option-row';
-        const info = document.createElement('button');
-        info.type = 'button';
-        info.className = 'spell-option-info';
-        info.textContent = 'ⓘ';
-        info.title = t('cards.details');
-        info.setAttribute('aria-label', `${t('cards.details')}: ${spell.name}`);
-        info.setAttribute('aria-haspopup', 'dialog');
-        bindSpellInfo(info, spell.name, async () => await spellCard(wizardEdition, spell.index) || `<p class="detail-card-note">${t('cards.unavailable')}</p>`);
-        row.append(button, info);
-        results.appendChild(row);
+        results.appendChild(spellRow(spell, terminalLook() ? spell.name : `${spell.name}  +`, () => addStartingSpell(spell.name, spell.level)));
     });
     if (!choices.length) results.textContent = query ? t('creator.spells.notFound') : t('creator.spells.noneForClass');
     else if (choices.length > 10) {
@@ -215,7 +256,7 @@ function renderSpellcastingNote() {
     const className = classData[selectedClass]?.name || selectedClass;
     const startsLater = wizardEdition === '2014' && ['paladin', 'ranger'].includes(selectedClass);
     const canPick = !startsLater && Boolean(SPELLS_CATALOG[wizardEdition]?.[selectedClass]?.length);
-    note.textContent = canPick ? t('creator.spells.noteCatalog', { edition: wizardEdition, className })
+    note.textContent = canPick ? t(terminalLook() ? 'creator.spells.noteClick' : 'creator.spells.noteCatalog', { edition: wizardEdition, className })
         : startsLater ? t('creator.spells.noteLevelTwo', { className })
         : t('creator.spells.noteNoCaster');
     const hint = document.getElementById('spellcasting-hint');

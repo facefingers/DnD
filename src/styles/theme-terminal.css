@@ -1020,3 +1020,5 @@ html[data-theme="terminal"]:root body #character-creator-modal#character-creator
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option:has(input:checked) > span { color: var(--a) !important; }
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option:has(input:checked) > small { color: var(--a2) !important; }
 html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal .class-skill-option input[type="checkbox"]:checked { border-color: var(--a) !important; background: var(--a) !important; }
+/* Chosen and available spells stand in columns of the same width */
+html[data-theme="terminal"]:root body #character-creator-modal#character-creator-modal #spell-picker .spell-catalog-results { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)) !important; }
