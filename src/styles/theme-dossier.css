@@ -928,3 +928,17 @@ html[data-theme="dossier"]:root body #stats .table-legend :is(.legend-dot, .lege
 html[data-theme="dossier"]:root body :is(.table-legend, .mobile-save-legend) .legend-word.legend-word { color: var(--prof) !important; }
 html[data-theme="dossier"]:root body #stats .table-legend.table-legend { padding-left: 26px !important; }
 html[data-theme="dossier"]:root body .mobile-save-legend.mobile-save-legend { padding-left: 6px !important; }
+/* Top row: label and figure in the middle of their cell */
+html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-stat { display: flex !important; flex-direction: column; align-items: center; justify-content: center; text-align: center !important; }
+html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-stat > * { text-align: center !important; }
+/* The table sits as close under its heading as the heading sits under the rest bar, however tall the skills toolbar is */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body #stats#stats > .abilities-table { grid-row: 1 / span 2 !important; align-self: start; margin-top: 51px !important; }
+}
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities.mobile-abilities { margin-top: 2px !important; }
+}
+@media (min-width: 681px) {
+    /* The key hangs from the table, not from the grid row below it */
+    html[data-theme="dossier"]:root body #stats#stats > .table-legend { grid-row: 1 / span 3 !important; align-self: start; margin-top: 217px !important; }
+}
