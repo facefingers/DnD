@@ -2318,3 +2318,12 @@ html[data-theme]:root body #notes > .notes-title { grid-column: 1 / -1; column-s
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body .app > header.header > h1.character-name { margin-bottom: 8px !important; }
 }
+/* Stats spacing: titles close under the top rule, the table right under its title, even gaps around the filters
+   and the legend. The table is pulled up beside the filters, which only the skills column has. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body #stats > .section-header { margin-top: 8px !important; }
+    html[data-theme="dossier"]:root body #stats > .skills-toolbar { margin-top: 8px !important; padding-bottom: 0 !important; }
+    html[data-theme="dossier"]:root body #stats > .skills-toolbar > .skills-toolbar-actions { margin: 0 !important; }
+    html[data-theme="dossier"]:root body #stats > .abilities-table { margin-top: -34px !important; }
+    html[data-theme="dossier"]:root body #stats > .info-boxes { margin-top: 8px !important; }
+}
