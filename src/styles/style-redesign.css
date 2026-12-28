@@ -2294,5 +2294,5 @@ html[data-theme]:root body #spells .custom-spells-header > .subsection-title { m
 html[data-theme]:root body #spells .custom-spells-header { margin-top: 24px !important; }
 html[data-theme="dossier"]:root body #spells .custom-slot-row { background: transparent !important; border-radius: 0 !important; border-bottom: 1px dotted var(--mute); padding: 10px 0 !important; }
 /* Cheat sheet: the top cards' rules sit on the heading's rule, so only one line shows under the heading. */
-html[data-theme]:root body .section-title:has(+ .combat-guide) { margin-bottom: 0 !important; }
-html[data-theme]:root body .section-title + .combat-guide { margin-top: -2px !important; padding-top: 0 !important; }
+html[data-theme]:root body .section-title:has(+ .combat-guide) { margin-bottom: 0 !important; border-bottom-width: 4px !important; }
+html[data-theme]:root body .section-title + .combat-guide { margin-top: -3px !important; padding-top: 0 !important; }
