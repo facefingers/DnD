@@ -956,3 +956,18 @@ html[data-theme="terminal"]:root body #stats .skill-bonus-guide :is(h4, h4 *) { 
 
 /* Explanations inside windows: a dim brown of the text colour, not grey. */
 html[data-theme="terminal"]:root body :is(.modal, dialog) :is(.field-hint, .modal-hint, .modal-note, .modal-note *) { color: color-mix(in srgb, var(--a) 42%, var(--bg)) !important; }
+
+/* Study progress and feature buttons speak the terminal's language: one ink, bracketed words, no hover-only controls. */
+html[data-theme="terminal"]:root body :is(.learn-bar-fill, .training-bar-fill):not(#_):not(#_) { background: var(--a) !important; }
+html[data-theme="terminal"]:root body :is(.learn-number, .training-number):not(#_):not(#_) { font-family: inherit !important; }
+html[data-theme="terminal"]:root body :is(.ability-edit-btn, .ability-delete-btn, .btn-train, .btn-add-points, .event-btn):not(#_):not(#_) { opacity: 1 !important; border: 0 !important; background: transparent !important; color: var(--a) !important; font-family: inherit; white-space: nowrap; }
+html[data-theme="terminal"]:root body :is(.ability-edit-btn, .ability-delete-btn, .btn-train, .btn-add-points, .event-btn):not(#_):not(#_)::before { content: "["; color: var(--a2); }
+html[data-theme="terminal"]:root body :is(.ability-edit-btn, .ability-delete-btn, .btn-train, .btn-add-points, .event-btn):not(#_):not(#_)::after { content: "]"; color: var(--a2); }
+html[data-theme="terminal"]:root body :is(.ability-edit-btn, .ability-delete-btn, .btn-train, .btn-add-points, .event-btn):not(#_):not(#_):is(:hover, :focus-visible) { background: var(--a) !important; color: var(--bg) !important; }
+html[data-theme="terminal"]:root body :is(.ability-edit-btn, .ability-delete-btn, .btn-train, .btn-add-points, .event-btn):not(#_):not(#_):is(:hover, :focus-visible)::before, html[data-theme="terminal"]:root body :is(.ability-edit-btn, .ability-delete-btn, .btn-train, .btn-add-points, .event-btn):not(#_):not(#_):is(:hover, :focus-visible)::after { color: var(--bg); }
+/* The notice of a deletion belongs to the screen it stands on. */
+html[data-theme="terminal"]:root body .trash-toast { background: var(--bg); color: var(--a); border: 1px solid var(--a); box-shadow: none; }
+html[data-theme="terminal"]:root body .trash-toast .trash-restore { border: 0; color: var(--a); }
+/* An event's buttons keep to one line, under its name when the line is short. */
+html[data-theme="terminal"]:root body .event-header { flex-wrap: wrap; }
+html[data-theme="terminal"]:root body .event-controls { flex-wrap: nowrap; margin-left: auto; }

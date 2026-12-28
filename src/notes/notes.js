@@ -60,7 +60,7 @@ function noteRow(note, index) {
     actions.className = 'item-actions';
     actions.append(
         button('item-edit', '✎', t('learned.freeNotes.edit'), () => openNote(index)),
-        button('item-delete desktop-only', '×', t('learned.freeNotes.delete'), () => removeNote(index)),
+        button('item-delete', '×', t('learned.freeNotes.delete'), () => removeNote(index)),
     );
 
     row.append(body, actions);
