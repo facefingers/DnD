@@ -991,3 +991,4 @@ html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities td.save
 html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody tr:not(.modifier-row) td:not(.row-label), html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities tbody tr:not(.modifier-row) td:not(.row-label) { color: var(--a2) !important; }
 html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody .modifier-row td:not(.row-label), html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities tbody .modifier-row td:not(.row-label) { font-size: 24px !important; }
 html[data-theme="terminal"]:root body :is(.table-legend, .mobile-save-legend) .legend-colour { display: none; }
+html[data-theme="terminal"]:root body :is(.mobile-stat-grid, .mobile-bonus-grid) > .mobile-card.mobile-card { display: flex; flex-direction: column; justify-content: space-between !important; }

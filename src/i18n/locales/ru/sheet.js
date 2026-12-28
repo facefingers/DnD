@@ -16,6 +16,7 @@ export default {
     'sheet.inspiration.dm': 'Вдохновение мастера',
     'sheet.mobile.hp': 'ХП',
     'sheet.stats.ac': 'КБ',
+    'sheet.stats.acFull': 'Класс брони',
     'sheet.stats.initiative': 'Иниц',
     'sheet.stats.speed': 'Скор',
     'sheet.stats.initiativeFull': 'Инициатива',

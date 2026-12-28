@@ -16,6 +16,7 @@ export default {
     'sheet.inspiration.dm': 'DM Inspiration',
     'sheet.mobile.hp': 'HP',
     'sheet.stats.ac': 'AC',
+    'sheet.stats.acFull': 'Armor Class',
     'sheet.stats.initiative': 'Init',
     'sheet.stats.speed': 'Speed',
     'sheet.stats.initiativeFull': 'Initiative',

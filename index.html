@@ -100,13 +100,13 @@
                 <span class="mobile-hp-track"><i id="mobile-hp-fill"></i></span>
             </button>
             <div class="mobile-stat-grid">
-                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.ac">КБ</span><strong class="mobile-mono" id="mobile-ac">14</strong></div>
-                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.initiative">Иниц</span><strong class="mobile-mono" id="mobile-initiative">+3</strong></div>
-                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.speed">Скор</span><strong class="mobile-mono" id="mobile-speed">30</strong></div>
+                <div class="mobile-card"><span class="mobile-label stat-name stat-name-ac"><span class="name-full" data-i18n="sheet.stats.acFull">Класс брони</span><span class="name-short" data-i18n="sheet.stats.ac">КБ</span></span><strong class="mobile-mono" id="mobile-ac">14</strong></div>
+                <div class="mobile-card"><span class="mobile-label stat-name stat-name-init"><span class="name-full" data-i18n="sheet.stats.initiativeFull">Инициатива</span><span class="name-short" data-i18n="sheet.stats.initiative">Иниц</span></span><strong class="mobile-mono" id="mobile-initiative">+3</strong></div>
+                <div class="mobile-card"><span class="mobile-label stat-name stat-name-speed"><span class="name-full" data-i18n="sheet.stats.speedFull">Скорость</span><span class="name-short" data-i18n="sheet.stats.speed">Скор</span></span><strong class="mobile-mono" id="mobile-speed">30</strong></div>
             </div>
             <div class="mobile-bonus-grid">
-                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.proficiency">Мастерство</span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
-                <div class="mobile-card"><span class="mobile-label" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
+                <div class="mobile-card"><span class="mobile-label stat-name stat-name-prof" data-prof-label><span class="name-full" data-i18n="sheet.stats.proficiencyBonus">Бонус мастерства</span><span class="name-short" data-i18n="sheet.stats.proficiency">Мастерство</span></span><strong class="mobile-mono" id="mobile-proficiency">+2</strong></div>
+                <div class="mobile-card"><span class="mobile-label stat-name stat-name-passive"><span class="name-full" data-i18n="sheet.stats.passivePerception">Пассивная внимательность</span><span class="name-short" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</span></span><strong class="mobile-mono" id="mobile-passive">15</strong></div>
             </div>
             <div class="mobile-rest">
                 <button type="button" onclick="shortRest()">
@@ -156,23 +156,23 @@
                 </div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label" data-i18n="sheet.stats.ac">КБ</div>
+                <div class="main-stat-label stat-name stat-name-ac"><span class="name-full" data-i18n="sheet.stats.acFull">Класс брони</span><span class="name-short" data-i18n="sheet.stats.ac">КБ</span></div>
                 <div class="main-stat-value" id="ac-display">14</div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label" data-i18n="sheet.stats.initiative">Иниц</div>
+                <div class="main-stat-label stat-name stat-name-init"><span class="name-full" data-i18n="sheet.stats.initiativeFull">Инициатива</span><span class="name-short" data-i18n="sheet.stats.initiative">Иниц</span></div>
                 <div class="main-stat-value" id="init-display">+3</div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label" data-i18n="sheet.stats.speed">Скор</div>
+                <div class="main-stat-label stat-name stat-name-speed"><span class="name-full" data-i18n="sheet.stats.speedFull">Скорость</span><span class="name-short" data-i18n="sheet.stats.speed">Скор</span></div>
                 <div class="main-stat-value" id="speed-display">30</div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label" data-i18n="sheet.stats.proficiency">Мастерство</div>
+                <div class="main-stat-label stat-name stat-name-prof" data-prof-label><span class="name-full" data-i18n="sheet.stats.proficiencyBonus">Бонус мастерства</span><span class="name-short" data-i18n="sheet.stats.proficiency">Мастерство</span></div>
                 <div class="main-stat-value" id="prof-bonus-display">+2</div>
             </div>
             <div class="main-stat">
-                <div class="main-stat-label" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</div>
+                <div class="main-stat-label stat-name stat-name-passive"><span class="name-full" data-i18n="sheet.stats.passivePerception">Пассивная внимательность</span><span class="name-short" data-i18n="sheet.stats.passiveShort">Пасс. внимат.</span></div>
                 <div class="main-stat-value" id="passive-perception">15</div>
             </div>
         </div>

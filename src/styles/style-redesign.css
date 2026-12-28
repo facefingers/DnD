@@ -1614,7 +1614,7 @@ html[data-theme]:root body #stats .legend-dot { display: inline-block; width: 8p
 
 /* Proficiency Bonus */
 html[data-theme]:root body :is(#prof-bonus-display, #mobile-proficiency) { color: var(--prof) !important; }
-html[data-theme]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-i18n="sheet.stats.proficiency"], .main-stat-label[data-i18n="sheet.stats.proficiency"])::after { content: ''; display: inline-block; width: .6em; height: .6em; margin-left: .45em; background: var(--prof); }
+html[data-theme]:root body :is(.info-box-label[data-i18n="sheet.stats.proficiencyBonus"], .mobile-label[data-prof-label], .main-stat-label[data-prof-label])::after { content: ''; display: inline-block; width: .6em; height: .6em; margin-left: .45em; background: var(--prof); }
 
 /* Badges and the bonus key */
 html[data-theme]:root body :is(.skill-badge:not(.skill-source-badge), [data-i18n="sheet.skills.badgeProficient"], [data-i18n="sheet.skills.badgeExpert"]) { color: var(--prof) !important; }
@@ -2458,3 +2458,6 @@ html[data-theme="dossier"]:root body #inventory .item-actions .item-counter :is(
 html[data-theme]:root body .event-card .event-countdown:not(#_) { padding: 4px 8px !important; border: 1px solid currentColor !important; border-radius: 0 !important; background: transparent !important; color: var(--accent, #b02a14) !important; font: 700 13px/1.2 "JetBrains Mono", Consolas, monospace !important; }
 html[data-theme]:root body .event-card.event-future .event-countdown:not(#_) { color: var(--color-text, #141210) !important; }
 html[data-theme]:root body .event-card.event-today .event-countdown:not(#_) { border-color: var(--accent, #b02a14) !important; background: var(--accent, #b02a14) !important; color: #fff !important; }
+
+/* Stat names are written out in full; a short one stands in only where the full one does not fit */
+.stat-name .name-short { display: none; }
