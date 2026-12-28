@@ -2327,5 +2327,8 @@ html[data-theme]:root body #notes > .notes-title { grid-column: 1 / -1; column-s
     html[data-theme="dossier"]:root body #stats > .abilities-table { margin-top: -34px !important; }
     html[data-theme="dossier"]:root body #stats > .info-boxes { margin-top: 8px !important; }
 }
-/* Inventory rows: the same space over the name as under the last line, between two dotted rules. */
-html[data-theme="dossier"]:root body #inventory-container .inventory-item.inventory-item { margin: 0 !important; padding-top: 11px !important; padding-bottom: 11px !important; }
+/* Inventory rows: the same space over the letters as under the baseline, between two rules. The box is padded
+   unevenly because a line box carries more air above capitals than below the baseline. */
+html[data-theme="dossier"]:root body #inventory-container .category-header { margin-bottom: 0 !important; }
+html[data-theme="dossier"]:root body #inventory-container .inventory-item.inventory-item { margin: 0 !important; padding-top: 9.5px !important; padding-bottom: 12px !important; }
+html[data-theme="dossier"]:root body #inventory-container .inventory-empty-dropzone.inventory-empty-dropzone { margin: 0 !important; padding-top: 12.5px !important; padding-bottom: 11.5px !important; }
