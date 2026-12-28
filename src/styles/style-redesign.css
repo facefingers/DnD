@@ -2420,3 +2420,15 @@ html[data-theme]:root body #hp-modal #hit-dice-counter { margin-top: 14px; }
 html[data-theme]:root body #hp-modal #hit-dice-counter .feature-uses { justify-content: flex-end; max-width: 100%; }
 /* Under a level's heading the heading's own line is enough. */
 html[data-theme]:root body #spells .feature-uses-row { margin-top: 0; border-top: 0 !important; }
+/* Study progress reads like the counters: a ruled band with a big figure, and a square bar under it. */
+html[data-theme]:root body #inventory .learn-progress { margin: 8px 0 0; padding: 8px 0; border-top: 1px solid currentColor; background: transparent !important; }
+html[data-theme]:root body #inventory .learn-progress .learn-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; }
+html[data-theme]:root body #inventory .learn-progress .learn-count { white-space: nowrap; line-height: 1; }
+html[data-theme]:root body #inventory .learn-progress .learn-number { font-family: Oswald, var(--font-sans, sans-serif) !important; font-size: 34px !important; font-weight: 700 !important; }
+html[data-theme]:root body #inventory .learn-progress .learn-target { font-size: 15px !important; opacity: 0.65; }
+html[data-theme]:root body #inventory .learn-progress .learn-text { display: flex; flex-direction: column; flex: 1 1 120px; min-width: 0; line-height: 1.35; }
+html[data-theme]:root body #inventory .learn-progress .learn-text strong { font-weight: 700 !important; }
+html[data-theme]:root body #inventory .learn-progress .learn-text small { font-size: 13px !important; opacity: 0.75; }
+html[data-theme]:root body #inventory .learn-progress .learn-buttons { margin-left: auto; }
+html[data-theme]:root body #inventory .learn-progress .learn-bar { height: 14px !important; margin: 8px 0 0 !important; padding: 0; border: 1px solid currentColor !important; border-radius: 0 !important; background: transparent !important; overflow: hidden; }
+html[data-theme]:root body #inventory .learn-progress .learn-bar-fill { height: 100%; border-radius: 0 !important; background: var(--accent, #b02a14) !important; }

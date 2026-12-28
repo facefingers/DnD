@@ -5,7 +5,7 @@ import { readDamage, writeDamage } from './weapon-damage.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedDetail, localizedItemName, onTextIndexReady } from '../i18n/stored-text-loader.js';
 import { getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
-import { localizedDice, inLook, t, onLocaleChange } from '../i18n/i18n.js';
+import { localizedDice, t, onLocaleChange } from '../i18n/i18n.js';
 import { renderWeaponAttacks } from '../spells/custom-content.js';
 import { storage } from '../storage/storage.js';
 import { inventoryColumns } from './columns.js';
@@ -368,17 +368,14 @@ function renderInventoryList() {
             </div></div>`;
 
             if (item.learnable) {
-                const progress = (item.progress / item.target * 100).toFixed(0);
+                const progress = Math.min(100, item.progress / item.target * 100).toFixed(0);
                 const isCompleted = item.progress >= item.target;
-                const progressText = t('inventory.item.progress', { progress: item.progress, target: item.target });
 
                 content += `
                 <div class="learn-progress">
-                    <div class="learn-bar">
-                        <div class="learn-bar-fill" style="width: ${progress}%"></div>
-                    </div>
                     <div class="learn-controls">
-                        <span class="learn-text">${progressText} ${inLook(`(${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)})`)}</span>
+                        <div class="learn-count"><span class="learn-number">${item.progress}</span><span class="learn-target"> / ${item.target}</span></div>
+                        <div class="learn-text"><strong>${t('inventory.item.progressTitle')}</strong><small>${t('inventory.item.progressRoll', { roll: `${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)}` })}</small></div>
                         <div class="learn-buttons">
                             ${!isCompleted ? `
                                 <button class="btn-add-progress dice-offline-only" onclick="openTrainingModal()">${t('learned.training.edit')}</button>
@@ -387,6 +384,7 @@ function renderInventoryList() {
                             `}
                         </div>
                     </div>
+                    <div class="learn-bar"><div class="learn-bar-fill" style="width: ${progress}%"></div></div>
                 </div>`;
             }
 
