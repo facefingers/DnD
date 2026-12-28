@@ -97,6 +97,8 @@ export default {
     'spells.ability.wis': 'Мудрость',
     'spells.ability.cha': 'Харизма',
     'spells.empty.thisClass': 'Этот класс',
+    'spells.empty.hideHint': 'Вкладку «Магия» можно скрыть в настройках отображения.',
+    'spells.empty.openSettings': 'Открыть настройки',
     'spells.empty.noSpells': 'Класс «{name}» не использует заклинания.',
     'spells.stats.dc': 'Сила заклинаний',
     'spells.stats.attack': 'Бонус атаки заклинаниями',

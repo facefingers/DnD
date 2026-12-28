@@ -97,6 +97,8 @@ export default {
     'spells.ability.wis': 'Wisdom',
     'spells.ability.cha': 'Charisma',
     'spells.empty.thisClass': 'This class',
+    'spells.empty.hideHint': 'You can hide the Magic tab in the display settings.',
+    'spells.empty.openSettings': 'Open settings',
     'spells.empty.noSpells': 'The {name} class does not use spells.',
     'spells.stats.dc': 'Spell Save DC',
     'spells.stats.attack': 'Spell Attack Bonus',

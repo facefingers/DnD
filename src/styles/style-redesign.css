@@ -2371,3 +2371,8 @@ html[data-theme]:root body #inventory-container > .inventory-column { display: f
     html[data-theme]:root body #inventory #inventory-container { display: flex !important; flex-direction: column; }
     html[data-theme]:root body #inventory-container > .inventory-column { display: contents; }
 }
+/* A class without magic: the notice in the middle of the block, with the way to hide the tab. */
+html[data-theme]:root body #spells.spells-none:not([hidden]) { display: flex !important; flex-direction: column; justify-content: center !important; box-sizing: border-box; }
+html[data-theme]:root body #spells-empty p { margin: 0 0 8px; }
+html[data-theme]:root body #spells-empty .spells-empty-hint { font-size: 0.9em; opacity: 0.75; }
+html[data-theme]:root body #spells-empty button { min-height: 36px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }

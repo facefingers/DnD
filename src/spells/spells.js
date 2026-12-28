@@ -1,3 +1,4 @@
+import { centerEmptySpells, watchEmptySpells } from './empty-center.js';
 import { getPinned, hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod } from '../sheet/sheet.js';
 import { getProficiencyBonus, getSpellSlots } from '../domain/calculations.js';
@@ -27,6 +28,8 @@ function getSpellcastingAbility() {
 
 
 // Обновить расчеты заклинаний
+globalThis.document && watchEmptySpells();
+
 function updateSpellCalculations() {
     const ability = getSpellcastingAbility();
     const title = document.getElementById('spell-stats-title');
@@ -46,11 +49,14 @@ function updateSpellCalculations() {
         if (!hasPinnedContent() && !ability) {
             const clsName = (typeof classData !== 'undefined' && classData[character.class])
                 ? classData[character.class].name : t('spells.empty.thisClass');
-            emptyBox.innerHTML = `<p>${t('spells.empty.noSpells', { name: clsName })}</p>`;
+            emptyBox.innerHTML = `<p>${t('spells.empty.noSpells', { name: clsName })}</p>
+                <p class="spells-empty-hint">${t('spells.empty.hideHint')}</p>
+                <button type="button" onclick="openSettingsModal()">${t('spells.empty.openSettings')}</button>`;
             emptyBox.style.display = '';
         } else {
             emptyBox.style.display = 'none';
         }
+        centerEmptySpells();
     }
 
     if (showCustom && typeof renderCustomSpells === 'function') renderCustomSpells();
