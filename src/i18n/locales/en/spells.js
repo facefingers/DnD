@@ -139,7 +139,7 @@ export default {
     'spells.custom.delete': '× Delete',
     'spells.custom.defaultTime': 'Action',
     'spells.custom.nameRequired': 'Enter a spell name',
-    'spells.custom.confirmDelete': 'Delete this spell?',
+    'spells.custom.confirmDelete': 'Delete this spell? You can restore it from “Recently deleted” in the settings.',
     'spells.custom.rollParseError': 'Could not parse the roll. Format: 8d6 or 3d6+2',
     'spells.custom.slotsEmpty': 'No slots set up: tap ✎. Mark the used ones; a rest brings them back.',
     'combat.sneak.rollAria': 'Sneak Attack roll',

@@ -138,7 +138,7 @@ export default {
     'spells.custom.delete': '× Удалить',
     'spells.custom.defaultTime': 'Действие',
     'spells.custom.nameRequired': 'Введите название заклинания',
-    'spells.custom.confirmDelete': 'Удалить заклинание?',
+    'spells.custom.confirmDelete': 'Удалить заклинание? Вернуть можно будет из «Недавно удалённого» в настройках.',
     'spells.custom.rollParseError': 'Не удалось разобрать бросок. Формат: 8к6 или 3к6+2',
     'spells.custom.slotsEmpty': 'Ячейки не настроены: нажмите ✎. Использованные отмечайте, они вернутся после отдыха.',
     'combat.sneak.rollAria': 'Бросок скрытой атаки',

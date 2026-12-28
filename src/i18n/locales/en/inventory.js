@@ -73,7 +73,7 @@ export default {
     'inventory.reward.defaultName': 'Mastery: {name}',
     'inventory.reward.noDescription': 'No description provided',
     'inventory.confirm.removeCompletely': 'Remove this item completely?',
-    'inventory.confirm.delete': 'Delete this item?',
+    'inventory.confirm.delete': 'Delete this item? You can restore it from “Recently deleted” in the settings.',
     'money.label.mithril': 'MP',
     'money.label.platinum': 'PP',
     'money.label.gold': 'GP',

@@ -20,7 +20,7 @@ export default {
     'journal.delete': '× Delete',
     'journal.defaultTitle': 'Session of {date}',
     'journal.textRequired': 'Write or dictate the entry text',
-    'journal.confirmDelete': 'Delete this entry?',
+    'journal.confirmDelete': 'Delete this entry? You can restore it from “Recently deleted” in the settings.',
     'journal.voice.stop': 'Stop',
     'journal.voice.unsupported': 'Your browser does not support voice input. Open the page in Chrome/Edge/Safari or use the microphone icon on your phone keyboard.',
     'journal.voice.listening': 'Listening…',
@@ -35,6 +35,6 @@ export default {
     'journal.events.subtractDay': 'Subtract a day',
     'journal.events.addDay': 'Add a day',
     'journal.events.delete': 'Delete',
-    'journal.events.confirmDelete': 'Delete this event?',
+    'journal.events.confirmDelete': 'Delete this event? You can restore it from “Recently deleted” in the settings.',
     'journal.voice.lang': 'en-US'
 };

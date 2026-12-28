@@ -20,7 +20,7 @@ export default {
     'journal.delete': '× Удалить',
     'journal.defaultTitle': 'Сессия от {date}',
     'journal.textRequired': 'Напишите или надиктуйте текст записи',
-    'journal.confirmDelete': 'Удалить запись?',
+    'journal.confirmDelete': 'Удалить запись? Вернуть можно будет из «Недавно удалённого» в настройках.',
     'journal.voice.stop': 'Остановить',
     'journal.voice.unsupported': 'Ваш браузер не поддерживает голосовой ввод. Откройте страницу в Chrome/Edge/Safari или используйте значок микрофона на клавиатуре телефона.',
     'journal.voice.listening': 'Слушаю…',
@@ -35,6 +35,6 @@ export default {
     'journal.events.subtractDay': 'Вычесть день',
     'journal.events.addDay': 'Добавить день',
     'journal.events.delete': 'Удалить',
-    'journal.events.confirmDelete': 'Удалить это событие?',
+    'journal.events.confirmDelete': 'Удалить это событие? Вернуть можно будет из «Недавно удалённого» в настройках.',
     'journal.voice.lang': 'ru-RU'
 };

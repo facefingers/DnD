@@ -73,7 +73,7 @@ export default {
     'inventory.reward.defaultName': 'Мастерство: {name}',
     'inventory.reward.noDescription': 'Способность не описана',
     'inventory.confirm.removeCompletely': 'Удалить предмет полностью?',
-    'inventory.confirm.delete': 'Удалить предмет?',
+    'inventory.confirm.delete': 'Удалить предмет? Вернуть можно будет из «Недавно удалённого» в настройках.',
     'money.label.mithril': 'МФ',
     'money.label.platinum': 'ПМ',
     'money.label.gold': 'ЗМ',
