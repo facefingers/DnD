@@ -1509,12 +1509,14 @@
                         <label data-i18n="proficiencies.languages">Языки</label>
                         <div id="proficiencies-languages" class="proficiencies-languages"></div>
                         <label for="proficiencies-tools" data-i18n="proficiencies.tools">Инструменты</label>
-                        <input type="text" id="proficiencies-tools" class="form-input" placeholder="Через запятую" data-i18n-placeholder="proficiencies.toolsHint">
+                        <details class="proficiencies-pick"><summary data-i18n="proficiencies.pickTools">Выбрать из списка</summary><div id="proficiencies-tool-list" class="proficiencies-languages"></div></details>
+                        <input type="text" id="proficiencies-tools" class="form-input" placeholder="Другое, через запятую" data-i18n-placeholder="proficiencies.toolsHint">
                         <label data-i18n="proficiencies.armor">Доспехи</label>
                         <div id="proficiencies-armor" class="proficiencies-languages"></div>
                         <label data-i18n="proficiencies.weapons">Оружие</label>
                         <div id="proficiencies-weapon-groups" class="proficiencies-languages"></div>
-                        <input type="text" id="proficiencies-weapons" class="form-input" placeholder="Отдельное оружие, через запятую" data-i18n-placeholder="proficiencies.weaponsHint">
+                        <details class="proficiencies-pick"><summary data-i18n="proficiencies.pickWeapons">Отдельное оружие</summary><div id="proficiencies-weapon-list" class="proficiencies-languages"></div></details>
+                        <input type="text" id="proficiencies-weapons" class="form-input" placeholder="Другое, через запятую" data-i18n-placeholder="proficiencies.weaponsHint">
                         <div class="form-buttons">
                             <button class="btn-save" type="button" id="proficiencies-save" data-i18n="proficiencies.save">Сохранить</button>
                             <button class="btn-cancel" type="button" id="proficiencies-cancel" data-i18n="proficiencies.cancel">Отмена</button>

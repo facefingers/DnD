@@ -2349,3 +2349,5 @@ html[data-theme="dossier"]:root body #inventory > .inventory-weight { margin: 0 
 html[data-theme]:root body .inventory-weight .inventory-weight-note { display: block; margin: 0 !important; font: inherit !important; line-height: 1.35 !important; }
 html[data-theme]:root body [data-i18n="combat.proficiency.byClass"][hidden] { display: none !important; }
 html[data-theme]:root body .ability-header .ability-edit-btn { flex: 0 0 auto; width: 36px; height: 36px; margin: 0 0 0 auto; padding: 0; border: 0; background: transparent; color: inherit; font-size: 18px; cursor: pointer; }
+html[data-theme]:root body .proficiencies-pick { margin: 0 0 8px; }
+html[data-theme]:root body .proficiencies-pick > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }

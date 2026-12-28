@@ -77,6 +77,13 @@ const PROFICIENCY_PLURALS = {
     'скимитар': 'скимитары'
 };
 
+// The kind of weapon a single proficiency entry names ("Рапиры", "Рапира"), or null for anything else.
+function proficiencyWeapon(entry) {
+    const key = plain(entry);
+    const singular = Object.keys(PROFICIENCY_PLURALS).find(name => PROFICIENCY_PLURALS[name] === key);
+    return singular || findWeapon(key)?.name || null;
+}
+
 // Whether class rules listing `proficiencies` cover the item: true, false, or null when the item
 // is not a known weapon and nothing in the list names it.
 function weaponProficiency(itemName, proficiencies = []) {
@@ -86,10 +93,10 @@ function weaponProficiency(itemName, proficiencies = []) {
     if (found) {
         return listed.includes('воинское оружие')
             || (found.group === 'simple' && listed.includes('простое оружие'))
-            || listed.includes(PROFICIENCY_PLURALS[found.name]);
+            || listed.some(entry => proficiencyWeapon(entry) === found.name);
     }
     const name = weaponNameKey(itemName);
     return listed.some(entry => entry.includes(name) || name.includes(entry)) ? true : null;
 }
 
-export { findWeapon, weaponNameKey, weaponProficiency };
+export { findWeapon, proficiencyWeapon, weaponNameKey, weaponProficiency };
