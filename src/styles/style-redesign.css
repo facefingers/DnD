@@ -2362,3 +2362,9 @@ html[data-theme]:root body .ability-header .feature-uses { display: flex; flex-w
     html[data-theme="dossier"]:root body #stats .skills-section .skill-row { padding-top: 3.5px !important; padding-bottom: 8.5px !important; }
     html[data-theme="dossier"]:root body #weapon-proficiency-summary { margin-top: 5px !important; margin-bottom: 0 !important; }
 }
+/* Inventory categories pack into two columns by their height, so a short one does not leave a hole beside a long one.
+   The order reads down the first column, then the second. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body #inventory #inventory-container { display: block !important; columns: 2; column-gap: 30px; }
+    html[data-theme="dossier"]:root body #inventory #inventory-container > .inventory-category-block { display: inline-block; width: 100%; break-inside: avoid; }
+}
