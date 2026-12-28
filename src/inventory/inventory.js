@@ -341,11 +341,16 @@ function renderInventoryList() {
             let content = `<div class="item-main-row">
                 <span class="inventory-item-drag-handle" aria-hidden="true" title="${t('inventory.item.handleTitle')}">⠿</span>
                 <div class="item-name-wrapper">
-                    <span class="item-name">${localizedItemName(character, item)}`;
+                    <span class="item-name">`;
+            let marks = '';
             // The square is the proficiency mark, the same as on the attack cards (unknown weapons count as proficient).
-            if (type === 'weapon' && getWeaponProficiencyStatus(item) !== false) content += `<span class="prof-mark" role="img" aria-label="${t('combat.weapon.proficient')}" title="${t('combat.weapon.proficient')}"></span>`;
-            if (item.equipped) content += `<span class="equip-mark" role="img" aria-label="${t('inventory.form.equipped')}" title="${t('inventory.form.equipped')}"></span>`;
-            if (item.learnable) content += ` <span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span></span>`;
+            if (type === 'weapon' && getWeaponProficiencyStatus(item) !== false) marks += `<span class="prof-mark" role="img" aria-label="${t('combat.weapon.proficient')}" title="${t('combat.weapon.proficient')}"></span>`;
+            if (item.equipped) marks += `<span class="equip-mark" role="img" aria-label="${t('inventory.form.equipped')}" title="${t('inventory.form.equipped')}"></span>`;
+            if (item.learnable) marks += `<span class="learnable-badge" title="${t('inventory.item.learnable')}" aria-label="${t('inventory.item.learnable')}"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span></span>`;
+            // The last word and the marks wrap together, so no mark is left alone on a line.
+            const name = String(localizedItemName(character, item));
+            const cut = marks ? name.lastIndexOf(' ') + 1 : name.length;
+            content += `${name.slice(0, cut)}<span class="item-name-tail">${name.slice(cut)}${marks}</span>`;
             content += `</span>`;
 
             if (detailText) {

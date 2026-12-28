@@ -2451,3 +2451,6 @@ html[data-theme]:root body #training-modal .training-actions { display: flex; al
 html[data-theme]:root body #training-modal .progress-edit:not([hidden]) { align-items: center; gap: 10px; flex-wrap: wrap; }
 html[data-theme]:root body #training-modal .progress-input { width: 92px !important; min-height: 44px; margin: 0 !important; border-radius: 0 !important; text-align: center; }
 html[data-theme]:root body #training-modal :is(.btn-add-points, .btn-train) { min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent, #b02a14) !important; border-radius: 0 !important; background: var(--accent, #b02a14) !important; color: #fff !important; font: inherit; font-weight: 700; cursor: pointer; }
+/* An item's marks stay on the line of its last word. */
+html[data-theme]:root body #inventory .item-name-tail { display: inline; white-space: nowrap; }
+html[data-theme]:root body #inventory .item-name .learnable-badge { display: inline-flex; margin-left: 5px; }
