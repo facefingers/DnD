@@ -2279,3 +2279,17 @@ html[data-theme="dossier"]:root body .money-bar .money-grid > .money-card:not([h
 html[data-theme="dossier"]:root body .money-bar .money-grid > .money-card:not([hidden]) ~ .money-card:not([hidden]) { border-left: 2px solid var(--ink) !important; }
 /* Combat tab: the class actions heading stands clear of the last weapon's rule. */
 html[data-theme]:root body #class-actions.combat-class-actions:not(:empty) { margin-top: 32px !important; }
+/* Spells tab: a pencil on the slots and on each spell, two add buttons, the spell base in the window. */
+html[data-theme]:root body #spells .spell-edit-btn { flex: 0 0 auto; width: 36px; height: 36px; min-width: 36px; min-height: 36px; margin: 0; padding: 0; border: 0 !important; background: transparent !important; color: inherit !important; font-size: 20px; line-height: 1; cursor: pointer; }
+html[data-theme]:root body #spells .custom-spells-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+html[data-theme]:root body #spells .spell-add-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-theme]:root body #spell-base[hidden], html[data-theme]:root body #spell-delete-btn[hidden] { display: none !important; }
+html[data-theme]:root body #spell-base { display: flex; flex-direction: column; gap: 8px; }
+html[data-theme]:root body #spell-base-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; max-height: 190px; overflow-y: auto; }
+html[data-theme]:root body #spell-base-results .spell-catalog-option { justify-content: flex-start; margin: 0; padding: 8px 10px; min-height: 40px; text-align: left; font-size: 14px; }
+html[data-theme]:root body #slots-form-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html[data-theme]:root body #slots-form-rows .slots-form-row { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 13px; }
+html[data-theme]:root body #slots-form-rows input { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+html[data-theme]:root body #spells .custom-spells-header > .subsection-title { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html[data-theme]:root body #spells .custom-spells-header { margin-top: 24px !important; }
+html[data-theme="dossier"]:root body #spells .custom-slot-row { background: transparent !important; border-radius: 0 !important; border-bottom: 1px dotted var(--mute); padding: 10px 0 !important; }

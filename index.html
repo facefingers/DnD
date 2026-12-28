@@ -439,12 +439,18 @@
                 <div id="spells-empty" class="empty-state" style="display: none;"></div>
 
                 <div id="custom-spells" class="unpinned-only">
-                    <h3 class="subsection-title" data-i18n="spells.slots.title">Ячейки заклинаний</h3>
+                    <div class="section-header custom-spells-header">
+                        <h3 class="subsection-title" data-i18n="spells.slots.title">Ячейки заклинаний</h3>
+                        <button type="button" class="spell-edit-btn" onclick="openSlotsForm()" aria-label="Изменить ячейки" data-i18n-aria-label="spells.slots.edit">✎</button>
+                    </div>
                     <div id="custom-slots-container"></div>
 
                     <div class="section-header custom-spells-header">
                         <h3 class="subsection-title" data-i18n="spells.custom.title">Заклинания</h3>
-                        <button class="add-btn" onclick="toggleSpellForm()" data-i18n="spells.custom.add">+ Заклинание</button>
+                        <div class="spell-add-buttons">
+                            <button class="add-btn" onclick="toggleSpellForm(0)" data-i18n="spells.custom.addCantrip">+ Заговор</button>
+                            <button class="add-btn" onclick="toggleSpellForm(1)" data-i18n="spells.custom.add">+ Заклинание</button>
+                        </div>
                     </div>
 
 
@@ -1381,7 +1387,6 @@
                 </div>
                 <div class="modal-body">
                     <div id="spell-form" class="add-item-form">
-                        <input type="text" id="spell-name-input" class="form-input" placeholder="Название заклинания" data-i18n-placeholder="spells.form.name">
                         <select id="spell-level-input" class="form-input">
                             <option value="0" data-i18n="spells.form.cantrip">Заговор</option>
                             <option value="1" selected data-i18n="spells.form.level1">1 уровень</option>
@@ -1394,6 +1399,12 @@
                             <option value="8" data-i18n="spells.form.level8">8 уровень</option>
                             <option value="9" data-i18n="spells.form.level9">9 уровень</option>
                         </select>
+                        <div id="spell-base">
+                            <input type="search" id="spell-base-search" class="form-input" placeholder="Найти в базе заклинаний" data-i18n-placeholder="spells.base.search">
+                            <div id="spell-base-results" class="spell-base-results"></div>
+                            <p class="field-hint" data-i18n="spells.base.own">Выберите из списка или заполните своё:</p>
+                        </div>
+                        <input type="text" id="spell-name-input" class="form-input" placeholder="Название заклинания" data-i18n-placeholder="spells.form.name">
                         <div class="form-row">
                             <input type="text" id="spell-time-input" class="form-input" placeholder="Время (Действие)" data-i18n-placeholder="spells.form.time">
                             <input type="text" id="spell-range-input" class="form-input" placeholder="Дистанция (30 фт)" data-i18n-placeholder="spells.form.range">
@@ -1410,6 +1421,25 @@
                         <div class="form-buttons">
                             <button class="btn-save" onclick="saveSpell()" data-i18n="spells.form.save">Сохранить</button>
                             <button class="btn-cancel" onclick="closeSpellForm()" data-i18n="spells.form.cancel">Отмена</button>
+                            <button type="button" id="spell-delete-btn" class="btn-cancel" onclick="deleteEditedSpell()" data-i18n="spells.custom.delete" hidden>× Удалить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slots-modal" class="modal form-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="spells.slots.title">Ячейки заклинаний</h2>
+                    <button class="close-btn" type="button" onclick="closeSlotsForm()" aria-label="Закрыть" data-i18n-aria-label="settings.close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="add-item-form">
+                        <div id="slots-form-rows" class="slots-form-rows"></div>
+                        <div class="form-buttons">
+                            <button class="btn-save" onclick="saveSlotsForm()" data-i18n="spells.form.save">Сохранить</button>
+                            <button class="btn-cancel" onclick="closeSlotsForm()" data-i18n="spells.form.cancel">Отмена</button>
                         </div>
                     </div>
                 </div>

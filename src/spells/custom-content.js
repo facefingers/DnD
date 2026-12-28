@@ -8,6 +8,8 @@ import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
 import { rollMultipleDice, rollTheD20, showRollResult } from '../rolls/rolls.js';
 import { storage } from '../storage/storage.js';
+import { SPELLS_CATALOG } from '../data/catalog/active-catalogs.js';
+import { loadSpellDetails } from '../data/catalog/reference.js';
 import { getLocale, onLocaleChange, t } from '../i18n/i18n.js';
 import { localizedDetail, localizedItemName, localizedSpell, onTextIndexReady } from '../i18n/stored-text-loader.js';
 
@@ -249,16 +251,13 @@ function renderCustomSpells() {
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
                         <span class="spell-level-badge ${spellBadgeClass(level)}">${level === 0 ? t('spells.custom.cantripBadge') : t('spells.custom.levelBadge', { level })}</span>
                         ${s.roll ? `<button class="roll-btn-inline" onclick="event.stopPropagation(); rollCustomSpell(${s.id})">${escHtml(s.roll)}</button>` : ''}
+                        <button type="button" class="spell-edit-btn" onclick="event.stopPropagation(); openSpellForm(${s.id})" aria-label="${t('spells.custom.edit')}">✎</button>
                     </div>
                 </div>
                 <div class="action-details">
                     ${meta ? `<p><strong>${escHtml(meta)}</strong></p>` : ''}
                     ${comps ? `<p><strong>${t('spells.custom.components')}</strong> ${comps}</p>` : ''}
                     ${s.description ? `<p class="spell-description">${escHtml(s.description)}</p>` : ''}
-                    <div class="spell-actions">
-                        <button class="btn-cancel" onclick="openSpellForm(${s.id})">${t('spells.custom.edit')}</button>
-                        <button class="btn-cancel spell-delete" onclick="deleteSpell(${s.id})">${t('spells.custom.delete')}</button>
-                    </div>
                 </div>
             </div>`;
         });
@@ -267,13 +266,67 @@ function renderCustomSpells() {
     box.innerHTML = html;
 }
 
-function openSpellForm(id) {
+// The classes whose spells the base offers: the Character's own; a casting subclass of a non-casting class reads the wizard list.
+function spellListFor(edition) {
+    const lists = SPELLS_CATALOG?.[edition] || {};
+    const owned = Object.keys(character.classLevels || { [character.class]: 1 });
+    const found = owned.flatMap(id => lists[id] || []);
+    const list = found.length ? found : (lists.wizard || []);
+    return [...new Map(list.map(spell => [spell.index, spell])).values()];
+}
+
+const spellBaseLevel = () => Number(document.getElementById('spell-level-input').value);
+
+function renderSpellBase() {
+    const box = document.getElementById('spell-base-results');
+    const query = document.getElementById('spell-base-search').value.trim().toLocaleLowerCase(getLocale());
+    const have = new Set(getSpells().map(spell => localizedSpell(character, spell).name.toLocaleLowerCase(getLocale())));
+    const found = spellListFor(character.edition || '2014')
+        .filter(spell => spell.level === spellBaseLevel() && !have.has(spell.name.toLocaleLowerCase(getLocale())) && spell.name.toLocaleLowerCase(getLocale()).includes(query))
+        .sort((a, b) => a.name.localeCompare(b.name, getLocale()));
+    box.innerHTML = found.length
+        ? found.map(spell => `<button type="button" class="spell-catalog-option" data-index="${escHtml(spell.index)}" data-name="${escHtml(spell.name)}">${escHtml(spell.name)}</button>`).join('')
+        : `<p class="field-hint">${t('spells.base.empty')}</p>`;
+}
+
+// Fills the form with a base spell; the player can change anything before saving.
+async function pickBaseSpell(index, name) {
+    const details = (await loadSpellDetails(character.edition || '2014', getLocale())).data[index];
+    const set = (id, value) => { document.getElementById(id).value = value || ''; };
+    set('spell-name-input', details?.name || name);
+    if (!details) return;
+    const text = [...[].concat(details.description || []), ...[].concat(details.higherLevel || [])].join('\n\n');
+    set('spell-time-input', details.castingTime);
+    set('spell-range-input', details.range);
+    set('spell-duration-input', details.duration);
+    for (const [key, id] of [['V', 'spell-comp-v'], ['S', 'spell-comp-s'], ['M', 'spell-comp-m']]) document.getElementById(id).checked = (details.components || []).includes(key);
+    set('spell-material-input', details.material);
+    const dice = text.match(/(\d+)\s*[dкk](\d+)/);
+    set('spell-roll-input', dice ? t('spells.roll.dice', { dice: dice[1], sides: dice[2] }) : '');
+    set('spell-desc-input', text);
+}
+
+for (const type of ['input', 'change']) {
+    document.addEventListener(type, event => {
+        if (event.target.id === 'spell-base-search' || event.target.id === 'spell-level-input') renderSpellBase();
+    });
+}
+document.addEventListener('click', event => {
+    const option = event.target.closest?.('#spell-base-results .spell-catalog-option');
+    if (option) pickBaseSpell(option.dataset.index, option.dataset.name);
+});
+
+function deleteEditedSpell() {
+    if (editingSpellId && deleteSpell(editingSpellId)) closeSpellForm();
+}
+
+function openSpellForm(id, level = 1) {
     editingSpellId = id || null;
     const s = id ? getSpells().find(x => x.id === id) : null;
     const comps = s ? (s.components || []) : [];
 
     document.getElementById('spell-name-input').value = s ? s.name : '';
-    document.getElementById('spell-level-input').value = s ? s.level : 1;
+    document.getElementById('spell-level-input').value = s ? s.level : level;
     document.getElementById('spell-time-input').value = s ? (s.time || '') : t('spells.custom.defaultTime');
     document.getElementById('spell-range-input').value = s ? (s.range || '') : '';
     document.getElementById('spell-duration-input').value = s ? (s.duration || '') : '';
@@ -284,8 +337,14 @@ function openSpellForm(id) {
     document.getElementById('spell-roll-input').value = s ? (s.roll || '') : '';
     document.getElementById('spell-desc-input').value = s ? (s.description || '') : '';
 
+    document.getElementById('spell-base').hidden = Boolean(id);
+    document.getElementById('spell-delete-btn').hidden = !id;
+    if (!id) {
+        document.getElementById('spell-base-search').value = '';
+        renderSpellBase();
+    }
+
     document.getElementById('spell-modal').classList.add('active');
-    document.getElementById('spell-name-input').focus();
 }
 
 function closeSpellForm() {
@@ -293,8 +352,8 @@ function closeSpellForm() {
     document.getElementById('spell-modal').classList.remove('active');
 }
 
-function toggleSpellForm() {
-    if (!document.getElementById('spell-modal').classList.contains('active')) openSpellForm();
+function toggleSpellForm(level) {
+    if (!document.getElementById('spell-modal').classList.contains('active')) openSpellForm(null, level);
     else closeSpellForm();
 }
 
@@ -336,9 +395,10 @@ function saveSpell() {
 }
 
 function deleteSpell(id) {
-    if (!confirm(t('spells.custom.confirmDelete'))) return;
+    if (!confirm(t('spells.custom.confirmDelete'))) return false;
     saveSpells(getSpells().filter(s => s.id !== id));
     renderCustomSpells();
+    return true;
 }
 
 // Бросок вида «8к6», «3к6+2», «2d8 - 1»
@@ -390,18 +450,12 @@ function renderCustomSlots() {
         <div class="custom-slot-row">
             <strong class="custom-slot-level">${t('spells.custom.levelBadge', { level })}</strong>
             <div class="custom-slot-boxes">${boxes}</div>
-            <div class="item-controls">
-                <button class="item-control-btn" onclick="changeSlotTotal(${level}, -1)">−</button>
-                <button class="item-control-btn" onclick="changeSlotTotal(${level}, 1)">+</button>
-            </div>
         </div>`;
     });
 
     if (levels.length === 0) {
         html += `<p class="field-hint">${t('spells.custom.slotsEmpty')}</p>`;
     }
-    html += `<button class="btn-cancel add-slot-btn" onclick="addSlotLevel()">${t('spells.custom.addSlotLevel')}</button>`;
-
     box.innerHTML = html;
 }
 
@@ -412,30 +466,29 @@ function onSlotToggle(level) {
     saveSlots(slots);
 }
 
-function changeSlotTotal(level, delta) {
+// The slot window: how many slots the Character has of each level.
+function openSlotsForm() {
     const slots = getSlots();
-    const cur = slots[level] || { total: 0, used: 0 };
-
-    cur.total = Math.max(0, Math.min(9, cur.total + delta));
-    cur.used = Math.min(cur.used, cur.total);
-
-    if (cur.total === 0) delete slots[level];
-    else slots[level] = cur;
-
-    saveSlots(slots);
-    renderCustomSlots();
+    document.getElementById('slots-form-rows').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(level => `
+        <label class="slots-form-row"><span>${t(`spells.form.level${level}`)}</span>
+            <input type="number" class="form-input" data-level="${level}" min="0" max="9" inputmode="numeric" value="${slots[level]?.total || 0}"></label>`).join('');
+    document.getElementById('slots-modal').classList.add('active');
 }
 
-function addSlotLevel() {
-    const level = parseInt(prompt(t('spells.custom.slotLevelPrompt')));
-    if (isNaN(level) || level < 1 || level > 9) return;
+function closeSlotsForm() {
+    document.getElementById('slots-modal').classList.remove('active');
+}
 
-    const count = parseInt(prompt(t('spells.custom.slotCountPrompt'), '2'));
-    if (isNaN(count) || count < 1) return;
-
-    const slots = getSlots();
-    slots[level] = { total: Math.min(9, count), used: 0 };
+function saveSlotsForm() {
+    const old = getSlots();
+    const slots = {};
+    document.querySelectorAll('#slots-form-rows input').forEach(input => {
+        const level = input.dataset.level;
+        const total = Math.max(0, Math.min(9, parseInt(input.value, 10) || 0));
+        if (total) slots[level] = { total, used: Math.min(old[level]?.used || 0, total) };
+    });
     saveSlots(slots);
+    closeSlotsForm();
     renderCustomSlots();
 }
 
@@ -456,4 +509,4 @@ onLocaleChange(() => { if (character) renderWeaponAttacks(); });
 // so the spell list is drawn again when they are ready, or a sheet opened in English would keep its Russian spells (#109).
 onTextIndexReady(() => { if (character) { renderWeaponAttacks(); renderCustomSpells(); } });
 
-export { addSlotLevel, changeSlotTotal, closeSpellForm, deleteSpell, escHtml, getInventoryWeapons, getWeaponInfo, onSlotToggle, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSpell, toggleSpellForm };
+export { closeSlotsForm, closeSpellForm, deleteEditedSpell, deleteSpell, escHtml, getInventoryWeapons, getWeaponInfo, onSlotToggle, openSlotsForm, openSpellForm, renderCustomSpells, renderWeaponAttacks, restoreCustomSlots, rollCustomSpell, rollInventoryAttack, rollInventoryDamage, rollUnarmedAttack, rollUnarmedDamage, saveSlotsForm, saveSpell, toggleSpellForm };
