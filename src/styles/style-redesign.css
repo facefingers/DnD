@@ -2305,3 +2305,5 @@ html[data-theme="dossier"]:root body .section-title + .combat-guide::before { co
     html[data-theme="dossier"]:root body .content > :is(#guide, #notes, #journal) { border-top: 0 !important; }
     html[data-theme="dossier"]:root body .content > :is(#stats, #inventory) { border-right-width: 3px !important; }
 }
+/* Notes tab: a block's name is inside a span; it takes the heading's type, not body text. */
+html[data-theme]:root body #notes .notes-module h2.section-title > span:not(.notes-module-drag-handle) { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; min-width: 0; }
