@@ -2346,3 +2346,4 @@ html[data-theme="dossier"]:root body #inventory > .inventory-weight { margin: 0 
     html[data-theme]:root body #add-item-form .form-row:has(> .item-count-field) > #item-detail-input { grid-column: 1 / -1; width: 100% !important; }
     html[data-theme]:root body #add-item-form .form-row > .item-count-field.item-count-field:has(input) { min-width: 0; width: auto !important; }
 }
+html[data-theme]:root body .inventory-weight-note { display: block; margin-top: 4px; font-weight: 400; }

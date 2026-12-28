@@ -14,6 +14,7 @@ export default {
     'inventory.category.misc': 'Разное',
     'inventory.form.weight': 'Вес 1 шт., фнт.',
     'inventory.weight.line': 'Вес: {total} из {max} фнт.',
+    'inventory.weight.over': 'Перегруз: нести это нельзя, только тащить (до {drag} фнт.) со скоростью 5 футов.',
     'inventory.weight.unknown': 'без веса: {count}',
     'inventory.form.count': 'Количество',
     'inventory.form.detail': 'Описание',

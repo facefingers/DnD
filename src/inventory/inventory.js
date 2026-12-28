@@ -208,6 +208,12 @@ function renderWeight() {
     line.textContent = t('inventory.weight.line', { total, max });
     if (unknown) line.textContent += ` · ${t('inventory.weight.unknown', { count: unknown })}`;
     line.classList.toggle('over', total > max);
+    if (total > max) {
+        const note = document.createElement('span');
+        note.className = 'inventory-weight-note';
+        note.textContent = t('inventory.weight.over', { drag: max * 2 });
+        line.appendChild(note);
+    }
 }
 
 

@@ -14,6 +14,7 @@ export default {
     'inventory.category.misc': 'Miscellaneous',
     'inventory.form.weight': 'Weight each, lb',
     'inventory.weight.line': 'Weight: {total} of {max} lb',
+    'inventory.weight.over': 'Overloaded: too much to carry; you can only drag it (up to {drag} lb) at a speed of 5 feet.',
     'inventory.weight.unknown': 'without a weight: {count}',
     'inventory.form.count': 'Quantity',
     'inventory.form.detail': 'Description',
