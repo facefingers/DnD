@@ -83,6 +83,8 @@ export default {
     'sheet.hp.temp': 'Временные',
     'sheet.hp.damageOne': 'урон 1',
     'sheet.hp.healOne': 'лечить 1',
+    'sheet.hp.hitDiceRest2014': 'Длительный отдых возвращает половину: {count}',
+    'sheet.hp.hitDiceRest2024': 'Длительный отдых возвращает все',
     'sheet.hp.hitDie': 'Кость хитов к{sides}',
     'sheet.hp.hitDicePool': 'Кости хитов {dice}',
     'sheet.rest.title': 'Отдых',

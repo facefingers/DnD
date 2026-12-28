@@ -1,6 +1,7 @@
 import { activeCharacterId, getActiveCharacter } from '../characters/characters.js';
 import { openTrainingModal, restoreAbilities } from '../learned-abilities/learned-abilities.js';
 import { updateCounter } from '../learned-abilities/uses.js';
+import { hitDiceAfterLongRest } from './hit-dice.js';
 import { restoreCustomSlots } from '../spells/custom-content.js';
 import { showRollResult } from '../rolls/rolls.js';
 import { syncMobileHUD } from '../sheet/sheet.js';
@@ -55,7 +56,9 @@ function longRest() {
     document.querySelectorAll('.slot-tracker .feature-uses-row').forEach(updateCounter);
 
     // Восстанавливаем кости хитов
-    storage.setItem(`${activeCharacterId}-hit-dice`, character.level);
+    const stored = parseInt(storage.getItem(`${activeCharacterId}-hit-dice`), 10);
+    storage.setItem(`${activeCharacterId}-hit-dice`,
+        hitDiceAfterLongRest(Number.isNaN(stored) ? character.level : stored, character.level, character.edition));
 
     // Восстанавливаем способности
     if (typeof restoreAbilities === 'function') {

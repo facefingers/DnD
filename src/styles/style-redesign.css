@@ -2415,3 +2415,6 @@ html[data-theme]:root body .feature-uses-row { flex-basis: 100%; width: 100%; bo
 html[data-theme]:root body #spells .spell-slots { display: block !important; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
 html[data-theme]:root body #spells .spell-slots > strong { display: none !important; }
 html[data-theme]:root body #spells .spell-slots .slot-tracker { display: block !important; width: 100%; }
+/* The Hit Dice counter in the HP dialog; many dice wrap under the text. */
+html[data-theme]:root body #hp-modal #hit-dice-counter { margin-top: 14px; }
+html[data-theme]:root body #hp-modal #hit-dice-counter .feature-uses { justify-content: flex-end; max-width: 100%; }

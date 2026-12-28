@@ -26,6 +26,8 @@ import { sheetArmorClass } from '../rules-engine/armor-class.js';
 import { loadRuleSetWithCustom as loadRuleSet } from '../custom-rules/custom-rules.js';
 import { levelUpPreview } from '../level-up/progression.js';
 import { isCustomId } from '../custom-rules/custom-rules.js';
+import { counterHtml, updateCounter } from '../learned-abilities/uses.js';
+import { hitDiceBack } from '../rest/hit-dice.js';
 import { classLevels, hitDicePool, isMulticlassed, multiclassCheck, multiclassPreview, storedSlots } from '../level-up/multiclass.js';
 import { previewHtml } from '../level-up/preview-view.js';
 import { loadClassFeatures, loadClassProgression, loadEquipment, loadFeatureText, loadSpellDetails } from '../data/catalog/reference.js';
@@ -1036,14 +1038,26 @@ function updateCharacterSpecificContent() {
 }
 
 
-// "Hit Die d8": the die comes from the Character's class
-function renderHitDieLabel() {
-    const label = document.getElementById('hit-die-label');
-    if (!label) return;
+// The Hit Dice counter: a box per die (a ticked one is spent), under "Hit Die d8" from the Character's class.
+function renderHitDice() {
+    const box = document.getElementById('hit-dice-counter');
+    if (!box || !character) return;
     const sides = parseInt(String(classRules[character?.class]?.hitDie || '').replace(/\D/g, '')) || 8;
-    label.textContent = character && isMulticlassed(character)
+    const title = isMulticlassed(character)
         ? t('sheet.hp.hitDicePool', { dice: hitDicePool(character, classRules, t('print.die')) })
         : t('sheet.hp.hitDie', { sides });
+    const max = character.level;
+    const spent = max - Math.min(max, storedNumber(storage.getItem(`${activeCharacterId}-hit-dice`), max));
+    const note = character.edition === '2024'
+        ? t('sheet.hp.hitDiceRest2024')
+        : t('sheet.hp.hitDiceRest2014', { count: hitDiceBack(max, '2014') });
+    const boxes = Array.from({ length: max }, (_, i) =>
+        `<label class="slot"><input type="checkbox" class="custom-slot-check" data-hit-die aria-label="${t('learned.uses.hint')}" ${i < spent ? 'checked' : ''}></label>`).join('');
+    box.innerHTML = counterHtml({ max, spent, title, note, boxes });
+    box.querySelectorAll('input').forEach(input => input.addEventListener('change', () => {
+        storage.setItem(`${activeCharacterId}-hit-dice`, max - box.querySelectorAll('input:checked').length);
+        updateCounter(box.querySelector('.feature-uses-row'));
+    }));
 }
 
 
@@ -1051,13 +1065,11 @@ function renderHitDieLabel() {
 function openHPModal() {
     const currentHP = storedNumber(storage.getItem(`${activeCharacterId}-hp`), character.hpMax);
     const tempHP = storedNumber(storage.getItem(`${activeCharacterId}-temp-hp`), 0);
-    const hitDice = storedNumber(storage.getItem(`${activeCharacterId}-hit-dice`), character.level);
 
     document.getElementById('hp-modal-current').textContent = currentHP;
     document.getElementById('hp-modal-max').textContent = character.hpMax;
     document.getElementById('hp-temp').value = tempHP;
-    document.getElementById('hit-dice-count').textContent = hitDice;
-    renderHitDieLabel();
+    renderHitDice();
 
     document.getElementById('hp-modal').classList.add('active');
 }
@@ -1095,15 +1107,6 @@ function changeHP(delta) {
     document.getElementById('hp-current-display').textContent = hp;
     document.getElementById('hp-modal-current').textContent = hp;
     syncMobileHUD();
-}
-
-
-function changeHitDice(delta) {
-    const current = parseInt(document.getElementById('hit-dice-count').textContent);
-    const newValue = Math.max(0, Math.min(character.level, current + delta));
-
-    document.getElementById('hit-dice-count').textContent = newValue;
-    storage.setItem(`${activeCharacterId}-hit-dice`, newValue);
 }
 
 
@@ -1448,7 +1451,7 @@ function saveCharacterStats() {
     showRollResult('✓', t('sheet.stats.updated'), '');
 }
 
-export { learnStartingFeatures, openPendingChoices, raiseToLevel, getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, changeHitDice, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, toggleSkillsGrouping, updateAllCalculations };
+export { learnStartingFeatures, openPendingChoices, raiseToLevel, getSaveProficiencies, getSkillBonusState, getWeaponRollData, rollStat, rollableStats, openStatsFromGrid, syncRollables, abilityShort, skillLabel, addSkillBonusSource, closeHPModal, closeSkillBonusModal, changeHP, changeTempHP, closeStatsModal, escapeSkillBonusText, fitMobileCharacterName, getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties, levelUp, openHPModal, openSkillBonusModal, openStatsModal, saveCharacterStats, setTempHP, skills, syncMobileHUD, toggleSkillsFilter, toggleSkillsGrouping, updateAllCalculations };
 
 // Class and species text on the sheet comes from the catalogs, so redraw it when they change.
 document.addEventListener('catalogs-changed', () => updateAllCalculations());
@@ -1456,6 +1459,6 @@ document.addEventListener('catalogs-changed', () => updateAllCalculations());
 // Skill names, badges and the weapon proficiency note are built here, so redraw them when the Locale changes.
 onLocaleChange(() => {
     if (character) updateAllCalculations();
-    renderHitDieLabel();
+    renderHitDice();
     renderSkillBonusSkillOptions();
 });

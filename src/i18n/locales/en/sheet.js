@@ -83,6 +83,8 @@ export default {
     'sheet.hp.temp': 'Temporary',
     'sheet.hp.damageOne': '1 damage',
     'sheet.hp.healOne': 'heal 1',
+    'sheet.hp.hitDiceRest2014': 'A long rest returns half: {count}',
+    'sheet.hp.hitDiceRest2024': 'A long rest returns all',
     'sheet.hp.hitDie': 'Hit Die d{sides}',
     'sheet.hp.hitDicePool': 'Hit Dice {dice}',
     'sheet.rest.title': 'Rest',
