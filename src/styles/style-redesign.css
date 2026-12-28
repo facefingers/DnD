@@ -2293,6 +2293,8 @@ html[data-theme]:root body #slots-form-rows input { width: 100% !important; min-
 html[data-theme]:root body #spells .custom-spells-header > .subsection-title { margin: 0 !important; padding: 0 !important; border: 0 !important; }
 html[data-theme]:root body #spells .custom-spells-header { margin-top: 24px !important; }
 html[data-theme="dossier"]:root body #spells .custom-slot-row { background: transparent !important; border-radius: 0 !important; border-bottom: 1px dotted var(--mute); padding: 10px 0 !important; }
-/* Cheat sheet: the top cards' rules sit on the heading's rule, so only one line shows under the heading. */
-html[data-theme]:root body .section-title:has(+ .combat-guide) { margin-bottom: 0 !important; border-bottom-width: 4px !important; }
-html[data-theme]:root body .section-title + .combat-guide { margin-top: -3px !important; padding-top: 0 !important; }
+/* Cheat sheet: one rule under the heading. The guide draws it over the top cards' own rules, in the same weight,
+   so it runs unbroken across the gap between the columns. */
+html[data-theme]:root body .section-title:has(+ .combat-guide) { margin-bottom: 0 !important; border-bottom: 0 !important; }
+html[data-theme]:root body .section-title + .combat-guide { position: relative; margin-top: 0 !important; padding-top: 0 !important; }
+html[data-theme="dossier"]:root body .section-title + .combat-guide::before { content: ''; position: absolute; top: 0; left: 0; right: 0; border-top: 2px solid var(--ink); }
