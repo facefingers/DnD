@@ -3,7 +3,6 @@ export default {
     'inventory.title': 'Inventory',
     'inventory.add': 'Add',
     'inventory.dragHint': 'Drag a category heading, or the ⠿ handle on an item, to reorder or to move an item.',
-    'inventory.learnableLegend': 'This icon on an item means it can be learned.',
     'inventory.form.dialog': 'Item',
     'inventory.form.name': 'Item name',
     'inventory.category.weapon': 'Weapon',

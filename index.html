@@ -469,7 +469,6 @@
                     <button class="add-btn inventory-add-btn" onclick="toggleAddItemForm()" data-i18n="inventory.add">Добавить</button>
                 </div>
                 <p class="inventory-drag-hint" data-i18n="inventory.dragHint">Перетаскивайте заголовок категории или значок ⠿ у предмета, чтобы изменить порядок или переместить предмет.</p>
-                <p class="inventory-learnable-legend"><span class="flat-icon ui-glyph ui-icon-book" aria-hidden="true"></span> <span data-i18n="inventory.learnableLegend">Значок на предмете означает, что его можно изучать.</span></p>
 
 
                 <!-- Деньги -->
@@ -1318,11 +1317,12 @@
                         <label class="checkbox-label">
                             <input type="checkbox" id="item-learnable-input" onchange="toggleLearnableFields()">
                             <span data-i18n="inventory.form.learnable">Можно изучать/тренироваться</span>
+                            <span class="flat-icon ui-glyph ui-icon-book study-mark" aria-hidden="true"></span>
                         </label>
                     
                         <div id="learnable-fields" style="display: none;">
                             <div class="learnable-section">
-                                <h4 class="learnable-section-title" data-i18n="inventory.form.learnTitle">Параметры изучения</h4>
+                                <h4 class="learnable-section-title"><span data-i18n="inventory.form.learnTitle">Параметры изучения</span> <span class="flat-icon ui-glyph ui-icon-book study-mark" aria-hidden="true"></span></h4>
                     
                                 <label data-i18n="inventory.form.target">Цель (очков для овладения):</label>
                                 <input type="number" id="item-target-input" placeholder="50" class="form-input" min="1" value="50">

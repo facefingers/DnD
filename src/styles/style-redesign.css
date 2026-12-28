@@ -2376,3 +2376,5 @@ html[data-theme]:root body #spells.spells-none:not([hidden]) { display: flex !im
 html[data-theme]:root body #spells-empty p { margin: 0 0 8px; }
 html[data-theme]:root body #spells-empty .spells-empty-hint { font-size: 0.9em; opacity: 0.75; }
 html[data-theme]:root body #spells-empty button { min-height: 36px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+/* The red book that marks a thing to study, next to its tick and title in the item form. */
+html[data-theme]:root body .modal .study-mark { display: inline-block !important; margin-left: 6px; vertical-align: -0.2em; color: var(--accent, #b02a14); }
