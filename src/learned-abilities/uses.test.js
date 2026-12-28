@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { limitedUses, restSpent } from './uses.js';
+import { limitedUses, restSpent, spentAfterClick } from './uses.js';
 
 const context = (classes, extra = {}) => ({ classes, edition: '2014', modifiers: { cha: 3 }, proficiency: 2, ...extra });
 
@@ -29,5 +29,12 @@ describe('limited features', () => {
         const spent = { rage: { spent: 2, recharge: 'long' }, ki: { spent: 3, recharge: 'short' }, wind: { spent: 2, recharge: 'long', oneOnShort: true } };
         expect(Object.values(restSpent(spent, 'short')).map(one => one.spent)).toEqual([2, 0, 1]);
         expect(restSpent(spent, 'long')).toEqual({});
+    });
+});
+
+describe('boxes of uses', () => {
+    it('fill from the left', () => {
+        expect(spentAfterClick(2, true)).toBe(3);
+        expect(spentAfterClick(1, false)).toBe(1);
     });
 });

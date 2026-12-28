@@ -97,6 +97,18 @@ function updateCounter(row) {
     row.classList.toggle('low', isLow(left, inputs.length));
 }
 
+// Boxes fill from the left: ticking the third spends three, clearing a ticked one clears it and all after it.
+const spentAfterClick = (index, checked) => checked ? index + 1 : index;
+
+// In the capture phase, so the boxes are all set before whoever saves them reads them.
+globalThis.document?.addEventListener('change', event => {
+    const row = event.target.closest?.('.feature-uses-row');
+    if (!row) return;
+    const inputs = [...row.querySelectorAll('input')];
+    const spent = spentAfterClick(inputs.indexOf(event.target), event.target.checked);
+    inputs.forEach((input, i) => { input.checked = i < spent; });
+}, true);
+
 function usesRow(attribute, key, { max, spent, level, recharge }) {
     const boxes = Array.from({ length: max }, (_, i) =>
         `<label class="slot" title="${t('learned.uses.hint')}"><input type="checkbox" class="custom-slot-check" aria-label="${t('learned.uses.hint')}" ${attribute}="${key}" ${i < spent ? 'checked' : ''}></label>`).join('');
@@ -104,4 +116,4 @@ function usesRow(attribute, key, { max, spent, level, recharge }) {
     return counterHtml({ max, spent, title: t('learned.uses.title'), note, boxes });
 }
 
-export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, isLow, restsNote, counterHtml, updateCounter, usesRow };
+export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, isLow, restsNote, counterHtml, updateCounter, spentAfterClick, usesRow };

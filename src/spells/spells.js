@@ -113,7 +113,10 @@ function updateSpellSlotsUI(slotsByLevel) {
     }).join('');
 
     container.querySelectorAll('.spell-slot-check').forEach(input => input.addEventListener('change', () => {
-        storage.setItem(`${activeCharacterId}-spell-slot-${input.dataset.slot}`, input.checked ? 'checked' : 'unchecked');
+        // The whole row may have changed: boxes fill from the left.
+        input.closest('.feature-uses-row').querySelectorAll('input').forEach(box => {
+            storage.setItem(`${activeCharacterId}-spell-slot-${box.dataset.slot}`, box.checked ? 'checked' : 'unchecked');
+        });
         updateCounter(input.closest('.feature-uses-row'));
     }));
 }

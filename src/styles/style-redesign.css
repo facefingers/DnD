@@ -2418,3 +2418,5 @@ html[data-theme]:root body #spells .spell-slots .slot-tracker { display: block !
 /* The Hit Dice counter in the HP dialog; many dice wrap under the text. */
 html[data-theme]:root body #hp-modal #hit-dice-counter { margin-top: 14px; }
 html[data-theme]:root body #hp-modal #hit-dice-counter .feature-uses { justify-content: flex-end; max-width: 100%; }
+/* Under a level's heading the heading's own line is enough. */
+html[data-theme]:root body #spells .feature-uses-row { margin-top: 0; border-top: 0 !important; }
