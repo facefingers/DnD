@@ -993,7 +993,7 @@ function calculatePointBuy() {
     const remainingEl = document.getElementById('points-remaining');
     if (remainingEl) {
         remainingEl.textContent = remaining;
-        remainingEl.style.color = remaining === 0 ? '#22c55e' : (remaining < 0 ? '#ef4444' : 'white');
+        remainingEl.style.color = remaining === 0 ? '#22c55e' : (remaining < 0 ? '#ef4444' : terminalLook() ? '' : 'white');
     }
 
     // The − and + beside a score stop where the range or the points end.
