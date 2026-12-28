@@ -12,7 +12,7 @@ export default {
     'inventory.category.consumable': 'Consumables',
     'inventory.category.ingredient': 'Ingredients',
     'inventory.category.misc': 'Miscellaneous',
-    'inventory.form.weight': 'Weight, lb',
+    'inventory.form.weight': 'Weight each, lb',
     'inventory.weight.line': 'Weight: {total} of {max} lb',
     'inventory.weight.unknown': 'without a weight: {count}',
     'inventory.form.count': 'Quantity',

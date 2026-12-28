@@ -12,7 +12,7 @@ export default {
     'inventory.category.consumable': 'Расходники',
     'inventory.category.ingredient': 'Ингредиенты',
     'inventory.category.misc': 'Разное',
-    'inventory.form.weight': 'Вес, фнт.',
+    'inventory.form.weight': 'Вес 1 шт., фнт.',
     'inventory.weight.line': 'Вес: {total} из {max} фнт.',
     'inventory.weight.unknown': 'без веса: {count}',
     'inventory.form.count': 'Количество',

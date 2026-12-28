@@ -2336,3 +2336,4 @@ html[data-theme="dossier"]:root body #inventory-container .inventory-empty-dropz
 html[data-theme]:root body .inventory-weight { margin: 0 0 14px; font-weight: 600; }
 html[data-theme]:root body .inventory-weight.over { color: var(--color-primary); }
 html[data-theme="dossier"]:root body .inventory-weight.over { color: var(--red); }
+html[data-theme]:root body #add-item-form .form-row > .item-count-field:has(#item-weight-input) { flex-basis: 128px; white-space: nowrap; }

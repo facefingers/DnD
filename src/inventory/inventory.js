@@ -211,6 +211,21 @@ function renderWeight() {
 }
 
 
+// The weight field shows what is counted: the player's own figure, else the catalog's.
+let shownWeight = '';
+const weightInput = () => document.getElementById('item-weight-input');
+
+function showWeight(item) {
+    shownWeight = String(item.weight ?? weightsFor(character.edition || '2014')?.(item) ?? '');
+    weightInput().value = shownWeight;
+}
+
+// A new item typed by its catalog name gets the weight at once, unless the player has typed one.
+document.getElementById('item-name-input')?.addEventListener('change', event => {
+    if (!editingItem && weightInput().value === shownWeight) showWeight({ name: event.target.value });
+});
+
+
 function renderInventory() {
     // The item being edited was deleted or moved: saving would overwrite a different one.
     if (editingItem) {
@@ -442,7 +457,7 @@ function toggleAddItemForm() {
         document.getElementById('item-name-input').value = '';
         document.getElementById('item-detail-input').value = '';
         document.getElementById('item-count-input').value = '1';
-        document.getElementById('item-weight-input').value = '';
+        weightInput().value = shownWeight = '';
         document.getElementById('item-equipped-input').checked = false;
         document.getElementById('item-learnable-input').checked = false;
         document.getElementById('learnable-fields').style.display = 'none';
@@ -503,7 +518,7 @@ function editItem(type, index) {
     document.getElementById('item-type-input').value = type;
     document.getElementById('item-detail-input').value = localizedDetail(character, item.detail || '');
     document.getElementById('item-count-input').value = item.count || 1;
-    document.getElementById('item-weight-input').value = item.weight ?? '';
+    showWeight(item);
     document.getElementById('item-equipped-input').checked = item.equipped || false;
     document.getElementById('item-learnable-input').checked = item.learnable || false;
 
@@ -568,8 +583,10 @@ function addInventoryItem() {
     }
 
     const item = { name, detail, count, equipped };
-    const weight = parseFloat(document.getElementById('item-weight-input').value);
-    if (weight >= 0) item.weight = weight;
+    // A catalog figure left as shown is not stored; a renamed item keeps it, since its name no longer finds it.
+    const weight = parseFloat(weightInput().value);
+    const fromCatalog = weightInput().value === shownWeight && edited?.weight === undefined && !(edited && renamed);
+    if (weight >= 0 && !fromCatalog) item.weight = weight;
     // Editing keeps what the form does not show. A renamed item is no longer the catalog's.
     if (edited?.itemId && !renamed) item.itemId = edited.itemId;
     for (const key of ['description', 'proficient', 'attackAbility', 'damageAbility']) {
