@@ -2353,3 +2353,12 @@ html[data-theme]:root body .proficiencies-pick { margin: 0 0 8px; }
 html[data-theme]:root body .proficiencies-pick > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
 /* Uses of a feature: the spell-slot boxes, in the card's header. */
 html[data-theme]:root body .ability-header .feature-uses { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; margin: 0 0 0 auto; }
+/* The same space over and under, counted by the letters: column titles, skill rows, the weapon training box. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body #stats > .section-header, html[data-theme="dossier"]:root body #stats > .skills-toolbar { margin-top: 4px !important; }
+    html[data-theme="dossier"]:root body #stats > .section-header, html[data-theme="dossier"]:root body #stats .skills-title-row { padding-bottom: 4px !important; }
+    html[data-theme="dossier"]:root body #combat.tab-content { padding-top: 13px !important; }
+    html[data-theme="dossier"]:root body #combat h2.section-title { padding-bottom: 13px !important; margin-bottom: 15px !important; }
+    html[data-theme="dossier"]:root body #stats .skills-section .skill-row { padding-top: 3.5px !important; padding-bottom: 8.5px !important; }
+    html[data-theme="dossier"]:root body #weapon-proficiency-summary { margin-top: 5px !important; margin-bottom: 0 !important; }
+}
