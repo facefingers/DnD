@@ -887,7 +887,7 @@ html[data-theme="terminal"]:root body input:is([type="checkbox"], [type="radio"]
 html[data-theme="terminal"]:root body input[type="checkbox"]:not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input))::before { content: "[ ]" !important; white-space: pre; }
 html[data-theme="terminal"]:root body input[type="checkbox"]:not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input)):checked::before { content: "[x]" !important; }
 html[data-theme="terminal"]:root body input[type="radio"]::before { content: "[ ]" !important; white-space: pre; }
-html[data-theme="terminal"]:root body input[type="radio"]:checked::before { content: "[•]" !important; }
+html[data-theme="terminal"]:root body input[type="radio"]:checked::before { content: "[■]" !important; }
 html[data-theme="terminal"]:root body input:is([type="checkbox"], [type="radio"]):not(:where(.spell-slot-check, .custom-slot-check, .slot > input, .switch input, .class-skill-option input, .action-card input))::after { content: none !important; }
 html[data-theme="terminal"]:root body :is(.modal, dialog) .hp-board .hp-tap::before { content: none !important; }
 html[data-theme="terminal"]:root body :is(.modal, dialog) .hp-board .hp-tap::after { content: none !important; }
@@ -992,3 +992,5 @@ html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody tr:not
 html[data-theme="terminal"]:root body #stats#stats .abilities-table tbody .modifier-row td:not(.row-label), html[data-theme="terminal"]:root body .mobile-abilities.mobile-abilities.mobile-abilities tbody .modifier-row td:not(.row-label) { font-size: 24px !important; }
 html[data-theme="terminal"]:root body :is(.table-legend, .mobile-save-legend) .legend-colour { display: none; }
 html[data-theme="terminal"]:root body :is(.mobile-stat-grid, .mobile-bonus-grid) > .mobile-card.mobile-card { display: flex; flex-direction: column; justify-content: space-between !important; }
+/* The mark is the square inside the brackets; nothing is painted behind it */
+html[data-theme="terminal"]:root body input[type="radio"]:checked { background: none !important; }
