@@ -2314,3 +2314,7 @@ html[data-theme]:root body #notes > .notes-title { grid-column: 1 / -1; column-s
     html[data-theme="dossier"]:root body #stats > .skills-toolbar { margin-bottom: 0 !important; padding-bottom: 8px !important; }
     html[data-theme="dossier"]:root body #stats :is(.section-header > .section-title, .skills-title-row > .subsection-title) { margin: 0 !important; padding: 0 !important; line-height: 1.2; }
 }
+/* Header: the roll buttons stand as far from the name's baseline as from the rule below them. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .app > header.header > h1.character-name { margin-bottom: 8px !important; }
+}
