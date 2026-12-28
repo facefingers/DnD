@@ -921,3 +921,6 @@ html[data-theme="dossier"]:root body .mobile-save-legend .legend-dot::after { di
 /* Scores and saves are grey, like the ability tag beside a skill; only the modifier is in ink */
 html[data-theme="dossier"]:root body #stats .abilities-table tbody tr:not(.modifier-row) td:not(.row-label):not(.save-proficient), html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody tr:not(.modifier-row) td:not(.row-label):not(.save-proficient) { color: color-mix(in srgb, var(--mute) 70%, var(--sheet)) !important; }
 html[data-theme="dossier"]:root body #stats .abilities-table th:first-child, html[data-theme="dossier"]:root body #stats .abilities-table td.row-label { width: 88px !important; white-space: nowrap; }
+html[data-theme="dossier"]:root body #stats .abilities-table tbody .modifier-row td:not(.row-label), html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities tbody .modifier-row td:not(.row-label) { font-size: 24px !important; }
+/* The black table header separates the heading by itself: no rule under it */
+html[data-theme="dossier"]:root body #stats#stats > .section-header, html[data-theme="dossier"]:root body .mobile-stats-head.mobile-stats-head { border-bottom: 0 !important; }
