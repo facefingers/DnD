@@ -147,7 +147,7 @@ function renderWeaponAttacks() {
             ${weaponDetailsText ? `<p class="combat-weapon-detail">${iconHtml(damageType(`${w.detail || ''} ${typeInfo.damageType}`))}${escHtml(weaponDetailsText)}</p>` : ''}
             <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityLabel, mod: info.mod, prof: profPart, total: signed(info.hit) })}</p>
             ${hasDamage
-                ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: iconHtml(damageType(info.dmgType)) + escHtml(info.dmgType) })}</p>`
+                ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: escHtml(info.dmgType) })}</p>`
                 : `<p class="action-desc">${t('combat.weapon.damageUnknown')}</p>`}
         </div>`;
     });
