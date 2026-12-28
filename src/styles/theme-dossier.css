@@ -925,3 +925,4 @@ html[data-theme="dossier"]:root body #stats .abilities-table tbody .modifier-row
 /* The black table header separates the heading by itself: no rule under it */
 html[data-theme="dossier"]:root body #stats#stats > .section-header, html[data-theme="dossier"]:root body .mobile-stats-head.mobile-stats-head { border-bottom: 0 !important; }
 html[data-theme="dossier"]:root body #stats .table-legend :is(.legend-dot, .legend-square), html[data-theme="dossier"]:root body .mobile-save-legend :is(.legend-dot.legend-dot, .legend-square) { display: none !important; }
+html[data-theme="dossier"]:root body :is(.table-legend, .mobile-save-legend) .legend-word.legend-word { color: var(--prof) !important; }

@@ -53,7 +53,7 @@ export default {
     'sheet.stats.rowModifier': 'Модиф.',
     'sheet.stats.rowSave': 'Спасбросок',
     'sheet.stats.saveLegend': '— владение спасброском',
-    'sheet.stats.saveLegendColour': 'Красным — владение спасброском',
+    'sheet.stats.saveLegendWord': 'Красным',
     'sheet.stats.proficiencyBonus': 'Бонус мастерства',
     'sheet.stats.passivePerception': 'Пассивная внимательность',
     'sheet.skills.addSource': '＋ Источник',
