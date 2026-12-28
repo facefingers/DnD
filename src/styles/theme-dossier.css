@@ -950,7 +950,7 @@ html[data-theme="dossier"]:root body .skills-title-row.skills-title-row, html[da
 /* Every name stands on one line: the columns are as wide as their names need */
 html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-stat { justify-content: space-between; padding-left: 8px !important; padding-right: 8px !important; }
 @media (min-width: 681px) {
-    html[data-theme="dossier"]:root body .main-stats.main-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1.3fr) !important; justify-content: stretch !important; }
+    html[data-theme="dossier"]:root body .main-stats.main-stats { grid-template-columns: repeat(3, minmax(max-content, 1fr)) minmax(max-content, .7fr) minmax(max-content, 1fr) minmax(max-content, 1.3fr) !important; justify-content: stretch !important; }
     html[data-theme="dossier"]:root body .main-stats.main-stats .stat-name { white-space: nowrap; }
 }
 /* Too narrow for the two long names */
@@ -962,3 +962,10 @@ html[data-theme="dossier"]:root body .mobile-bonus-grid.mobile-bonus-grid > .mob
 html[data-theme="dossier"]:root body .mobile-card .stat-name.stat-name { align-self: stretch; text-align: center !important; }
 /* The first letter of the name carries its own side space: pull it back to the line of the buttons and the table */
 html[data-theme="dossier"]:root body #character-name-display.desktop-character-name { margin-left: -0.05em !important; }
+/* A figure never breaks in two: the hit points and their maximum stay on one line */
+html[data-theme="dossier"]:root body .main-stats.main-stats .main-stat-value { flex-wrap: nowrap !important; white-space: nowrap; }
+/* Narrow columns: the two skill filters stay side by side */
+@media (min-width: 681px) and (max-width: 759px) {
+    html[data-theme="dossier"]:root body .skills-toolbar-actions.skills-toolbar-actions { flex-wrap: nowrap !important; gap: 6px !important; }
+    html[data-theme="dossier"]:root body .skills-toolbar-actions .skills-manage-btn.skills-manage-btn { padding: 6px 7px !important; font-size: 12px !important; white-space: nowrap; }
+}
