@@ -2696,3 +2696,8 @@ html[data-theme="dossier"]:root body .content.zoned > #stats#stats[data-zone="na
     html[data-theme="dossier"]:root body .content #stats .skills-title-row.skills-title-row:not(#_):not(#_):not(#_):not(#_) { margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; border-bottom-width: 1.6px !important; }
 }
 @media (min-width: 681px) { html[data-theme="dossier"]:root body .content #stats .skills-title-row.skills-title-row:not(#_):not(#_):not(#_):not(#_):not(#_) { width: 100% !important; min-width: 0 !important; flex-basis: 100% !important; } }
+/* Skill filters: air above them, under the heading rule, and little before the list. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #stats#stats .skills-toolbar-actions.skills-toolbar-actions:not(#_):not(#_):not(#_):not(#_) { margin-top: 3px !important; }
+    html[data-theme="dossier"]:root body .content #stats#stats > #skills-list:not(#_):not(#_):not(#_):not(#_) { margin-top: -8px !important; }
+}
