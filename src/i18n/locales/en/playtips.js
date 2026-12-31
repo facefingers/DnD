@@ -1,7 +1,7 @@
 export default {
     'playtips.show': 'Show',
     'playtips.hide': 'Hide',
-    'playtips.heading': 'How to play',
+    'playtips.heading': 'Playing tips',
     'playtips.combo': 'Combat combos',
     'playtips.if': 'If → then',
     'playtips.none': 'No tips for this character yet.',

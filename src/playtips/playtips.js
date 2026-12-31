@@ -1,4 +1,4 @@
-// The optional "how to play" block on the Notes tab. Hidden until asked for, per Character
+// The optional playing tips at the top of the cheat sheet tab. Hidden until asked for, per Character
 // under "<id>-playtips".
 import { activeCharacterId, character } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';

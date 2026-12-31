@@ -2462,3 +2462,9 @@ html[data-theme]:root body .event-card.event-today .event-countdown:not(#_) { bo
 
 /* Stat names are written out in full; a short one stands in only where the full one does not fit */
 .stat-name .name-short { display: none; }
+
+/* Playing tips close the gap to the combat cheat sheet under them. */
+.playtips-block { margin-bottom: 24px; }
+
+/* The first trait sits close under its block heading. */
+html[data-theme]:root body #notes .notes-module [id$="-container"] > .feature-card:first-of-type { padding-top: 4px !important; }

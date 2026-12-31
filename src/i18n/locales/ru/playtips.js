@@ -1,7 +1,7 @@
 export default {
     'playtips.show': 'Показать',
     'playtips.hide': 'Скрыть',
-    'playtips.heading': 'Как играть',
+    'playtips.heading': 'Советы по игре',
     'playtips.combo': 'Боевые связки',
     'playtips.if': 'Если → то',
     'playtips.none': 'Для этого персонажа подсказок пока нет.',

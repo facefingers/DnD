@@ -299,6 +299,15 @@
 
             <!-- Памятка по бою (отдельная вкладка) -->
             <section id="guide" class="tab-content">
+                <!-- Советы по игре: скрыты, пока их не попросят -->
+                <div class="playtips-block">
+                    <div class="section-header">
+                        <h2 class="section-title" data-i18n="playtips.heading">Советы по игре</h2>
+                        <button type="button" class="add-btn" id="playtips-toggle" aria-expanded="false" aria-controls="playtips-container">Показать</button>
+                    </div>
+                    <div id="playtips-container"></div>
+                </div>
+
                 <!-- Памятка боя -->
                 <h2 class="section-title" data-i18n="combat.guide.title">Памятка боя</h2>
 
@@ -521,14 +530,6 @@
                     <button type="button" class="add-btn" id="add-note-button" data-i18n="learned.freeNotes.add">+ Заметка</button>
                 </div>
                 <div id="free-notes-container"></div>
-                </div>
-
-                <div class="notes-module" data-notes-module="tips">
-                <div class="section-header">
-                    <h2 class="section-title"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="tips" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="playtips.heading">Как играть</span></h2>
-                    <button type="button" class="add-btn" id="playtips-toggle" aria-expanded="false" aria-controls="playtips-container">Показать</button>
-                </div>
-                <div id="playtips-container"></div>
                 </div>
 
                 <div class="notes-module" data-notes-module="feats" hidden>

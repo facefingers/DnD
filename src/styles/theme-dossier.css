@@ -265,7 +265,8 @@ html[data-theme="dossier"]:root {
     & .skill-row.proficient .skill-marker { background: var(--ink) !important; }
     & .skill-row.expert .skill-marker { background: var(--red) !important; border-color: var(--red) !important; transform: rotate(45deg) scale(0.9) !important; }
     & .skill-ability { font: 400 13px var(--f-mono) !important; color: var(--mute) !important; }
-    & .skill-tags { display: none; }
+    & .skill-tags { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; }
+    & .skill-tags .skill-badge { border: 0 !important; background: transparent !important; padding: 0 !important; font: 400 12px var(--f-body) !important; }
     & .skill-value { font: 700 22px var(--f-disp) !important; min-width: 40px; text-align: right !important; color: var(--ink) !important; }
     & .skill-row.proficient .skill-value, & .skill-row.expert .skill-value { color: var(--red) !important; }
 
