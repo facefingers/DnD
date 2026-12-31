@@ -56,7 +56,7 @@ export default {
     'combat.guide.death.nat1': '<strong>1 on a d20</strong> = 2 failures',
     'combat.guide.death.nat20': '<strong>20 on a d20</strong> = you regain 1 HP',
     'combat.guide.death.damage': '<strong>Taking damage at 0 HP</strong> = 1 failure (critical = 2 failures)',
-    'spells.stats.title': 'Spellcasting Stats',
+    'spells.stats.title': 'Magic',
     'spells.components.title': 'Spell Components',
     'spells.components.vBadge': 'V',
     'spells.components.sBadge': 'S',

@@ -56,7 +56,7 @@ export default {
     'combat.guide.death.nat1': '<strong>1 на к20</strong> = 2 провала',
     'combat.guide.death.nat20': '<strong>20 на к20</strong> = восстанавливаете 1 ХП',
     'combat.guide.death.damage': '<strong>Получение урона при 0 ХП</strong> = 1 провал (критический = 2 провала)',
-    'spells.stats.title': 'Характеристики заклинателя',
+    'spells.stats.title': 'Магия',
     'spells.components.title': 'Компоненты заклинаний',
     'spells.components.vBadge': 'В',
     'spells.components.sBadge': 'С',
