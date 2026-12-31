@@ -86,6 +86,13 @@ function chooseLayout(preset) {
 }
 
 
+// Where a section's own content ends: the last one of a column is stretched far below it.
+function contentBottom(element) {
+    const bottoms = [...element.children].filter(child => child.offsetHeight).map(child => child.getBoundingClientRect().bottom);
+    return bottoms.length ? Math.max(...bottoms) : element.getBoundingClientRect().bottom;
+}
+
+
 // Where the dragged section would land: the column under the pointer and the section it goes above.
 function dropPlace(layout, dragged, x, y) {
     const root = content().getBoundingClientRect();
@@ -106,9 +113,9 @@ function dropPlace(layout, dragged, x, y) {
         .filter(element => element && element.offsetHeight);
     const before = others.find(element => {
         const box = element.getBoundingClientRect();
-        return y < box.top + box.height / 2;
+        return y < (box.top + contentBottom(element)) / 2;
     });
-    const end = others.length ? others.at(-1).firstElementChild.getBoundingClientRect().bottom : root.top;
+    const end = others.length ? contentBottom(others.at(-1)) : root.top;
     return { column, before: before?.id || null, left, width, top: before ? before.getBoundingClientRect().top : end };
 }
 
