@@ -2569,3 +2569,9 @@ html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .s
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body .content #stats .skills-title-row:not(#_):not(#_):not(#_):not(#_) { align-self: stretch !important; justify-content: space-between !important; flex: 0 0 calc(100% + 40px) !important; max-width: none !important; width: calc(100% + 40px) !important; }
 }
+/* Where a class or an origin brings its features from: a heading like the others, in grey. */
+html[data-theme="dossier"]:root body #notes .notes-module .section-title > .source-title:not(#_):not(#_) { font: inherit !important; letter-spacing: inherit !important; text-transform: uppercase !important; color: color-mix(in srgb, var(--ink) 55%, transparent) !important; }
+/* The dividers of the status row are as thick as those between the columns under it. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .main-stat:not(:last-child):not(#_):not(#_):not(#_) { border-right-width: 2.4px !important; }
+}
