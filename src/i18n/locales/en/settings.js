@@ -39,7 +39,7 @@ export default {
     'settings.layout.columns': 'Columns',
     'settings.layout.grid': 'Grid',
     'settings.layout.priority': 'Wide centre',
-    'settings.layout.hint': 'Drag a section by its heading.',
+    'settings.layout.hint': 'Drag a section by its heading; drag the line between columns to resize them.',
     'settings.visibleTabs': 'Visible tabs',
     'settings.tab.stats': 'Stats',
     'settings.tab.combat': 'Combat',

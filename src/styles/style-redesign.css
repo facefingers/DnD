@@ -2633,7 +2633,11 @@ html[data-theme="dossier"]:root body .settings-layout-choices button[aria-presse
 /* The grid of one-pixel rows that places the sections. */
 html[data-theme="dossier"]:root body .content.zoned { grid-auto-rows: 1px; row-gap: 0; }
 html[data-theme="dossier"]:root body .content.zoned > .tab-content:not([hidden]):not(#_):not(#_):not(#_):not(#_) { min-width: 0; }
-html[data-theme="dossier"]:root body .content.zoned > .tab-content.zone-next:not(#_):not(#_):not(#_):not(#_) { border-left: 2.4px solid var(--ink) !important; }
+html[data-theme="dossier"]:root body .content.zoned { position: relative; }
+.zone-divider { position: absolute; z-index: 5; top: 0; bottom: 0; width: 12px; margin-left: -6px; cursor: col-resize; touch-action: none; }
+.zone-divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4.8px; width: 2.4px; background: var(--ink); }
+.zone-divider:hover::before, body.zone-resizing .zone-divider::before { background: var(--red, #b02510); }
+body.zone-resizing, body.zone-resizing * { cursor: col-resize !important; user-select: none !important; }
 html[data-theme="dossier"]:root body .content.zoned .fold-main, html[data-theme="dossier"]:root body .content.zoned > #stats > .section-header { cursor: grab; }
 body.zone-dragging, body.zone-dragging * { cursor: grabbing !important; user-select: none !important; }
 html[data-theme="dossier"]:root body .content > .tab-content.zone-dragged { opacity: 0.45; }
@@ -2652,3 +2656,4 @@ html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]
 html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .fold-main:not(#_):not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; padding-top: 10px !important; padding-bottom: 10px !important; }
 html[data-theme="dossier"]:root body #setting-layout .settings-hint { margin: 6px 0 0 !important; padding: 0 !important; }
 html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; }
+html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"] .notes-module > .section-header:not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; }

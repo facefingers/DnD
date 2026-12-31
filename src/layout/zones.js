@@ -3,7 +3,7 @@
 // Without a saved layout nothing is touched and the sheet keeps its usual rows.
 import { activeCharacterId } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
-import { PRESETS, freshLayout, moveSection, readLayout } from './zones-state.js';
+import { columnShares, freshLayout, moveSection, readLayout, resizeColumns } from './zones-state.js';
 
 const HANDLE = '.content > .tab-content .fold-main, .content > #stats > .section-header';
 const PLACED = ['grid-column', 'grid-row', 'align-self'];
@@ -26,7 +26,6 @@ const set = (element, property, value) => element.style.setProperty(property, va
 
 function clear(element) {
     PLACED.forEach(property => element.style.removeProperty(property));
-    element.classList.remove('zone-next');
     delete element.dataset.zone;
 }
 
@@ -45,10 +44,11 @@ function applyLayout() {
         root.classList.remove('zoned');
         root.style.removeProperty('grid-template-columns');
         root.querySelectorAll(':scope > .tab-content').forEach(clear);
+        root.querySelectorAll(':scope > .zone-divider').forEach(line => line.remove());
         return;
     }
     root.classList.add('zoned');
-    const tracks = PRESETS[layout.preset].tracks;
+    const tracks = columnShares(layout);
     set(root, 'grid-template-columns', tracks.map(share => `minmax(0, ${share}fr)`).join(' '));
     const total = tracks.reduce((sum, share) => sum + share, 0);
     const width = root.clientWidth;
@@ -59,7 +59,6 @@ function applyLayout() {
         if (element.hidden) return null;
         const own = width * tracks[index] / total;
         element.dataset.zone = own < 620 ? 'narrow' : own < 900 ? 'mid' : 'wide';
-        element.classList.toggle('zone-next', index > 0);
         set(element, 'grid-column', String(index + 1));
         set(element, 'align-self', 'start');
         return element;
@@ -77,6 +76,67 @@ function applyLayout() {
             start += span;
         });
     });
+    placeDividers(root, tracks);
+}
+
+
+// One unbroken line between two columns; it is also what the columns are stretched by.
+function placeDividers(root, shares) {
+    const lines = [...root.querySelectorAll(':scope > .zone-divider')];
+    while (lines.length > shares.length - 1) lines.pop().remove();
+    while (lines.length < shares.length - 1) {
+        const line = document.createElement('div');
+        line.className = 'zone-divider';
+        line.addEventListener('pointerdown', startResize);
+        line.addEventListener('dblclick', resetWidths);
+        root.append(line);
+        lines.push(line);
+    }
+    const total = shares.reduce((sum, share) => sum + share, 0);
+    let passed = 0;
+    lines.forEach((line, index) => {
+        passed += shares[index];
+        line.dataset.index = String(index);
+        line.style.left = `${root.clientWidth * passed / total}px`;
+    });
+}
+
+
+function startResize(event) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const layout = saved();
+    if (!layout) return;
+    const index = Number(event.currentTarget.dataset.index);
+    const shares = columnShares(layout);
+    const perPixel = shares.reduce((sum, share) => sum + share, 0) / content().clientWidth;
+    const origin = event.clientX;
+    document.body.classList.add('zone-resizing');
+
+    const move = moved => {
+        const next = resizeColumns(layout, index, (moved.clientX - origin) * perPixel, 310 * perPixel);
+        storage.setItem(layoutKey(), JSON.stringify(next));
+        later();
+    };
+    const end = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        document.body.classList.remove('zone-resizing');
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+}
+
+
+// A double click on the line gives the columns their usual widths back.
+function resetWidths() {
+    const layout = saved();
+    if (!layout) return;
+    delete layout.shares;
+    storage.setItem(layoutKey(), JSON.stringify(layout));
+    applyLayout();
 }
 
 
@@ -96,7 +156,7 @@ function contentBottom(element) {
 // Where the dragged section would land: the column under the pointer and the section it goes above.
 function dropPlace(layout, dragged, x, y) {
     const root = content().getBoundingClientRect();
-    const tracks = PRESETS[layout.preset].tracks;
+    const tracks = columnShares(layout);
     const total = tracks.reduce((sum, share) => sum + share, 0);
     let left = root.left;
     let column = 0;

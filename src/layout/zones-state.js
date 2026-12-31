@@ -31,7 +31,24 @@ function readLayout(raw) {
     fresh.columns.forEach((column, index) => column.forEach(id => {
         if (!seen.has(id)) columns[index].push(id);
     }));
-    return { preset: saved.preset, columns };
+    const shares = Array.isArray(saved.shares) && saved.shares.length === columns.length
+        && saved.shares.every(share => Number.isFinite(share) && share > 0) ? saved.shares : null;
+    return shares ? { preset: saved.preset, columns, shares } : { preset: saved.preset, columns };
+}
+
+
+// How wide each column is, relative to the others.
+const columnShares = layout => layout.shares || PRESETS[layout.preset].tracks;
+
+
+// Moves the line after column `index` by `delta` shares: one column grows by what its neighbour gives up.
+function resizeColumns(layout, index, delta, smallest = 0) {
+    const shares = [...columnShares(layout)];
+    const pair = shares[index] + shares[index + 1];
+    const least = Math.min(smallest, pair / 2);
+    shares[index] = Math.min(pair - least, Math.max(least, shares[index] + delta));
+    shares[index + 1] = pair - shares[index];
+    return { ...layout, shares };
 }
 
 
@@ -42,7 +59,7 @@ function moveSection(layout, id, column, before = null) {
     if (!columns[column]) return layout;
     const at = columns[column].indexOf(before);
     columns[column].splice(at < 0 ? columns[column].length : at, 0, id);
-    return { preset: layout.preset, columns };
+    return { ...layout, columns };
 }
 
-export { PRESETS, SECTION_IDS, freshLayout, moveSection, readLayout };
+export { PRESETS, SECTION_IDS, columnShares, freshLayout, moveSection, readLayout, resizeColumns };

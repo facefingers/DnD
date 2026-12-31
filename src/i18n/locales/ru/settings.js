@@ -39,7 +39,7 @@ export default {
     'settings.layout.columns': 'Колонки',
     'settings.layout.grid': 'Сетка',
     'settings.layout.priority': 'Широкий центр',
-    'settings.layout.hint': 'Разделы перетаскиваются мышкой за заголовок.',
+    'settings.layout.hint': 'Разделы перетаскиваются мышкой за заголовок, колонки растягиваются за линию между ними.',
     'settings.visibleTabs': 'Видимые вкладки',
     'settings.tab.stats': 'Статы',
     'settings.tab.combat': 'Бой',
