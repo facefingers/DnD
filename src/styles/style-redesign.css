@@ -2544,3 +2544,21 @@ html[data-theme]:root body .content .fold-main[style*="display: none"]:not(#_):n
 /* No rule under the name of a section; the blocks inside keep theirs. */
 html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .tab-content > .section-header, .journal-events-heading, .combat-weapons > .section-title, #notes > .notes-title, #spell-stats-title):not(#_):not(#_):not(#_),
 html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .tab-content > .section-header, .journal-events-heading) > :is(h2, .section-title):not(#_):not(#_):not(#_) { border-bottom: 0 !important; box-shadow: none !important; }
+/* The name of a section stands between two solid lines, edge to edge; the one above is often the section's own edge. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .journal-events-heading):not(#_):not(#_):not(#_):not(#_) { margin-left: -20px !important; margin-right: -20px !important; padding-left: 20px !important; padding-right: 20px !important; width: auto !important; border-bottom: 2.4px solid var(--ink) !important; }
+    /* A name further down a section has no edge above it, so it draws its own. */
+    html[data-theme="dossier"]:root body .content :is(#guide .playtips-block + .section-header, .journal-events-heading):not(#_):not(#_):not(#_):not(#_) { border-top: 2.4px solid var(--ink) !important; }
+    html[data-theme="dossier"]:root body .content #guide .playtips-block:has(#playtips-container:empty) + .section-header:not(#_):not(#_):not(#_):not(#_) { margin-top: -2.4px !important; }
+    /* Folded, the line under the name and the section's edge are one. */
+    html[data-theme="dossier"]:root body .content :is(.folded-wide, #guide:has(> .fold-hidden-wide)):not(#_):not(#_):not(#_):not(#_) { padding-bottom: 0 !important; }
+    html[data-theme="dossier"]:root body .content :is(.folded-wide :is(.fold-main, .playtips-block .section-header, .journal-events-heading), #guide:has(> .fold-hidden-wide) > .fold-main):not(#_):not(#_):not(#_):not(#_) { margin-bottom: -2.4px !important; }
+}
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body .content :is(.tab-content > .section-header, .tab-content > h2.section-title, .playtips-block .section-header, .combat-weapons > .section-title):not(#_):not(#_):not(#_):not(#_) { border-top: 2.4px solid var(--ink) !important; border-bottom: 2.4px solid var(--ink) !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+}
+@media (max-width: 680px) {
+    /* Each section has a tab of its own on a phone: nothing to fold, and nothing shows outside its tab. */
+    html[data-theme]:root body .content .fold-btn:not(#_):not(#_):not(#_):not(#_):not(#_) { display: none !important; }
+    html[data-theme]:root body .content #spells.spells-none:not(.active):not(#_):not(#_) { display: none !important; }
+}
