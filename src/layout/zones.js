@@ -188,7 +188,7 @@ function dropPlace(layout, dragged, x, y) {
 function startDrag(event) {
     if (event.button !== 0 || !available()) return;
     const handle = event.target.closest(HANDLE);
-    if (!handle || event.target.closest('button, input, select, a')) return;
+    if (!handle || event.target.closest('button, input, select, a, .stats-drag-handle')) return;
     // Otherwise the pointer starts selecting text, and dragging a selection takes the drag away.
     event.preventDefault();
     window.getSelection()?.removeAllRanges();

@@ -4,6 +4,7 @@ import { storage } from '../storage/storage.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
 import { setupFolding } from './folding.js';
 import { setupLayouts } from './zones.js';
+import { setupStatsOrder } from './stats-order.js';
 import './dividers.js';
 
 const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal', 'events'];
@@ -239,6 +240,7 @@ function setupSortableCardGroup(container, scope, itemSelector) {
 
 
 function setupContentCardDragAndDrop() {
+    setupStatsOrder();
     setupFolding();
     setupLayouts();
     document.querySelectorAll('#combat [data-sortable-group], #guide [data-sortable-group]').forEach(group => {

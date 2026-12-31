@@ -2701,3 +2701,18 @@ html[data-theme="dossier"]:root body .content.zoned > #stats#stats[data-zone="na
     html[data-theme="dossier"]:root body .content #stats#stats .skills-toolbar-actions.skills-toolbar-actions:not(#_):not(#_):not(#_):not(#_) { margin-top: 3px !important; }
     html[data-theme="dossier"]:root body .content #stats#stats > #skills-list:not(#_):not(#_):not(#_):not(#_) { margin-top: -8px !important; }
 }
+
+/* Abilities and skills carry a drag handle like the blocks of the notes. */
+html[data-theme]:root body .stats-drag-handle { margin-right: 10px; cursor: grab; touch-action: none; font-size: .8em; line-height: 1; }
+html[data-theme]:root body .stats-drop { background-color: color-mix(in srgb, currentColor 9%, transparent) !important; }
+/* Side by side, the two trade columns. */
+html[data-theme]:root body .content #stats.stats-swapped > :is(.abilities-table, .table-legend, .info-boxes) { grid-column: 1 / -1; grid-row: auto; }
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #stats.stats-swapped:not([hidden]):not([data-zone="narrow"]):not([data-zone="mid"]):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) minmax(0, 350px) !important; }
+    html[data-theme="dossier"]:root body .content #stats.stats-swapped:not([data-zone="narrow"]):not([data-zone="mid"]) > :is(.abilities-head, .abilities-table, .table-legend, .info-boxes):not(#_):not(#_):not(#_) { grid-column: 2 !important; }
+    html[data-theme="dossier"]:root body .content #stats.stats-swapped:not([data-zone="narrow"]):not([data-zone="mid"]) > :is(.skills-toolbar, .skill-bonus-guide, .skills-section):not(#_):not(#_):not(#_) { grid-column: 1 !important; }
+    html[data-theme="dossier"]:root body .content #stats.stats-swapped:not([data-zone="narrow"]):not([data-zone="mid"]) > .abilities-table:not(#_):not(#_):not(#_) { grid-row: 2 / span 2 !important; }
+    html[data-theme="dossier"]:root body .content #stats.stats-swapped:not([data-zone="narrow"]):not([data-zone="mid"]) > .table-legend:not(#_):not(#_):not(#_) { grid-row: 2 / span 3 !important; }
+}
+html[data-theme]:root body :is(.abilities-head h2, .skills-title-row h3, .mobile-stats-head h2, .mobile-skills-heading h2) > span[data-i18n]:not(#_):not(#_):not(#_):not(#_) { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; margin: 0; padding: 0; }
+html[data-theme="dossier"]:root body .content #stats.folded-wide > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: -2.4px !important; }
