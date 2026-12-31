@@ -1396,8 +1396,8 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-status-exhaustion { --icon-src: url('../assets/icons/status-exhaustion.svg'); }
 .ui-icon-inspiration-player { --icon-src: url('../assets/icons/inspiration-player.svg'); }
 .ui-icon-inspiration-dm { --icon-src: url('../assets/icons/inspiration-dm.svg'); }
-.ui-icon-cup { --icon-src: url('../assets/icons/cup.png'); }
-.ui-icon-bed { --icon-src: url('../assets/icons/bed.png'); }
+.ui-icon-rest-short { --icon-src: url('../assets/icons/rest-short.svg'); }
+.ui-icon-rest-long { --icon-src: url('../assets/icons/rest-long.svg'); }
 .ui-icon-weapon-sword { --icon-src: url('../assets/icons/weapon-sword.png'); }
 .ui-icon-arrow-up { --icon-src: url('../assets/icons/arrow-up.png'); }
 .ui-icon-die { --icon-src: url('../assets/icons/die.png'); }
@@ -2476,4 +2476,10 @@ html[data-theme]:root body #notes .notes-module [id$="-container"] > .feature-ca
     html[data-theme="terminal"]:root body #notes.has-columns.active:not([hidden]) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); columns: auto; column-gap: 36px; align-items: stretch; }
     html[data-theme]:root body #notes .notes-column { display: flex; flex-direction: column; min-width: 0; min-height: 120px; }
     html[data-theme="terminal"]:root body #notes .notes-column > .notes-module:not([hidden]):not(.notes-module:not([hidden]) ~ .notes-module) { background-image: none !important; }
+}
+
+/* The four status buttons of the header all grow a little under the pointer. */
+html[data-theme]:root body .header-inspiration > button { transition: transform .2s, background-color .2s, color .2s, border-color .2s !important; }
+@media (hover: hover) {
+    html[data-theme]:root body .header-inspiration > button:hover { transform: scale(1.1) !important; }
 }
