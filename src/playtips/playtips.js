@@ -38,6 +38,7 @@ function renderPlayTips() {
     const shown = storage.getItem(storageKey()) === 'true';
     toggle.textContent = t(shown ? 'playtips.hide' : 'playtips.show');
     toggle.setAttribute('aria-expanded', String(shown));
+    document.querySelector('.playtips-block .section-title')?.classList.toggle('is-folded', !shown);
     container.replaceChildren(...(shown ? tipGroups() : []));
 }
 
@@ -45,6 +46,8 @@ document.getElementById('playtips-toggle')?.addEventListener('click', () => {
     storage.setItem(storageKey(), String(storage.getItem(storageKey()) !== 'true'));
     renderPlayTips();
 });
+// The heading opens and closes the block as its button does.
+document.querySelector('.playtips-block .section-title')?.addEventListener('click', () => document.getElementById('playtips-toggle')?.click());
 onLocaleChange(() => renderPlayTips());
 
 export { renderPlayTips };

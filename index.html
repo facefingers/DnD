@@ -302,14 +302,16 @@
                 <!-- Советы по игре: скрыты, пока их не попросят -->
                 <div class="playtips-block">
                     <div class="section-header">
-                        <h2 class="section-title" data-i18n="playtips.heading">Советы по игре</h2>
+                        <h2 class="section-title guide-chevron" data-i18n="playtips.heading">Советы по игре</h2>
                         <button type="button" class="add-btn" id="playtips-toggle" aria-expanded="false" aria-controls="playtips-container">Показать</button>
                     </div>
                     <div id="playtips-container"></div>
                 </div>
 
                 <!-- Памятка боя -->
-                <h2 class="section-title" data-i18n="combat.guide.title">Памятка боя</h2>
+                <div class="section-header">
+                    <h2 class="section-title guide-fold-all" data-i18n="combat.guide.title">Памятка боя</h2>
+                </div>
 
                 <div class="combat-guide sortable-card-group" data-sortable-group="combat-guide">
                     <div class="combat-phase">
