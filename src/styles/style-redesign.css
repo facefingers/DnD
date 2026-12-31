@@ -2562,3 +2562,13 @@ html[data-theme]:root body .content #spells.spells-none > #spells-empty:not(#_):
 html[data-theme="dossier"]:root body .content h4.action-type-title:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #playtips-container h3:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #stats h4:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body .modal :is(h3, h4, legend):not(#_):not(#_):not(#_):not(#_):not(#_) { font-family: var(--f-disp) !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .01em !important; }
 /* The tracker has a tab of its own: no box around it, no offset from its heading. */
 html[data-theme]:root body #events > .journal-events:not(#_):not(#_) { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+/* Small headings take a slightly smaller U: at their size Windows rounds the full one a pixel taller. */
+@font-face {
+    font-family: "Heading U Small";
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19a7DRs5.woff2) format("woff2");
+    size-adjust: 109%;
+    unicode-range: U+0423;
+}
+html[data-theme="dossier"]:root body .content h4.action-type-title:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #playtips-container h3:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #stats h4:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body .modal :is(h3, h4, legend):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #notes .notes-module .section-title > .source-title:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { font-family: "Heading U Small", "Oswald", Impact, sans-serif !important; }

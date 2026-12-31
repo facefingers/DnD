@@ -13,6 +13,9 @@ function centerEmptySpells() {
     const above = combat.getBoundingClientRect();
     const gap = own.top - above.bottom;
     if (gap <= 1 || Math.abs(own.left - above.left) > 2) return; // not stacked in one column
+    // Only a right-hand column has such a hole; in one column the pull would cover what stands between.
+    const stats = document.getElementById('stats')?.getBoundingClientRect();
+    if (stats?.width && own.left < stats.right - 2) return;
     spells.style.marginTop = `${-gap}px`;
     // It ends where the taller Stats column does, so both lines under them are one line.
     spells.style.minHeight = `${gap}px`;
