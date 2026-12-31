@@ -582,9 +582,9 @@ textarea:focus-visible, summary:focus-visible {
     #stats { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 14px 22px; align-items: start; }
     #stats > .section-header, #stats > .skills-toolbar,
     #stats > .skill-bonus-guide, #stats > .skills-section { grid-column: 1 / -1; }
-    #stats > .abilities-table { grid-column: 1; grid-row: 2; width: 100%; }
-    #stats > .table-legend { grid-column: 1; grid-row: 3; }
-    #stats > .info-boxes { grid-column: 2; grid-row: 2 / span 2; align-self: stretch; }
+    #stats > .abilities-table { grid-column: 1; grid-row: 3; width: 100%; }
+    #stats > .table-legend { grid-column: 1; grid-row: 4; }
+    #stats > .info-boxes { grid-column: 2; grid-row: 3 / span 2; align-self: stretch; }
     #stats > .info-boxes .info-box { display: flex; flex-direction: column; justify-content: center; }
     #combat .sortable-card-group:not(.combat-guide) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     #combat .sortable-card-group:not(.combat-guide) > .section-title { grid-column: 1 / -1; }
@@ -2671,3 +2671,18 @@ html[data-theme="dossier"]:root body .content.zoned > #guide:is([data-zone="narr
 html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .section-title:not(#_):not(#_):not(#_):not(#_) { flex: 1 1 0; min-width: min-content !important; white-space: normal; line-height: calc(1.1em + 2px) !important; }
 /* Where the two buttons do not fit beside the longest word, they stand one over the other. */
 html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .head-actions:not(#_):not(#_):not(#_):not(#_) { display: flex; flex: 0 1 auto !important; flex-wrap: wrap !important; justify-content: flex-end; gap: 8px; min-width: 104px !important; margin-left: auto; }
+
+/* A skill's labels move under its name when the column has no room beside it. */
+.skill-main { display: contents; }
+html[data-theme="dossier"]:root body .content .skills-section .skill-row:not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) auto !important; }
+html[data-theme="dossier"]:root body .content .skills-section .skill-main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 1px; min-width: 0; }
+html[data-theme="dossier"]:root body .content .skills-section .skill-main > .skill-tags:not(#_):not(#_):not(#_):not(#_) { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: 100% !important; margin: 0 0 0 auto; text-align: right; }
+html[data-theme="dossier"]:root body .content .skills-section .skill-main > .skill-tags:empty { display: none; }
+
+/* General information: one title over the abilities and the skills, which are its subheadings. */
+html[data-theme]:root body .content #stats :is(.abilities-head > .section-title, .skills-title-row > .subsection-title):not(#_):not(#_):not(#_):not(#_) { font-size: 17px !important; }
+html[data-theme="dossier"]:root body .content #stats :is(.abilities-head > .section-title, .skills-title-row > .subsection-title):not(#_):not(#_):not(#_):not(#_) { color: var(--sub-ink) !important; }
+html[data-theme]:root body .content #stats.folded-wide:not(#_):not(#_)::before { display: none !important; }
+html[data-theme="dossier"]:root body .content .skills-section .skill-main > .skill-name:not(#_):not(#_):not(#_):not(#_) { flex: 0 0 auto; max-width: 100%; }
+html[data-theme="dossier"]:root body .content #stats > .overview-head.overview-head:not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
+@media (min-width: 681px) { html[data-theme]:root body .content #stats.folded-wide > :not(.fold-keep):not(#_):not(#_):not(#_):not(#_):not(#_) { display: none !important; } }

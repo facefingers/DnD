@@ -861,12 +861,14 @@ function updateSkillsList() {
         else if (state.multiplier > 0) div.classList.add('proficient');
 
         div.innerHTML = `
-            <span class="skill-name">
-                <span class="skill-marker">${marker}</span>
-                ${skillLabel(skill.name)}
-                ${group.ability ? '' : `<span class="skill-ability">${abilityShort[skill.ability]}</span>`}
+            <span class="skill-main">
+                <span class="skill-name">
+                    <span class="skill-marker">${marker}</span>
+                    ${skillLabel(skill.name)}
+                    ${group.ability ? '' : `<span class="skill-ability">${abilityShort[skill.ability]}</span>`}
+                </span>
+                <span class="skill-tags">${badges.join('')}</span>
             </span>
-            <span class="skill-tags">${badges.join('')}</span>
             <span class="skill-value">${bonus >= 0 ? '+' : ''}${bonus}</span>
         `;
         skillsList.appendChild(div);

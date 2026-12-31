@@ -5,7 +5,7 @@ const NEAR = 4;
 function alignStatusDividers() {
     const cells = [...document.querySelectorAll('.main-stat')];
     cells.forEach(cell => { cell.style.position = cell.style.left = ''; });
-    const columns = ['#stats .section-header', '#stats', '#inventory']
+    const columns = ['#stats .abilities-head', '#stats', '#inventory']
         .map(selector => document.querySelector(selector)?.getBoundingClientRect())
         .filter(box => box?.width)
         .map(box => box.right);

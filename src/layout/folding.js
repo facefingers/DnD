@@ -6,6 +6,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
 
 // `block` is what folds around its heading; `hide` is what folds when it stands beside the heading.
 const SECTIONS = [
+    { id: 'stats', heading: '#stats > .overview-head > .section-title', block: '#stats' },
     { id: 'combat', heading: '#combat .combat-weapons > .section-title', block: '#combat' },
     { id: 'guide', heading: '#guide .guide-fold-all', hide: '#guide .combat-guide' },
     { id: 'spells', heading: '#spell-stats-title', block: '#spells' },

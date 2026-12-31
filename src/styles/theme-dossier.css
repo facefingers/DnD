@@ -407,7 +407,8 @@ html[data-theme="dossier"]:root {
         & #stats:not([hidden]) {
             display: grid; grid-template-columns: minmax(0, 350px) minmax(0, 1fr); column-gap: 0; padding: 0;
         }
-        & #stats > .section-header, & #stats > .abilities-table, & #stats > .table-legend, & #stats > .info-boxes { grid-column: 1; }
+        & #stats > .overview-head { grid-column: 1 / -1; grid-row: 1; }
+        & #stats > .abilities-head, & #stats > .abilities-table, & #stats > .table-legend, & #stats > .info-boxes { grid-column: 1; }
         & #stats > .skills-toolbar, & #stats > .skills-section, & #stats > .skill-bonus-guide { grid-column: 2; }
         & #stats > * { padding-left: 20px; padding-right: 20px; }
         & #stats > .abilities-table { width: calc(100% - 40px); margin: 0 20px; padding: 0; }
@@ -415,13 +416,13 @@ html[data-theme="dossier"]:root {
         & #stats > .skills-toolbar { margin-top: 18px; border-left: 2px solid var(--rule) !important; }
         & #stats > .skills-section { border-left: 2px solid var(--rule) !important; padding-bottom: 24px; }
         & #stats > .info-boxes { margin-bottom: 24px; }
-        & #stats > .section-header { grid-row: 1; }
-        & #stats > .abilities-table { grid-row: 2; }
-        & #stats > .table-legend { grid-row: 3; }
-        & #stats > .info-boxes { grid-row: 4; }
-        & #stats > .skills-toolbar { grid-row: 1; }
-        & #stats > .skill-bonus-guide { grid-row: 2; }
-        & #stats > .skills-section { grid-row: 2 / span 4; }
+        & #stats > .abilities-head { grid-row: 2; }
+        & #stats > .abilities-table { grid-row: 3; }
+        & #stats > .table-legend { grid-row: 4; }
+        & #stats > .info-boxes { grid-row: 5; }
+        & #stats > .skills-toolbar { grid-row: 2; }
+        & #stats > .skill-bonus-guide { grid-row: 3; }
+        & #stats > .skills-section { grid-row: 3 / span 4; }
         & #inventory-container, & #notes, & #journal, & #events { min-width: 0; }
         & .combat-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; align-items: start; }
         & #notes:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; align-items: start; }
@@ -929,14 +930,14 @@ html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-st
 html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-stat > * { text-align: center !important; }
 /* The table sits as close under its heading as the heading sits under the rest bar, however tall the skills toolbar is */
 @media (min-width: 681px) {
-    html[data-theme="dossier"]:root body #stats#stats > .abilities-table { grid-row: 1 / span 2 !important; align-self: start; margin-top: 51px !important; }
+    html[data-theme="dossier"]:root body #stats#stats > .abilities-table { grid-row: 2 / span 2 !important; align-self: start; margin-top: 51px !important; }
 }
 @media (max-width: 680px) {
     html[data-theme="dossier"]:root body .mobile-abilities.mobile-abilities.mobile-abilities { margin-top: 2px !important; }
 }
 @media (min-width: 681px) {
     /* The key hangs from the table, not from the grid row below it */
-    html[data-theme="dossier"]:root body #stats#stats > .table-legend { grid-row: 1 / span 3 !important; align-self: start; margin-top: 217px !important; }
+    html[data-theme="dossier"]:root body #stats#stats > .table-legend { grid-row: 2 / span 3 !important; align-self: start; margin-top: 217px !important; }
 }
 /* Skills: no rule under the heading either; the filters start on the same line as the ability table */
 html[data-theme="dossier"]:root body .skills-title-row.skills-title-row, html[data-theme="dossier"]:root body .mobile-skills-heading.mobile-skills-heading { border-bottom: 0 !important; }
@@ -997,5 +998,5 @@ html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat:first-c
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body #stats#stats { position: relative; }
     html[data-theme="dossier"]:root body #stats#stats > :is(.skills-toolbar, #skills-list) { border-left: 0 !important; }
-    html[data-theme="dossier"]:root body #stats#stats:not([hidden])::before { content: ""; display: block; position: absolute; grid-column: 2 / 3; top: 0; bottom: 0; left: 0; border-left: 3px solid var(--ink); pointer-events: none; }
+    html[data-theme="dossier"]:root body #stats#stats:not([hidden])::before { content: ""; display: block; position: absolute; grid-column: 2 / 3; grid-row-start: 2; top: 0; bottom: 0; left: 0; border-left: 3px solid var(--ink); pointer-events: none; }
 }

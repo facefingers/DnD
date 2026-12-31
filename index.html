@@ -85,7 +85,7 @@
 
         <!-- Вкладки навигации -->
         <nav class="tabs">
-            <button class="tab active" data-tab="stats"><span class="ui-icon ui-icon-tab-stats" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.stats">Статы</span></button>
+            <button class="tab active" data-tab="stats"><span class="ui-icon ui-icon-tab-stats" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.stats">Общее</span></button>
             <button class="tab" data-tab="combat"><span class="ui-icon ui-icon-tab-combat" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.combat">Бой</span></button>
             <button class="tab" data-tab="guide"><span class="ui-icon ui-icon-tab-guide" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.guide">Памятка</span></button>
             <button class="tab" data-tab="spells"><span class="ui-icon ui-icon-tab-spells" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.spells">Магия</span></button>
@@ -194,7 +194,10 @@
         <main class="content">
             <!-- Статы -->
             <section id="stats" class="tab-content active">
-                <div class="section-header">
+                <div class="section-header overview-head">
+                    <h2 class="section-title" data-i18n="sheet.stats.overview">Общая информация</h2>
+                </div>
+                <div class="section-header abilities-head">
                     <h2 class="section-title" data-i18n="sheet.stats.abilities">Характеристики</h2>
                     <button type="button" class="stats-pencil" onclick="openStatsModal()" title="Изменить характеристики" data-i18n-title="sheet.stats.editTitle" aria-label="Изменить характеристики" data-i18n-aria-label="sheet.stats.editTitle">✎</button>
                 </div>
