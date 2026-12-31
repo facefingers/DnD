@@ -2586,3 +2586,5 @@ html[data-theme] body #training-modal .rest-events .event-name { margin: 0; }
 html[data-theme="dossier"]:root body #training-modal .event-countdown:not(#_):not(#_) { color: var(--red) !important; border-color: var(--red) !important; }
 html[data-theme]:root body #training-modal .modal-body > .section-header[hidden] { display: none !important; }
 html[data-theme] body #training-modal .rest-events .event-info { display: flex; flex-direction: column; gap: 2px; }
+/* The first card under a heading sits as close to its line as the cards sit to their dashed ones. */
+html[data-theme="dossier"]:root body .content h2.section-title:has(+ .action-card):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
