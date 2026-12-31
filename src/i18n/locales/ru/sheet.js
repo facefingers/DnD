@@ -220,7 +220,6 @@ export default {
     'sheet.rest.longTitle': 'Длинный отдых',
     'sheet.rest.longDone': 'Хиты, слоты и способности полностью восстановлены',
     'sheet.rest.exhaustionLevel': 'Уровень истощения: {from} → {to}',
-    'sheet.rest.eventToday': 'Событие сегодня',
     'sheet.layout.tabDrag': 'Перетащите, чтобы изменить порядок вкладок',
     'sheet.layout.cardDrag': 'Перетащите карточку',
     'sheet.weapon.category.simple': 'Простое',

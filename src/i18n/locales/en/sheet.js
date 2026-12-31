@@ -220,7 +220,6 @@ export default {
     'sheet.rest.longTitle': 'Long Rest',
     'sheet.rest.longDone': 'Hit Points, spell slots and abilities fully restored',
     'sheet.rest.exhaustionLevel': 'Exhaustion level: {from} → {to}',
-    'sheet.rest.eventToday': 'Event today',
     'sheet.layout.tabDrag': 'Drag to reorder the tabs',
     'sheet.layout.cardDrag': 'Drag the card',
     'sheet.weapon.category.simple': 'Simple',

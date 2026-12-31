@@ -8,7 +8,7 @@ import { printCharacter, printSheet } from './export/print-download.js';
 import { closeCharacterList, deleteCharacter, openCharacterList } from './characters/characters.js';
 import { addInventoryItem, changeItemCount, deleteItem, editItem, toggleAddItemForm, toggleLearnableFields, toggleWeaponFields } from './inventory/inventory.js';
 import { addEvent, advanceEventDay, deleteEvent, toggleEventForm } from './journal/events.js';
-import { closeConvertModal, closeTrainingModal, openTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainAll, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
+import { closeConvertModal, closeTrainingModal, openTrainingModal, convertToAbility, deleteAbility, renderTrainingModal, saveAbility, saveProgress, trainItem, useAbility } from './learned-abilities/learned-abilities.js';
 import { adjustMoneyModal, closeMoneyModal, editMoney, openMoneyModal, saveMoneyModal, switchMoneyMode, updateMoneyPreview } from './money/money.js';
 import { longRest, shortRest } from './rest/rest.js';
 import { rollPlainD20, rollSneakAttack, toggleD20Mode } from './rolls/rolls.js';
@@ -111,7 +111,6 @@ Object.assign(window, {
   updateTerminalColor,
   updateTerminalBackground,
   resetTerminalColors,
-  trainAll,
   trainItem,
   updateAppSetting,
   updateBackgroundInfo,

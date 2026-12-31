@@ -7,7 +7,8 @@ import { showRollResult } from '../rolls/rolls.js';
 import { syncMobileHUD } from '../sheet/sheet.js';
 import { getCharacterInventory } from '../inventory/inventory.js';
 import { updateExhaustionDisplay } from '../status/status.js';
-import { getEvents, renderEvents } from '../journal/events.js';
+// The days of the events are not counted down here: the dialog asks the player to do it.
+import { getEvents } from '../journal/events.js';
 import { storage } from '../storage/storage.js';
 import { t } from '../i18n/i18n.js';
 
@@ -103,35 +104,6 @@ function longRest() {
         }
     }
 
-    // Уменьшаем дни до событий
-    if (typeof getEvents === 'function') {
-        const events = getEvents();
-        let updatedEvents = false;
-        events.forEach(event => {
-            if (event.daysLeft > 0) {
-                event.daysLeft -= 1;
-                updatedEvents = true;
-            }
-        });
-
-        if (updatedEvents) {
-            storage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
-            if (typeof renderEvents === 'function') {
-                renderEvents();
-            }
-
-            const todayEvents = events.filter(e => e.daysLeft === 0);
-            if (todayEvents.length > 0) {
-                setTimeout(() => {
-                    todayEvents.forEach(event => {
-                        if (typeof showRollResult === 'function') {
-                            showRollResult(t('sheet.rest.eventToday'), event.name, event.location || '');
-                        }
-                    });
-                }, 2000);
-            }
-        }
-    }
 }
 
 export { longRest, shortRest };

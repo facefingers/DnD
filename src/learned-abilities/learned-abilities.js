@@ -82,18 +82,16 @@ function renderTrainingModal() {
             <p>${t('learned.training.empty')}</p>
         </div>`;
     }
-    renderRestParts(container, events, hasLearnableItems);
+    renderRestParts(container, events);
 }
 
 
-function renderRestParts(container, events, hasLearnableItems) {
+function renderRestParts(container, events) {
     const modal = document.getElementById('training-modal');
     const title = modal.querySelector('.modal-header h2');
     const description = modal.querySelector('.modal-description');
     title.textContent = t(restEvents ? 'learned.rest.title' : 'learned.modal.title');
     description.textContent = t(restEvents ? 'learned.rest.description' : 'learned.modal.description');
-    const trainAllRow = modal.querySelector('.modal-body > .section-header');
-    if (trainAllRow) trainAllRow.hidden = !hasLearnableItems;
     if (!events.length) return;
 
     const block = document.createElement('div');
@@ -265,62 +263,6 @@ function trainItem(type, index) {
 
 
 // Тренировка всех предметов
-function trainAll() {
-    const inventoryKey = `${activeCharacterId}-inventory`;
-    const inventory = getCharacterInventory();
-
-    let trained = 0;
-
-    Object.keys(inventory).forEach(type => {
-        inventory[type].forEach((item, index) => {
-            if (item.learnable && item.progress < item.target) {
-                // Делаем бросок
-                const [count, sides] = item.dice.split('d').map(Number);
-                const rolls = rollMultipleDice(count, sides);
-                const sum = rolls.reduce((a, b) => a + b, 0);
-                const mod = getMod(item.ability);
-                const total = sum + mod;
-
-                // Добавляем к прогрессу
-                const oldProgress = item.progress;
-                inventory[type][index].progress = Math.min(item.progress + total, item.target);
-                const newProgress = inventory[type][index].progress;
-
-                trained++;
-
-                // Показываем результат
-                const resultMsg = `${item.name}: +${total} (${newProgress}/${item.target})`;
-                showRollResult(t('learned.training.rollTitle'), resultMsg, `${localizedDice(item.dice)}(${rolls.join(', ')}) + ${mod}`);
-
-                // Если достигнута цель
-                if (newProgress >= item.target && oldProgress < item.target) {
-                    const completedMsg = t('learned.training.masteredMsg', { name: item.name });
-
-                    setTimeout(() => {
-                        showRollResult('✓', completedMsg, '');
-                    }, (trained + 1) * 1000);
-                }
-            }
-        });
-    });
-
-    if (trained === 0) {
-        const msg = t('learned.training.nothingToTrain');
-        alert(msg);
-        return;
-    }
-
-    // Сохраняем
-    storage.setItem(inventoryKey, JSON.stringify(inventory));
-
-    // Перерисовываем
-    setTimeout(() => {
-        renderTraining();
-        renderInventory();
-    }, trained * 1000 + 500);
-}
-
-
 // === КОНВЕРТАЦИЯ В СПОСОБНОСТИ ===
 
 // Открыть модальное окно конвертации
@@ -716,4 +658,4 @@ onLocaleChange(renderLearnedAbilities);
 onTextIndexReady(renderLearnedAbilities);
 onLocaleChange(renderTraining);
 
-export { closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, openTrainingModal, renderLearnedAbilities, renderTraining, renderTrainingModal, restoreAbilities, saveAbility, saveProgress, trainAll, trainItem, useAbility };
+export { closeConvertModal, closeTrainingModal, convertToAbility, deleteAbility, openTrainingModal, renderLearnedAbilities, renderTraining, renderTrainingModal, restoreAbilities, saveAbility, saveProgress, trainItem, useAbility };
