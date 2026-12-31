@@ -11,7 +11,8 @@ const SECTIONS = [
     { id: 'spells', heading: '#spell-stats-title', block: '#spells' },
     { id: 'inventory', heading: '#inventory > .section-header > .section-title', block: '#inventory' },
     { id: 'notes', heading: '#notes > .notes-title', block: '#notes' },
-    { id: 'journal', heading: '#journal > .section-header:not(.journal-events-heading) > .section-title', block: '#journal' }
+    { id: 'journal', heading: '#journal > .section-header > .section-title', block: '#journal' },
+    { id: 'events', heading: '#events > .section-header > .section-title', block: '#events' }
 ];
 
 const wide = () => !window.matchMedia('(max-width: 680px)').matches;
@@ -47,12 +48,7 @@ function foldables() {
         heading: block.querySelector(':scope > .section-title, :scope > .section-header > .section-title'),
         block
     }));
-    const events = {
-        id: 'events',
-        heading: document.getElementById('events-title'),
-        hide: document.querySelector('#journal > .journal-events')
-    };
-    return [...big, ...phases, ...modules, events].filter(item => item.heading && (item.block || item.hide));
+    return [...big, ...phases, ...modules].filter(item => item.heading && (item.block || item.hide));
 }
 
 

@@ -5,7 +5,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
 import { setupFolding } from './folding.js';
 import './dividers.js';
 
-const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal'];
+const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal', 'events'];
 
 const DEFAULT_NOTES_MODULE_ORDER = ['notes', 'proficiencies', 'feats', 'racial', 'class', 'source-race', 'source-class', 'source-background', 'learned', 'personality', 'info'];
 

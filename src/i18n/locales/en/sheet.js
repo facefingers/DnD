@@ -48,6 +48,7 @@ export default {
     'sheet.tabs.inventory': 'Inventory',
     'sheet.tabs.notes': 'Notes & Features',
     'sheet.tabs.journal': 'Journal',
+    'sheet.tabs.events': 'Events',
     'sheet.stats.abilities': 'Ability Scores',
     'sheet.stats.edit': 'Edit',
     'sheet.stats.rowScore': 'Score',

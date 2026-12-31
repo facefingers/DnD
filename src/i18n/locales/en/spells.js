@@ -148,7 +148,7 @@ export default {
     'terminal.hint.pick': '<kbd>S</kbd> pick a stat',
     'terminal.picker.title': 'Roll a stat',
     'terminal.picker.none': 'Nothing matches',
-    'terminal.hint': '<kbd>1</kbd>-<kbd>7</kbd> tabs, <kbd>R</kbd> roll d20, <kbd>A</kbd> adv, <kbd>D</kbd> dis',
+    'terminal.hint': '<kbd>1</kbd>-<kbd>8</kbd> tabs, <kbd>R</kbd> roll d20, <kbd>A</kbd> adv, <kbd>D</kbd> dis',
     // Rix's hand-written spell list (src/seed/rix.js). English spell text: SRD 5.1.
     'spells.pinned.mageHand.name': 'Mage Hand Legerdemain',
     'spells.pinned.badge.cantrip': 'Cantrip',

@@ -597,11 +597,6 @@ textarea:focus-visible, summary:focus-visible {
     #inventory-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
     #notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
     #notes .notes-module { margin: 0; }
-    #journal { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr); gap: 16px; align-items: start; }
-    #journal > .section-header, #journal > #journal-form { grid-column: 1 / -1; }
-    #journal > #journal-container { grid-column: 1; grid-row: 2 / span 2; }
-    #journal > .journal-events-heading { grid-column: 2; grid-row: 2; }
-    #journal > .journal-events { grid-column: 2; grid-row: 3; }
 }
 
 @media (min-width: 681px) and (max-width: 1199px) {
@@ -609,11 +604,6 @@ textarea:focus-visible, summary:focus-visible {
     .content { padding: 18px; }
     :is(#combat, #guide) .combat-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     #inventory-container, #notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
-    #journal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    #journal > .section-header, #journal > #journal-form { grid-column: 1 / -1; }
-    #journal > #journal-container { grid-column: 1; grid-row: 2 / span 2; }
-    #journal > .journal-events-heading { grid-column: 2; grid-row: 2; }
-    #journal > .journal-events { grid-column: 2; grid-row: 3; }
 }
 
 @media (max-width: 680px) {
@@ -733,8 +723,7 @@ textarea:focus-visible, summary:focus-visible {
     #spells > .pinned-content { display: block; }
     #inventory-container { display: block; }
     #notes .notes-module { margin: 0 0 14px; padding: 12px; }
-    #journal > .section-header { position: sticky; top: 0; z-index: 3; padding: 7px 0; background: #121212; }
-    #journal > .journal-events { margin-top: 18px; }
+    :is(#journal, #events) > .section-header { position: sticky; top: 0; z-index: 3; padding: 7px 0; background: #121212; }
 
     .section-header { flex-wrap: wrap; margin-bottom: 12px; }
     .add-btn { min-height: 38px; }
@@ -1387,6 +1376,7 @@ body .skills-section .skill-badge.expert:not(.skill-source-badge) { color: #5661
 .ui-icon-tab-inventory { --icon-src: url('../assets/icons/tab-inventory.png'); }
 .ui-icon-tab-notes { --icon-src: url('../assets/icons/tab-notes.png'); }
 .ui-icon-tab-journal { --icon-src: url('../assets/icons/tab-journal.png'); }
+.ui-icon-tab-events { --icon-src: url('../assets/icons/tab-events.svg'); }
 .tabs .tab .ui-icon { width: 18px; height: 18px; flex-basis: 18px; }
 /* Same masks for icons that keep the size and colour rules of .flat-icon (ui-glyph adds only the mask). */
 .ui-glyph { background-color: currentColor; -webkit-mask: var(--icon-src) center / contain no-repeat; mask: var(--icon-src) center / contain no-repeat; }
@@ -1701,27 +1691,18 @@ html[data-theme="terminal"]:root body #guide .combat-guide .action-list li::befo
 
 /* Dossier: text on every tab is set like an inventory item. Names are Golos 14px, descriptions are Plex Mono 13px.
    (Terminal already uses one mono face everywhere.) */
-html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #inventory, #notes, #journal) :is(p, li, .component-text, .action-details, .checkbox-label, .weapon-proficiency-inline, .learn-text, p em) {
+html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #inventory, #notes, #journal, #events) :is(p, li, .component-text, .action-details, .checkbox-label, .weapon-proficiency-inline, .learn-text, p em) {
     font-family: var(--f-mono) !important;
     font-size: 13px !important;
     line-height: 1.55;
 }
-html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #inventory, #notes, #journal) :is(h4:not(.action-type-title), strong:not(.guide-stat), .item-name) {
+html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #inventory, #notes, #journal, #events) :is(h4:not(.action-type-title), strong:not(.guide-stat), .item-name) {
     font-family: var(--f-body) !important;
     font-size: 14px !important;
     font-weight: 600 !important;
 }
-html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #notes, #journal) :is(p, li) > span:not([class]) { font-family: inherit !important; font-size: inherit !important; }
+html[data-theme="dossier"]:root body :is(#combat, #guide, #spells, #notes, #journal, #events) :is(p, li) > span:not([class]) { font-family: inherit !important; font-size: inherit !important; }
 
-/* Journal: the diary and the event tracker are two separate columns, each under its own heading. */
-@media (min-width: 681px) {
-    html[data-theme]:root body #journal { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
-    html[data-theme]:root body #journal > .section-header { grid-column: 1; grid-row: 1; align-self: stretch; margin-top: 0; }
-    html[data-theme]:root body #journal > .journal-events-heading { grid-column: 2; grid-row: 1; }
-    html[data-theme]:root body #journal > #journal-form { grid-column: 1; grid-row: 2; }
-    html[data-theme]:root body #journal > #journal-container { grid-column: 1; grid-row: 3; }
-    html[data-theme]:root body #journal > .journal-events { grid-column: 2; grid-row: 3; margin-top: 0; padding-inline: 0; padding-top: 0; }
-}
 /* Spells, online mode: a card without a damage roll keeps the button's space, so level badges line up. */
 body.online-mode #spells .action-header .roll-btn-inline { box-sizing: border-box; width: 76px !important; min-width: 76px !important; }
 body.online-mode #spells .action-header > .spell-level-badge { margin-right: calc(76px + 0.5rem); }
@@ -2289,7 +2270,7 @@ html[data-theme="dossier"]:root body .section-title + .combat-guide::before { co
    Dotted and dashed rules stand for a blank line and are not part of this. */
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body :is(.app > .main-stats, .app > .rest-bar, .content > #stats, .content > #combat, .content > #spells, .content > #inventory, .content > #guide, .content > #notes) { border-bottom: 3px solid var(--ink) !important; }
-    html[data-theme="dossier"]:root body .content > :is(#guide, #notes, #journal) { border-top: 0 !important; }
+    html[data-theme="dossier"]:root body .content > :is(#guide, #notes, #journal, #events) { border-top: 0 !important; }
     html[data-theme="dossier"]:root body .content > :is(#stats, #inventory) { border-right-width: 3px !important; }
 }
 /* Notes tab: one heading over all its blocks, across both columns. */
@@ -2512,7 +2493,7 @@ html[data-theme="dossier"]:root body .content :is(.fold-heading, .playtips-block
 @media (min-width: 681px) {
     html[data-theme]:root body .content .fold-big > .fold-btn { margin-left: auto !important; }
     html[data-theme="dossier"]:root body #guide .playtips-block { margin-bottom: 0; }
-    html[data-theme="dossier"]:root body .content :is(#combat, #guide, #spells, #inventory, #notes, #journal) { padding-top: 0 !important; }
+    html[data-theme="dossier"]:root body .content :is(#combat, #guide, #spells, #inventory, #notes, #journal, #events) { padding-top: 0 !important; }
     html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header) { display: flex !important; align-items: center !important; min-height: 64px !important; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
     html[data-theme="dossier"]:root body .content .section-header.fold-main > :is(h2, .section-title), html[data-theme="dossier"]:root body .content .playtips-block .section-header > .section-title { margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
     /* What follows a heading's line keeps a little air. */
@@ -2577,16 +2558,7 @@ html[data-theme="dossier"]:root body #notes .notes-module .section-title > .sour
 }
 /* A Character without spells has no heading to unfold by: the notice always stays. */
 html[data-theme]:root body .content #spells.spells-none > #spells-empty:not(#_):not(#_):not(#_) { display: block !important; }
-/* The diary and the events stand side by side: their two heading rows are one band, so the columns touch
-   and keep their air inside. */
-@media (min-width: 681px) {
-    html[data-theme="dossier"]:root body .content #journal:not(#_):not(#_):not(#_):not(#_):not(#_) { column-gap: 0 !important; }
-    html[data-theme="dossier"]:root body .content #journal > :is(#journal-container, #journal-form):not(#_):not(#_):not(#_):not(#_):not(#_) { padding-right: 20px; }
-    html[data-theme="dossier"]:root body .content #journal > .journal-events:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-left: 20px !important; }
-    html[data-theme="dossier"]:root body .content #journal > :is(.section-header, .journal-events-heading):not(#_):not(#_):not(#_):not(#_):not(#_) { align-self: stretch; margin-top: 0 !important; margin-bottom: 12px !important; border-top: 0 !important; }
-    html[data-theme="dossier"]:root body .content #journal > .section-header:not(.journal-events-heading):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-right: 0 !important; }
-    html[data-theme="dossier"]:root body .content #journal > .journal-events-heading:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-left: 0 !important; }
-    html[data-theme="dossier"]:root body .content #journal.folded-wide > .section-header:not(#_):not(#_):not(#_):not(#_):not(#_) { grid-column: 1 / -1; margin-right: -20px !important; margin-bottom: -2.4px !important; }
-}
 /* Every heading is set in the narrow face. */
 html[data-theme="dossier"]:root body .content h4.action-type-title:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #playtips-container h3:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #stats h4:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body .modal :is(h3, h4, legend):not(#_):not(#_):not(#_):not(#_):not(#_) { font-family: var(--f-disp) !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .01em !important; }
+/* The tracker has a tab of its own: no box around it, no offset from its heading. */
+html[data-theme]:root body #events > .journal-events:not(#_):not(#_) { margin: 0 !important; padding: 0 !important; border: 0 !important; }

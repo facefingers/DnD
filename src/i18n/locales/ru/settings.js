@@ -52,6 +52,7 @@ export default {
     'settings.tab.inventory': 'Инвентарь',
     'settings.tab.notes': 'Заметки и черты',
     'settings.tab.journal': 'Дневник',
+    'settings.tab.events': 'События',
     'settings.lssExport': 'Выгрузить для Long Story Short',
     'settings.legacy.button': 'Удалить старые ключи хранилища',
     'settings.legacy.none': 'Старых ключей нет.',

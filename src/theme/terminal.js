@@ -15,7 +15,7 @@ document.addEventListener('keydown', event => {
     if (TYPING.test(target.tagName) || target.isContentEditable) return;
     if (document.querySelector('.modal.active, .modal.show, dialog[open]')) return;
 
-    if (/^[1-7]$/.test(event.key)) {
+    if (/^[1-8]$/.test(event.key)) {
         const tabs = [...document.querySelectorAll('.tabs .tab')].filter(tab => !tab.hidden);
         const tab = tabs[Number(event.key) - 1];
         if (tab) { tab.click(); event.preventDefault(); }

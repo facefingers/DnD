@@ -52,6 +52,7 @@ export default {
     'settings.tab.inventory': 'Inventory',
     'settings.tab.notes': 'Notes and Features',
     'settings.tab.journal': 'Journal',
+    'settings.tab.events': 'Events',
     'settings.lssExport': 'Export for Long Story Short',
     'settings.legacy.button': 'Delete old storage keys',
     'settings.legacy.none': 'There are no old keys.',

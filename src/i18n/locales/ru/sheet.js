@@ -48,6 +48,7 @@ export default {
     'sheet.tabs.inventory': 'Инвентарь',
     'sheet.tabs.notes': 'Заметки и черты',
     'sheet.tabs.journal': 'Дневник',
+    'sheet.tabs.events': 'События',
     'sheet.stats.abilities': 'Характеристики',
     'sheet.stats.edit': 'Изменить',
     'sheet.stats.rowScore': 'Значение',

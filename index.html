@@ -92,6 +92,7 @@
             <button class="tab" data-tab="inventory"><span class="ui-icon ui-icon-tab-inventory" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.inventory">Инвентарь</span></button>
             <button class="tab" data-tab="notes"><span class="ui-icon ui-icon-tab-notes" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.notes">Заметки и черты</span></button>
             <button class="tab" data-tab="journal"><span class="ui-icon ui-icon-tab-journal" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.journal">Дневник</span></button>
+            <button class="tab" data-tab="events"><span class="ui-icon ui-icon-tab-events" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.events">События</span></button>
         </nav>
 
         <section class="mobile-hud" id="mobile-hud" aria-label="Обзор персонажа" data-i18n-aria-label="sheet.header.overview">
@@ -592,8 +593,11 @@
 
                 <div id="journal-container"></div>
 
-                <div class="section-header journal-events-heading">
-                    <h2 class="section-title" id="events-title" data-i18n="journal.events.title">Трекер событий</h2>
+            </section>
+
+            <section id="events" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title" id="events-title"><span data-i18n="journal.events.title">Трекер событий</span></h2>
                     <button class="add-btn" onclick="toggleEventForm()" data-i18n="journal.events.add">+ Событие</button>
                 </div>
                 <section class="journal-events" aria-labelledby="events-title">
@@ -1100,6 +1104,7 @@
                             <label class="settings-option"><input type="checkbox" data-setting-tab="inventory" onchange="updateTabVisibility('inventory', this.checked)"><span data-i18n="settings.tab.inventory">Инвентарь</span></label>
                             <label class="settings-option"><input type="checkbox" data-setting-tab="notes" onchange="updateTabVisibility('notes', this.checked)"><span data-i18n="settings.tab.notes">Заметки и черты</span></label>
                             <label class="settings-option"><input type="checkbox" data-setting-tab="journal" onchange="updateTabVisibility('journal', this.checked)"><span data-i18n="settings.tab.journal">Дневник</span></label>
+                            <label class="settings-option"><input type="checkbox" data-setting-tab="events" onchange="updateTabVisibility('events', this.checked)"><span data-i18n="settings.tab.events">События</span></label>
                             <label class="settings-option"><input type="checkbox" id="setting-playtips" checked onchange="updateAppSetting('playTips', this.checked)"><span data-i18n="playtips.heading">Советы по игре</span></label>
                         </div>
                         <label class="settings-option settings-reorder" for="setting-tab-reorder">

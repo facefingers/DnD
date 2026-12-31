@@ -147,7 +147,7 @@ export default {
     'terminal.hint.pick': '<kbd>S</kbd> выбрать бросок',
     'terminal.picker.title': 'Бросок характеристики',
     'terminal.picker.none': 'Ничего не найдено',
-    'terminal.hint': '<kbd>1</kbd> до <kbd>7</kbd> вкладки, <kbd>R</kbd> бросок к20, <kbd>A</kbd> преимущество, <kbd>D</kbd> помеха',
+    'terminal.hint': '<kbd>1</kbd> до <kbd>8</kbd> вкладки, <kbd>R</kbd> бросок к20, <kbd>A</kbd> преимущество, <kbd>D</kbd> помеха',
     // Rix's hand-written spell list (src/seed/rix.js). English spell text: SRD 5.1.
     'spells.pinned.mageHand.name': 'Улучшенная волшебная рука',
     'spells.pinned.badge.cantrip': 'Заговор',
