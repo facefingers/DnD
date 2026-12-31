@@ -82,9 +82,9 @@ function longRest() {
         });
     });
 
-    if (hasLearnable && typeof openTrainingModal === 'function') {
+    if ((hasLearnable || getEvents().length) && typeof openTrainingModal === 'function') {
         setTimeout(() => {
-            openTrainingModal();
+            openTrainingModal({ events: true });
         }, 500);
     }
 

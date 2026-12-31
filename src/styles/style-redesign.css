@@ -2578,3 +2578,11 @@ html[data-theme="dossier"]:root body .content h4.action-type-title:not(#_):not(#
 }
 /* How long is left stands out in red, like the dates of the diary. */
 html[data-theme="dossier"]:root body .content .event-countdown:not(#_):not(#_):not(#_) { color: var(--red) !important; border-color: var(--red) !important; }
+/* Events in the long rest dialog. */
+html[data-theme] body #training-modal .rest-events h3 { margin: 18px 0 8px; }
+html[data-theme] body #training-modal .rest-events .event-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+html[data-theme] body #training-modal .rest-events .event-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+html[data-theme] body #training-modal .rest-events .event-name { margin: 0; }
+html[data-theme="dossier"]:root body #training-modal .event-countdown:not(#_):not(#_) { color: var(--red) !important; border-color: var(--red) !important; }
+html[data-theme]:root body #training-modal .modal-body > .section-header[hidden] { display: none !important; }
+html[data-theme] body #training-modal .rest-events .event-info { display: flex; flex-direction: column; gap: 2px; }

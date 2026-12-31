@@ -1,3 +1,5 @@
+import { getEvents } from '../journal/events.js';
+import { escHtml } from '../spells/custom-content.js';
 import { moveToTrash, registerRestore } from '../trash/trash.js';
 import { activeCharacterId, character } from '../characters/characters.js';
 import { localizedItemName, localizedSource, localizedText, onTextIndexReady } from '../i18n/stored-text-loader.js';
@@ -18,7 +20,11 @@ let convertingItem = null;
 
 
 // === МОДАЛЬНОЕ ОКНО ОБУЧЕНИЯ ===
-function openTrainingModal() {
+// After a long rest the dialog also lists the events, so their counters can be set right there.
+let restEvents = false;
+
+function openTrainingModal(options) {
+    restEvents = Boolean(options?.events);
     renderTrainingModal();
     document.getElementById('training-modal').classList.add('active');
 }
@@ -70,11 +76,43 @@ function renderTrainingModal() {
         });
     });
 
-    if (!hasLearnableItems) {
+    const events = restEvents ? getEvents().sort((a, b) => a.daysLeft - b.daysLeft) : [];
+    if (!hasLearnableItems && !events.length) {
         container.innerHTML = `<div class="empty-state">
             <p>${t('learned.training.empty')}</p>
         </div>`;
     }
+    renderRestParts(container, events, hasLearnableItems);
+}
+
+
+function renderRestParts(container, events, hasLearnableItems) {
+    const modal = document.getElementById('training-modal');
+    const title = modal.querySelector('.modal-header h2');
+    const description = modal.querySelector('.modal-description');
+    title.textContent = t(restEvents ? 'learned.rest.title' : 'learned.modal.title');
+    description.textContent = t(restEvents ? 'learned.rest.description' : 'learned.modal.description');
+    const trainAllRow = modal.querySelector('.modal-body > .section-header');
+    if (trainAllRow) trainAllRow.hidden = !hasLearnableItems;
+    if (!events.length) return;
+
+    const block = document.createElement('div');
+    block.className = 'rest-events';
+    block.innerHTML = `<h3>${t('learned.rest.events')}</h3>` + events.map(event => `
+        <div class="event-card">
+            <div class="event-header">
+                <div class="event-info">
+                    <strong class="event-name">${escHtml(event.name)}</strong>
+                    ${event.location ? `<span class="event-location">${escHtml(event.location)}</span>` : ''}
+                </div>
+                <div class="event-controls">
+                    <span class="event-countdown">${event.daysLeft === 0 ? t('journal.events.today') : t('journal.events.inDaysShort', { days: event.daysLeft })}</span>
+                    <button class="event-btn" onclick="advanceEventDay(${event.id}, -1); renderTrainingModal()" title="${t('journal.events.subtractDay')}">−</button>
+                    <button class="event-btn" onclick="advanceEventDay(${event.id}, 1); renderTrainingModal()" title="${t('journal.events.addDay')}">+</button>
+                </div>
+            </div>
+        </div>`).join('');
+    container.appendChild(block);
 }
 
 
