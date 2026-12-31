@@ -16,6 +16,15 @@ const SECTIONS = [
     { id: 'events', heading: '#events > .section-header > .section-title', block: '#events' }
 ];
 
+// Abilities and skills share their section with each other, so each heading names what stands under it.
+// The phone has headings of its own for the same two.
+const STATS_PARTS = [
+    { id: 'stats:abilities', heading: '#stats > .abilities-head > .section-title', parts: '#stats > .abilities-table, #stats > .table-legend' },
+    { id: 'stats:abilities', heading: '.mobile-stats-head > .section-title', parts: '.mobile-abilities, .mobile-save-legend' },
+    { id: 'stats:skills', heading: '#stats .skills-title-row > .subsection-title', parts: '#stats .skills-toolbar-actions, #stats > .skill-bonus-guide, #stats > .skills-section' },
+    { id: 'stats:skills', heading: '.mobile-skills-heading > h2', parts: '#mobile-skills, .mobile-skill-guide' }
+];
+
 const wide = () => !window.matchMedia('(max-width: 680px)').matches;
 
 const foldedKey = () => `${activeCharacterId}-folded`;
@@ -49,7 +58,12 @@ function foldables() {
         heading: block.querySelector(':scope > .section-title, :scope > .section-header > .section-title'),
         block
     }));
-    return [...big, ...phases, ...modules].filter(item => item.heading && (item.block || item.hide));
+    const stats = STATS_PARTS.map(part => ({
+        id: part.id,
+        heading: document.querySelector(part.heading),
+        parts: [...document.querySelectorAll(part.parts)]
+    }));
+    return [...big, ...phases, ...modules, ...stats].filter(item => item.heading && (item.block || item.hide || item.parts?.length));
 }
 
 
@@ -99,6 +113,8 @@ function applyFolding() {
         if (item.block) {
             markKept(item.block, item.heading);
             item.block.classList.toggle(className, closed);
+        } else if (item.parts) {
+            item.parts.forEach(part => part.classList.toggle('fold-hidden', closed));
         } else {
             item.hide.classList.toggle(item.big ? 'fold-hidden-wide' : 'fold-hidden', closed);
         }

@@ -2690,3 +2690,9 @@ html[data-theme="dossier"]:root body .content #stats > .overview-head.overview-h
 @media (min-width: 681px) { html[data-theme="dossier"]:root body .content .skills-section .skill-main { height: 21px; line-height: 21px; overflow: hidden; } }
 /* A narrow column: smaller modifiers, so that neighbours do not run together. */
 html[data-theme="dossier"]:root body .content.zoned > #stats#stats[data-zone="narrow"] .abilities-table tbody .modifier-row td:not(.row-label):not(#_) { font-size: 19px !important; padding-left: 1px !important; padding-right: 1px !important; }
+/* Abilities and skills are headed like the blocks of the notes: a thinner rule, set in from the column edges. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #stats > .abilities-head.abilities-head:not(#_):not(#_):not(#_):not(#_) { margin-left: 20px !important; margin-right: 20px !important; padding: 0 !important; border-bottom-width: 1.6px !important; }
+    html[data-theme="dossier"]:root body .content #stats .skills-title-row.skills-title-row:not(#_):not(#_):not(#_):not(#_) { margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; border-bottom-width: 1.6px !important; }
+}
+@media (min-width: 681px) { html[data-theme="dossier"]:root body .content #stats .skills-title-row.skills-title-row:not(#_):not(#_):not(#_):not(#_):not(#_) { width: 100% !important; min-width: 0 !important; flex-basis: 100% !important; } }
