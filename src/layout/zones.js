@@ -88,7 +88,6 @@ function placeDividers(root, shares) {
         const line = document.createElement('div');
         line.className = 'zone-divider';
         line.addEventListener('pointerdown', startResize);
-        line.addEventListener('dblclick', resetWidths);
         root.append(line);
         lines.push(line);
     }
@@ -102,9 +101,15 @@ function placeDividers(root, shares) {
 }
 
 
+let pressed = 0;
+
 function startResize(event) {
     if (event.button !== 0) return;
     event.preventDefault();
+    // Two presses in a row are a double click; the event itself does not arrive once the press is prevented.
+    const twice = event.timeStamp - pressed < 400;
+    pressed = event.timeStamp;
+    if (twice) return resetWidths();
     const layout = saved();
     if (!layout) return;
     const index = Number(event.currentTarget.dataset.index);
