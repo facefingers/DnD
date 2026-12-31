@@ -3,6 +3,7 @@ import { appSettings } from '../settings/settings.js';
 import { storage } from '../storage/storage.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
 import { setupFolding } from './folding.js';
+import { setupLayouts } from './zones.js';
 import './dividers.js';
 
 const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal', 'events'];
@@ -239,6 +240,7 @@ function setupSortableCardGroup(container, scope, itemSelector) {
 
 function setupContentCardDragAndDrop() {
     setupFolding();
+    setupLayouts();
     document.querySelectorAll('#combat [data-sortable-group], #guide [data-sortable-group]').forEach(group => {
         const scope = group.dataset.sortableGroup;
         setupSortableCardGroup(group, scope, scope === 'combat-guide' ? '.combat-phase' : '.action-card');

@@ -2616,3 +2616,38 @@ html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-butt
     html[data-theme="dossier"]:root body .content #combat .pinned-content .section-title { grid-column: 1 / -1; }
     html[data-theme="dossier"]:root body .content #combat .fold-main:not(#_):not(#_):not(#_) { min-height: 64px !important; }
 }
+
+/* ---- ready layouts of the wide sheet ---- */
+.settings-layouts { display: none; }
+@media (min-width: 1100px) {
+    html[data-theme="dossier"] .settings-layouts { display: block; margin-top: 12px; }
+}
+html[data-theme="dossier"]:root body .settings-layout-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0 4px; }
+html[data-theme="dossier"]:root body .settings-layout-choices button { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+html[data-theme="dossier"]:root body .settings-layout-choices button[aria-pressed="true"] { border: 2px solid var(--red); color: var(--red); padding: 7px; }
+.layout-preview { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; width: 100%; height: 44px; }
+.layout-preview b { background: currentColor; opacity: 0.18; }
+.layout-preview.rows { grid-auto-flow: row; }
+.layout-preview.priority { grid-template-columns: 1fr 2fr 1fr; }
+
+/* The grid of one-pixel rows that places the sections. */
+html[data-theme="dossier"]:root body .content.zoned { grid-auto-rows: 1px; row-gap: 0; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content:not([hidden]):not(#_):not(#_):not(#_):not(#_) { min-width: 0; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content.zone-next:not(#_):not(#_):not(#_):not(#_) { border-left: 2.4px solid var(--ink) !important; }
+html[data-theme="dossier"]:root body .content.zoned .fold-main, html[data-theme="dossier"]:root body .content.zoned > #stats > .section-header { cursor: grab; }
+body.zone-dragging, body.zone-dragging * { cursor: grabbing !important; user-select: none !important; }
+html[data-theme="dossier"]:root body .content > .tab-content.zone-dragged { opacity: 0.45; }
+.zone-marker { position: fixed; z-index: 1000; height: 6px; background: var(--red, #b02510); pointer-events: none; }
+
+/* A section in a narrow column stands the way it can: one thing under another. */
+html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"]):not([hidden]):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"])::before { display: none !important; }
+html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"]) > *:not(#_):not(#_):not(#_):not(#_) { grid-column: 1 !important; grid-row: auto !important; border-left: 0 !important; }
+html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"]) > :is(.abilities-table, .table-legend):not(#_):not(#_):not(#_):not(#_) { margin-top: 0 !important; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content:is([data-zone="narrow"], [data-zone="mid"]) .skills-section:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; }
+html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="narrow"] :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="mid"] :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] :is(#inventory-container, .combat-guide):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]:not([hidden]):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .fold-main:not(#_):not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; padding-top: 10px !important; padding-bottom: 10px !important; }
+html[data-theme="dossier"]:root body #setting-layout .settings-hint { margin: 6px 0 0 !important; padding: 0 !important; }
