@@ -2499,12 +2499,22 @@ html[data-theme]:root body .fold-btn { display: none; }
 @media (min-width: 681px) {
     html[data-theme]:root body .content :is(.folded-wide > :not(.fold-keep), .folded-wide .fold-keep:not(.fold-row) > :not(.fold-keep), .fold-hidden-wide):not(#_):not(#_) { display: none !important; }
     html[data-theme]:root body .content .fold-heading.fold-big { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-    html[data-theme]:root body .content .fold-big > .fold-btn { display: inline-flex; margin: 0 0 0 auto; min-height: 36px; font-size: 14px; }
+    html[data-theme]:root body .content .fold-btn { display: inline-flex; margin: 0; min-height: 36px; font-size: 14px; }
 }
 /* The two headings of the tab are set alike, with or without a button beside them. */
 html[data-theme="dossier"]:root body #guide .section-header { display: flex; align-items: center !important; justify-content: space-between; min-height: 48px; padding-top: 0; padding-bottom: 0; }
 html[data-theme="dossier"]:root body #guide .section-header .section-title { margin: 0 !important; padding: 0 !important; }
 /* The wrapped title of a heading reads as the heading itself. */
 html[data-theme="dossier"]:root body .content :is(.fold-heading, .playtips-block .section-title) > span[data-i18n] { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; margin: 0; padding: 0; }
-/* The button stands at the right end, where the tips keep theirs. */
-html[data-theme]:root body .content .fold-row > .fold-heading.fold-big { flex: 1 1 auto; }
+
+/* Section headings: buttons at the right end; on the Dossier page the title stands in the middle of the row. */
+.head-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-left: auto; }
+@media (min-width: 681px) {
+    html[data-theme]:root body .content .fold-big > .fold-btn { margin-left: auto !important; }
+    html[data-theme="dossier"]:root body .content :is(.section-header.fold-main, .playtips-block .section-header, h2.fold-main) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center !important; column-gap: 12px; width: 100%; box-sizing: border-box; }
+    html[data-theme="dossier"]:root body .content .section-header.fold-main > :is(h2, .section-title), html[data-theme="dossier"]:root body .content .playtips-block .section-header > .section-title { grid-column: 2; grid-row: 1; display: block; margin: 0 !important; text-align: center; }
+    html[data-theme="dossier"]:root body .content .section-header.fold-main > :is(.head-actions, button), html[data-theme="dossier"]:root body .content .playtips-block .section-header > button { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 !important; }
+    html[data-theme="dossier"]:root body .content h2.fold-main > span[data-i18n] { grid-column: 2; grid-row: 1; text-align: center; }
+    html[data-theme="dossier"]:root body .content h2.fold-main > .fold-btn { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 !important; }
+    html[data-theme="dossier"]:root body .content h2.fold-main::before, html[data-theme="dossier"]:root body .content h2.fold-main::after { content: none; }
+}

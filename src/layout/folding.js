@@ -64,14 +64,31 @@ function markKept(block, heading) {
 }
 
 
+// Where the button lives: inside a bare heading, or with the row's other buttons at its right end.
+function buttonHome(heading) {
+    const row = heading.closest('.section-header');
+    if (!row) return heading;
+    let actions = row.querySelector(':scope > .head-actions');
+    if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'head-actions';
+        actions.append(...row.querySelectorAll(':scope > button'));
+        row.append(actions);
+    }
+    return actions;
+}
+
+
 function foldButton(item, closed) {
-    let button = item.heading.querySelector(':scope > .fold-btn');
+    const home = buttonHome(item.heading);
+    let button = home.querySelector(':scope > .fold-btn');
     if (!button) {
         button = document.createElement('button');
         button.type = 'button';
         button.className = 'add-btn fold-btn';
-        item.heading.append(button);
+        home.append(button);
     }
+    button.dataset.foldId = item.id;
     button.textContent = t(closed ? 'playtips.show' : 'playtips.hide');
     button.setAttribute('aria-expanded', String(!closed));
 }
@@ -92,6 +109,8 @@ function applyFolding() {
         item.heading.classList.toggle('is-folded', closed);
         item.heading.dataset.foldId = item.id;
         if (item.big) {
+            // The row of a section's own title: it is set apart from the rows of the blocks inside.
+            (item.heading.closest('.section-header') || item.heading).classList.add('fold-main');
             foldButton(item, closed);
         } else {
             item.heading.setAttribute('role', 'button');
@@ -103,14 +122,15 @@ function applyFolding() {
 
 
 function toggle(event) {
-    const heading = event.target.closest('.fold-heading');
+    const button = event.target.closest('.fold-btn');
+    const heading = button || event.target.closest('.fold-heading');
     if (!heading) return;
     // Drag handles and the other buttons of a heading keep their own job.
     if (event.target.closest('.sortable-card-handle, .notes-module-drag-handle')) return;
-    if (event.target.closest('button') && !event.target.closest('.fold-btn')) return;
-    if (heading.classList.contains('fold-big') && !wide()) return;
+    if (event.target.closest('button') && !button) return;
+    if ((button || heading.classList.contains('fold-big')) && !wide()) return;
     // A key on the button already arrives as its click.
-    if (event.type === 'keydown' && event.target.closest('.fold-btn')) return;
+    if (event.type === 'keydown' && button) return;
     event.preventDefault();
     const folded = new Set(readFolded());
     const id = heading.dataset.foldId;
