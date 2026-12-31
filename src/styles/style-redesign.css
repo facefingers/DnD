@@ -2588,3 +2588,12 @@ html[data-theme]:root body #training-modal .modal-body > .section-header[hidden]
 html[data-theme] body #training-modal .rest-events .event-info { display: flex; flex-direction: column; gap: 2px; }
 /* The first card under a heading sits as close to its line as the cards sit to their dashed ones. */
 html[data-theme="dossier"]:root body .content h2.section-title:has(+ .action-card):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
+/* Inventory has its own line on top: the sections above it may end higher than the row begins. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content > #inventory:not(#_):not(#_):not(#_) { box-shadow: 0 -2.4px 0 var(--ink) !important; }
+}
+/* The buttons of the section rows are one size; those that add start with their plus at the same place. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content :is(.section-header, .section-title, .head-actions, .spell-add-buttons) .add-btn:not(.full-width):not(#_):not(#_):not(#_) { box-sizing: border-box; width: 132px !important; min-width: 132px !important; font-size: 14px !important; }
+    html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(.full-width):not(#proficiencies-edit):not(#_):not(#_):not(#_) { justify-content: flex-start !important; text-align: left; white-space: pre; }
+}
