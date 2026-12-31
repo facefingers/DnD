@@ -2612,7 +2612,7 @@ html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-butt
     /* The width is put to use: skills stand in two columns, attacks and actions in three. */
     html[data-theme="dossier"]:root body .content #stats .skills-section:not(#_):not(#_) { columns: 2 !important; column-gap: 36px; }
     html[data-theme="dossier"]:root body .content #stats .skills-section > * { break-inside: avoid; }
-    html[data-theme="dossier"]:root body .content #combat :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; align-items: start; }
+    html[data-theme="dossier"]:root body .content #combat:not(.folded-wide) :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; align-items: start; }
     html[data-theme="dossier"]:root body .content #combat .pinned-content .section-title { grid-column: 1 / -1; }
     html[data-theme="dossier"]:root body .content #combat .fold-main:not(#_):not(#_):not(#_) { min-height: 64px !important; }
 }
@@ -2640,13 +2640,13 @@ html[data-theme="dossier"]:root body .content > .tab-content.zone-dragged { opac
 .zone-marker { position: fixed; z-index: 1000; height: 6px; background: var(--red, #b02510); pointer-events: none; }
 
 /* A section in a narrow column stands the way it can: one thing under another. */
-html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"]):not([hidden]):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"]):not([hidden]):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; align-content: start; }
 html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"])::before { display: none !important; }
 html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"]) > *:not(#_):not(#_):not(#_):not(#_) { grid-column: 1 !important; grid-row: auto !important; border-left: 0 !important; }
 html[data-theme="dossier"]:root body .content.zoned > #stats:is([data-zone="narrow"], [data-zone="mid"]) > :is(.abilities-table, .table-legend):not(#_):not(#_):not(#_):not(#_) { margin-top: 0 !important; }
 html[data-theme="dossier"]:root body .content.zoned > .tab-content:is([data-zone="narrow"], [data-zone="mid"]) .skills-section:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; }
-html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="narrow"] :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
-html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="mid"] :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="narrow"]:not(.folded-wide) :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="mid"]:not(.folded-wide) :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] :is(#inventory-container, .combat-guide):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
 html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]:not([hidden]):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
 html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .fold-main:not(#_):not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; padding-top: 10px !important; padding-bottom: 10px !important; }

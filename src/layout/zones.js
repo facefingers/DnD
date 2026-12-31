@@ -117,6 +117,9 @@ function startDrag(event) {
     if (event.button !== 0 || !available()) return;
     const handle = event.target.closest(HANDLE);
     if (!handle || event.target.closest('button, input, select, a')) return;
+    // Otherwise the pointer starts selecting text, and dragging a selection takes the drag away.
+    event.preventDefault();
+    window.getSelection()?.removeAllRanges();
     const section = handle.closest('.tab-content');
     const layout = saved() || freshLayout('rows');
     const origin = { x: event.clientX, y: event.clientY };

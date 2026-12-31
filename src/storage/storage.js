@@ -27,7 +27,7 @@ const CHARACTER_EXPORT_SCHEMA_VERSION = 2;
 const isJson = v => { try { JSON.parse(v); return true; } catch (e) { return false; } };
 const isInt = v => /^-?\d+$/.test(String(v).trim());
 const KNOWN_CHARACTER_DATA = [
-    [/^(?:spells|notes|money|inventory|inventory-category-order|inventory-category-columns|feature-uses|trash|learned-abilities|conditions|tab-order|notes-module-order|card-order-.+|events|custom-slots|journal)$/, isJson],
+    [/^(?:spells|notes|money|inventory|inventory-category-order|inventory-category-columns|feature-uses|trash|learned-abilities|conditions|tab-order|notes-module-order|card-order-.+|events|custom-slots|journal|folded|layout)$/, isJson],
     [/^(?:hp|temp-hp|exhaustion|hit-dice)$/, isInt],
     [/^inspiration-(?:player|dm)$/, v => v === 'true' || v === 'false'],
     [/^spell-slot-\d+$/, v => v === 'checked' || v === 'unchecked']
