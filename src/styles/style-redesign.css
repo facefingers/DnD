@@ -2507,14 +2507,15 @@ html[data-theme="dossier"]:root body #guide .section-header .section-title { mar
 /* The wrapped title of a heading reads as the heading itself. */
 html[data-theme="dossier"]:root body .content :is(.fold-heading, .playtips-block .section-title) > span[data-i18n] { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; margin: 0; padding: 0; }
 
-/* Section headings: buttons at the right end; on the Dossier page the title stands in the middle of the row. */
+/* Section headings: title at the left, buttons at the right end, both in the middle of the row between its lines. */
 .head-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-left: auto; }
 @media (min-width: 681px) {
     html[data-theme]:root body .content .fold-big > .fold-btn { margin-left: auto !important; }
-    html[data-theme="dossier"]:root body .content :is(.section-header.fold-main, .playtips-block .section-header, h2.fold-main) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center !important; column-gap: 12px; width: 100%; box-sizing: border-box; }
-    html[data-theme="dossier"]:root body .content .section-header.fold-main > :is(h2, .section-title), html[data-theme="dossier"]:root body .content .playtips-block .section-header > .section-title { grid-column: 2; grid-row: 1; display: block; margin: 0 !important; text-align: center; }
-    html[data-theme="dossier"]:root body .content .section-header.fold-main > :is(.head-actions, button), html[data-theme="dossier"]:root body .content .playtips-block .section-header > button { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 !important; }
-    html[data-theme="dossier"]:root body .content h2.fold-main > span[data-i18n] { grid-column: 2; grid-row: 1; text-align: center; }
-    html[data-theme="dossier"]:root body .content h2.fold-main > .fold-btn { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 !important; }
-    html[data-theme="dossier"]:root body .content h2.fold-main::before, html[data-theme="dossier"]:root body .content h2.fold-main::after { content: none; }
+    html[data-theme="dossier"]:root body #guide .playtips-block { margin-bottom: 0; }
+    html[data-theme="dossier"]:root body .content :is(#combat, #guide, #spells, #inventory, #notes, #journal) { padding-top: 0 !important; }
+    html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header) { display: flex !important; align-items: center !important; min-height: 64px !important; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+    html[data-theme="dossier"]:root body .content .section-header.fold-main > :is(h2, .section-title), html[data-theme="dossier"]:root body .content .playtips-block .section-header > .section-title { margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    /* What follows a heading's line keeps a little air. */
+    html[data-theme="dossier"]:root body .content .fold-main:not(#_):not(#_) { margin-bottom: 12px !important; }
+    html[data-theme="dossier"]:root body #guide #playtips-container:not(:empty) { margin-bottom: 16px; }
 }
