@@ -2575,3 +2575,5 @@ html[data-theme="dossier"]:root body #notes .notes-module .section-title > .sour
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body .main-stat:not(:last-child):not(#_):not(#_):not(#_) { border-right-width: 2.4px !important; }
 }
+/* A Character without spells has no heading to unfold by: the notice always stays. */
+html[data-theme]:root body .content #spells.spells-none > #spells-empty:not(#_):not(#_):not(#_) { display: block !important; }

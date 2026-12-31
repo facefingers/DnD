@@ -14,7 +14,8 @@ function centerEmptySpells() {
     const gap = own.top - above.bottom;
     if (gap <= 1 || Math.abs(own.left - above.left) > 2) return; // not stacked in one column
     spells.style.marginTop = `${-gap}px`;
-    spells.style.minHeight = `${own.height + gap}px`;
+    // It ends where the taller Stats column does, so both lines under them are one line.
+    spells.style.minHeight = `${gap}px`;
 }
 
 function watchEmptySpells() {

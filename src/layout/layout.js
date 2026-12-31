@@ -3,6 +3,7 @@ import { appSettings } from '../settings/settings.js';
 import { storage } from '../storage/storage.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
 import { setupFolding } from './folding.js';
+import './dividers.js';
 
 const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal'];
 
