@@ -1,0 +1,137 @@
+// Folding under headings. The big sections of a wide screen have a button and take a tap on the heading;
+// the small blocks inside them take the tap only. Everything is open until folded, kept per Character.
+import { activeCharacterId } from '../characters/characters.js';
+import { storage } from '../storage/storage.js';
+import { onLocaleChange, t } from '../i18n/i18n.js';
+
+// `block` is what folds around its heading; `hide` is what folds when it stands beside the heading.
+const SECTIONS = [
+    { id: 'combat', heading: '#combat .combat-weapons > .section-title', block: '#combat' },
+    { id: 'guide', heading: '#guide .guide-fold-all', hide: '#guide .combat-guide' },
+    { id: 'spells', heading: '#spell-stats-title', block: '#spells' },
+    { id: 'inventory', heading: '#inventory > .section-header > .section-title', block: '#inventory' },
+    { id: 'notes', heading: '#notes > .notes-title', block: '#notes' },
+    { id: 'journal', heading: '#journal > .section-header:not(.journal-events-heading) > .section-title', block: '#journal' }
+];
+
+const wide = () => !window.matchMedia('(max-width: 680px)').matches;
+
+const foldedKey = () => `${activeCharacterId}-folded`;
+
+function readFolded() {
+    try {
+        const saved = JSON.parse(storage.getItem(foldedKey()) || '[]');
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+
+// Every heading on the sheet that folds something, with what it folds.
+function foldables() {
+    const big = SECTIONS.map(section => ({
+        ...section,
+        big: true,
+        heading: document.querySelector(section.heading),
+        block: section.block && document.querySelector(section.block),
+        hide: section.hide && document.querySelector(section.hide)
+    }));
+    const phases = [...document.querySelectorAll('#guide .combat-phase-title')].map(heading => ({
+        id: `guide:${(heading.querySelector('[data-i18n]') || heading).dataset.i18n}`,
+        heading,
+        block: heading.closest('.combat-phase')
+    }));
+    const modules = [...document.querySelectorAll('#notes .notes-module')].map(block => ({
+        id: `notes:${block.dataset.notesModule}`,
+        heading: block.querySelector(':scope > .section-title, :scope > .section-header > .section-title'),
+        block
+    }));
+    const events = {
+        id: 'events',
+        heading: document.getElementById('events-title'),
+        hide: document.querySelector('#journal > .journal-events')
+    };
+    return [...big, ...phases, ...modules, events].filter(item => item.heading && (item.block || item.hide));
+}
+
+
+// Keeps the heading's own row and hides everything else around it, up to the block.
+function markKept(block, heading) {
+    const row = heading.closest('.section-header') || heading;
+    row.classList.add('fold-row');
+    for (let element = row; element && element !== block; element = element.parentElement) element.classList.add('fold-keep');
+}
+
+
+function foldButton(item, closed) {
+    let button = item.heading.querySelector(':scope > .fold-btn');
+    if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'add-btn fold-btn';
+        item.heading.append(button);
+    }
+    button.textContent = t(closed ? 'playtips.show' : 'playtips.hide');
+    button.setAttribute('aria-expanded', String(!closed));
+}
+
+
+function applyFolding() {
+    const folded = new Set(readFolded());
+    foldables().forEach(item => {
+        const closed = folded.has(item.id);
+        const className = item.big ? 'folded-wide' : 'folded';
+        if (item.block) {
+            markKept(item.block, item.heading);
+            item.block.classList.toggle(className, closed);
+        } else {
+            item.hide.classList.toggle(item.big ? 'fold-hidden-wide' : 'fold-hidden', closed);
+        }
+        item.heading.classList.add('fold-heading', item.big ? 'fold-big' : 'fold-small');
+        item.heading.classList.toggle('is-folded', closed);
+        item.heading.dataset.foldId = item.id;
+        if (item.big) {
+            foldButton(item, closed);
+        } else {
+            item.heading.setAttribute('role', 'button');
+            item.heading.setAttribute('aria-expanded', String(!closed));
+            item.heading.tabIndex = 0;
+        }
+    });
+}
+
+
+function toggle(event) {
+    const heading = event.target.closest('.fold-heading');
+    if (!heading) return;
+    // Drag handles and the other buttons of a heading keep their own job.
+    if (event.target.closest('.sortable-card-handle, .notes-module-drag-handle')) return;
+    if (event.target.closest('button') && !event.target.closest('.fold-btn')) return;
+    if (heading.classList.contains('fold-big') && !wide()) return;
+    // A key on the button already arrives as its click.
+    if (event.type === 'keydown' && event.target.closest('.fold-btn')) return;
+    event.preventDefault();
+    const folded = new Set(readFolded());
+    const id = heading.dataset.foldId;
+    if (!folded.delete(id)) folded.add(id);
+    storage.setItem(foldedKey(), JSON.stringify([...folded]));
+    applyFolding();
+}
+
+
+// Call after a Character is drawn: its blocks may be new.
+function setupFolding() {
+    const content = document.querySelector('.content') || document.body;
+    applyFolding();
+    if (content.dataset.foldReady) return;
+    content.dataset.foldReady = 'true';
+    content.addEventListener('click', toggle);
+    content.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') toggle(event); });
+}
+
+
+// A new Locale rewrites the headings, buttons included.
+onLocaleChange(() => queueMicrotask(applyFolding));
+
+export { setupFolding };

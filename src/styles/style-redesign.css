@@ -2490,12 +2490,21 @@ html[data-theme="dossier"]:root body .skills-section .skill-row .skill-value { m
 /* Big figures on the text baseline look high in their row. */
 html[data-theme="dossier"]:root body .skills-section .skill-row .skill-value { position: relative; top: 2px; }
 
-/* Cheat sheet headings fold their blocks; the mark says which way. */
-html[data-theme]:root body #guide :is(.guide-fold, .guide-chevron) { cursor: pointer; }
-html[data-theme]:root body #guide :is(.guide-fold, .guide-chevron)::after { content: "▾"; margin-left: 10px; font-size: .75em; opacity: .55; }
-html[data-theme]:root body #guide :is(.guide-fold, .guide-chevron).is-folded::after { content: "▸"; }
-html[data-theme]:root body #guide .combat-phase.folded > :not(.combat-phase-title),
-html[data-theme]:root body #guide .combat-guide.folded { display: none !important; }
+/* Folding: small blocks take a tap on the heading; a mark appears once one is folded. */
+html[data-theme]:root body .content .fold-heading.fold-small, html[data-theme]:root body .playtips-block .section-title { cursor: pointer; }
+html[data-theme]:root body .content .fold-heading.fold-small.is-folded::after { content: "▸"; margin-left: 10px; font-size: .75em; opacity: .55; }
+html[data-theme]:root body .content :is(.folded > :not(.fold-keep), .folded .fold-keep:not(.fold-row) > :not(.fold-keep), .fold-hidden):not(#_):not(#_) { display: none !important; }
+/* The big sections fold on a wide screen only, where they all stand on one page. */
+html[data-theme]:root body .fold-btn { display: none; }
+@media (min-width: 681px) {
+    html[data-theme]:root body .content :is(.folded-wide > :not(.fold-keep), .folded-wide .fold-keep:not(.fold-row) > :not(.fold-keep), .fold-hidden-wide):not(#_):not(#_) { display: none !important; }
+    html[data-theme]:root body .content .fold-heading.fold-big { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+    html[data-theme]:root body .content .fold-big > .fold-btn { display: inline-flex; margin: 0 0 0 auto; min-height: 36px; font-size: 14px; }
+}
 /* The two headings of the tab are set alike, with or without a button beside them. */
 html[data-theme="dossier"]:root body #guide .section-header { display: flex; align-items: center !important; justify-content: space-between; min-height: 48px; padding-top: 0; padding-bottom: 0; }
 html[data-theme="dossier"]:root body #guide .section-header .section-title { margin: 0 !important; padding: 0 !important; }
+/* The wrapped title of a heading reads as the heading itself. */
+html[data-theme="dossier"]:root body .content :is(.fold-heading, .playtips-block .section-title) > span[data-i18n] { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; margin: 0; padding: 0; }
+/* The button stands at the right end, where the tips keep theirs. */
+html[data-theme]:root body .content .fold-row > .fold-heading.fold-big { flex: 1 1 auto; }

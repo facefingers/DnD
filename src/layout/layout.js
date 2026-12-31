@@ -2,6 +2,7 @@ import { activeCharacterId } from '../characters/characters.js';
 import { appSettings } from '../settings/settings.js';
 import { storage } from '../storage/storage.js';
 import { onLocaleChange, t } from '../i18n/i18n.js';
+import { setupFolding } from './folding.js';
 
 const DEFAULT_TAB_ORDER = ['stats', 'combat', 'guide', 'spells', 'inventory', 'notes', 'journal'];
 
@@ -235,60 +236,8 @@ function setupSortableCardGroup(container, scope, itemSelector) {
 }
 
 
-// Each block of the cheat sheet folds under its heading; what is folded is kept per Character.
-const foldedKey = () => `${activeCharacterId}-guide-folded`;
-
-const foldId = heading => heading.matches('.guide-fold-all') ? 'all'
-    : (heading.querySelector('[data-i18n]') || heading).dataset.i18n;
-
-function readFolded() {
-    try {
-        const saved = JSON.parse(storage.getItem(foldedKey()) || '[]');
-        return Array.isArray(saved) ? saved : [];
-    } catch (error) {
-        return [];
-    }
-}
-
-
-function applyGuideFolding() {
-    const folded = new Set(readFolded());
-    document.querySelectorAll('#guide .combat-phase-title, #guide .guide-fold-all').forEach(heading => {
-        const closed = folded.has(foldId(heading));
-        const block = heading.closest('.combat-phase') || document.querySelector('#guide .combat-guide');
-        block?.classList.toggle('folded', closed);
-        heading.classList.add('guide-fold');
-        heading.classList.toggle('is-folded', closed);
-        heading.setAttribute('role', 'button');
-        heading.setAttribute('aria-expanded', String(!closed));
-        heading.tabIndex = 0;
-    });
-}
-
-
-function setupGuideFolding() {
-    const guide = document.getElementById('guide');
-    if (!guide) return;
-    applyGuideFolding();
-    if (guide.dataset.foldReady) return;
-    guide.dataset.foldReady = 'true';
-    const toggle = event => {
-        const heading = event.target.closest('.guide-fold');
-        if (!heading || event.target.closest('.sortable-card-handle')) return;
-        event.preventDefault();
-        const folded = new Set(readFolded());
-        const id = foldId(heading);
-        if (!folded.delete(id)) folded.add(id);
-        storage.setItem(foldedKey(), JSON.stringify([...folded]));
-        applyGuideFolding();
-    };
-    guide.addEventListener('click', toggle);
-    guide.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') toggle(event); });
-}
-
-
 function setupContentCardDragAndDrop() {
-    setupGuideFolding();
+    setupFolding();
     document.querySelectorAll('#combat [data-sortable-group], #guide [data-sortable-group]').forEach(group => {
         const scope = group.dataset.sortableGroup;
         setupSortableCardGroup(group, scope, scope === 'combat-guide' ? '.combat-phase' : '.action-card');

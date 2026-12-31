@@ -1,4 +1,4 @@
-// The optional playing tips at the top of the cheat sheet tab. Hidden until asked for, per Character
+// The optional playing tips at the top of the cheat sheet tab. Open until hidden, per Character
 // under "<id>-playtips".
 import { activeCharacterId, character } from '../characters/characters.js';
 import { storage } from '../storage/storage.js';
@@ -35,7 +35,7 @@ function renderPlayTips() {
     const container = document.getElementById('playtips-container');
     const toggle = document.getElementById('playtips-toggle');
     if (!container || !toggle || !activeCharacterId) return;
-    const shown = storage.getItem(storageKey()) === 'true';
+    const shown = storage.getItem(storageKey()) !== 'false';
     toggle.textContent = t(shown ? 'playtips.hide' : 'playtips.show');
     toggle.setAttribute('aria-expanded', String(shown));
     document.querySelector('.playtips-block .section-title')?.classList.toggle('is-folded', !shown);
@@ -43,7 +43,7 @@ function renderPlayTips() {
 }
 
 document.getElementById('playtips-toggle')?.addEventListener('click', () => {
-    storage.setItem(storageKey(), String(storage.getItem(storageKey()) !== 'true'));
+    storage.setItem(storageKey(), String(storage.getItem(storageKey()) === 'false'));
     renderPlayTips();
 });
 // The heading opens and closes the block as its button does.

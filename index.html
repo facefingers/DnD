@@ -281,7 +281,7 @@
             <!-- Бой: атаки -->
             <section id="combat" class="tab-content">
                 <div class="combat-weapons">
-                    <h2 class="section-title" data-i18n="combat.attacks">Атаки</h2>
+                    <h2 class="section-title"><span data-i18n="combat.attacks">Атаки</span></h2>
                     <div class="weapon-proficiency-summary" id="weapon-proficiency-summary">
                         <span class="weapon-proficiency-icon" aria-hidden="true"><span class="flat-icon ui-glyph ui-icon-weapon-sword" aria-hidden="true"></span></span>
                         <div class="weapon-proficiency-content">
@@ -302,7 +302,7 @@
                 <!-- Советы по игре: скрыты, пока их не попросят -->
                 <div class="playtips-block">
                     <div class="section-header">
-                        <h2 class="section-title guide-chevron" data-i18n="playtips.heading">Советы по игре</h2>
+                        <h2 class="section-title guide-chevron" ><span data-i18n="playtips.heading">Советы по игре</span></h2>
                         <button type="button" class="add-btn" id="playtips-toggle" aria-expanded="false" aria-controls="playtips-container">Показать</button>
                     </div>
                     <div id="playtips-container"></div>
@@ -310,7 +310,7 @@
 
                 <!-- Памятка боя -->
                 <div class="section-header">
-                    <h2 class="section-title guide-fold-all" data-i18n="combat.guide.title">Памятка боя</h2>
+                    <h2 class="section-title guide-fold-all"><span data-i18n="combat.guide.title">Памятка боя</span></h2>
                 </div>
 
                 <div class="combat-guide sortable-card-group" data-sortable-group="combat-guide">
@@ -409,7 +409,7 @@
 
             <!-- Магия -->
             <section id="spells" class="tab-content">
-                <h2 class="section-title" id="spell-stats-title" data-i18n="spells.stats.title">Характеристики заклинателя</h2>
+                <h2 class="section-title" id="spell-stats-title"><span data-i18n="spells.stats.title">Характеристики заклинателя</span></h2>
 
                 <div class="spell-stats">
                     <div class="spell-stat" id="spell-dc-calc">
@@ -470,7 +470,7 @@
             <!-- Инвентарь -->
             <section id="inventory" class="tab-content">
                 <div class="section-header">
-                    <h2 class="section-title" data-i18n="inventory.title">Инвентарь</h2>
+                    <h2 class="section-title"><span data-i18n="inventory.title">Инвентарь</span></h2>
                     <button class="add-btn inventory-add-btn" onclick="toggleAddItemForm()" data-i18n="inventory.add">Добавить</button>
                 </div>
                 <p class="inventory-drag-hint" data-i18n="inventory.dragHint">Перетаскивайте заголовок категории или значок ⠿ у предмета, чтобы изменить порядок или переместить предмет.</p>
@@ -525,7 +525,7 @@
 
             <!-- Заметки и черты -->
             <section id="notes" class="tab-content">
-                <h2 class="section-title notes-title" data-i18n="learned.notes.heading">Заметки и черты</h2>
+                <h2 class="section-title notes-title"><span data-i18n="learned.notes.heading">Заметки и черты</span></h2>
                 <div class="notes-module" data-notes-module="notes">
                 <div class="section-header">
                     <h2 class="section-title"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="notes" data-i18n-title="learned.notes.dragTitle" title="Перетащите блок">⠿</span><span data-i18n="learned.freeNotes.title">Заметки</span></h2>
@@ -585,7 +585,7 @@
             <!-- Дневник -->
             <section id="journal" class="tab-content">
                 <div class="section-header">
-                    <h2 class="section-title" data-i18n="journal.title">Дневник приключений</h2>
+                    <h2 class="section-title"><span data-i18n="journal.title">Дневник приключений</span></h2>
                     <button class="add-btn" onclick="toggleJournalForm()" data-i18n="journal.add">+ Запись</button>
                 </div>
 
@@ -1030,7 +1030,7 @@
         </div>
 
         <!-- Настройки приложения -->
-        <div id="settings-modal" class="modal">
+        <div id="settings-modal" class="modal" onclick="if(event.target === this) closeSettingsModal()">
             <div class="modal-content settings-modal-content">
                 <div class="modal-header">
                     <h2 data-i18n="settings.title">Настройки</h2>
@@ -1123,7 +1123,7 @@
         </div>
 
         <!-- Модальное окно истощения -->
-        <div id="exhaustion-modal" class="modal">
+        <div id="exhaustion-modal" class="modal" onclick="if(event.target === this) closeExhaustionModal()">
             <div class="modal-content">
                 <div class="modal-header">
                     <h2 data-i18n="sheet.exhaustion.title">Истощение</h2>
@@ -1168,7 +1168,7 @@
         </div>
 
         <!-- Модальное окно состояний -->
-        <div id="conditions-modal" class="modal">
+        <div id="conditions-modal" class="modal" onclick="if(event.target === this) closeConditionsModal()">
             <div class="modal-content">
                 <div class="modal-header">
                     <h2 data-i18n="sheet.conditions.title">Состояния</h2>
