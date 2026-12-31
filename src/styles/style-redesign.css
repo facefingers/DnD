@@ -2577,3 +2577,16 @@ html[data-theme="dossier"]:root body #notes .notes-module .section-title > .sour
 }
 /* A Character without spells has no heading to unfold by: the notice always stays. */
 html[data-theme]:root body .content #spells.spells-none > #spells-empty:not(#_):not(#_):not(#_) { display: block !important; }
+/* The diary and the events stand side by side: their two heading rows are one band, so the columns touch
+   and keep their air inside. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #journal:not(#_):not(#_):not(#_):not(#_):not(#_) { column-gap: 0 !important; }
+    html[data-theme="dossier"]:root body .content #journal > :is(#journal-container, #journal-form):not(#_):not(#_):not(#_):not(#_):not(#_) { padding-right: 20px; }
+    html[data-theme="dossier"]:root body .content #journal > .journal-events:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-left: 20px !important; }
+    html[data-theme="dossier"]:root body .content #journal > :is(.section-header, .journal-events-heading):not(#_):not(#_):not(#_):not(#_):not(#_) { align-self: stretch; margin-top: 0 !important; margin-bottom: 12px !important; border-top: 0 !important; }
+    html[data-theme="dossier"]:root body .content #journal > .section-header:not(.journal-events-heading):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-right: 0 !important; }
+    html[data-theme="dossier"]:root body .content #journal > .journal-events-heading:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-left: 0 !important; }
+    html[data-theme="dossier"]:root body .content #journal.folded-wide > .section-header:not(#_):not(#_):not(#_):not(#_):not(#_) { grid-column: 1 / -1; margin-right: -20px !important; margin-bottom: -2.4px !important; }
+}
+/* Every heading is set in the narrow face. */
+html[data-theme="dossier"]:root body .content h4.action-type-title:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #playtips-container h3:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #stats h4:not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body .modal :is(h3, h4, legend):not(#_):not(#_):not(#_):not(#_):not(#_) { font-family: var(--f-disp) !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .01em !important; }
