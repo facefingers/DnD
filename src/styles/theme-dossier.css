@@ -566,7 +566,7 @@ html[data-theme="dossier"]:root body {
 }
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body #notes:not([hidden]) { display: block !important; columns: 2; column-gap: 36px; }
-    html[data-theme="dossier"]:root body #notes > .notes-module { break-inside: avoid; margin: 0 0 24px; }
+    html[data-theme="dossier"]:root body #notes .notes-module { break-inside: avoid; margin: 0 0 24px; }
 }
 html[data-theme="dossier"]:root body *:is(#hp-current-display) { font: 700 56px/1 var(--f-disp) !important; color: var(--ink) !important; }
 html[data-theme="dossier"]:root body *:is(#hp-max-display) { font: 700 28px/1 var(--f-disp) !important; color: var(--mute) !important; }

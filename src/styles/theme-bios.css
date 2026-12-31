@@ -118,7 +118,7 @@ html[data-theme="terminal"]:root body #weapon-proficiency-summary#weapon-profici
   html[data-theme="terminal"]:root body .tab-content:not(#_) > :first-child, html[data-theme="terminal"]:root body .tab-content:not(#_) > :first-child > :first-child { margin-top: 0 !important; }
   html[data-theme="terminal"]:root body .tab-content:not(#_) > :is(.section-title, .section-header, .notes-module, .journal-section):first-child, html[data-theme="terminal"]:root body .tab-content:not(#_) > .section-header:first-child > .section-title { padding-top: 0 !important; }
   html[data-theme="terminal"]:root body .tab-content:not(#_) > .section-header:first-child { align-items: flex-start !important; }
-  html[data-theme="terminal"]:root body #notes:not(#_) > .notes-module { padding-top: 0 !important; }
+  html[data-theme="terminal"]:root body #notes:not(#_) .notes-module { padding-top: 0 !important; }
   html[data-theme="terminal"]:root body #journal#journal > .journal-events-heading { margin-top: 0 !important; padding-top: 0 !important; align-self: start; }
 }
 

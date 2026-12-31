@@ -84,22 +84,71 @@ function applyTabPreferences() {
 }
 
 
-function applyNotesModuleOrder() {
-    const notes = document.getElementById('notes');
-    if (!notes) return;
-    const modulesById = new Map([...notes.querySelectorAll(':scope > .notes-module')].map(module => [module.dataset.notesModule, module]));
-    readCharacterLayoutOrder('notes-module-order', DEFAULT_NOTES_MODULE_ORDER).forEach(id => {
-        const module = modulesById.get(id);
-        if (module) notes.appendChild(module);
-    });
+// Wide screens show Notes in two columns. The browser balances them until the player drags a block;
+// from then on each block stays in the column it was put in, and all of them may stand in one.
+const notesColumnsKey = () => `${activeCharacterId}-notes-module-columns`;
+
+function readNotesColumns() {
+    try {
+        const saved = JSON.parse(storage.getItem(notesColumnsKey()) || 'null');
+        return saved && typeof saved === 'object' ? saved : null;
+    } catch (error) {
+        return null;
+    }
 }
 
 
-function saveNotesModuleOrder() {
+const notesModules = notes => [...notes.querySelectorAll('.notes-module')];
+
+
+function applyNotesModuleOrder() {
     const notes = document.getElementById('notes');
     if (!notes) return;
-    const order = [...notes.querySelectorAll(':scope > .notes-module')].map(module => module.dataset.notesModule);
+    const modulesById = new Map(notesModules(notes).map(module => [module.dataset.notesModule, module]));
+    const modules = readCharacterLayoutOrder('notes-module-order', DEFAULT_NOTES_MODULE_ORDER)
+        .map(id => modulesById.get(id)).filter(Boolean);
+    const saved = readNotesColumns();
+    const old = [...notes.querySelectorAll(':scope > .notes-column')];
+    const columns = saved ? [0, 1].map(index => {
+        const column = document.createElement('div');
+        column.className = 'notes-column';
+        column.dataset.column = index;
+        return column;
+    }) : [];
+    modules.forEach(module => (saved ? columns[saved[module.dataset.notesModule] === 1 ? 1 : 0] : notes).appendChild(module));
+    old.forEach(column => column.remove());
+    notes.append(...columns);
+    notes.classList.toggle('has-columns', Boolean(saved));
+}
+
+
+// The column each block stands in now; before the first move, where the browser happened to put it.
+function currentNotesColumns(notes) {
+    const middle = notes.getBoundingClientRect().left + notes.offsetWidth / 2;
+    let last = 0;
+    return Object.fromEntries(notesModules(notes).map(module => {
+        const column = module.closest('.notes-column');
+        if (column) last = Number(column.dataset.column);
+        else if (!module.hidden) last = module.getBoundingClientRect().left < middle ? 0 : 1;
+        return [module.dataset.notesModule, last];
+    }));
+}
+
+
+// Puts a block beside the one it was dropped on, or at the foot of the column it was dropped into.
+function moveNotesModule(notes, dragged, { target, column, after }) {
+    const id = dragged.dataset.notesModule;
+    const wide = !window.matchMedia('(max-width: 680px)').matches;
+    const columns = wide || readNotesColumns() ? currentNotesColumns(notes) : null;
+    const order = notesModules(notes).map(module => module.dataset.notesModule).filter(value => value !== id);
+    if (target) order.splice(order.indexOf(target.dataset.notesModule) + (after ? 1 : 0), 0, id);
+    else order.push(id);
     storage.setItem(`${activeCharacterId}-notes-module-order`, JSON.stringify(order));
+    if (columns) {
+        columns[id] = target ? columns[target.dataset.notesModule] : Number(column.dataset.column);
+        storage.setItem(notesColumnsKey(), JSON.stringify(columns));
+    }
+    applyNotesModuleOrder();
 }
 
 
@@ -192,7 +241,7 @@ function setupContentCardDragAndDrop() {
         setupSortableCardGroup(group, scope, scope === 'combat-guide' ? '.combat-phase' : '.action-card');
     });
 
-    document.querySelectorAll('#notes > .notes-module').forEach(module => {
+    document.querySelectorAll('#notes .notes-module').forEach(module => {
         setupSortableCardGroup(module, `notes-${module.dataset.notesModule}`, '.feature-card, .note-card');
     });
     setupSortableCardGroup(document.getElementById('learned-abilities-container'), 'notes-learned-abilities', '.feature-card');
@@ -247,11 +296,12 @@ function setupLayoutDragAndDrop() {
         });
         notes.addEventListener('dragover', event => {
             const module = event.target.closest('.notes-module');
-            if (!module) return;
+            if (!module && !event.target.closest('.notes-column')) return;
             event.preventDefault();
             notes.querySelectorAll('.drop-before, .drop-after')
                 .forEach(element => element.classList.remove('drop-before', 'drop-after'));
             event.dataTransfer.dropEffect = 'move';
+            if (!module) return;
             const after = event.clientY > module.getBoundingClientRect().top + module.offsetHeight / 2;
             module.classList.toggle('drop-after', after);
             module.classList.toggle('drop-before', !after);
@@ -259,13 +309,12 @@ function setupLayoutDragAndDrop() {
         notes.addEventListener('drop', event => {
             const target = event.target.closest('.notes-module');
             const draggedId = event.dataTransfer.getData(NOTES_MODULE_DRAG_TYPE);
-            const dragged = [...notes.querySelectorAll(':scope > .notes-module')]
-                .find(module => module.dataset.notesModule === draggedId);
-            if (!target || !dragged || dragged === target) return;
+            const column = event.target.closest('.notes-column');
+            const dragged = notesModules(notes).find(module => module.dataset.notesModule === draggedId);
+            if (!(target || column) || !dragged || dragged === target) return;
             event.preventDefault();
-            const after = event.clientY > target.getBoundingClientRect().top + target.offsetHeight / 2;
-            notes.insertBefore(dragged, after ? target.nextSibling : target);
-            saveNotesModuleOrder();
+            const after = Boolean(target) && event.clientY > target.getBoundingClientRect().top + target.offsetHeight / 2;
+            moveNotesModule(notes, dragged, { target, column, after });
         });
         notes.addEventListener('dragend', () => clearLayoutDropIndicators(notes));
     }

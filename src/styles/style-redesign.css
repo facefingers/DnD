@@ -596,7 +596,7 @@ textarea:focus-visible, summary:focus-visible {
     #spells > .pinned-content > .action-card { margin: 0; }
     #inventory-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
     #notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    #notes > .notes-module { margin: 0; }
+    #notes .notes-module { margin: 0; }
     #journal { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr); gap: 16px; align-items: start; }
     #journal > .section-header, #journal > #journal-form { grid-column: 1 / -1; }
     #journal > #journal-container { grid-column: 1; grid-row: 2 / span 2; }
@@ -732,7 +732,7 @@ textarea:focus-visible, summary:focus-visible {
     :is(#combat, #guide) .combat-guide { display: flex; flex-direction: column; gap: 9px; }
     #spells > .pinned-content { display: block; }
     #inventory-container { display: block; }
-    #notes > .notes-module { margin: 0 0 14px; padding: 12px; }
+    #notes .notes-module { margin: 0 0 14px; padding: 12px; }
     #journal > .section-header { position: sticky; top: 0; z-index: 3; padding: 7px 0; background: #121212; }
     #journal > .journal-events { margin-top: 18px; }
 
@@ -1857,7 +1857,7 @@ html[data-theme]:root body .money-bar .money-bar-btn { align-self: center; justi
 /* The condition pictures carry the meaning: large enough to read. */
 html[data-theme]:root body #conditions-modal .condition-name .ui-glyph { width: 24px !important; height: 24px !important; flex-basis: 24px !important; vertical-align: -6px; }
 
-html[data-theme]:root body #notes > .notes-module[hidden] { display: none !important; }
+html[data-theme]:root body #notes .notes-module[hidden] { display: none !important; }
 /* Coins are drawn with more detail, so they get more room. */
 html[data-theme]:root body .money-bar .money-card-icon { width: 20px !important; height: 20px !important; flex-basis: 20px !important; }
 html[data-theme]:root body #money-modal .money-modal-icon { width: 22px; height: 22px; }
@@ -2468,3 +2468,12 @@ html[data-theme]:root body .event-card.event-today .event-countdown:not(#_) { bo
 
 /* The first trait sits close under its block heading. */
 html[data-theme]:root body #notes .notes-module [id$="-container"] > .feature-card:first-of-type { padding-top: 4px !important; }
+
+/* Notes columns the player has arranged; a phone shows the blocks as one list. */
+#notes .notes-column { display: contents; }
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body #notes.has-columns:not([hidden]),
+    html[data-theme="terminal"]:root body #notes.has-columns.active:not([hidden]) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); columns: auto; column-gap: 36px; align-items: stretch; }
+    html[data-theme]:root body #notes .notes-column { display: flex; flex-direction: column; min-width: 0; min-height: 120px; }
+    html[data-theme="terminal"]:root body #notes .notes-column > .notes-module:not([hidden]):not(.notes-module:not([hidden]) ~ .notes-module) { background-image: none !important; }
+}
