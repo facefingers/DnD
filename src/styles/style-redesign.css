@@ -2651,3 +2651,4 @@ html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="na
 html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]:not([hidden]):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
 html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .fold-main:not(#_):not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; padding-top: 10px !important; padding-bottom: 10px !important; }
 html[data-theme="dossier"]:root body #setting-layout .settings-hint { margin: 6px 0 0 !important; padding: 0 !important; }
+html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; }

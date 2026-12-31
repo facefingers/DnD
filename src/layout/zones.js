@@ -70,10 +70,10 @@ function applyLayout() {
         let start = 1;
         elements.forEach((element, position) => {
             // The last section of a column reaches the bottom of the sheet, so its lines do too.
-            const last = position === elements.length - 1;
-            const span = last ? bottom - start + 1 : heights[index][position];
+            const span = position === elements.length - 1 ? bottom - start + 1 : heights[index][position];
             set(element, 'grid-row', `${start} / span ${Math.max(1, span)}`);
-            if (last) set(element, 'align-self', 'stretch');
+            // Filling its rows whole keeps the line between columns unbroken.
+            set(element, 'align-self', 'stretch');
             start += span;
         });
     });
