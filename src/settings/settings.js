@@ -15,6 +15,8 @@ let appSettings = {
     language: 'ru',
     tabReorderEnabled: false,
     hiddenTabs: [],
+    // The playing tips on the cheat sheet tab; unticked, not even their heading is shown.
+    playTips: true,
     // Terminal version only: the text colour per mode, a palette id or '#rrggbb'. Missing = the stylesheet's colours.
     terminalColors: {},
     terminalBackgrounds: {}
@@ -42,6 +44,10 @@ function applyAppSettings() {
     setLocale(appSettings.language);
     applyLocale();
     applyTabPreferences();
+    const tips = appSettings.playTips !== false;
+    document.querySelectorAll('.playtips-block').forEach(block => { block.hidden = !tips; });
+    const tipsToggle = document.getElementById('setting-playtips');
+    if (tipsToggle) tipsToggle.checked = tips;
     // Применяем онлайн режим
     if (appSettings.onlineMode) {
         document.body.classList.add('online-mode');
@@ -112,6 +118,7 @@ function updateAppSetting(setting, value) {
     if (setting === 'theme') appSettings.darkTheme = value === 'dark';
     else if (setting === 'language') appSettings.language = normalizeLocale(value);
     else if (setting === 'diceMode') appSettings.onlineMode = value === 'online';
+    else if (setting === 'playTips') appSettings.playTips = Boolean(value);
     else if (setting === 'tabReorderEnabled') appSettings.tabReorderEnabled = Boolean(value);
     saveAppSettings();
     applyAppSettings();
