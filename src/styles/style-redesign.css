@@ -2487,3 +2487,5 @@ html[data-theme]:root body .header-inspiration > button { transition: transform 
 /* The skill labels sit right beside the figures. */
 html[data-theme="dossier"]:root body .skills-section .skill-row { column-gap: 4px; }
 html[data-theme="dossier"]:root body .skills-section .skill-row .skill-value { min-width: 32px; }
+/* Big figures on the text baseline look high in their row. */
+html[data-theme="dossier"]:root body .skills-section .skill-row .skill-value { position: relative; top: 2px; }
