@@ -2668,4 +2668,4 @@ html[data-theme="dossier"]:root body .content .source-title:not(#_):not(#_):not(
 /* In a column of a layout the combat memo reads one thing under another. */
 html[data-theme="dossier"]:root body .content.zoned > #guide:is([data-zone="narrow"], [data-zone="mid"]) .combat-guide:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; grid-template-columns: minmax(0, 1fr) !important; }
 /* In a narrow column a long name takes two lines and the buttons stay beside it. */
-html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .section-title:not(#_):not(#_):not(#_):not(#_) { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.1; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .section-title:not(#_):not(#_):not(#_):not(#_) { flex: 1 1 0; min-width: 0; white-space: normal; line-height: calc(1.1em + 2px) !important; }
