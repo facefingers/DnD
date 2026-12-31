@@ -2541,3 +2541,6 @@ html[data-theme="dossier"]:root body #notes .notes-module .section-title > .note
 html[data-theme="dossier"]:root body .content .section-header .inventory-add-btn:not(#_):not(#_):not(#_) { height: 36px; min-height: 36px !important; }
 /* A heading the sheet has hidden stays hidden, whatever centres the others. */
 html[data-theme]:root body .content .fold-main[style*="display: none"]:not(#_):not(#_):not(#_) { display: none !important; }
+/* No rule under the name of a section; the blocks inside keep theirs. */
+html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .tab-content > .section-header, .journal-events-heading, .combat-weapons > .section-title, #notes > .notes-title, #spell-stats-title):not(#_):not(#_):not(#_),
+html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .tab-content > .section-header, .journal-events-heading) > :is(h2, .section-title):not(#_):not(#_):not(#_) { border-bottom: 0 !important; box-shadow: none !important; }
