@@ -2653,7 +2653,7 @@ html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="narrow"
 html[data-theme="dossier"]:root body .content.zoned > #combat[data-zone="mid"]:not(.folded-wide) :is(#weapon-attacks-container, .pinned-content > .sortable-card-group:not(.combat-guide)):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] :is(#inventory-container, .combat-guide):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
 html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]:not([hidden]):not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
-html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .fold-main:not(#_):not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; padding-top: 10px !important; padding-bottom: 10px !important; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .fold-main:not(#_):not(#_):not(#_):not(#_) { flex-wrap: nowrap; gap: 10px; padding-top: 10px !important; padding-bottom: 10px !important; }
 html[data-theme="dossier"]:root body #setting-layout .settings-hint { margin: 6px 0 0 !important; padding: 0 !important; }
 html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; }
 html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"] .notes-module > .section-header:not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; }
@@ -2667,3 +2667,5 @@ html[data-theme="dossier"]:root body .content .action-type-title:not(#_):not(#_)
 html[data-theme="dossier"]:root body .content .source-title:not(#_):not(#_):not(#_):not(#_) { font-size: 15px !important; }
 /* In a column of a layout the combat memo reads one thing under another. */
 html[data-theme="dossier"]:root body .content.zoned > #guide:is([data-zone="narrow"], [data-zone="mid"]) .combat-guide:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; grid-template-columns: minmax(0, 1fr) !important; }
+/* In a narrow column a long name takes two lines and the buttons stay beside it. */
+html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .section-title:not(#_):not(#_):not(#_):not(#_) { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.1; }
