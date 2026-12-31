@@ -2572,3 +2572,9 @@ html[data-theme]:root body #events > .journal-events:not(#_):not(#_) { margin: 0
     unicode-range: U+0423;
 }
 html[data-theme="dossier"]:root body .content h4.action-type-title:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #playtips-container h3:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #stats h4:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body .modal :is(h3, h4, legend):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #notes .notes-module .section-title > .source-title:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { font-family: "Heading U Small", "Oswald", Impact, sans-serif !important; }
+/* The diary and the events are parted by lines as heavy as the other sections. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content > :is(#journal, #events):not(#_):not(#_):not(#_) { border-bottom: 2.4px solid var(--ink) !important; }
+}
+/* How long is left stands out in red, like the dates of the diary. */
+html[data-theme="dossier"]:root body .content .event-countdown:not(#_):not(#_):not(#_) { color: var(--red) !important; border-color: var(--red) !important; }
