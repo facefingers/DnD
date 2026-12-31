@@ -2686,3 +2686,7 @@ html[data-theme]:root body .content #stats.folded-wide:not(#_):not(#_)::before {
 html[data-theme="dossier"]:root body .content .skills-section .skill-main > .skill-name:not(#_):not(#_):not(#_):not(#_) { flex: 0 0 auto; max-width: 100%; }
 html[data-theme="dossier"]:root body .content #stats > .overview-head.overview-head:not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
 @media (min-width: 681px) { html[data-theme]:root body .content #stats.folded-wide > :not(.fold-keep):not(#_):not(#_):not(#_):not(#_):not(#_) { display: none !important; } }
+/* PC: labels that do not fit beside the name are dropped; the marker still tells proficiency from expertise. */
+@media (min-width: 681px) { html[data-theme="dossier"]:root body .content .skills-section .skill-main { height: 21px; line-height: 21px; overflow: hidden; } }
+/* A narrow column: smaller modifiers, so that neighbours do not run together. */
+html[data-theme="dossier"]:root body .content.zoned > #stats#stats[data-zone="narrow"] .abilities-table tbody .modifier-row td:not(.row-label):not(#_) { font-size: 19px !important; padding-left: 1px !important; padding-right: 1px !important; }
