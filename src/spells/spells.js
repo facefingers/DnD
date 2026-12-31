@@ -1,5 +1,5 @@
 import { counterHtml, restsNote, updateCounter } from '../learned-abilities/uses.js';
-import { centerEmptySpells, watchEmptySpells } from './empty-center.js';
+import { markEmptySpells } from './empty-center.js';
 import { getPinned, hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod } from '../sheet/sheet.js';
 import { getProficiencyBonus, getSpellSlots } from '../domain/calculations.js';
@@ -29,7 +29,6 @@ function getSpellcastingAbility() {
 
 
 // Обновить расчеты заклинаний
-globalThis.document && watchEmptySpells();
 
 function updateSpellCalculations() {
     const ability = getSpellcastingAbility();
@@ -57,7 +56,7 @@ function updateSpellCalculations() {
         } else {
             emptyBox.style.display = 'none';
         }
-        centerEmptySpells();
+        markEmptySpells();
     }
 
     if (showCustom && typeof renderCustomSpells === 'function') renderCustomSpells();
