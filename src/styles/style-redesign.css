@@ -2555,10 +2555,17 @@ html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .s
     html[data-theme="dossier"]:root body .content :is(.folded-wide :is(.fold-main, .playtips-block .section-header, .journal-events-heading), #guide:has(> .fold-hidden-wide) > .fold-main):not(#_):not(#_):not(#_):not(#_) { margin-bottom: -2.4px !important; }
 }
 @media (max-width: 680px) {
-    html[data-theme="dossier"]:root body .content :is(.tab-content > .section-header, .tab-content > h2.section-title, .playtips-block .section-header, .combat-weapons > .section-title):not(#_):not(#_):not(#_):not(#_) { border-top: 2.4px solid var(--ink) !important; border-bottom: 2.4px solid var(--ink) !important; padding-top: 10px !important; padding-bottom: 10px !important; }
-}
-@media (max-width: 680px) {
     /* Each section has a tab of its own on a phone: nothing to fold, and nothing shows outside its tab. */
     html[data-theme]:root body .content .fold-btn:not(#_):not(#_):not(#_):not(#_):not(#_) { display: none !important; }
     html[data-theme]:root body .content #spells.spells-none:not(.active):not(#_):not(#_) { display: none !important; }
+}
+/* Abilities and Skills are headed like the other sections on a wide screen. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #stats :is(.section-header, .skills-title-row):not(#_):not(#_):not(#_):not(#_) { display: flex !important; align-items: center !important; min-height: 48px !important; box-sizing: border-box; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 20px !important; border-bottom: 2.4px solid var(--ink) !important; width: auto !important; }
+    html[data-theme="dossier"]:root body .content #stats .section-header:not(#_):not(#_):not(#_):not(#_) { margin-left: 0 !important; margin-right: 0 !important; margin-bottom: 12px !important; }
+    html[data-theme="dossier"]:root body .content #stats .skills-title-row:not(#_):not(#_):not(#_):not(#_) { margin-left: -20px !important; margin-right: -20px !important; }
+    html[data-theme="dossier"]:root body .content #stats .skills-toolbar:not(#_):not(#_):not(#_):not(#_) { margin-top: 0 !important; }
+}
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #stats .skills-title-row:not(#_):not(#_):not(#_):not(#_) { align-self: stretch !important; justify-content: space-between !important; flex: 0 0 calc(100% + 40px) !important; max-width: none !important; width: calc(100% + 40px) !important; }
 }
