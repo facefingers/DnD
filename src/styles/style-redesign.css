@@ -2716,3 +2716,7 @@ html[data-theme]:root body .content #stats.stats-swapped > :is(.abilities-table,
 }
 html[data-theme]:root body :is(.abilities-head h2, .skills-title-row h3, .mobile-stats-head h2, .mobile-skills-heading h2) > span[data-i18n]:not(#_):not(#_):not(#_):not(#_) { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; margin: 0; padding: 0; }
 html[data-theme="dossier"]:root body .content #stats.folded-wide > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: -2.4px !important; }
+/* General information: its title row is as tall as those of the other sections. */
+@media (min-width: 681px) { html[data-theme="dossier"]:root body .content #stats > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_) { min-height: 64px !important; } }
+/* Folded combat memo: the section rule alone closes it; a second rule a fraction of a pixel aside made it thicker. */
+@media (min-width: 681px) { html[data-theme="dossier"]:root body .content #guide:has(> .fold-hidden-wide) > .fold-main:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; border-bottom: 0 !important; } }
