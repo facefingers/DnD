@@ -2483,3 +2483,7 @@ html[data-theme]:root body .header-inspiration > button { transition: transform 
 @media (hover: hover) {
     html[data-theme]:root body .header-inspiration > button:hover { transform: scale(1.1) !important; }
 }
+
+/* The skill labels sit right beside the figures. */
+html[data-theme="dossier"]:root body .skills-section .skill-row { column-gap: 4px; }
+html[data-theme="dossier"]:root body .skills-section .skill-row .skill-value { min-width: 32px; }

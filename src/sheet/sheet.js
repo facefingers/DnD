@@ -851,7 +851,7 @@ function updateSkillsList() {
             const sourceName = escapeSkillBonusText(source.name || t('sheet.skills.sourceOther'));
             const sourceType = escapeSkillBonusText(getSkillBonusSourceTypeLabel(source.type));
             const effect = skillSourceEffect(source);
-            badges.push(`<span class="skill-badge skill-source-badge" title="${sourceType}: ${sourceName} · ${effect}">${sourceName} ${effect}</span>`);
+            badges.push(`<span class="skill-badge skill-source-badge" title="${sourceType}: ${sourceName} · ${effect}">${[sourceName, skillSourceEffect({ bonus: source.bonus })].filter(Boolean).join(' ')}</span>`);
         });
 
         const div = document.createElement('div');
