@@ -2668,4 +2668,6 @@ html[data-theme="dossier"]:root body .content .source-title:not(#_):not(#_):not(
 /* In a column of a layout the combat memo reads one thing under another. */
 html[data-theme="dossier"]:root body .content.zoned > #guide:is([data-zone="narrow"], [data-zone="mid"]) .combat-guide:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; grid-template-columns: minmax(0, 1fr) !important; }
 /* In a narrow column a long name takes two lines and the buttons stay beside it. */
-html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .section-title:not(#_):not(#_):not(#_):not(#_) { flex: 1 1 0; min-width: 0; white-space: normal; line-height: calc(1.1em + 2px) !important; }
+html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .section-title:not(#_):not(#_):not(#_):not(#_) { flex: 1 1 0; min-width: min-content !important; white-space: normal; line-height: calc(1.1em + 2px) !important; }
+/* Where the two buttons do not fit beside the longest word, they stand one over the other. */
+html[data-theme="dossier"]:root body .content.zoned > .tab-content[data-zone="narrow"] .section-header.fold-main > .head-actions:not(#_):not(#_):not(#_):not(#_) { display: flex; flex: 0 1 auto !important; flex-wrap: wrap !important; justify-content: flex-end; gap: 8px; min-width: 104px !important; margin-left: auto; }
