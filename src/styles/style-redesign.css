@@ -2519,3 +2519,25 @@ html[data-theme="dossier"]:root body .content :is(.fold-heading, .playtips-block
     html[data-theme="dossier"]:root body .content .fold-main:not(#_):not(#_) { margin-bottom: 12px !important; }
     html[data-theme="dossier"]:root body #guide #playtips-container:not(:empty) { margin-bottom: 16px; }
 }
+/* One rule for every section row, whatever its own theme rules say: all in it stands in the middle. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .journal-events-heading):not(#_):not(#_) { display: flex !important; align-items: center !important; min-height: 64px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .journal-events-heading):not(#_):not(#_) > :is(h2, .section-title, .head-actions, button) { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0; padding-bottom: 0; }
+    html[data-theme="dossier"]:root body .content .journal-events-heading:not(#_):not(#_) > :is(h2, .section-title) { padding: 0 !important; border: 0 !important; }
+}
+/* Attacks stand on one line with the neighbouring columns headings. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #combat .fold-main:not(#_):not(#_) { min-height: 48px !important; }
+}
+/* Button words sit in the middle of their box, and so do the rows of the blocks in Notes. */
+html[data-theme="dossier"]:root body .content :is(.section-header, .fold-main, .head-actions) button:not(#_):not(#_) { display: inline-flex; align-items: center; justify-content: center; line-height: 1 !important; padding-top: 0 !important; padding-bottom: 0 !important; height: 36px; min-height: 36px; box-sizing: border-box; }
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content .fold-btn:not(#_):not(#_) { display: inline-flex !important; }
+    html[data-theme="dossier"]:root body .content #notes .notes-module > :is(.section-header, h2, h3):not(#_) { display: flex !important; align-items: center !important; min-height: 52px; padding-top: 8px !important; padding-bottom: 8px !important; box-sizing: border-box; }
+    html[data-theme="dossier"]:root body .content #notes .notes-module > .section-header:not(#_) > :is(h2, .section-title, button, .head-actions) { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+html[data-theme="dossier"]:root body #notes .notes-module .section-title:has(> .notes-module-drag-handle):not(#_):not(#_) { display: flex !important; align-items: center !important; gap: 10px; }
+html[data-theme="dossier"]:root body #notes .notes-module .section-title > .notes-module-drag-handle:not(#_):not(#_) { margin: 0; line-height: 1; position: static; }
+html[data-theme="dossier"]:root body .content .section-header .inventory-add-btn:not(#_):not(#_):not(#_) { height: 36px; min-height: 36px !important; }
+/* A heading the sheet has hidden stays hidden, whatever centres the others. */
+html[data-theme]:root body .content .fold-main[style*="display: none"]:not(#_):not(#_):not(#_) { display: none !important; }
