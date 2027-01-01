@@ -47,7 +47,7 @@ const checkedIn = id => [...byId(id).querySelectorAll('input:checked')].map(box 
 function line(label, value) {
     const row = document.createElement('p');
     const name = document.createElement('b');
-    name.textContent = `${label}: `;
+    name.textContent = label;
     row.append(name, value);
     return row;
 }

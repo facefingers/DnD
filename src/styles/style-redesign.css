@@ -2831,3 +2831,14 @@ html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):no
 /* The three components of a spell stand close, as one list. */
 html[data-theme]:root body #spells .components-grid:not(#_):not(#_) { gap: 2px !important; }
 html[data-theme]:root body #spells .components-grid > .component-row:not(#_):not(#_) { margin: 0 !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+/* Notes and traits: one shape for every block (docs/STYLE.md). A heading row, then items: a name, its words, a dashed rule. */
+#proficiencies-container p b { display: block; }
+html[data-theme="dossier"]:root body #notes .notes-module > :is(.section-title, .section-header):not(#_):not(#_):not(#_):not(#_):not(#_) { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; box-sizing: border-box; min-height: 48px !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+html[data-theme="dossier"]:root body #notes .notes-module > .section-header > .section-title:not(#_):not(#_):not(#_):not(#_):not(#_) { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+html[data-theme="dossier"]:root body #notes .notes-module :is(.note-card, .feature-card:not(:has(.ability-delete-btn))):not(#_):not(#_):not(#_):not(#_):not(#_) { margin: 0 !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+html[data-theme="dossier"]:root body #notes .notes-module .feature-card:has(.ability-delete-btn):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-top: 10px !important; margin-bottom: 0 !important; padding-bottom: 10px !important; }
+html[data-theme="dossier"]:root body #notes .notes-module :is(.note-card, .feature-card) > p:first-of-type:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-top: 4px !important; }
+html[data-theme="dossier"]:root body #notes .notes-module #proficiencies-container p:not(#_):not(#_):not(#_):not(#_):not(#_) { margin: 0 !important; padding: 10px 0 !important; border-bottom: 1px dashed var(--ink, currentColor); }
+html[data-theme="dossier"]:root body #notes .notes-module:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
+html[data-theme="dossier"]:root body #notes #proficiencies-container:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-left: 0 !important; }
+html[data-theme="dossier"]:root body #notes #proficiencies-container p:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-left: 15px !important; }
