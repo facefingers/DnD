@@ -2659,7 +2659,7 @@ html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"]
 html[data-theme="dossier"]:root body .content.zoned > #notes[data-zone="narrow"] .notes-module > .section-header:not(#_):not(#_):not(#_) { flex-wrap: wrap; row-gap: 6px; }
 html[data-theme="dossier"]:root body .content.zoned > #guide[data-zone="narrow"] .combat-guide:not(#_):not(#_):not(#_):not(#_) { columns: 1 !important; }
 /* ---- headings inside a section are a step below the section's own: smaller and a shade lighter ---- */
-html[data-theme="dossier"]:root body .content { --sub-ink: color-mix(in srgb, var(--ink) 70%, transparent); }
+html[data-theme="dossier"]:root body .content { --sub-ink: color-mix(in srgb, var(--ink) 86%, transparent); }
 html[data-theme="dossier"]:root body .content :is(#notes .notes-module h2.section-title, #combat h2.section-title:not(.fold-main), #guide .combat-phase-title, #spells .subsection-title, #inventory .category-header .item-category):not(#_):not(#_):not(#_):not(#_) { color: var(--sub-ink) !important; font-size: 17px !important; }
 html[data-theme="dossier"]:root body .content :is(#notes .notes-module h2.section-title, #combat h2.section-title:not(.fold-main), #guide .combat-phase-title) > span:not(.combat-step-number):not(.sortable-card-handle):not(.notes-module-drag-handle):not(#_):not(#_):not(#_):not(#_) { color: inherit !important; font-size: inherit !important; }
 html[data-theme="dossier"]:root body .content #guide .combat-step-number:not(#_):not(#_):not(#_):not(#_) { min-width: 22px; width: 22px; height: 22px; font-size: 14px !important; line-height: 22px; background: var(--sub-ink) !important; }
@@ -2720,3 +2720,8 @@ html[data-theme="dossier"]:root body .content #stats.folded-wide > .overview-hea
 @media (min-width: 681px) { html[data-theme="dossier"]:root body .content #stats > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_) { min-height: 64px !important; } }
 /* Folded combat memo: the section rule alone closes it; a second rule a fraction of a pixel aside made it thicker. */
 @media (min-width: 681px) { html[data-theme="dossier"]:root body .content #guide:has(> .fold-hidden-wide) > .fold-main:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; border-bottom: 0 !important; } }
+/* Abilities and skills: no rule under the heading, and what follows it stands closer. A folded one keeps its rule. */
+html[data-theme="dossier"]:root body :is(#stats .abilities-head, #stats .skills-title-row, .mobile-stats-head, .mobile-skills-heading):not(:has(.is-folded)):not(#_):not(#_):not(#_):not(#_):not(#_) { border-bottom: 0 !important; }
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #stats :is(.abilities-head, .skills-title-row):not(:has(.is-folded)):not(#_):not(#_):not(#_):not(#_):not(#_) { min-height: 40px !important; }
+}
