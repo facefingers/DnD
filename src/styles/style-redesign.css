@@ -2846,3 +2846,17 @@ html[data-theme="dossier"]:root body #notes #proficiencies-container p:not(#_):n
 html[data-theme="dossier"]:root body :is(#conditions-modal .conditions-list, #exhaustion-modal .exhaustion-levels):not(#_):not(#_):not(#_) { gap: 0 !important; }
 html[data-theme="dossier"]:root body :is(#conditions-modal .condition-item, #exhaustion-modal .exhaustion-item):not(#_):not(#_):not(#_) { margin: 0 !important; padding-top: 10px !important; padding-bottom: 10px !important; row-gap: 2px !important; }
 html[data-theme="dossier"]:root body #conditions-modal .condition-check:not(#_):not(#_):not(#_) { margin: 5px 0 0 !important; width: 14px !important; height: 14px !important; transform: none !important; }
+/* A lit header chip under the pointer: white icon and figure on red. */
+@media (hover: hover) {
+    html[data-theme="dossier"]:root body :is(.header-status-btn, .header-status-btn.has-status):hover:not(#_):not(#_),
+    html[data-theme="dossier"]:root body :is(.header-status-btn, .header-status-btn.has-status):hover:not(#_):not(#_) * { color: var(--sheet) !important; }
+}
+/* The two windows are one design: square rows with a dotted rule, the chosen ones red with a bar at the left. */
+html[data-theme="dossier"]:root body :is(#conditions-modal .condition-item, #exhaustion-modal .exhaustion-item):not(#_):not(#_):not(#_) { border: 0 !important; border-left: 6px solid transparent !important; border-bottom: 1px dotted var(--ink) !important; border-radius: 0 !important; padding-left: 10px !important; padding-right: 10px !important; }
+html[data-theme="dossier"]:root body #conditions-modal .condition-item:has(.condition-check:checked):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-item.active:not(#_):not(#_):not(#_) { border-left-color: var(--red) !important; background: var(--soft-red) !important; }
+html[data-theme="dossier"]:root body #conditions-modal .condition-item:has(.condition-check:checked) :is(.condition-name, .condition-name *):not(#_):not(#_):not(#_), html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-item.active :is(strong, span):not(#_):not(#_):not(#_) { color: var(--red) !important; }
+html[data-theme="dossier"]:root body #conditions-modal .condition-item .condition-check:not(#_):not(#_):not(#_) { appearance: none !important; -webkit-appearance: none !important; border: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html[data-theme="dossier"]:root body #conditions-modal .condition-item .condition-check:checked:not(#_):not(#_):not(#_) { border-color: var(--red) !important; background: var(--red) !important; }
+html[data-theme="dossier"]:root body #conditions-modal .condition-item .condition-check:focus-visible:not(#_):not(#_):not(#_) { outline: 2px solid var(--red); outline-offset: 2px; }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls:not(#_):not(#_):not(#_) { border: 0 !important; border-top: 1px solid var(--ink) !important; border-bottom: 1px solid var(--ink) !important; border-radius: 0 !important; padding: 10px 0 !important; margin-bottom: 8px !important; }
+html[data-theme="dossier"]:root body #exhaustion-modal .modal-note:not(#_):not(#_):not(#_) { border-radius: 0 !important; }

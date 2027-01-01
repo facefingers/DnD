@@ -28,3 +28,8 @@ Blocks with the same logic have the same shape: a list of "name: value" is drawn
 ## Words
 
 - "Длительный отдых", never "длинный" or "долгий".
+
+## Windows
+
+- Windows that list things to switch on (Conditions, Exhaustion) share one design: square rows with a dotted rule; a chosen row has a red bar, a pale red ground, and a red name, icon and box.
+- A red header button under the pointer has a white icon and figure.
