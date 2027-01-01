@@ -31,7 +31,8 @@ Every "how many of how many" counter looks like the study progress of an item ("
 
 - The figure on the left: 34px bold narrow digits; " / max" after it, 15px, regular and dimmed, with spaces around the slash.
 - To its right, 14px apart, the name in bold 14px and, if there is something to add, a 13px line under it.
-- Boxes or "−" and "+" stand at the right end; the buttons are 44px squares, 8px apart.
+- Boxes or "−" and "+" stand at the right end; the buttons are squares, 8px apart: 44px in a window, 36px on the sheet, like pencils and crosses.
+- A button never drops to a line of its own under a counter: the words beside the figure wrap instead.
 - This holds for study progress, ability uses, Hit Dice, Exhaustion and any new counter.
 - The one exception is spell slots: a line for each level with small figures, so nine levels fit.
 

@@ -2878,3 +2878,8 @@ html:root body :is(#conditions-modal, #exhaustion-modal).active .modal-content:n
 html:root body :is(#conditions-modal, #exhaustion-modal) .modal-header:not(#_):not(#_) { flex: 0 0 auto; }
 html:root body :is(#conditions-modal, #exhaustion-modal) .modal-body:not(#_):not(#_) { flex: 1 1 auto; min-height: 0; max-height: none !important; overflow-y: auto; }
 html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls > label > span:not(#_):not(#_):not(#_):not(#_) { font-weight: 700 !important; }
+/* Study progress keeps to one row: the words wrap, and a square plus stands under the item's pencil and cross. */
+html[data-theme]:root body #inventory .learn-progress .learn-controls:has(.btn-add-progress):not(#_):not(#_):not(#_) { flex-wrap: nowrap !important; }
+html[data-theme]:root body #inventory .learn-progress .learn-controls:has(.btn-add-progress) .learn-text:not(#_):not(#_):not(#_) { flex: 1 1 0 !important; min-width: 0; }
+html[data-theme]:root body #inventory .learn-progress .btn-add-progress:not(#_):not(#_):not(#_) { flex: 0 0 36px; min-width: 36px !important; width: 36px !important; height: 36px !important; min-height: 36px !important; margin: 0 !important; padding: 0 !important; background: transparent !important; font-size: 22px !important; line-height: 1 !important; }
+html[data-theme]:root body #inventory .learn-progress .btn-add-progress:hover:not(#_):not(#_):not(#_) { background: var(--ink) !important; color: var(--sheet) !important; }

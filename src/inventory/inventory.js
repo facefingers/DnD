@@ -383,7 +383,7 @@ function renderInventoryList() {
                         <div class="learn-text"><strong>${t('inventory.item.progressTitle')}</strong><small>${t('inventory.item.progressRoll', { roll: `${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)}` })}</small></div>
                         <div class="learn-buttons">
                             ${!isCompleted ? `
-                                <button class="btn-add-progress dice-offline-only" onclick="openTrainingModal()">${t('learned.training.edit')}</button>
+                                <button class="btn-add-progress dice-offline-only" onclick="openTrainingModal()" aria-label="${t('learned.training.edit')}" title="${t('learned.training.edit')}">+</button>
                             ` : `
                                 <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><span class="flat-icon ability-ready-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span> ${t('inventory.item.convert')}</button>
                             `}
