@@ -2781,3 +2781,6 @@ html[data-theme]:root body #notes .note-card h4 > span[data-i18n]:not(#_):not(#_
     html[data-theme="dossier"]:root body #guide #playtips-container:not(:empty) { padding-bottom: 8px; }
     html[data-theme="dossier"]:root body #guide .playtips-block + .section-header:not(#_):not(#_):not(#_):not(#_):not(#_) { margin: 0 !important; }
 }
+/* Notes and traits have two levels: the block heading at the edge, and everything under it one step in. */
+html[data-theme="dossier"]:root body #notes .notes-module :is(.feature-card, .note-card):not(#_):not(#_):not(#_):not(#_) { padding-left: 15px !important; }
+html[data-theme="dossier"]:root body #notes #proficiencies-container:not(#_):not(#_) { padding-left: 15px !important; }
