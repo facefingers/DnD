@@ -2735,3 +2735,12 @@ html[data-theme="dossier"]:root body :is(#stats .abilities-head, #stats .skills-
     html[data-theme="dossier"]:root body .content #stats#stats:not([data-zone="narrow"]):not([data-zone="mid"]) > .abilities-table:not(#_):not(#_) { margin-top: 43px !important; }
     html[data-theme="dossier"]:root body .content #stats#stats:not([data-zone="narrow"]):not([data-zone="mid"]) > .table-legend:not(#_):not(#_) { margin-top: 209px !important; }
 }
+/* The phone: figures of the cards in the type of the wide screen, and "Init" for initiative. */
+html[data-theme="dossier"]:root body .mobile-card .mobile-mono:not(#_):not(#_):not(#_):not(#_):not(#_) { font-family: "Heading U", var(--f-disp) !important; }
+html[data-theme]:root body .mobile-card .stat-name-init .name-full:not(#_):not(#_):not(#_) { display: none !important; }
+html[data-theme]:root body .mobile-card .stat-name-init .name-short:not(#_):not(#_):not(#_) { display: inline !important; }
+/* A very narrow phone: the handle stays by "Skills", and the exhaustion counter inside its frame. */
+html[data-theme]:root body .mobile-skills-heading h2 { white-space: nowrap; }
+@media (max-width: 360px) { html[data-theme]:root body .mobile-skills-heading .mobile-skills-actions:not(#_):not(#_):not(#_) { gap: 2px !important; } }
+html[data-theme]:root body #exhaustion-modal .exhaustion-controls:not(#_) { flex-wrap: wrap; row-gap: 10px; }
+html[data-theme]:root body #exhaustion-modal .exhaustion-controls .item-controls { margin-left: auto; margin-right: auto; }
