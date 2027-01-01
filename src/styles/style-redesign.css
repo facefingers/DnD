@@ -2735,10 +2735,8 @@ html[data-theme="dossier"]:root body :is(#stats .abilities-head, #stats .skills-
     html[data-theme="dossier"]:root body .content #stats#stats:not([data-zone="narrow"]):not([data-zone="mid"]) > .abilities-table:not(#_):not(#_) { margin-top: 43px !important; }
     html[data-theme="dossier"]:root body .content #stats#stats:not([data-zone="narrow"]):not([data-zone="mid"]) > .table-legend:not(#_):not(#_) { margin-top: 209px !important; }
 }
-/* The phone: figures of the cards in the type of the wide screen, and "Init" for initiative. */
+/* The phone: figures of the cards in the type of the wide screen, and "Init" for initiative where the word does not fit its cell. */
 html[data-theme="dossier"]:root body .mobile-card .mobile-mono:not(#_):not(#_):not(#_):not(#_):not(#_) { font-family: "Heading U", var(--f-disp) !important; }
-html[data-theme]:root body .mobile-card .stat-name-init .name-full:not(#_):not(#_):not(#_) { display: none !important; }
-html[data-theme]:root body .mobile-card .stat-name-init .name-short:not(#_):not(#_):not(#_) { display: inline !important; }
 /* A very narrow phone: the handle stays by "Skills", and the exhaustion counter inside its frame. */
 html[data-theme]:root body .mobile-skills-heading h2 { white-space: nowrap; }
 @media (max-width: 360px) { html[data-theme]:root body .mobile-skills-heading .mobile-skills-actions:not(#_):not(#_):not(#_) { gap: 2px !important; } }
@@ -2748,3 +2746,17 @@ html[data-theme]:root body #exhaustion-modal .exhaustion-controls .item-controls
 @media (min-width: 681px) and (max-width: 1099.98px) { html[data-theme="dossier"]:root body .content #stats:not(.folded-wide) > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 4px !important; } }
 @media (min-width: 681px) { html[data-theme="dossier"]:root body #stats#stats:not([hidden])::before { top: -4px; } }
 @media (min-width: 681px) and (max-width: 1099.98px) { html[data-theme="dossier"]:root body .content #stats#stats > #skills-list:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-top: 6px !important; } }
+html[data-theme]:root body .mobile-card:has(.stat-name-init) { container: init-card / inline-size; }
+@container init-card (max-width: 71px) {
+    html[data-theme]:root body .mobile-card .stat-name-init .name-full:not(#_):not(#_):not(#_) { display: none !important; }
+    html[data-theme]:root body .mobile-card .stat-name-init .name-short:not(#_):not(#_):not(#_) { display: inline !important; }
+}
+@container init-card (min-width: 71.02px) {
+    html[data-theme]:root body .mobile-card .stat-name-init .name-full:not(#_):not(#_):not(#_) { display: inline !important; }
+    html[data-theme]:root body .mobile-card .stat-name-init .name-short:not(#_):not(#_):not(#_) { display: none !important; }
+}
+/* The phone: a rule between the play tips and the combat memo. */
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body #guide .playtips-block:not(#_):not(#_) { margin-bottom: 0 !important; padding-bottom: 14px; border-bottom: 2.4px solid var(--ink); }
+    html[data-theme="dossier"]:root body #guide .playtips-block + .section-header:not(#_):not(#_) { margin-top: 14px !important; }
+}
