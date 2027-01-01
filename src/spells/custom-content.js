@@ -511,7 +511,7 @@ function saveSlotsForm() {
     renderCustomSlots();
 }
 
-// Длинный отдых возвращает все ячейки, короткий — только у колдуна
+// Длительный отдых возвращает все ячейки, короткий — только у колдуна
 function restoreCustomSlots(restType) {
     if (hasPinnedContent()) return;
     if (restType !== 'long' && character.class !== 'warlock') return;

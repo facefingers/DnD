@@ -57,7 +57,7 @@ export const DIVINE = {
     ],
     'forge': [
         [1, 'Бонусные владения', 'Тяжёлые доспехи и кузнечные инструменты.', 'Bonus Proficiencies', 'Heavy armour and smith’s tools.'],
-        [1, 'Благословение кузни', 'После долгого отдыха даёте оружию или доспеху +1.', 'Blessing of the Forge', 'After a long rest, give a weapon or armour +1.'],
+        [1, 'Благословение кузни', 'После длительного отдыха даёте оружию или доспеху +1.', 'Blessing of the Forge', 'After a long rest, give a weapon or armour +1.'],
         [2, 'Божественный канал: благословение ремесленника', 'За час ритуала создаёте металлический предмет.', 'Channel Divinity: Artisan’s Blessing', 'Craft a metal item in an hour-long ritual.'],
         [6, 'Душа кузни', 'Сопротивление огню; +1 к КБ в тяжёлом доспехе.', 'Soul of the Forge', 'Fire resistance; +1 AC in heavy armour.'],
         [8, 'Божественный удар', 'Раз в ход +1к8 урона огнём (с 14 уровня 2к8).', 'Divine Strike', 'Once per turn +1d8 fire damage (2d8 at 14).'],
@@ -222,7 +222,7 @@ export const DIVINE = {
         [3, 'Ужасающие удары', '+1к4 психического урона раз в ход.', 'Dreadful Strikes', '+1d4 psychic damage once per turn.'],
         [3, 'Потустороннее очарование', 'Мудрость добавляется к проверкам Харизмы; навык общения.', 'Otherworldly Glamour', 'Add Wisdom to Charisma checks; gain a social skill.'],
         [7, 'Пленительный поворот', 'Отражённое очарование или страх перенаправляете на другого.', 'Beguiling Twist', 'Redirect a resisted charm or fear to another.'],
-        [11, 'Подкрепление фей', '«Призыв феи» без компонентов 1 раз за долгий отдых.', 'Fey Reinforcements', 'Cast Summon Fey without components once per long rest.'],
+        [11, 'Подкрепление фей', '«Призыв феи» без компонентов 1 раз за длительный отдых.', 'Fey Reinforcements', 'Cast Summon Fey without components once per long rest.'],
         [15, 'Туманный странник', 'Лишние «Туманные шаги», можно взять союзника.', 'Misty Wanderer', 'Extra Misty Steps, and take an ally along.']
     ],
     'swarmkeeper': [

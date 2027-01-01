@@ -165,7 +165,7 @@ export const ARCANE = {
     ],
     'divination': [
         [2, 'Мастер прорицания', 'Копировать заклинания прорицания вдвое дешевле.', 'Divination Savant', 'Copy divination spells at half cost.'],
-        [2, 'Знамение', 'После долгого отдыха два броска к20, которыми можно заменить чужие.', 'Portent', 'After a long rest roll two d20s and substitute them later.'],
+        [2, 'Знамение', 'После длительного отдыха два броска к20, которыми можно заменить чужие.', 'Portent', 'After a long rest roll two d20s and substitute them later.'],
         [6, 'Искусный прорицатель', 'Заклинание прорицания возвращает ячейку меньшего уровня.', 'Expert Divination', 'Casting divination restores a lower slot.'],
         [10, 'Третий глаз', 'Тёмное или эфирное зрение, чтение языков или видение невидимого.', 'The Third Eye', 'Darkvision, ethereal sight, reading or seeing the invisible.'],
         [14, 'Великое знамение', 'Три броска вместо двух.', 'Greater Portent', 'Three dice instead of two.']

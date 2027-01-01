@@ -218,7 +218,7 @@ export default {
     'sheet.rest.noCharacter': 'Ошибка: персонаж не найден. Создайте или выберите персонажа.',
     'sheet.rest.shortDone': 'Слоты заклинаний и способности восстановлены',
     'sheet.rest.shortDoneAbilities': 'Способности восстановлены',
-    'sheet.rest.longTitle': 'Длинный отдых',
+    'sheet.rest.longTitle': 'Длительный отдых',
     'sheet.rest.longDone': 'Хиты, слоты и способности полностью восстановлены',
     'sheet.rest.exhaustionLevel': 'Уровень истощения: {from} → {to}',
     'sheet.layout.tabDrag': 'Перетащите, чтобы изменить порядок вкладок',

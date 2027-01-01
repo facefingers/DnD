@@ -51,7 +51,7 @@ export default {
     'inventory.form.usesHint': '0 = пассивная',
     'inventory.form.recharge': 'Восстановление:',
     'inventory.form.recharge.short': 'Короткий отдых',
-    'inventory.form.recharge.long': 'Длинный отдых',
+    'inventory.form.recharge.long': 'Длительный отдых',
     'inventory.form.recharge.dawn': 'Рассвет',
     'inventory.form.recharge.passive': 'Не требуется',
     'inventory.form.save': 'Сохранить',

@@ -2509,10 +2509,6 @@ html[data-theme="dossier"]:root body .content :is(.fold-heading, .playtips-block
     html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .section-header, .journal-events-heading):not(#_):not(#_) > :is(h2, .section-title, .head-actions, button) { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0; padding-bottom: 0; }
     html[data-theme="dossier"]:root body .content .journal-events-heading:not(#_):not(#_) > :is(h2, .section-title) { padding: 0 !important; border: 0 !important; }
 }
-/* Attacks stand on one line with the neighbouring columns headings. */
-@media (min-width: 681px) {
-    html[data-theme="dossier"]:root body .content #combat .fold-main:not(#_):not(#_) { min-height: 48px !important; }
-}
 /* Button words sit in the middle of their box, and so do the rows of the blocks in Notes. */
 html[data-theme="dossier"]:root body .content :is(.section-header, .fold-main, .head-actions) button:not(#_):not(#_) { display: inline-flex; align-items: center; justify-content: center; line-height: 1 !important; padding-top: 0 !important; padding-bottom: 0 !important; height: 36px; min-height: 36px; box-sizing: border-box; }
 @media (min-width: 681px) {
@@ -2545,7 +2541,7 @@ html[data-theme="dossier"]:root body .content :is(.fold-main, .playtips-block .s
 }
 /* Abilities and Skills are headed like the other sections on a wide screen. */
 @media (min-width: 681px) {
-    html[data-theme="dossier"]:root body .content #stats :is(.section-header, .skills-title-row):not(#_):not(#_):not(#_):not(#_) { display: flex !important; align-items: center !important; min-height: 48px !important; box-sizing: border-box; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 20px !important; border-bottom: 2.4px solid var(--ink) !important; width: auto !important; }
+    html[data-theme="dossier"]:root body .content #stats :is(.section-header, .skills-title-row):not(#_):not(#_):not(#_):not(#_) { display: flex !important; align-items: center !important; min-height: 64px !important; box-sizing: border-box; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 20px !important; border-bottom: 2.4px solid var(--ink) !important; width: auto !important; }
     html[data-theme="dossier"]:root body .content #stats .section-header:not(#_):not(#_):not(#_):not(#_) { margin-left: 0 !important; margin-right: 0 !important; margin-bottom: 12px !important; }
     html[data-theme="dossier"]:root body .content #stats .skills-title-row:not(#_):not(#_):not(#_):not(#_) { margin-left: -20px !important; margin-right: -20px !important; }
     html[data-theme="dossier"]:root body .content #stats .skills-toolbar:not(#_):not(#_):not(#_):not(#_) { margin-top: 0 !important; }

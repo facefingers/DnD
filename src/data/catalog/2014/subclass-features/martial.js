@@ -30,7 +30,7 @@ export const MARTIAL = {
         [3, 'Божественная ярость', 'В ярости первое попадание в ход наносит дополнительно 1к6 + половину уровня урона излучением или некротикой.', 'Divine Fury', 'While raging, your first hit each turn deals an extra 1d6 + half your level in radiant or necrotic damage.'],
         [3, 'Воин богов', 'Заклинания, возвращающие вас к жизни, не требуют материальных компонентов.', 'Warrior of the Gods', 'Spells that bring you back to life need no material components.'],
         [6, 'Фанатичная сосредоточенность', 'В ярости 1 раз можно перебросить проваленный спасбросок.', 'Fanatical Focus', 'Once per rage, reroll a failed saving throw.'],
-        [10, 'Фанатичное присутствие', 'Бонусным действием даёте до 10 союзникам преимущество на атаки и спасброски; 1 раз за долгий отдых.', 'Zealous Presence', 'As a bonus action, up to 10 allies gain advantage on attacks and saves; once per long rest.'],
+        [10, 'Фанатичное присутствие', 'Бонусным действием даёте до 10 союзникам преимущество на атаки и спасброски; 1 раз за длительный отдых.', 'Zealous Presence', 'As a bonus action, up to 10 allies gain advantage on attacks and saves; once per long rest.'],
         [14, 'Ярость за гранью смерти', 'В ярости 0 хитов не лишают вас сознания; умираете лишь по окончании ярости.', 'Rage Beyond Death', 'While raging, 0 hit points don’t knock you out; you die only when the rage ends.']
     ],
     'beast': [
@@ -87,11 +87,11 @@ export const MARTIAL = {
     ],
     'samurai': [
         [3, 'Дополнительное владение', 'Навык из списка или язык.', 'Bonus Proficiency', 'One skill from a list, or a language.'],
-        [3, 'Боевой дух', 'Бонусным действием преимущество на атаки оружием до конца хода и временные хиты; 3 раза за долгий отдых.', 'Fighting Spirit', 'Bonus action: advantage on weapon attacks this turn and temporary hit points; 3 per long rest.'],
+        [3, 'Боевой дух', 'Бонусным действием преимущество на атаки оружием до конца хода и временные хиты; 3 раза за длительный отдых.', 'Fighting Spirit', 'Bonus action: advantage on weapon attacks this turn and temporary hit points; 3 per long rest.'],
         [7, 'Изящный придворный', 'Мудрость добавляется к Убеждению; владение спасбросками Мудрости.', 'Elegant Courtier', 'Add Wisdom to Persuasion; gain Wisdom saving throw proficiency.'],
         [10, 'Неутомимый дух', 'Начиная бой без Боевого духа, получаете одно использование.', 'Tireless Spirit', 'If you have no Fighting Spirit when initiative is rolled, regain one.'],
         [15, 'Быстрый удар', 'Атакуя с преимуществом, меняете его на ещё одну атаку.', 'Rapid Strike', 'Trade advantage on one attack for an extra attack.'],
-        [18, 'Сила перед смертью', 'Упав до 0 хитов, реакцией немедленно делаете дополнительный ход; 1 раз за долгий отдых.', 'Strength Before Death', 'On dropping to 0 hit points, take an immediate extra turn as a reaction; once per long rest.']
+        [18, 'Сила перед смертью', 'Упав до 0 хитов, реакцией немедленно делаете дополнительный ход; 1 раз за длительный отдых.', 'Strength Before Death', 'On dropping to 0 hit points, take an immediate extra turn as a reaction; once per long rest.']
     ],
     'psi-warrior': [
         [3, 'Псионическая сила', 'Кости псионической энергии: защита, дополнительный урон силовым полем, перемещение предметов.', 'Psionic Power', 'Psionic energy dice: a protective field, extra force damage, moving objects.'],
@@ -111,8 +111,8 @@ export const MARTIAL = {
     ],
     'open-hand': [
         [3, 'Техника открытой ладони', 'Попав Шквалом ударов: сбить с ног, оттолкнуть на 15 фт или лишить реакции.', 'Open Hand Technique', 'On a Flurry of Blows hit: knock prone, push 15 ft or deny reactions.'],
-        [6, 'Целостность тела', 'Действием лечите себя на 3 × уровень монаха; 1 раз за долгий отдых.', 'Wholeness of Body', 'As an action, heal 3 × monk level; once per long rest.'],
-        [11, 'Безмятежность', 'После долгого отдыха действует как «Убежище».', 'Tranquility', 'After a long rest you are warded as by Sanctuary.'],
+        [6, 'Целостность тела', 'Действием лечите себя на 3 × уровень монаха; 1 раз за длительный отдых.', 'Wholeness of Body', 'As an action, heal 3 × monk level; once per long rest.'],
+        [11, 'Безмятежность', 'После длительного отдыха действует как «Убежище».', 'Tranquility', 'After a long rest you are warded as by Sanctuary.'],
         [17, 'Дрожащая ладонь', 'За 3 ци оставляете вибрации, которые позже можете довести до смертельных.', 'Quivering Palm', 'For 3 ki, set up vibrations you can later make deadly.']
     ],
     'shadow': [
