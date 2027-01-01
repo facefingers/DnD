@@ -1151,7 +1151,10 @@
                     <p class="modal-description" data-i18n="sheet.exhaustion.description">Уровни истощения накладываются друг на друга. При 6 уровне — смерть.</p>
 
                     <div class="exhaustion-controls">
-                        <label data-i18n="sheet.exhaustion.levelLabel">Уровень истощения:</label>
+                        <label>
+                            <span data-i18n="sheet.exhaustion.levelLabel">Уровень истощения</span>
+                            <small data-i18n="sheet.exhaustion.levelNote">−1 за длительный отдых</small>
+                        </label>
                         <div class="item-controls">
                             <button class="item-control-btn" onclick="changeExhaustion(-1)">−</button>
                             <span class="item-count" id="exhaustion-level">0</span>
@@ -1179,8 +1182,6 @@
                             <strong>6:</strong> <span data-i18n="sheet.exhaustion.level6">Смерть</span>
                         </div>
                     </div>
-
-                    <p class="modal-note"><span data-i18n="sheet.exhaustion.note">Длительный отдых убирает 1 уровень истощения</span></p>
                 </div>
             </div>
         </div>

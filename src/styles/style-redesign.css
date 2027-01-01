@@ -2863,14 +2863,16 @@ html[data-theme="dossier"]:root body #exhaustion-modal .modal-note:not(#_):not(#
 /* The line that explains a window reads easily. */
 html[data-theme="dossier"]:root body .modal .modal-description:not(#_):not(#_):not(#_) { font-size: 14px !important; }
 html[data-theme="dossier"]:root body #exhaustion-modal .modal-note:not(#_):not(#_):not(#_):not(#_) { border: 0 !important; }
-/* The level counter: the figure out of six as the hit points are written, and the two buttons as cells at the right. */
-html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls:not(#_):not(#_):not(#_):not(#_) { display: flex !important; align-items: stretch !important; gap: 0 !important; padding: 0 !important; min-height: 64px; }
-html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls > label:not(#_):not(#_):not(#_):not(#_) { flex: 1 1 auto; align-self: center; margin: 0 !important; padding-left: 16px; }
-html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-controls:not(#_):not(#_):not(#_):not(#_) { display: flex !important; align-items: stretch !important; gap: 0 !important; margin: 0 !important; }
-html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-count:not(#_):not(#_):not(#_):not(#_) { order: -1; align-self: center; display: flex; align-items: baseline; justify-content: flex-end; min-width: 0; margin: 0 16px 0 0 !important; padding: 0 !important; font: 700 34px/1 var(--f-disp) !important; color: var(--ink) !important; }
+/* The level counter is a line like the spell slots: the figure out of six, what it is, and two square buttons. */
+#exhaustion-modal .exhaustion-controls small { display: block; }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls:not(#_):not(#_):not(#_):not(#_) { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; padding: 12px 0 !important; }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-controls:not(#_):not(#_):not(#_):not(#_) { display: contents !important; }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-count:not(#_):not(#_):not(#_):not(#_) { order: 0; display: flex; align-items: baseline; min-width: 0; margin: 0 6px 0 0 !important; padding: 0 !important; font: 700 40px/1 var(--f-disp) !important; color: var(--ink) !important; }
 html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-count::after { content: "/6"; font-size: 20px; color: var(--mute); }
-html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-control-btn:not(#_):not(#_):not(#_):not(#_) { width: 64px !important; height: auto !important; min-height: 64px !important; margin: 0 !important; border: 0 !important; border-left: 1px solid var(--ink) !important; border-radius: 0 !important; font-size: 22px !important; }
-html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-control-btn:focus-visible:not(#_):not(#_):not(#_):not(#_) { outline: 2px solid var(--red) !important; outline-offset: -4px; }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls > label:not(#_):not(#_):not(#_):not(#_) { order: 1; flex: 1 1 auto; min-width: 0; margin: 0 !important; padding: 0 !important; line-height: 1.35; color: var(--ink) !important; font-weight: 600 !important; }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls > label small:not(#_):not(#_):not(#_):not(#_) { font-size: 13px; font-weight: 400; color: var(--mute); }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-control-btn:not(#_):not(#_):not(#_):not(#_) { order: 2; flex: 0 0 44px; width: 44px !important; height: 44px !important; min-height: 44px !important; margin: 0 !important; border: 2px solid var(--ink) !important; border-radius: 0 !important; font-size: 22px !important; }
+html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-control-btn:focus-visible:not(#_):not(#_):not(#_):not(#_) { outline: 2px solid var(--red) !important; outline-offset: 2px; }
 /* The last row of a window ends it: no rule under it. */
 html[data-theme="dossier"]:root body :is(#conditions-modal .condition-item, #exhaustion-modal .exhaustion-item):last-child:not(#_):not(#_):not(#_):not(#_) { border-bottom: 0 !important; }
 /* The list takes what the heading leaves, so its end is never cut off below the window. */
