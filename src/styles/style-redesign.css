@@ -2798,3 +2798,29 @@ html[data-theme="dossier"]:root body .spell-stats > .spell-stat > strong:not(#_)
 }
 /* The narrowest phone: the long caption of the attack bonus stays in its frame. */
 @media (max-width: 360px) { html[data-theme="dossier"]:root body .spell-stats > .spell-stat > strong:not(#_):not(#_):not(#_) { font-size: 11px !important; letter-spacing: 0 !important; } }
+/* Where the boxes no longer fit beside the words, the words start at the middle of the row and the boxes go under. */
+html[data-theme]:root body .feature-uses-row { container: uses-row / inline-size; }
+@container uses-row (max-width: 254px) {
+    html[data-theme]:root body .feature-uses-row > .feature-uses-text:not(#_) { flex: 0 0 50% !important; margin-left: auto; }
+    html[data-theme]:root body .feature-uses-row > .feature-uses:not(#_) { flex: 0 0 100% !important; }
+}
+@container uses-row (max-width: 284px) {
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(2)) > .feature-uses-text:not(#_) { flex: 0 0 50% !important; margin-left: auto; }
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(2)) > .feature-uses:not(#_) { flex: 0 0 100% !important; }
+}
+@container uses-row (max-width: 314px) {
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(3)) > .feature-uses-text:not(#_) { flex: 0 0 50% !important; margin-left: auto; }
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(3)) > .feature-uses:not(#_) { flex: 0 0 100% !important; }
+}
+@container uses-row (max-width: 344px) {
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(4)) > .feature-uses-text:not(#_) { flex: 0 0 50% !important; margin-left: auto; }
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(4)) > .feature-uses:not(#_) { flex: 0 0 100% !important; }
+}
+@container uses-row (max-width: 374px) {
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(5)) > .feature-uses-text:not(#_) { flex: 0 0 50% !important; margin-left: auto; }
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(5)) > .feature-uses:not(#_) { flex: 0 0 100% !important; }
+}
+@container uses-row (max-width: 404px) {
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(6)) > .feature-uses-text:not(#_) { flex: 0 0 50% !important; margin-left: auto; }
+    html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(6)) > .feature-uses:not(#_) { flex: 0 0 100% !important; }
+}
