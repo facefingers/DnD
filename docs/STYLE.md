@@ -25,6 +25,16 @@ Blocks with the same logic have the same shape: a list of "name: value" is drawn
 - Cells side by side share their rows, so captions, figures and notes stay level at every width.
 - Where something no longer fits, it wraps under and stays aligned; it does not shrink or overlap.
 
+## Counters
+
+Every "how many of how many" counter looks like the study progress of an item ("2 / 100, Прогресс изучения"):
+
+- The figure on the left: 34px bold narrow digits; " / max" after it, 15px, regular and dimmed, with spaces around the slash.
+- To its right, 14px apart, the name in bold 14px and, if there is something to add, a 13px line under it.
+- Boxes or "−" and "+" stand at the right end; the buttons are 44px squares, 8px apart.
+- This holds for study progress, ability uses, Hit Dice, Exhaustion and any new counter.
+- The one exception is spell slots: a line for each level with small figures, so nine levels fit.
+
 ## Words
 
 - "Длительный отдых", never "длинный" or "долгий".
