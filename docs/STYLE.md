@@ -34,6 +34,7 @@ Every "how many of how many" counter looks like the study progress of an item ("
 - Boxes or "−" and "+" stand at the right end; the buttons are squares, 8px apart: 44px in a window, 36px on the sheet, like pencils and crosses.
 - A button never drops to a line of its own under a counter: the words beside the figure wrap instead.
 - This holds for study progress, ability uses, Hit Dice, Exhaustion and any new counter.
+- Study progress has no button on the sheet: it is set in the long-rest window and in the item's editing form (the pencil).
 - The one exception is spell slots: a line for each level with small figures, so nine levels fit.
 
 ## Words

@@ -33,7 +33,6 @@ export default {
     'learned.rest.description': 'Отдых завершён. Не забудьте: списать прошедшие дни в событиях, изучить новое, потренироваться и повзаимодействовать с предметами и навыками.',
     'learned.rest.events': 'События',
     'learned.modal.description': 'Длительный отдых завершён! Вы можете потренироваться с изучаемыми предметами.',
-    'learned.training.edit': 'Изменить',
     'learned.training.save': 'Сохранить',
     'learned.training.train': 'Тренировать',
     'learned.training.notStarted': 'Не начато',

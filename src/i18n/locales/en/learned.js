@@ -33,7 +33,6 @@ export default {
     'learned.rest.description': 'Rest finished. Remember to take the days that passed off your events, learn new things, and train and interact with your items and skills.',
     'learned.rest.events': 'Events',
     'learned.modal.description': 'Long Rest complete! You can train with the items you are learning.',
-    'learned.training.edit': 'Edit',
     'learned.training.save': 'Save',
     'learned.training.train': 'Train',
     'learned.training.notStarted': 'Not started',

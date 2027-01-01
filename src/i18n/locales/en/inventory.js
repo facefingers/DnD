@@ -21,6 +21,7 @@ export default {
     'inventory.form.learnable': 'Can be learned / trained',
     'inventory.form.learnTitle': 'Training parameters',
     'inventory.form.target': 'Goal (points to master):',
+    'inventory.form.progress': 'Studied so far (points):',
     'inventory.form.dice': 'Die roll:',
     'inventory.form.damage': 'Damage dice:',
     'inventory.form.damage.none': 'No damage',

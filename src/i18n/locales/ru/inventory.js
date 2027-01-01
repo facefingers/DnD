@@ -21,6 +21,7 @@ export default {
     'inventory.form.learnable': 'Можно изучать/тренироваться',
     'inventory.form.learnTitle': 'Параметры изучения',
     'inventory.form.target': 'Цель (очков для овладения):',
+    'inventory.form.progress': 'Уже изучено (очков):',
     'inventory.form.dice': 'Бросок кости:',
     'inventory.form.damage': 'Кубы урона:',
     'inventory.form.damage.none': 'Без урона',

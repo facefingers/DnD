@@ -381,13 +381,9 @@ function renderInventoryList() {
                     <div class="learn-controls">
                         <div class="learn-count"><span class="learn-number">${item.progress}</span><span class="learn-target"> / ${item.target}</span></div>
                         <div class="learn-text"><strong>${t('inventory.item.progressTitle')}</strong><small>${t('inventory.item.progressRoll', { roll: `${localizedDice(item.dice)} + ${t(`creator.abilityShort.${item.ability}`)}` })}</small></div>
-                        <div class="learn-buttons">
-                            ${!isCompleted ? `
-                                <button class="btn-add-progress dice-offline-only" onclick="openTrainingModal()" aria-label="${t('learned.training.edit')}" title="${t('learned.training.edit')}">+</button>
-                            ` : `
+                        ${isCompleted ? `<div class="learn-buttons">
                                 <button class="btn-convert-small" onclick='convertToAbility("${type}", ${index})' title="${t('inventory.item.convertTitle')}"><span class="flat-icon ability-ready-icon ui-glyph ui-icon-sparkle" aria-hidden="true"></span> ${t('inventory.item.convert')}</button>
-                            `}
-                        </div>
+                        </div>` : ''}
                     </div>
                     <div class="learn-bar"><div class="learn-bar-fill" style="width: ${progress}%"></div></div>
                 </div>`;
@@ -499,6 +495,7 @@ function toggleAddItemForm() {
         weightInput().value = shownWeight = '';
         document.getElementById('item-equipped-input').checked = false;
         document.getElementById('item-learnable-input').checked = false;
+        document.getElementById('item-progress-input').value = '0';
         document.getElementById('learnable-fields').style.display = 'none';
         // Очищаем поля награды
         document.getElementById('item-reward-name-input').value = '';
@@ -560,10 +557,13 @@ function editItem(type, index) {
     showWeight(item);
     document.getElementById('item-equipped-input').checked = item.equipped || false;
     document.getElementById('item-learnable-input').checked = item.learnable || false;
+    // An item that is not studied yet starts from nothing when the box is ticked.
+    document.getElementById('item-progress-input').value = '0';
 
     if (item.learnable) {
         document.getElementById('learnable-fields').style.display = 'block';
         document.getElementById('item-target-input').value = item.target || 50;
+        document.getElementById('item-progress-input').value = item.progress || 0;
         document.getElementById('item-dice-input').value = item.dice || '1d4';
         document.getElementById('item-ability-input').value = item.ability || 'int';
 
@@ -655,13 +655,8 @@ function addInventoryItem() {
             };
         }
 
-        // Если редактируем - сохраняем прогресс
-        if (editingItem && editingItem.type === type) {
-            const oldItem = inventory[editingItem.type][editingItem.index];
-            item.progress = oldItem.progress || 0;
-        } else {
-            item.progress = 0;
-        }
+        const progress = parseInt(document.getElementById('item-progress-input').value) || 0;
+        item.progress = Math.min(item.target, Math.max(0, progress));
     }
 
     // An edited item keeps its place in the list; a new one, or one moved to another category, goes to the end.
