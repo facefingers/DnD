@@ -2842,3 +2842,7 @@ html[data-theme="dossier"]:root body #notes .notes-module #proficiencies-contain
 html[data-theme="dossier"]:root body #notes .notes-module:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
 html[data-theme="dossier"]:root body #notes #proficiencies-container:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-left: 0 !important; }
 html[data-theme="dossier"]:root body #notes #proficiencies-container p:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-left: 15px !important; }
+/* Conditions and exhaustion are lists of items like any other (docs/STYLE.md). */
+html[data-theme="dossier"]:root body :is(#conditions-modal .conditions-list, #exhaustion-modal .exhaustion-levels):not(#_):not(#_):not(#_) { gap: 0 !important; }
+html[data-theme="dossier"]:root body :is(#conditions-modal .condition-item, #exhaustion-modal .exhaustion-item):not(#_):not(#_):not(#_) { margin: 0 !important; padding-top: 10px !important; padding-bottom: 10px !important; row-gap: 2px !important; }
+html[data-theme="dossier"]:root body #conditions-modal .condition-check:not(#_):not(#_):not(#_) { margin: 5px 0 0 !important; width: 14px !important; height: 14px !important; transform: none !important; }
