@@ -2883,3 +2883,5 @@ html[data-theme]:root body #inventory .learn-progress .learn-controls:has(.btn-a
 html[data-theme]:root body #inventory .learn-progress .learn-controls:has(.btn-add-progress) .learn-text:not(#_):not(#_):not(#_) { flex: 1 1 0 !important; min-width: 0; }
 html[data-theme]:root body #inventory .learn-progress .btn-add-progress:not(#_):not(#_):not(#_) { flex: 0 0 36px; min-width: 36px !important; width: 36px !important; height: 36px !important; min-height: 36px !important; margin: 0 !important; padding: 0 !important; background: transparent !important; font-size: 22px !important; line-height: 1 !important; }
 html[data-theme]:root body #inventory .learn-progress .btn-add-progress:hover:not(#_):not(#_):not(#_) { background: var(--ink) !important; color: var(--sheet) !important; }
+/* Every corner on the sheet is square (docs/STYLE.md), whatever an older rule says. */
+*:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before, *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::after { border-radius: 0 !important; }

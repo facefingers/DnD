@@ -37,6 +37,10 @@ Every "how many of how many" counter looks like the study progress of an item ("
 - Study progress has no button on the sheet: it is set in the long-rest window and in the item's editing form (the pencil).
 - The one exception is spell slots: a line for each level with small figures, so nine levels fit.
 
+## Corners
+
+Every corner is square: boxes, fields, buttons, cards, windows, bars, chips. No rounded corners anywhere, in either look; never write a border-radius other than 0.
+
 ## Words
 
 - "Длительный отдых", never "длинный" or "долгий".
