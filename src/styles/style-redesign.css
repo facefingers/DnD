@@ -2860,3 +2860,5 @@ html[data-theme="dossier"]:root body #conditions-modal .condition-item .conditio
 html[data-theme="dossier"]:root body #conditions-modal .condition-item .condition-check:focus-visible:not(#_):not(#_):not(#_) { outline: 2px solid var(--red); outline-offset: 2px; }
 html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls:not(#_):not(#_):not(#_) { border: 0 !important; border-top: 1px solid var(--ink) !important; border-bottom: 1px solid var(--ink) !important; border-radius: 0 !important; padding: 10px 0 !important; margin-bottom: 8px !important; }
 html[data-theme="dossier"]:root body #exhaustion-modal .modal-note:not(#_):not(#_):not(#_) { border-radius: 0 !important; }
+/* The line that explains a window reads easily. */
+html[data-theme="dossier"]:root body .modal .modal-description:not(#_):not(#_):not(#_) { font-size: 17px !important; }
