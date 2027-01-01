@@ -2768,3 +2768,10 @@ html[data-theme="dossier"]:root body #spells .spell-stat strong:not(#_):not(#_) 
 html[data-theme="dossier"]:root body #spells .spell-stat .spell-stat-value:not(#_):not(#_) { font-family: "Heading U", var(--f-disp) !important; }
 /* The titles of the pinned notes are all bold, whether or not their words sit in a span of their own. */
 html[data-theme]:root body #notes .note-card h4 > span[data-i18n]:not(#_):not(#_) { font: inherit !important; color: inherit !important; }
+/* The phone: the rows that head the blocks of the notes are one height, with a button or without. */
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body #notes .notes-module > h2.section-title:not(#_):not(#_):not(#_):not(#_):not(#_) { box-sizing: border-box; min-height: 46px; margin: 0 0 10px !important; padding-top: 13px !important; padding-bottom: 12px !important; line-height: 19px !important; }
+    html[data-theme="dossier"]:root body #notes .notes-module > .section-header:not(#_):not(#_):not(#_):not(#_):not(#_) { box-sizing: border-box; min-height: 46px; margin: 0 0 10px !important; padding-top: 0 !important; padding-bottom: 0 !important; align-items: center !important; }
+    html[data-theme="dossier"]:root body #notes .notes-module:has(.is-folded):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
+    html[data-theme="dossier"]:root body #notes .notes-module > :is(h2, .section-header):is(.is-folded, :has(.is-folded)):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 0 !important; }
+}
