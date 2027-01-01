@@ -2725,3 +2725,5 @@ html[data-theme="dossier"]:root body :is(#stats .abilities-head, #stats .skills-
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body .content #stats :is(.abilities-head, .skills-title-row):not(:has(.is-folded)):not(#_):not(#_):not(#_):not(#_):not(#_) { min-height: 40px !important; }
 }
+/* Conditions and exhaustion light up red under the pointer, not black. */
+@media (hover: hover) { html[data-theme="dossier"]:root body .header-status-btn:hover:not(#_):not(#_) { background-color: var(--red) !important; border-color: var(--red) !important; color: var(--sheet) !important; } }
