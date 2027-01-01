@@ -2873,3 +2873,7 @@ html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .ite
 html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-control-btn:focus-visible:not(#_):not(#_):not(#_):not(#_) { outline: 2px solid var(--red) !important; outline-offset: -4px; }
 /* The last row of a window ends it: no rule under it. */
 html[data-theme="dossier"]:root body :is(#conditions-modal .condition-item, #exhaustion-modal .exhaustion-item):last-child:not(#_):not(#_):not(#_):not(#_) { border-bottom: 0 !important; }
+/* The list takes what the heading leaves, so its end is never cut off below the window. */
+html:root body :is(#conditions-modal, #exhaustion-modal).active .modal-content:not(#_):not(#_) { display: flex !important; flex-direction: column; }
+html:root body :is(#conditions-modal, #exhaustion-modal) .modal-header:not(#_):not(#_) { flex: 0 0 auto; }
+html:root body :is(#conditions-modal, #exhaustion-modal) .modal-body:not(#_):not(#_) { flex: 1 1 auto; min-height: 0; max-height: none !important; overflow-y: auto; }
