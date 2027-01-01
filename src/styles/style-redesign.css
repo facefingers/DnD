@@ -2828,3 +2828,6 @@ html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):no
 html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .feature-uses-left, html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .feature-uses-max { font-family: inherit !important; font-size: 14px !important; font-weight: 400 !important; opacity: 0.75; }
 html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_).low .feature-uses-left { font-weight: 700 !important; opacity: 1; }
 html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) > .feature-uses { flex: 0 1 auto !important; justify-content: flex-end; min-width: 112px; }
+/* The three components of a spell stand close, as one list. */
+html[data-theme]:root body #spells .components-grid:not(#_):not(#_) { gap: 2px !important; }
+html[data-theme]:root body #spells .components-grid > .component-row:not(#_):not(#_) { margin: 0 !important; padding-top: 2px !important; padding-bottom: 2px !important; }
