@@ -2598,13 +2598,13 @@ html[data-theme="dossier"]:root body .content h2.section-title:has(+ .action-car
 /* The buttons of the section rows are one size, their captions in the middle. */
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body .content :is(.section-header, .section-title, .head-actions, .spell-add-buttons) .add-btn:not(.full-width):not(#_):not(#_):not(#_) { box-sizing: border-box; width: 104px !important; min-width: 104px !important; padding-left: 8px !important; padding-right: 8px !important; font-size: 14px !important; }
-    html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(.full-width):not(#proficiencies-edit):not(#_):not(#_):not(#_) { justify-content: center !important; text-align: center; white-space: pre; }
+    html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(.full-width):not(#proficiencies-edit):not(#ability-add):not(#_):not(#_):not(#_) { justify-content: center !important; text-align: center; white-space: pre; }
     html[data-theme="dossier"]:root body .content .spell-add-buttons .add-btn:not(#_):not(#_):not(#_):not(#_) { width: auto !important; }
 }
 /* Everything that adds is red, like the inventory's button. */
-html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(#proficiencies-edit):not(#_):not(#_):not(#_) { border-color: var(--red) !important; color: var(--red) !important; font-weight: 500 !important; }
-html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(#proficiencies-edit):not(:hover):not(:active):not(#_):not(#_):not(#_) { background: color-mix(in srgb, var(--red) 12%, transparent) !important; }
-html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(#proficiencies-edit):is(:hover, :active):not(#_):not(#_):not(#_) { background: var(--red) !important; color: var(--sheet) !important; }
+html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(#proficiencies-edit):not(#ability-add):not(#_):not(#_):not(#_) { border-color: var(--red) !important; color: var(--red) !important; font-weight: 500 !important; }
+html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(#proficiencies-edit):not(#ability-add):not(:hover):not(:active):not(#_):not(#_):not(#_) { background: color-mix(in srgb, var(--red) 12%, transparent) !important; }
+html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(#proficiencies-edit):not(#ability-add):is(:hover, :active):not(#_):not(#_):not(#_) { background: var(--red) !important; color: var(--sheet) !important; }
 /* On a wide sheet every section is a row of its own: Stats, Attacks, Inventory, Magic, then the rest. */
 @media (min-width: 1100px) {
     html[data-theme="dossier"]:root body .content > :is(#stats, #combat, #inventory, #spells):not([hidden]):not(#_):not(#_) { grid-column: 1 / -1 !important; border-right: 0 !important; }
