@@ -53,6 +53,8 @@ export default {
     'settings.trash.kind.ability': 'умение',
     'settings.trash.kind.journal': 'запись дневника',
     'settings.trash.kind.event': 'событие',
+    'settings.trash.kind.happened': 'событие произошло',
+    'settings.trash.archived': 'В архиве: {name}',
     'settings.trash.kind.spell': 'заклинание',
     'settings.tab.spells': 'Магия',
     'settings.tab.inventory': 'Инвентарь',

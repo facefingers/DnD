@@ -2789,3 +2789,6 @@ html[data-theme="dossier"]:root body :is(.ability-edit-btn, .spell-edit-btn, .ev
 html[data-theme="dossier"]:root body :is(.ability-edit-btn, .spell-edit-btn, .event-btn.delete, .skill-source-edit, .skill-source-remove):not(#_):not(#_):not(#_):is(:hover, :focus-visible) { border-color: var(--accent, #b02a14) !important; color: var(--accent, #b02a14) !important; }
 html[data-theme="dossier"]:root body .ability-header .ability-edit-btn:not(#_):not(#_):not(#_):not(#_) { margin: 0 0 0 auto !important; opacity: 1 !important; }
 html[data-theme="dossier"]:root body .ability-header .ability-edit-btn ~ .ability-delete-btn:not(#_):not(#_):not(#_):not(#_) { margin: 0 0 0 6px !important; }
+#event-happened-name { margin: 0 0 6px; font-weight: 600; }
+.event-happened-actions { display: flex; gap: 10px; margin-top: 14px; }
+.event-happened-actions > button { flex: 1 1 0; }

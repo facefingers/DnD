@@ -53,6 +53,8 @@ export default {
     'settings.trash.kind.ability': 'ability',
     'settings.trash.kind.journal': 'journal entry',
     'settings.trash.kind.event': 'event',
+    'settings.trash.kind.happened': 'event that happened',
+    'settings.trash.archived': 'Archived: {name}',
     'settings.trash.kind.spell': 'spell',
     'settings.tab.spells': 'Magic',
     'settings.tab.inventory': 'Inventory',

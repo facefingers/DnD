@@ -40,7 +40,8 @@ function addEvent() {
     toggleEventForm();
 
     renderEvents();
-    showRollResult(t('journal.events.added'), name, location || t('journal.events.inDays', { days }));
+    if (days === 0) askWhetherHappened(newEvent);
+    else showRollResult(t('journal.events.added'), name, location || t('journal.events.inDays', { days }));
 }
 
 
@@ -108,7 +109,38 @@ function advanceEventDay(eventId, delta) {
         event.daysLeft = Math.max(0, event.daysLeft + delta);
         storage.setItem(`${activeCharacterId}-events`, JSON.stringify(events));
         renderEvents();
+        // Counting down at zero asks again, so a "not yet" can be answered later.
+        if (delta < 0 && event.daysLeft === 0) askWhetherHappened(event);
     }
+}
+
+
+// The days ran out: the player says whether it happened, and a happened event leaves the tracker.
+let askedAbout = null;
+
+function askWhetherHappened(event) {
+    const dialog = document.getElementById('event-happened-modal');
+    if (!dialog) return;
+    askedAbout = { characterId: activeCharacterId, id: event.id };
+    document.getElementById('event-happened-name').textContent = event.name;
+    dialog.classList.add('active');
+}
+
+function closeHappenedDialog() {
+    askedAbout = null;
+    document.getElementById('event-happened-modal')?.classList.remove('active');
+}
+
+function archiveHappenedEvent() {
+    const asked = askedAbout;
+    closeHappenedDialog();
+    if (!asked || asked.characterId !== activeCharacterId) return;
+    const events = getEvents();
+    const event = events.find(e => e.id === asked.id);
+    if (!event) return;
+    storage.setItem(`${activeCharacterId}-events`, JSON.stringify(events.filter(e => e !== event)));
+    renderEvents();
+    moveToTrash(activeCharacterId, 'happened', event.name || '…', { event });
 }
 
 
@@ -123,9 +155,19 @@ function deleteEvent(eventId) {
     if (event) moveToTrash(activeCharacterId, 'event', event.title || event.name || '…', { event });
 }
 
-registerRestore('event', ({ event }) => {
+const putEventBack = ({ event }) => {
     storage.setItem(`${activeCharacterId}-events`, JSON.stringify([...getEvents(), event]));
     renderEvents();
+};
+registerRestore('event', putEventBack);
+registerRestore('happened', putEventBack);
+
+const onClick = (id, handler) => globalThis.document?.getElementById(id)?.addEventListener('click', handler);
+onClick('event-happened-yes', archiveHappenedEvent);
+onClick('event-happened-no', closeHappenedDialog);
+onClick('event-happened-close', closeHappenedDialog);
+globalThis.document?.getElementById('event-happened-modal')?.addEventListener('click', event => {
+    if (event.target === event.currentTarget) closeHappenedDialog();
 });
 
 

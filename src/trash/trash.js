@@ -66,7 +66,7 @@ function showToast(characterId, entry) {
     const toast = element('div', 'trash-toast');
     toast.id = 'trash-toast';
     toast.setAttribute('role', 'status');
-    toast.append(element('span', '', t('settings.trash.deleted', { name: entry.label })), restoreButton(characterId, entry));
+    toast.append(element('span', '', t(entry.kind === 'happened' ? 'settings.trash.archived' : 'settings.trash.deleted', { name: entry.label })), restoreButton(characterId, entry));
     document.body.append(toast);
     timer = setTimeout(hideToast, TOAST_MS);
 }
