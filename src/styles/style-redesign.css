@@ -2728,7 +2728,7 @@ html[data-theme="dossier"]:root body :is(#stats .abilities-head, #stats .skills-
 /* Conditions and exhaustion light up red under the pointer, not black. */
 @media (hover: hover) { html[data-theme="dossier"]:root body .header-status-btn:hover:not(#_):not(#_) { background-color: var(--red) !important; border-color: var(--red) !important; color: var(--sheet) !important; } }
 /* The subheadings stand closer to the rule of "General information". */
-@media (min-width: 681px) { html[data-theme="dossier"]:root body .content #stats:not(.folded-wide) > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: -10px !important; } }
+@media (min-width: 1100px) { html[data-theme="dossier"]:root body .content #stats:not(.folded-wide) > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: -10px !important; } }
 /* Under a subheading as little air as over it. */
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body .content #stats#stats .skills-toolbar-actions.skills-toolbar-actions:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-top: -5px !important; }
@@ -2744,3 +2744,7 @@ html[data-theme]:root body .mobile-skills-heading h2 { white-space: nowrap; }
 @media (max-width: 360px) { html[data-theme]:root body .mobile-skills-heading .mobile-skills-actions:not(#_):not(#_):not(#_) { gap: 2px !important; } }
 html[data-theme]:root body #exhaustion-modal .exhaustion-controls:not(#_) { flex-wrap: wrap; row-gap: 10px; }
 html[data-theme]:root body #exhaustion-modal .exhaustion-controls .item-controls { margin-left: auto; margin-right: auto; }
+/* Narrower than that the grid has no gap of its own, so nothing is taken up. The column rule meets the line above. */
+@media (min-width: 681px) and (max-width: 1099.98px) { html[data-theme="dossier"]:root body .content #stats:not(.folded-wide) > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: 4px !important; } }
+@media (min-width: 681px) { html[data-theme="dossier"]:root body #stats#stats:not([hidden])::before { top: -4px; } }
+@media (min-width: 681px) and (max-width: 1099.98px) { html[data-theme="dossier"]:root body .content #stats#stats > #skills-list:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-top: 6px !important; } }
