@@ -2871,3 +2871,5 @@ html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .ite
 html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-count::after { content: "/6"; font-size: 20px; color: var(--mute); }
 html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-control-btn:not(#_):not(#_):not(#_):not(#_) { width: 64px !important; height: auto !important; min-height: 64px !important; margin: 0 !important; border: 0 !important; border-left: 1px solid var(--ink) !important; border-radius: 0 !important; font-size: 22px !important; }
 html[data-theme="dossier"]:root body #exhaustion-modal .exhaustion-controls .item-control-btn:focus-visible:not(#_):not(#_):not(#_):not(#_) { outline: 2px solid var(--red) !important; outline-offset: -4px; }
+/* The last row of a window ends it: no rule under it. */
+html[data-theme="dossier"]:root body :is(#conditions-modal .condition-item, #exhaustion-modal .exhaustion-item):last-child:not(#_):not(#_):not(#_):not(#_) { border-bottom: 0 !important; }
