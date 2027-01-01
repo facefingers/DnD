@@ -2821,7 +2821,7 @@ html[data-theme]:root body .feature-uses-row { container: uses-row / inline-size
     html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(6)) > .feature-uses:not(#_) { flex: 0 0 100% !important; }
 }
 /* Spell slots: a line for each level, the boxes at the right edge. */
-html[data-theme]:root body #spells .slot-note { margin: 0 0 2px; font-size: 13px; opacity: 0.75; }
+html[data-theme]:root body #spells .slot-note { margin: 0; padding: 0 0 8px; font-size: 13px; color: color-mix(in srgb, currentColor 75%, transparent); border-bottom: 1px dashed var(--ink, currentColor); }
 html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) { flex-wrap: nowrap; gap: 0 12px; margin: 0; padding: 0; min-height: 44px; border: 0 !important; border-bottom: 1px dashed currentColor !important; }
 html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .slot-row-level { flex: 1 1 auto; min-width: 0; font-weight: 700; }
 html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .feature-uses-count { flex: 0 0 auto; }
