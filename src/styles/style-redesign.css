@@ -2443,6 +2443,9 @@ html[data-theme]:root body .event-card.event-today .event-countdown:not(#_) { bo
 
 /* Stat names are written out in full; a short one stands in only where the full one does not fit */
 .stat-name .name-short { display: none; }
+/* Set by stat-names.js where the full name does not fit its cell. */
+html[data-theme]:root body .stat-name.name-tight .name-full:not(#_):not(#_) { display: none !important; }
+html[data-theme]:root body .stat-name.name-tight .name-short:not(#_):not(#_) { display: inline !important; }
 
 /* Playing tips close the gap to the combat cheat sheet under them. */
 .playtips-block { margin-bottom: 24px; }
@@ -2763,3 +2766,5 @@ html[data-theme]:root body .mobile-card:has(.stat-name-init) { container: init-c
 /* Spell power and attack bonus are captioned in capitals. */
 html[data-theme="dossier"]:root body #spells .spell-stat strong:not(#_):not(#_) { text-transform: uppercase !important; letter-spacing: .04em !important; }
 html[data-theme="dossier"]:root body #spells .spell-stat .spell-stat-value:not(#_):not(#_) { font-family: "Heading U", var(--f-disp) !important; }
+/* The titles of the pinned notes are all bold, whether or not their words sit in a span of their own. */
+html[data-theme]:root body #notes .note-card h4 > span[data-i18n]:not(#_):not(#_) { font: inherit !important; color: inherit !important; }

@@ -950,11 +950,6 @@ html[data-theme="dossier"]:root body .main-stats.main-stats > .main-stat.main-st
     html[data-theme="dossier"]:root body .main-stats.main-stats { grid-template-columns: repeat(3, minmax(max-content, 1fr)) minmax(max-content, .7fr) minmax(max-content, 1fr) minmax(max-content, 1.3fr) !important; justify-content: stretch !important; }
     html[data-theme="dossier"]:root body .main-stats.main-stats .stat-name { white-space: nowrap; }
 }
-/* Too narrow for the two long names */
-@media (min-width: 681px) and (max-width: 939px) {
-    .stat-name-passive .name-full, .stat-name-prof .name-full { display: none; }
-    .stat-name.stat-name-passive .name-short, .stat-name.stat-name-prof .name-short { display: inline; }
-}
 html[data-theme="dossier"]:root body .mobile-bonus-grid.mobile-bonus-grid > .mobile-card { justify-content: space-between !important; padding-left: 8px !important; padding-right: 8px !important; }
 html[data-theme="dossier"]:root body .mobile-card .stat-name.stat-name { align-self: stretch; text-align: center !important; }
 /* The first letter of the name carries its own side space: pull it back to the line of the buttons and the table */
