@@ -2760,3 +2760,6 @@ html[data-theme]:root body .mobile-card:has(.stat-name-init) { container: init-c
     html[data-theme="dossier"]:root body #guide .playtips-block:not(#_):not(#_) { margin-bottom: 0 !important; padding-bottom: 14px; border-bottom: 2.4px solid var(--ink); }
     html[data-theme="dossier"]:root body #guide .playtips-block + .section-header:not(#_):not(#_) { margin-top: 14px !important; }
 }
+/* Spell power and attack bonus are captioned in capitals. */
+html[data-theme="dossier"]:root body #spells .spell-stat strong:not(#_):not(#_) { text-transform: uppercase !important; letter-spacing: .04em !important; }
+html[data-theme="dossier"]:root body #spells .spell-stat .spell-stat-value:not(#_):not(#_) { font-family: "Heading U", var(--f-disp) !important; }
