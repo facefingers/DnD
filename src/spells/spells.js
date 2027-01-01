@@ -1,4 +1,4 @@
-import { counterHtml, restsNote, updateCounter } from '../learned-abilities/uses.js';
+import { slotRowsHtml, restsNote, updateCounter } from '../learned-abilities/uses.js';
 import { markEmptySpells } from './empty-center.js';
 import { getPinned, hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod } from '../sheet/sheet.js';
@@ -95,8 +95,8 @@ function updateSpellSlotsUI(slotsByLevel) {
     if (!container) return;
 
     let index = 0;
-    container.innerHTML = slotsByLevel.map((count, levelIndex) => {
-        if (!count) return '';
+    const rows = slotsByLevel.map((count, levelIndex) => {
+        if (!count) return null;
         let spent = 0;
         let boxes = '';
         for (let i = 0; i < count; i++, index++) {
@@ -104,12 +104,9 @@ function updateSpellSlotsUI(slotsByLevel) {
             if (checked) spent++;
             boxes += `<label class="slot"><input type="checkbox" class="spell-slot-check" data-slot="${index}" aria-label="${t('learned.uses.hint')}" ${checked ? 'checked' : ''}></label>`;
         }
-        return counterHtml({
-            max: count, spent, boxes,
-            title: t('learned.uses.slots', { level: levelIndex + 1 }),
-            note: restsNote(character.class === 'warlock' ? 'short' : 'long')
-        });
-    }).join('');
+        return { max: count, spent, boxes, title: t(`spells.form.level${levelIndex + 1}`) };
+    }).filter(Boolean);
+    container.innerHTML = slotRowsHtml(rows, restsNote(character.class === 'warlock' ? 'short' : 'long'));
 
     container.querySelectorAll('.spell-slot-check').forEach(input => input.addEventListener('change', () => {
         // The whole row may have changed: boxes fill from the left.

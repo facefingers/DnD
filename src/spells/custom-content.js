@@ -4,7 +4,7 @@ import { getDefaultInventory } from '../seed/seeds.js';
 import { hasPinnedContent } from '../characters/pinned-content.js';
 import { getMod, getWeaponProficiencyStatus, getWeaponTypeAndProperties } from '../sheet/sheet.js';
 import { weaponNameKey } from '../sheet/weapon-names.js';
-import { counterHtml, restsNote, updateCounter } from '../learned-abilities/uses.js';
+import { slotRowsHtml, restsNote, updateCounter } from '../learned-abilities/uses.js';
 import { damageType, iconHtml, spellDamageType } from '../icons/icons.js';
 import { getProficiencyBonus } from '../domain/calculations.js';
 import { setupContentCardDragAndDrop } from '../layout/layout.js';
@@ -462,24 +462,18 @@ function renderCustomSlots() {
     const slots = getSlots();
     const levels = Object.keys(slots).map(Number).sort((a, b) => a - b);
 
-    let html = '';
-    levels.forEach(level => {
+    const rows = levels.map(level => {
         const { total, used } = slots[level];
         let boxes = '';
         for (let i = 0; i < total; i++) {
             boxes += `<label class="slot"><input type="checkbox" class="custom-slot-check" data-level="${level}" ${i < used ? 'checked' : ''} onchange="onSlotToggle(${level})"></label>`;
         }
-        html += counterHtml({
-            max: total, spent: used, boxes,
-            title: t('learned.uses.slots', { level }),
-            note: restsNote(character.class === 'warlock' ? 'short' : 'long')
-        });
+        return { max: total, spent: used, boxes, title: t(`spells.form.level${level}`) };
     });
 
-    if (levels.length === 0) {
-        html += `<p class="field-hint">${t('spells.custom.slotsEmpty')}</p>`;
-    }
-    box.innerHTML = html;
+    box.innerHTML = levels.length
+        ? slotRowsHtml(rows, restsNote(character.class === 'warlock' ? 'short' : 'long'))
+        : `<p class="field-hint">${t('spells.custom.slotsEmpty')}</p>`;
 }
 
 function onSlotToggle(level) {

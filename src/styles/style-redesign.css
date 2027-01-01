@@ -2824,3 +2824,11 @@ html[data-theme]:root body .feature-uses-row { container: uses-row / inline-size
     html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(6)) > .feature-uses-text:not(#_) { flex: 0 0 50% !important; margin-left: auto; }
     html[data-theme]:root body .feature-uses-row:has(.feature-uses > :nth-child(6)) > .feature-uses:not(#_) { flex: 0 0 100% !important; }
 }
+/* Spell slots: a line for each level, the boxes at the right edge. */
+html[data-theme]:root body #spells .slot-note { margin: 0 0 2px; font-size: 13px; opacity: 0.75; }
+html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) { flex-wrap: nowrap; gap: 0 12px; margin: 0; padding: 0; min-height: 44px; border: 0 !important; border-bottom: 1px dashed currentColor !important; }
+html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .slot-row-level { flex: 1 1 auto; min-width: 0; font-weight: 700; }
+html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .feature-uses-count { flex: 0 0 auto; }
+html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .feature-uses-left, html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) .feature-uses-max { font-family: inherit !important; font-size: 14px !important; font-weight: 400 !important; opacity: 0.75; }
+html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_).low .feature-uses-left { font-weight: 700 !important; opacity: 1; }
+html[data-theme]:root body #spells .feature-uses-row.slot-row:not(#_):not(#_):not(#_) > .feature-uses { flex: 0 1 auto !important; justify-content: flex-end; min-width: 112px; }

@@ -89,6 +89,19 @@ function counterHtml({ max, spent, title, note, boxes }) {
     </div>`;
 }
 
+// Spell slots stand one level to a line, and what gives them back is said once above them.
+function slotRowsHtml(rows, note) {
+    if (!rows.length) return '';
+    return `<p class="slot-note">${note}</p>` + rows.map(({ max, spent, title, boxes }) => {
+        const left = usesLeft(max, spent);
+        return `<div class="feature-uses-row slot-row${isLow(left, max) ? ' low' : ''}">
+            <span class="slot-row-level">${title}</span>
+            <div class="feature-uses-count" aria-live="polite"><span class="feature-uses-left">${left}</span><span class="feature-uses-max"> / ${max}</span></div>
+            <div class="custom-slot-boxes feature-uses">${boxes}</div>
+        </div>`;
+    }).join('');
+}
+
 // Recounts a counter after its boxes were ticked or cleared.
 function updateCounter(row) {
     const inputs = [...row.querySelectorAll('input')];
@@ -116,4 +129,4 @@ function usesRow(attribute, key, { max, spent, level, recharge }) {
     return counterHtml({ max, spent, title: t('learned.uses.title'), note, boxes });
 }
 
-export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, isLow, restsNote, counterHtml, updateCounter, spentAfterClick, usesRow };
+export { limitedUses, usesById, readSpent, restSpent, restoreSpent, setSpent, isLow, restsNote, counterHtml, slotRowsHtml, updateCounter, spentAfterClick, usesRow };
