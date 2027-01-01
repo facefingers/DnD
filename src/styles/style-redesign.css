@@ -2592,10 +2592,10 @@ html[data-theme="dossier"]:root body .content h2.section-title:has(+ .action-car
 @media (min-width: 681px) {
     html[data-theme="dossier"]:root body .content > #inventory:not(#_):not(#_):not(#_) { box-shadow: 0 -2.4px 0 var(--ink) !important; }
 }
-/* The buttons of the section rows are one size; those that add start with their plus at the same place. */
+/* The buttons of the section rows are one size, their captions in the middle. */
 @media (min-width: 681px) {
-    html[data-theme="dossier"]:root body .content :is(.section-header, .section-title, .head-actions, .spell-add-buttons) .add-btn:not(.full-width):not(#_):not(#_):not(#_) { box-sizing: border-box; width: 104px !important; min-width: 104px !important; padding-left: 10px !important; padding-right: 8px !important; font-size: 14px !important; }
-    html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(.full-width):not(#proficiencies-edit):not(#_):not(#_):not(#_) { justify-content: flex-start !important; text-align: left; white-space: pre; }
+    html[data-theme="dossier"]:root body .content :is(.section-header, .section-title, .head-actions, .spell-add-buttons) .add-btn:not(.full-width):not(#_):not(#_):not(#_) { box-sizing: border-box; width: 104px !important; min-width: 104px !important; padding-left: 8px !important; padding-right: 8px !important; font-size: 14px !important; }
+    html[data-theme="dossier"]:root body .content :is(.head-actions, .spell-add-buttons, #notes .section-header) .add-btn:not(.fold-btn):not(.full-width):not(#proficiencies-edit):not(#_):not(#_):not(#_) { justify-content: center !important; text-align: center; white-space: pre; }
     html[data-theme="dossier"]:root body .content .spell-add-buttons .add-btn:not(#_):not(#_):not(#_):not(#_) { width: auto !important; }
 }
 /* Everything that adds is red, like the inventory's button. */
@@ -2729,3 +2729,9 @@ html[data-theme="dossier"]:root body :is(#stats .abilities-head, #stats .skills-
 @media (hover: hover) { html[data-theme="dossier"]:root body .header-status-btn:hover:not(#_):not(#_) { background-color: var(--red) !important; border-color: var(--red) !important; color: var(--sheet) !important; } }
 /* The subheadings stand closer to the rule of "General information". */
 @media (min-width: 681px) { html[data-theme="dossier"]:root body .content #stats:not(.folded-wide) > .overview-head.overview-head.overview-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { margin-bottom: -10px !important; } }
+/* Under a subheading as little air as over it. */
+@media (min-width: 681px) {
+    html[data-theme="dossier"]:root body .content #stats#stats .skills-toolbar-actions.skills-toolbar-actions:not(#_):not(#_):not(#_):not(#_):not(#_) { margin-top: -5px !important; }
+    html[data-theme="dossier"]:root body .content #stats#stats:not([data-zone="narrow"]):not([data-zone="mid"]) > .abilities-table:not(#_):not(#_) { margin-top: 43px !important; }
+    html[data-theme="dossier"]:root body .content #stats#stats:not([data-zone="narrow"]):not([data-zone="mid"]) > .table-legend:not(#_):not(#_) { margin-top: 209px !important; }
+}
