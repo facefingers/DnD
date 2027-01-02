@@ -1,4 +1,4 @@
-// The "Feats" block on the sheet: every feat the Character took, with its full rules.
+// The "Feats" block on the sheet: every feat the Character took, with what it does.
 import { activeCharacterId, character } from '../characters/characters.js';
 import { bodyHtml, escapeHtml } from '../cards/cards.js';
 import { loadRuleSetWithCustom } from '../custom-rules/custom-rules.js';
