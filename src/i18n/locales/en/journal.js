@@ -1,6 +1,9 @@
 // journal strings for the en Locale. Keys are 'journal.<name>'.
 export default {
     'journal.title': 'Adventure Journal',
+    'journal.main': '★ Key events',
+    'journal.mainEmpty': 'No key events yet. Mark an entry with a star.',
+    'journal.star': 'Key event',
     'journal.add': '+ Entry',
     'journal.form.dialog': 'Entry',
     'journal.form.title': 'Title (for example: Session 5 — The Tavern)',

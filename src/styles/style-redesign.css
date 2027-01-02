@@ -2935,3 +2935,12 @@ html[data-theme]:root body #inventory .learn-progress .btn-add-progress:hover:no
     html[data-theme="dossier"]:root body .hp-modal-body .btn-rest:is(:hover, :active, :focus-visible):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--red) !important; color: var(--sheet) !important; }
     html[data-theme="dossier"]:root body .hp-modal-body .btn-rest:is(:hover, :active, :focus-visible) .flat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { color: inherit; }
 }
+
+/* Journal: a star marks a key event, the button in the heading shows only those (#96). */
+.journal-star { flex: 0 0 36px; width: 36px; height: 36px; margin-left: 8px; padding: 0; cursor: pointer; font-size: 18px; line-height: 1; background: transparent; border: 1px solid currentColor; color: inherit; }
+.journal-main-filter[aria-pressed="true"] { text-decoration: underline; }
+html[data-theme="dossier"]:root body #journal .journal-star:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { border: 2px solid var(--rule) !important; background: transparent !important; color: var(--ink) !important; font-size: 18px !important; }
+html[data-theme="dossier"]:root body #journal .journal-star[aria-pressed="true"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { color: var(--red) !important; }
+html[data-theme="dossier"]:root body #journal .journal-star:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--red) !important; border-color: var(--red) !important; color: var(--sheet) !important; }
+html[data-theme="dossier"]:root body #journal .journal-main-filter:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { border-color: var(--rule) !important; background: transparent !important; color: var(--ink) !important; text-decoration: none; }
+html[data-theme="dossier"]:root body #journal .journal-main-filter[aria-pressed="true"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--ink) !important; color: var(--sheet) !important; }

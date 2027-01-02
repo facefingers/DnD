@@ -9,6 +9,8 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
     let editingJournalId = null;
     let recognition = null;
     let isListening = false;
+    // The button in the section's heading shows only the starred entries.
+    let onlyMain = false;
 
     const $ = id => document.getElementById(id);
     const storageKey = () => `${activeCharacterId}-journal`;
@@ -45,11 +47,13 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
         const container = $('journal-container');
         if (!container) return;
 
-        const list = getJournal().sort((a, b) =>
+        const all = getJournal().sort((a, b) =>
             (b.date || '').localeCompare(a.date || '') || b.createdAt - a.createdAt);
+        const list = onlyMain ? all.filter(e => e.main) : all;
+        $('journal-main-filter')?.setAttribute('aria-pressed', String(onlyMain));
 
         if (list.length === 0) {
-            container.innerHTML = `<div class="empty-state"><p>${t('journal.empty')}</p></div>`;
+            container.innerHTML = `<div class="empty-state"><p>${t(all.length ? 'journal.mainEmpty' : 'journal.empty')}</p></div>`;
             return;
         }
 
@@ -60,6 +64,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
                 <div class="action-header" onclick="this.parentElement.classList.toggle('expanded')">
                     <h4>${esc(e.title)}</h4>
                     <span class="spell-level-badge badge-cantrip">${formatDate(e.date)}</span>
+                    <button type="button" class="journal-star" aria-pressed="${Boolean(e.main)}" title="${t('journal.star')}" aria-label="${t('journal.star')}" onclick="event.stopPropagation(); toggleJournalMain(${e.id})">${e.main ? '★' : '☆'}</button>
                 </div>
                 <p class="action-desc journal-preview">${esc(preview)}</p>
                 <div class="action-details">
@@ -71,6 +76,20 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
                 </div>
             </div>`;
         }).join('');
+    }
+
+    function toggleJournalMain(id) {
+        const list = getJournal();
+        const entry = list.find(e => e.id === id);
+        if (!entry) return;
+        entry.main = !entry.main;
+        saveJournal(list);
+        renderJournal();
+    }
+
+    function toggleJournalMainFilter() {
+        onlyMain = !onlyMain;
+        renderJournal();
     }
 
     // --- Форма ---
@@ -211,6 +230,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
     if (typeof originalSwitch === 'function') {
         window.switchCharacter = function (charId) {
             originalSwitch(charId);
+            onlyMain = false;
             closeJournalForm();
             renderJournal();
         };
@@ -225,6 +245,7 @@ import { onLocaleChange, t } from '../i18n/i18n.js';
 
     Object.assign(window, {
         renderJournal, openJournalForm, closeJournalForm, toggleJournalForm,
-        saveJournalEntry, deleteJournalEntry, toggleVoice
+        saveJournalEntry, deleteJournalEntry, toggleVoice,
+        toggleJournalMain, toggleJournalMainFilter
     });
 })();

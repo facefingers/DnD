@@ -2,6 +2,9 @@
 export default {
     'journal.title': 'Дневник приключений',
     'journal.add': '+ Запись',
+    'journal.main': '★ Главное',
+    'journal.mainEmpty': 'Главных событий пока нет. Отметьте запись звёздочкой.',
+    'journal.star': 'Главное событие',
     'journal.form.dialog': 'Запись',
     'journal.form.title': 'Заголовок (например: Сессия 5 — Таверна)',
     'journal.voice.start': 'Надиктовать',
