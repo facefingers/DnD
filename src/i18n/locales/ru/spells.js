@@ -108,6 +108,7 @@ export default {
     'combat.roll.crit': ' — крит',
 
     'combat.hitShort': 'Попадание',
+    'combat.weapon.unarmedType': 'дробящий',
     'combat.dmgShort': 'Урон',
     'combat.roll.fail': ' — провал',
     'combat.weapon.unarmed': 'Безоружный удар',

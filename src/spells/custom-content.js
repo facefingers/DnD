@@ -92,6 +92,14 @@ const PROF_MARK = '<span class="prof-mark" aria-hidden="true"></span>';
 
 const equipMark = () => `<span class="equip-mark" role="img" aria-label="${t('inventory.form.equipped')}" title="${t('inventory.form.equipped')}"></span>`;
 
+/** What to add to the d20 and what to roll for damage, large, above the breakdown (phone). */
+function attackResult(hit, damage, type) {
+    return `<p class="attack-result">
+                <span><small>${t('combat.hitShort')}</small><b>${hit}</b></span>
+                ${damage ? `<span><small>${t('combat.dmgShort')}</small><b>${damage}</b><i>${type}</i></span>` : ''}
+            </p>`;
+}
+
 function renderWeaponAttacks() {
     const box = document.getElementById('weapon-attacks-container');
     // The Locale can change while settings load, before the Character exists; the load renders this again.
@@ -111,6 +119,7 @@ function renderWeaponAttacks() {
                     <button class="roll-btn-inline" onclick="rollUnarmedDamage()">${t('combat.dmgShort')}</button>
                 </div>
             </div>
+            ${attackResult(signed(unarmedHit), unarmedDmg, t('combat.weapon.unarmedType'))}
             <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityName('str'), mod: strMod, prof: t('combat.weapon.profPart', { prof }), total: signed(unarmedHit) })}</p>
             <p class="action-desc">${t('combat.weapon.unarmedDamage', { ability: abilityName('str'), mod: strMod, result: unarmedDmg })}</p>
         </div>`;
@@ -147,6 +156,7 @@ function renderWeaponAttacks() {
                 </div>
             </div>
             ${weaponDetailsText ? `<p class="combat-weapon-detail">${iconHtml(damageType(`${w.detail || ''} ${typeInfo.damageType}`))}${escHtml(weaponDetailsText)}</p>` : ''}
+            ${attackResult(signed(info.hit), hasDamage ? t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, '') : '', escHtml(info.dmgType))}
             <p class="action-desc">${t('combat.weapon.hit', { d20: t('spells.roll.dice', { dice: 1, sides: 20 }), ability: abilityLabel, mod: info.mod, prof: profPart, total: signed(info.hit) })}</p>
             ${hasDamage
                 ? `<p class="action-desc">${t('combat.weapon.damage', { dice: t('spells.roll.dice', { dice: info.dice, sides: info.sides }), ability: abilityLabel, mod: info.mod, result: t('spells.roll.dice', { dice: info.dice, sides: info.sides }) + modText(info.mod).replace(/ /g, ''), type: escHtml(info.dmgType) })}</p>`

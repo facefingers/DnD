@@ -95,6 +95,11 @@
             <button class="tab" data-tab="events"><span class="ui-icon ui-icon-tab-events" aria-hidden="true"></span><span class="tab-label" data-i18n="sheet.tabs.events">События</span></button>
         </nav>
 
+        <button type="button" class="phone-vitals" id="phone-vitals" onclick="openHPModal()">
+            <span class="phone-vital phone-vital-hp"><span data-i18n="sheet.hp.title">Хиты</span><b id="phone-vitals-hp">13/13</b></span>
+            <span class="phone-vital"><span data-i18n="sheet.stats.ac">КБ</span><b id="phone-vitals-ac">14</b></span>
+        </button>
+
         <section class="mobile-hud" id="mobile-hud" aria-label="Обзор персонажа" data-i18n-aria-label="sheet.header.overview">
             <button class="mobile-card mobile-hp-card" type="button" onclick="openHPModal()">
                 <span class="mobile-hp-top"><span class="mobile-label" id="mobile-hp-label" data-i18n="sheet.mobile.hp">ХП</span><strong class="mobile-mono"><span id="mobile-hp-current">13</span> / <span id="mobile-hp-max">13</span></strong></span>

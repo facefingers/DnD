@@ -13,7 +13,7 @@ import { renderNotes } from './notes/notes.js';
 import { renderPlayTips } from './playtips/playtips.js';
 import { renderProficiencies } from './proficiencies/proficiencies.js';
 import { renderFeats } from './feats/sheet-feats.js';
-import { applyNotesModuleOrder, applyTabOrder, setActiveTab, setupLayoutDragAndDrop } from './layout/layout.js';
+import { applyNotesModuleOrder, applyTabOrder, revealActiveTab, setActiveTab, setupLayoutDragAndDrop } from './layout/layout.js';
 import { storage } from './storage/storage.js';
 
 // Инициализация
@@ -58,6 +58,15 @@ document.addEventListener('DOMContentLoaded', () => {
         document.fonts?.addEventListener('loadingdone', fitMobileCharacterName);
         syncMobileHeaderHeight();
     }
+
+    // The thin bar with hit points and AC shows only while the header itself is out of sight.
+    if (mobileHeader && typeof IntersectionObserver !== 'undefined') {
+        new IntersectionObserver(([entry]) => {
+            document.body.classList.toggle('header-scrolled-away', !entry.isIntersecting);
+        }).observe(mobileHeader);
+    }
+    // Tab widths change once the typeface arrives.
+    document.fonts?.addEventListener('loadingdone', revealActiveTab);
 
     // Принудительно закрываем все модальные окна при загрузке
     const modals = document.querySelectorAll('.modal');

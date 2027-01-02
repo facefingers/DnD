@@ -108,6 +108,7 @@ export default {
     'combat.roll.crit': ' — crit',
 
     'combat.hitShort': 'Hit',
+    'combat.weapon.unarmedType': 'bludgeoning',
 
     'combat.dmgShort': 'Damage',
     'combat.roll.fail': ' — miss',

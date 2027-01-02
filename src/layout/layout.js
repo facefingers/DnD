@@ -55,6 +55,19 @@ function setActiveTab(targetTab) {
     document.querySelectorAll('.tabs .tab').forEach(item => item.classList.toggle('active', item === tab));
     document.querySelectorAll('.tab-content').forEach(content => content.classList.toggle('active', content.id === targetTab));
     storage.setItem('activeTab', targetTab);
+    revealActiveTab();
+}
+
+
+/** Scrolls the tab row, never the page, until the active tab is fully inside it. */
+function revealActiveTab() {
+    const nav = document.querySelector('.tabs');
+    const tab = nav?.querySelector('.tab.active');
+    if (!tab) return;
+    const row = nav.getBoundingClientRect();
+    const box = tab.getBoundingClientRect();
+    if (box.left < row.left) nav.scrollLeft += box.left - row.left;
+    else if (box.right > row.right) nav.scrollLeft += box.right - row.right;
 }
 
 
@@ -331,7 +344,7 @@ function setupLayoutDragAndDrop() {
     setupContentCardDragAndDrop();
 }
 
-export { applyNotesModuleOrder, applyTabOrder, applyTabPreferences, setActiveTab, setupContentCardDragAndDrop, setupLayoutDragAndDrop };
+export { applyNotesModuleOrder, applyTabOrder, applyTabPreferences, revealActiveTab, setActiveTab, setupContentCardDragAndDrop, setupLayoutDragAndDrop };
 
 
 // Tab and card-handle tooltips are set from JS, so refresh them when the Locale changes.

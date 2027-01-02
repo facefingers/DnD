@@ -647,6 +647,8 @@ function syncMobileHUD() {
     setText('mobile-status-hp-value', `${currentHP}/${maxHP}`);
     const hpChip = document.querySelector('.mobile-status-hp');
     if (hpChip) hpChip.classList.toggle('low', currentHP * 3 < maxHP);
+    setText('phone-vitals-hp', `${currentHP}/${maxHP}`);
+    document.querySelector('.phone-vital-hp')?.classList.toggle('low', currentHP * 3 < maxHP);
     const conditionCount = parseInt(document.getElementById('conditions-count')?.textContent, 10) || 0;
     setText('mobile-status-condition-count', conditionCount);
     document.querySelector('.mobile-status-condition')?.classList.toggle('has-status', conditionCount > 0);
@@ -664,6 +666,7 @@ function syncMobileHUD() {
         chip?.setAttribute('aria-pressed', String(active));
     });
     setText('mobile-ac', document.getElementById('ac-display')?.textContent || character.ac);
+    setText('phone-vitals-ac', document.getElementById('ac-display')?.textContent || character.ac);
     setText('mobile-initiative', document.getElementById('init-display')?.textContent || '+0');
     setText('mobile-speed', document.getElementById('speed-display')?.textContent || '30');
     setText('mobile-proficiency', document.getElementById('prof-bonus-display')?.textContent || '+2');

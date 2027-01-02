@@ -25,6 +25,11 @@ Blocks with the same logic have the same shape: a list of "name: value" is drawn
 - Cells side by side share their rows, so captions, figures and notes stay level at every width.
 - Where something no longer fits, it wraps under and stays aligned; it does not shrink or overlap.
 
+## Phone
+
+- Once the header scrolls away, a thin bar under the tabs keeps hit points and AC.
+- An attack shows its result first: to-hit and damage large, the breakdown small and grey below.
+
 ## Counters
 
 Every "how many of how many" counter looks like the study progress of an item ("2 / 100, Прогресс изучения"):

@@ -2885,3 +2885,25 @@ html[data-theme]:root body #inventory .learn-progress .btn-add-progress:not(#_):
 html[data-theme]:root body #inventory .learn-progress .btn-add-progress:hover:not(#_):not(#_):not(#_) { background: var(--ink) !important; color: var(--sheet) !important; }
 /* Every corner on the sheet is square (docs/STYLE.md), whatever an older rule says. */
 *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_), *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before, *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::after { border-radius: 0 !important; }
+
+/* Phone: hit points and AC under the tabs once the header is gone (#126); the result of an attack first (#128). */
+.phone-vitals, .attack-result { display: none; }
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body.header-scrolled-away .phone-vitals:not(#_):not(#_):not(#_) {
+        display: flex; position: fixed; top: 54px; left: 0; right: 0; z-index: 89; justify-content: center; gap: 28px;
+        min-height: 36px; margin: 0; padding: 4px 16px; border: 0 !important; border-bottom: 2px solid var(--rule) !important;
+        background: var(--sheet) !important; color: var(--ink) !important; cursor: pointer;
+    }
+    html[data-theme="dossier"]:root body .phone-vital:not(#_):not(#_):not(#_) { display: flex; align-items: baseline; gap: 8px; font: 400 13px var(--f-body) !important; text-transform: uppercase; color: var(--mute) !important; }
+    html[data-theme="dossier"]:root body .phone-vital b:not(#_):not(#_):not(#_) { font: 700 22px/1.2 "Heading U", var(--f-disp) !important; color: var(--ink) !important; }
+    html[data-theme="dossier"]:root body .phone-vital.low b:not(#_):not(#_):not(#_) { color: var(--red) !important; }
+
+    html[data-theme="dossier"]:root body .action-card .attack-result:not(#_):not(#_):not(#_) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 4px 0 !important; }
+    html[data-theme="dossier"]:root body .attack-result span:not(#_):not(#_):not(#_) { display: flex; align-items: baseline; gap: 8px; }
+    html[data-theme="dossier"]:root body .attack-result small:not(#_):not(#_):not(#_) { font: 400 12px var(--f-body) !important; text-transform: uppercase; color: var(--mute) !important; }
+    html[data-theme="dossier"]:root body .attack-result b:not(#_):not(#_):not(#_) { font: 700 28px/1.1 "Heading U", var(--f-disp) !important; color: var(--ink) !important; }
+    html[data-theme="dossier"]:root body .attack-result i:not(#_):not(#_):not(#_) { font: 400 14px var(--f-body) !important; font-style: normal !important; color: var(--ink) !important; }
+    html[data-theme="dossier"]:root body .action-card.weapon .action-desc:not(#_):not(#_):not(#_) { font-size: 13px !important; color: var(--mute) !important; margin: 0 !important; }
+    html[data-theme="dossier"]:root body .action-card.weapon .action-desc strong:not(#_):not(#_):not(#_) { color: inherit !important; font-weight: 400 !important; }
+}
+@media (max-width: 680px) { html[data-theme="dossier"]:root body .phone-vital span:not(#_):not(#_):not(#_) { text-transform: uppercase !important; } }
