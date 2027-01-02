@@ -62,6 +62,8 @@ export default {
     'settings.tab.journal': 'Journal',
     'settings.tab.events': 'Events',
     'settings.lssExport': 'Export for Long Story Short',
+    'settings.credits.title': 'Sources and rights',
+    'settings.credits.about': 'An unofficial fan app, not affiliated with Wizards of the Coast. Rules text comes from the open SRDs; everything else is short summaries written for this app.',
     'settings.legacy.button': 'Delete old storage keys',
     'settings.legacy.none': 'There are no old keys.',
     'settings.legacy.confirm': 'This permanently deletes {count} old keys in this browser. Characters and settings live in the new documents and are not affected, but you will not be able to go back to the old version of the app. Delete them?',

@@ -700,8 +700,8 @@
 
                         <label for="new-char-edition" data-i18n="creator.edition.label">Редакция правил:</label>
                         <select id="new-char-edition" class="form-input" onchange="changeWizardEdition()">
-                            <option value="2014">D&amp;D 5e (2014)</option>
-                            <option value="2024">D&amp;D 5e (2024)</option>
+                            <option value="2014">5e (2014)</option>
+                            <option value="2024">5e (2024)</option>
                         </select>
                         <p class="wizard-hint" id="edition-rules-hint"></p>
 
@@ -1140,6 +1140,13 @@
                         <button class="btn-cancel" type="button" onclick="printSheet()" data-i18n="print.button">Лист в PDF (печать)</button>
                         <button class="btn-cancel" type="button" onclick="downloadLss()" data-i18n="settings.lssExport">Выгрузить для Long Story Short</button>
                         <button class="btn-cancel" type="button" onclick="deleteLegacyStorage()" data-i18n="settings.legacy.button">Удалить старые ключи хранилища</button>
+                    </section>
+                    <!-- The licence of the rules text asks for this notice, word for word, in English (#123). -->
+                    <section class="settings-group settings-credits">
+                        <h3 data-i18n="settings.credits.title">Источники и права</h3>
+                        <p data-i18n="settings.credits.about">Неофициальное фанатское приложение, не связано с Wizards of the Coast. Тексты правил взяты из открытых SRD и переведены, остальное — краткие описания, написанные для приложения.</p>
+                        <p lang="en">This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at <a href="https://dnd.wizards.com/resources/systems-reference-document" target="_blank" rel="noopener">dnd.wizards.com</a>. The SRD 5.1 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International License</a>.</p>
+                        <p lang="en">This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International License</a>.</p>
                     </section>
                 </div>
             </div>

@@ -2944,3 +2944,6 @@ html[data-theme="dossier"]:root body #journal .journal-star[aria-pressed="true"]
 html[data-theme="dossier"]:root body #journal .journal-star:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--red) !important; border-color: var(--red) !important; color: var(--sheet) !important; }
 html[data-theme="dossier"]:root body #journal .journal-main-filter:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { border-color: var(--rule) !important; background: transparent !important; color: var(--ink) !important; text-decoration: none; }
 html[data-theme="dossier"]:root body #journal .journal-main-filter[aria-pressed="true"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--ink) !important; color: var(--sheet) !important; }
+
+.settings-credits p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; }
+.settings-credits a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }

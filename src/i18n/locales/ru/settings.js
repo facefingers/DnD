@@ -62,6 +62,8 @@ export default {
     'settings.tab.journal': 'Дневник',
     'settings.tab.events': 'События',
     'settings.lssExport': 'Выгрузить для Long Story Short',
+    'settings.credits.title': 'Источники и права',
+    'settings.credits.about': 'Неофициальное фанатское приложение, не связано с Wizards of the Coast. Тексты правил взяты из открытых SRD и переведены, остальное — краткие описания, написанные для приложения.',
     'settings.legacy.button': 'Удалить старые ключи хранилища',
     'settings.legacy.none': 'Старых ключей нет.',
     'settings.legacy.confirm': 'Будет безвозвратно удалено старых ключей в этом браузере: {count}. Персонажи и настройки хранятся в новых документах и не пострадают, но вернуться к старой версии приложения будет нельзя. Удалить?',
