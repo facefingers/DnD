@@ -2907,3 +2907,31 @@ html[data-theme]:root body #inventory .learn-progress .btn-add-progress:hover:no
     html[data-theme="dossier"]:root body .action-card.weapon .action-desc strong:not(#_):not(#_):not(#_) { color: inherit !important; font-weight: 400 !important; }
 }
 @media (max-width: 680px) { html[data-theme="dossier"]:root body .phone-vital span:not(#_):not(#_):not(#_) { text-transform: uppercase !important; } }
+
+@media (max-width: 680px) {
+    /* The rests stand near the top of the hit points window, which opens from any tab (#129). */
+    html[data-theme="dossier"]:root body .hp-modal-body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { display: flex; flex-direction: column; }
+    html[data-theme="dossier"]:root body .hp-modal-body > *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { order: 2; flex: 0 0 auto; }
+    html[data-theme="dossier"]:root body .hp-modal-body > :is(.hp-board, .hp-quick):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { order: 0; }
+    html[data-theme="dossier"]:root body .hp-modal-body > .rest-section:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { order: 1; }
+    html[data-theme="dossier"]:root body .hp-modal-body .rest-title:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { display: none; }
+    /* Nothing under 12px (#133). */
+    html[data-theme="dossier"]:root body :is(.mobile-skill-state, .money-card-label):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { font-size: 12px !important; }
+    /* A heading that folds is tall enough for a finger (#134). */
+    html[data-theme="dossier"]:root body .fold-heading.fold-small:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { display: flex; align-items: center; min-height: 40px; }
+}
+
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body .hp-modal-body > .rest-section:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { display: block !important; margin: 0 !important; }
+    /* Folded, the blocks of the combat reference stand as 48px rows. */
+    html[data-theme="dossier"]:root body #guide .combat-phase.folded:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { padding: 4px 0 !important; margin: 0 !important; }
+}
+
+@media (max-width: 680px) {
+    html[data-theme="dossier"]:root body .hp-modal-body .rest-buttons:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+    html[data-theme="dossier"]:root body .hp-modal-body .btn-rest:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 0; padding: 6px 8px !important; border: 2px solid var(--rule) !important; background: transparent !important; color: var(--ink) !important; }
+    html[data-theme="dossier"]:root body .hp-modal-body .btn-rest .flat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { width: 18px; height: 18px; flex: 0 0 18px; color: var(--red); }
+    html[data-theme="dossier"]:root body .hp-modal-body .btn-rest .rest-label:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { font: 700 14px/1.15 var(--f-disp) !important; text-transform: uppercase; letter-spacing: .04em; text-align: left; color: inherit !important; }
+    html[data-theme="dossier"]:root body .hp-modal-body .btn-rest:is(:hover, :active, :focus-visible):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--red) !important; color: var(--sheet) !important; }
+    html[data-theme="dossier"]:root body .hp-modal-body .btn-rest:is(:hover, :active, :focus-visible) .flat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { color: inherit; }
+}

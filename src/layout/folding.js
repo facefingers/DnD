@@ -28,10 +28,13 @@ const STATS_PARTS = [
 const wide = () => !window.matchMedia('(max-width: 680px)').matches;
 
 const foldedKey = () => `${activeCharacterId}-folded`;
+// On a phone the blocks of the combat reference start folded, so what is kept there is what was opened.
+const openedKey = () => `${activeCharacterId}-opened`;
+const startsFolded = id => !wide() && id.startsWith('guide:');
 
-function readFolded() {
+function readFolded(key = foldedKey()) {
     try {
-        const saved = JSON.parse(storage.getItem(foldedKey()) || '[]');
+        const saved = JSON.parse(storage.getItem(key) || '[]');
         return Array.isArray(saved) ? saved : [];
     } catch (error) {
         return [];
@@ -107,8 +110,9 @@ function foldButton(item, closed) {
 
 function applyFolding() {
     const folded = new Set(readFolded());
+    const opened = new Set(readFolded(openedKey()));
     foldables().forEach(item => {
-        const closed = folded.has(item.id);
+        const closed = startsFolded(item.id) ? !opened.has(item.id) : folded.has(item.id);
         const className = item.big ? 'folded-wide' : 'folded';
         if (item.block) {
             markKept(item.block, item.heading);
@@ -145,10 +149,11 @@ function toggle(event) {
     // A key on the button already arrives as its click.
     if (event.type === 'keydown' && button) return;
     event.preventDefault();
-    const folded = new Set(readFolded());
     const id = heading.dataset.foldId;
-    if (!folded.delete(id)) folded.add(id);
-    storage.setItem(foldedKey(), JSON.stringify([...folded]));
+    const key = startsFolded(id) ? openedKey() : foldedKey();
+    const kept = new Set(readFolded(key));
+    if (!kept.delete(id)) kept.add(id);
+    storage.setItem(key, JSON.stringify([...kept]));
     applyFolding();
 }
 

@@ -252,7 +252,6 @@ export default {
     'sheet.pinned.notes.racial': 'Расовые черты (Табакси)',
     'sheet.pinned.notes.class': 'Классовые черты (Разбойник)',
     'sheet.pinned.notes.personality': 'Личность',
-    'sheet.pinned.notes.info': 'Общая информация',
     'sheet.pinned.darkvision.name': 'Тёмное зрение (60 фт)',
     'sheet.pinned.claws.name': 'Кошачьи когти',
     'sheet.pinned.expertise.name': 'Компетентность (Экспертиза)',

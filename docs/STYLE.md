@@ -29,6 +29,8 @@ Blocks with the same logic have the same shape: a list of "name: value" is drawn
 
 - Once the header scrolls away, a thin bar under the tabs keeps hit points and AC.
 - An attack shows its result first: to-hit and damage large, the breakdown small and grey below.
+- No text under 12px; a heading that folds is at least 40px tall.
+- The combat reference starts folded. Nothing is done by an unmarked gesture.
 
 ## Counters
 

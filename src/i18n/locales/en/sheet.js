@@ -252,7 +252,6 @@ export default {
     'sheet.pinned.notes.racial': 'Racial Traits (Tabaxi)',
     'sheet.pinned.notes.class': 'Class Features (Rogue)',
     'sheet.pinned.notes.personality': 'Personality',
-    'sheet.pinned.notes.info': 'General Information',
     'sheet.pinned.darkvision.name': 'Darkvision (60 ft)',
     'sheet.pinned.claws.name': 'Cat\'s Claws',
     'sheet.pinned.expertise.name': 'Expertise',

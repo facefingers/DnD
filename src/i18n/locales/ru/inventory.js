@@ -2,7 +2,7 @@
 export default {
     'inventory.title': 'Инвентарь',
     'inventory.add': 'Добавить',
-    'inventory.dragHint': 'Перетаскивайте заголовок категории или значок ⠿ у предмета, чтобы изменить порядок или переместить предмет.',
+    'inventory.dragHint': 'Порядок меняется перетаскиванием за ⠿.',
     'inventory.form.dialog': 'Предмет',
     'inventory.form.name': 'Название предмета',
     'inventory.category.weapon': 'Оружие',

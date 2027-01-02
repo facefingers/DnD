@@ -271,20 +271,7 @@ export const RIX_SEED = {
                     <p data-i18n="sheet.pinned.bonds.text">Притворяюсь, что не понимаю местный язык, чтобы избежать нежелательных взаимодействий.</p>
                 </div>
 
-                </div>`,
-
-            'notes-info': `                <div class="notes-module" data-notes-module="info">
-                <h2 class="section-title title-info"><span class="notes-module-drag-handle" draggable="true" data-notes-module-drag="info" title="Перетащите блок" data-i18n-title="learned.notes.dragTitle">⠿</span><span data-i18n="sheet.pinned.notes.info">Общая информация</span></h2>
-                <div class="note-card note-info">
-                    <h4><span data-i18n="combat.proficiency.heading">Владение оружием</span> <span class="proficiency-state-indicator" title="Есть владение" aria-label="Есть владение" data-i18n-title="sheet.proficiency.has" data-i18n-aria-label="sheet.proficiency.has"></span></h4>
-                    <p data-i18n="sheet.pinned.weapons.text">Простое оружие, ручные арбалеты, длинный меч, рапира и короткий меч.</p>
-                </div>
-
-                <div class="note-card note-info">
-                    <h4 data-i18n="sheet.pinned.languages.name">Языки</h4>
-                    <p data-i18n="sheet.pinned.languages.text">Общий, Эльфийский, Сильван</p>
-                </div>
-            </div>`
+                </div>`
         }
     }
 };

@@ -391,58 +391,6 @@ function renderInventoryList() {
 
             div.innerHTML = content;
 
-            // Добавляем свайпы для мобильных
-            if (window.innerWidth <= 680) {
-                let startX = 0;
-                let currentX = 0;
-                let startTime = 0;
-                let isSwiping = false;
-
-                div.addEventListener('touchstart', (e) => {
-                    // Игнорируем тач на кнопках
-                    if (e.target.closest('button')) return;
-
-                    startX = e.touches[0].clientX;
-                    currentX = startX;
-                    startTime = Date.now();
-                    isSwiping = false;
-                });
-
-                div.addEventListener('touchmove', (e) => {
-                    // Игнорируем если начали на кнопке
-                    if (e.target.closest('button')) return;
-
-                    currentX = e.touches[0].clientX;
-                    const diff = Math.max(0, currentX - startX);
-
-                    // Начинаем свайп только если сдвинули больше 10px
-                    if (Math.abs(diff) > 10) {
-                        isSwiping = true;
-                        div.style.transition = 'none';
-                        div.style.transform = `translateX(${diff}px)`;
-                        e.preventDefault(); // Предотвращаем прокрутку страницы
-                    }
-                });
-
-                div.addEventListener('touchend', () => {
-                    if (!isSwiping) {
-                        // Это был тап, а не свайп - ничего не делаем
-                        div.style.transform = '';
-                        return;
-                    }
-
-                    const diff = currentX - startX;
-                    const duration = Date.now() - startTime;
-                    div.style.transition = 'transform 0.3s ease';
-
-                    // Only the swipe right is left (one more of the item); deleting is the cross.
-                    if (diff > 100 && duration < 500) changeItemCount(type, index, 1);
-                    div.style.transform = '';
-
-                    isSwiping = false;
-                });
-            }
-
             block.appendChild(div);
         });
 
